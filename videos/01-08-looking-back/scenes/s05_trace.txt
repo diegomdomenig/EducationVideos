@@ -1,0 +1,17 @@
+a1 | Now let's watch the whole sentence.
+a2 | These aren't my numbers any more.
+a3 | They're the weights from the paper, which I read off the pixels of one of its figures.
+b1 | Before it writes each French word, the network looks.
+b2 | The beams light up some of the suitcases, and they leave a footprint in the grid below.
+b3 | The English words run across the top, the French ones run down the side, and the brighter the square, the more it took from that suitcase.
+c1 | It isn't perfectly tidy, but you can see it walking along.
+c2 | If the two languages marched in step, we'd get a straight line from corner to corner.
+d1 | And here comes "zone".
+d2 | The beam jumps over two words and takes seventy-one percent from "Area", which is very close to what my borrowed scores gave us, and that's why I borrowed them.
+d3 | Then it steps back to "Economic", and back again to "European".
+e1 | After that it leaps ahead to pick up the rest of the sentence.
+e2 | The kink in the line is the place where French turns the English around, and nobody told the network about that rule.
+f1 | Look at the small word before it, too.
+f2 | For "la", it takes sixty-one percent from "the", but also twenty-seven from "Area".
+f3 | In French, you can't choose between "le" and "la" until you know which noun is coming, so it seems to be peeking ahead.
+f4 | Hold on to that explanation, because we'll need to come back to it.

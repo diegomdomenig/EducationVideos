@@ -1,0 +1,9 @@
+# Only what is needed to draw scenes, at the versions used on the main machine. See .github/workflows/render.yml
+manim==0.22.1
+manimpango==0.7.1
+pycairo==1.29.2
+numpy==2.4.6
+scipy==1.17.1
+pillow==13.0.0
+av==18.1.1
+contourpy==1.3.3

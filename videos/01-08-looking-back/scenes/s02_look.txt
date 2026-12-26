@@ -1,0 +1,13 @@
+a1 | The idea came from Dmitri Bahda-now, a master's student who had come to Montreal as an intern.
+a2 | He was put on the translation project, and by his own account he was very sceptical about cramming a whole sentence into one vector.
+b1 | With five weeks of his internship left, he tried something quick.
+b2 | Put one cursor on the English and one on the French, and move them both along together, one word at a time.
+b3 | He says that it sort of worked, so let's see where it goes wrong.
+c1 | This is a sentence from their paper.
+c2 | We've written the first four words, and our finger has arrived at "European".
+c3 | But French likes to put the noun first, so the next word should be "zone".
+c4 | Where in the English would you look to write it?
+d1 | You'd jump ahead to "Area", then come back one word for "Economic", and one more for "European".
+d2 | No fixed rhythm gives you that.
+e1 | Then one day he thought of the translation exercises he'd done while learning English at school, and how your eyes go back and forth between the two texts.
+e2 | So perhaps the network should decide for itself where to look, and decide again for every word it writes.

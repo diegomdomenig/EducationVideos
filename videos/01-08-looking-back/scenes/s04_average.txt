@@ -1,0 +1,24 @@
+a1 | Now the second network has written four words of French, and it needs to know which suitcase to open.
+a2 | For that we give it a small helper, another little network.
+a3 | It takes two things, the state of the network that's writing and one of the suitcases, and it returns a score for how useful that suitcase is right now.
+b1 | It does that for every suitcase in the row.
+b2 | Let's follow three of them, and say that "European" gets minus two, "Economic" gets one, and "Area" gets two.
+c1 | I've borrowed those scores from the third video, where they belonged to "mouse", "ball" and "parliament", because you already know what happens next.
+c2 | A softmax turns them into shares that add up to one, and we get one percent, twenty-seven, and seventy-two.
+d1 | And now, shouldn't we just open the suitcase with the highest score?
+d2 | For this word that would work quite well.
+d3 | The trouble is how we'd ever teach it where to look, because the blame we've been passing back can't get through a choice like that.
+e1 | Imagine we nudge one of the scores a little, to find out whether that would have helped.
+e2 | The winner is still the winner, so nothing changes in the output at all.
+e3 | The slope is zero, and as we saw in the second video, where there's no slope, no blame gets through.
+e4 | There are ways to learn from a choice like that, by trial and error, and we'll need them much later.
+e5 | But there's something easier.
+f1 | We open all of them, each by its share.
+f2 | We take every number in "Area" times nought point seven two, every number in "Economic" times nought point two seven, and just a trace of "European", and add them up, slot by slot, into one mixed suitcase, made for this word alone.
+f3 | Now a small nudge to any score shifts the mixture a little, which gives us a slope, and we can learn.
+g1 | Nobody ever tells the network that "zone" belongs to "Area".
+g2 | It's only told how good its French was, and the blame for that runs back through the average into the scorer.
+g3 | The blame also gets a short cut.
+g4 | Along a bright beam, it reaches the suitcase under "Area" in a single step, without having to pass through every word in between.
+h1 | Bahda-now had given his design another name.
+h2 | The one that stuck, attention, came from his professor, Yoshua Bengio, in one of the last passes over the paper.

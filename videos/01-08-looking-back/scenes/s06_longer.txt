@@ -1,0 +1,9 @@
+a1 | Does it help with long sentences?
+a2 | Here's the same kind of chart as last time, with the length of the sentence along the bottom and the translation score going up.
+a3 | With one suitcase, the score peaks at around twenty words, and by sixty most of it is gone.
+b1 | With looking back, trained on the same sentences, it hardly drops at all.
+b2 | At forty words, the length of our sentence about the doctor, one scores about fourteen and the other almost twenty-seven.
+c1 | But there's another pair of lines in that chart.
+c2 | The first two networks had trained on sentences of up to fifty words.
+c3 | If you stop at thirty, the new design sinks as well, though at forty words it still scores more than twice as much as the old one.
+c4 | So looking back helps either way, but it doesn't replace practice on long sentences.

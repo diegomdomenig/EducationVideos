@@ -1,0 +1,14 @@
+a1 | We left a long sentence about marijuana lying on the table, because the network that was translating it was never allowed to look.
+a2 | I can't show you what happens to it when it is, because as far as I know, nobody published that.
+a3 | But the same group did publish this one, translated both ways.
+a4 | It says that a doctor may admit a patient to a hospital, and the reason comes at the very end: he may do it because of his status as a health care worker.
+b1 | Let's start without looking.
+b2 | As before, a network packs all forty words into one suitcase, and a second network unpacks it in French.
+b3 | It does well for the first half, then it starts to slip, and at the end it says that the doctor may do this based on his state of health.
+c1 | You can see how that might happen.
+c2 | There was something in there about health, and something about a status, and the network made a perfectly good sentence out of what it had left.
+d1 | But the English is still lying on the table, so let's allow the second network to look.
+d2 | People in that same group had already been trying exactly that, and they published it in September 2014.
+d3 | In their version, the doctor may admit patients because of his job.
+e1 | What they came up with is now called attention, and it's at the heart of every language model you're likely to use.
+e2 | I'd like to build it with you from the problem up, and it turns out to need one small new network, and two things you already know: a softmax and an average.
