@@ -1,0 +1,15 @@
+a1 | Here are two neural networks that sort small photographs into ten kinds, such as frogs, trucks and ships.
+a2 | One is twenty layers deep, and the other has fifty-six, but otherwise they're built and trained in the same way.
+a3 | Which of them do you think will do better on the pictures it was trained on?
+b1 | You might bet on the deeper one, but it was the shallow one that won.
+b2 | This chart comes from a paper that Kaiming He and three colleagues at Microsoft published in 2015.
+b3 | Training runs from left to right, and the height is the share of training pictures that each network still gets wrong.
+b4 | The shallow one ends up near one percent, while the deep one is stuck at around six.
+c1 | When a bigger network does worse, the usual suspect is that it learned its examples by heart and then failed on new ones.
+c2 | But this is the error on the very examples it practised on, where a good memory would only have helped.
+d1 | What makes it stranger is that the deep network could have tied without any cleverness at all.
+d2 | Suppose you copied the twenty layers of the shallow one into it, and let the other thirty-six pass along whatever they're given.
+d3 | That's a perfectly legal setting of its weights, and yet training never found anything as good.
+e1 | So why couldn't a deeper network learn to do nothing?
+e2 | It sounds like the easiest job there is.
+e3 | To see why it isn't, let's give it to a single layer, and the way out of the trouble will lead us to the main road through a language model.

@@ -1,4 +1,4 @@
-a1 | With our letter machine, we learned to ask which text a low loss was measured on, because a machine can learn its pages by heart.
+a1 | With our letter machine, we learned to ask which text a loss was measured on, because a machine can learn its pages by heart.
 a2 | So let's give this one a page it has never seen, where a good memory won't help.
 a3 | The loss stays where it was, so it isn't living off its memory, and perhaps it really is that good.
 b1 | Then let's ask it to write, and give it our sentence up to the word "was".

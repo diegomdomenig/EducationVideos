@@ -1,0 +1,17 @@
+a1 | So the MLPs hold most of the numbers, and we've met a neuron whose job you can put into words.
+a2 | From there it's a small step to a very appealing picture, in which every fact has a lamp of its own.
+a3 | Somewhere there'd be one that knows that the Louvre is in Paris, and if you unscrewed it, the model would forget.
+b1 | Let's go and look for it. After "The Louvre is a museum in", GPT-2's favourite next word is indeed "Paris".
+b2 | Here are all of its neurons, nearly thirty-seven thousand, and I've sorted them by how hard each one pushes towards that word.
+b3 | If a fact had its own lamp, the first one or two would do most of the work.
+b4 | So how many do you think it takes to get halfway?
+c1 | It takes well over a thousand.
+c2 | "Paris" is what comes out when a great many small pushes are added up.
+d1 | But what about the strongest of them, is that at least a Paris lamp? Let's have it read our novel.
+d2 | It lights up at "by the tidal train, for", and at "on a visit to a friend in", and at "he was to cross to". Can you tell what it's waiting for?
+e1 | It's waiting for the name of a place, and it doesn't seem to care which one.
+e2 | And if I unscrew it, "Paris" is still the favourite.
+f1 | In 2021, Mor Geva and three colleagues looked at a hundred and sixty neurons in another language model, and had people read the passages that set off each of them the most.
+f2 | They found a pattern in every single one, but usually more than one, and on average between three and four.
+f3 | So as far as anyone can tell, a fact is spread over many neurons, and each neuron takes part in many facts.
+f4 | Why a network would tangle things up like that gets a video of its own, when we look inside these models.

@@ -1,0 +1,17 @@
+a1 | A score is a dot product, which means that we multiply the two lists number by number and add up as we go.
+a2 | Let's draw that running total as a line.
+a3 | Since the numbers are random, each product is as likely to push the line down as up, and you'd think that it all cancels out.
+b1 | Over many tries it does.
+b2 | But any single line ends up somewhere above or below, and with all ten on screen, you can see that the longer they wander, the further they drift apart.
+c1 | And the softmax takes those gaps and blows them up, because it raises e to the power of each score.
+c2 | Our winner finishes about nine points ahead of the runner-up, and that alone makes its share nearly ten thousand times as big.
+d1 | How fast does the fan open?
+d2 | Let's pretend that every step is exactly one, up or down.
+d3 | If you're at three, the next step takes you to two or to four.
+d4 | Now look at the squares, which go from nine to either four or sixteen.
+d5 | That averages out at ten, which is one more than before.
+e1 | It works from any height you like, and every step adds one to the average square.
+e2 | So after d steps the average square is d, which makes the typical distance from zero the square root of d.
+e3 | That's eight for lists of sixty-four numbers, and almost twenty-three for five hundred and twelve.
+f1 | And if all ten are typically that far from zero, in either direction, then the gaps between them grow just as fast.
+f2 | None of the words has become a better match, and only the sums have become louder.

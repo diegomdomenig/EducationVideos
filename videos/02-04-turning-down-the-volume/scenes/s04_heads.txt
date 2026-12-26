@@ -1,0 +1,16 @@
+a1 | Now that nobody drowns out the others, a word can listen to several at once.
+a2 | But suppose that "was" would like to know what it's talking about, which is the cup, and also what's been going on, which is the pouring.
+b1 | With a single query, it can give half of its attention to each.
+b2 | But then the two answers arrive stirred together in one list, like two people talking into the same microphone.
+c1 | So let's allow it to ask two questions, each with tables of its own for the queries, keys and values.
+c2 | Each of these separate lookups is called a head, and if two are good, we might as well have twelve.
+c3 | Doesn't that make attention twelve times as expensive?
+d1 | It would, if every head were as wide as the river.
+d2 | But suppose you had one big lookup, with queries and keys of seven hundred and sixty-eight numbers.
+d3 | Cut those lists into twelve pieces of sixty-four, and give one piece to each head.
+d4 | In our picture, that's one long walk cut into twelve short ones, each starting again from zero.
+d5 | You're still multiplying the same number of pairs, and you've only stopped adding all of them into one total.
+e1 | The tables shrink in the same way, so twelve narrow ones hold as many weights as one wide one.
+f1 | That's why the lists had sixty-four numbers when we met them.
+f2 | A walk of sixty-four steps typically drifts by eight, so eight is what each head divides its scores by.
+f3 | And at the end, one last table takes what the twelve have found and adds it all to the river.

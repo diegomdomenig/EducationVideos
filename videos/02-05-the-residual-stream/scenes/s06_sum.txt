@@ -1,0 +1,10 @@
+a1 | From here on I'll call it the river again, because the numbers do flow.
+a2 | The river over a word starts as the word and its place.
+a3 | GPT-2 small has twelve blocks, and each one adds to it twice, which makes twenty-four additions, and what arrives at the top is nothing but the sum of all that.
+a4 | A block doesn't own the river, and it doesn't pass anything to the next block.
+a5 | It reads what's there, and leaves something behind.
+b1 | That changes how the blocks can work together.
+b2 | If block two notes something down, block nine can read it there directly, without the six in between having to pass it on.
+b3 | In 2021, Nelson Elhage and his colleagues at Anthropic described the stream in just this way, as a channel through which all the parts talk to each other.
+c1 | A real river gets wider as streams run into it, and that's where my picture stops being right, because this one has seven hundred and sixty-eight numbers from bottom to top, and everything has to share them.
+c2 | If something's in the way, a block can only remove it by adding its opposite.

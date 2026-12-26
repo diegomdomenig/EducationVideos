@@ -1,0 +1,12 @@
+a1 | It's tempting to imagine that every head has a job with a name.
+a2 | A few do, like the one that looks at the word before, or the one in the first block that goes back to an earlier copy of the same word.
+b1 | But in 2019, Paul Michel and two colleagues tried something blunter.
+b2 | They took a finished translation model, switched off one head at a time, and measured whether the translations got worse.
+b3 | The part that reads the sentence has ninety-six heads.
+b4 | How many of them do you think made a real difference?
+c1 | It was eight.
+c2 | And for half of those eight, the translations got better without the head.
+d1 | That doesn't make the others useless, because when one of them goes, the rest may be able to cover for it.
+d2 | When the team ranked all the heads in the model and removed the least important ones first, about a fifth of them could go unnoticed, but beyond that the quality fell sharply.
+d3 | And when the authors of the 2017 paper built a version with one wide head instead of eight, it translated a little worse.
+d4 | So it helps to have many heads, even if you'd hardly miss most of them one at a time.

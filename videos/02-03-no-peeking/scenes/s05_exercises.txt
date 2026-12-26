@@ -2,7 +2,7 @@ a1 | Now look at the squares that are left. The first row sees only "She", and h
 a2 | The second sees "She poured", and has to guess "water".
 a3 | Every row is the beginning of our sentence, cut off in a different place.
 b1 | Those are the squares where the machine used to look, and now they're the questions.
-c1 | Without the mask, we'd have to do that by hand, cutting the sentence after every word and sending each piece through on its own, thirteen trips in all.
+c1 | Without the mask, we'd have to do that by hand, cutting the sentence after every word and sending each piece through on its own, which makes thirteen trips.
 c2 | With it, one trip is enough.
 d1 | The river over "water" can't tell whether the text goes on or stops there, so it works out exactly what it would have worked out for the short piece alone.
 e1 | So scoring every guess at once is fine after all, and it scales. A text of a thousand tokens gives us about a thousand exercises, all marked in a single pass.

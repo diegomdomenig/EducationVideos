@@ -1,0 +1,19 @@
+a1 | That was one neuron, and the room has three thousand and seventy-two of them, all reading the same river at the same moment.
+a2 | For a typical word on our page, about one in six is awake, and everything they pour gets added up.
+b1 | If you stack up all the lists they search with, you get one big table, which expands the river into four times as many numbers.
+b2 | Then every one of those goes through the bend, and a second table, made of all the lists they pour, compresses the result to the width of the river.
+b3 | So the whole MLP comes down to three steps, which are expand, bend and compress.
+b4 | Why expand at all? Because every extra lamp is one more pattern to check for. Four times as many is a habit that has worked well, not a law.
+c1 | Notice who isn't in there. Each word goes through on its own, and none of them can see another.
+c2 | So our neuron never saw the word "as". It only saw a river that had been told about it.
+d1 | Attention brings the news, then, and the MLP reacts to it. But couldn't attention do both, and save us the trouble?
+d2 | To see why not, let's take away the bend for a moment.
+d3 | Then the first table feeds straight into the second, and two tables in a row can always be replaced by a single one, so we'd have spread out to three thousand numbers for nothing.
+e1 | You can see the damage in our neuron as well. On more than nine out of ten words on that page its sum was below zero, typically around minus one point three.
+e2 | Without the bend, it would be pouring the opposite of "as" into nearly every word it reads, loudly here, softly there, but never silent.
+e3 | The bend is what allows it to keep out of things that are none of its business.
+f1 | And that's what attention can't give us, because once it has decided where to look, all it does with what it finds is to scale it and add it up.
+f2 | In our second video that was the flat sheet, which you can tilt but never fold.
+g1 | You may object that attention has a softmax, and a softmax certainly isn't flat.
+g2 | That's true, but it only shapes the choice of where to look. What gets carried over is still an average.
+g3 | To react to what has arrived, to say "if this, then that", each river needs a bend of its own, and here it gets three thousand of them in every block.

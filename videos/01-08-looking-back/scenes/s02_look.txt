@@ -1,4 +1,4 @@
-a1 | The idea came from Dzmitry Bahdanau, a master's student who had come to Montreal as an intern.
+a1 | The idea came from Dmitri Bahda-now, a master's student who had come to Montreal as an intern.
 a2 | He was put on the translation project, and by his own account he was very sceptical about cramming a whole sentence into one vector.
 b1 | With five weeks of his internship left, he tried something quick.
 b2 | Put one cursor on the English and one on the French, and move them both along together, one word at a time.

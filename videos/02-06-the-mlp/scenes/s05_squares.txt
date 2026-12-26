@@ -1,0 +1,13 @@
+a1 | All those lists have to be stored somewhere, so let's count what this costs in GPT-3, whose river has twelve thousand two hundred and eighty-eight numbers.
+a2 | A table that turns one river into another is a square, with about a hundred and fifty-one million weights, and I'll use that as my ruler.
+b1 | Attention needs four of these, for the queries, the keys and the values, and one more to put the results back into the river.
+b2 | The MLP keeps two lists for every neuron, one to search with and one to pour, and each is as long as the river. And there are four times as many neurons as there are numbers in the river.
+b3 | So how many squares does it need?
+c1 | It's four for the search lists and another four for the pours, which makes eight out of twelve.
+c2 | Two thirds of every block sits in the part that the famous title leaves out.
+c3 | With ninety-six blocks, that's a hundred and sixteen billion weights out of a hundred and seventy-five.
+c4 | And if you look inside that paper, on page five, there it is, in every layer, with the same expansion by a factor of four.
+d1 | Many newer models, including the Llama family, have rebuilt the bend.
+d2 | There, each neuron has two search lists instead of one, and the second works like a tap, which decides how much of the first gets through.
+d3 | These gated units have names like SwiGLU, and Noam Shazeer, one of the authors of the 2017 paper, found in 2020 that they worked slightly better.
+d4 | As for the reason, he wrote: "We offer no explanation as to why these architectures seem to work; we attribute their success, as all else, to divine benevolence."

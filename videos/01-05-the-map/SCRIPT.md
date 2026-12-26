@@ -18,9 +18,9 @@
 
 Here are two machines that go round the same wheel. They predict the next token, choose one, add it to the text, and start again. The one on the left is our GPT-2 from 2019, and the one on the right came out this December, from the same company, seven years later. Let's ask them both the same question: how many days ago did people first land on the Moon?
 
-*The left answer types itself as it is spoken. The third sentence repeats the second and fades.*
+*The left answer types itself as it is spoken. The last sentence types itself again, silently, and fades.*
 
-GPT-2 goes first. "The Moon is a very small planet, about the size of Earth. It is about the size of a small island. It is about the size of a small island."
+We start with GPT-2, and this is its answer. "The Moon is a very small planet, about the size of Earth. It is about the size of a small island." And from there it keeps repeating that line, for as long as I let it run.
 
 **[pause]**
 
@@ -160,7 +160,7 @@ You'll meet a lot of claims in this city, and you'll need a way to check them. L
 
 ## Notes for the pictures
 
-**The city, for reuse.** It is drawn by [`scenes/city.py`](scenes/city.py), with `city.png` and `city_districts.png` beside it. How to use it is explained at the top of that file. Units are those of the 14 × 8 frame, with the square at 0, 0.
+**The city, for reuse.** It is drawn by [`tools/city.py`](../../tools/city.py), with `city.png` and `city_districts.png` beside it. How to use it is explained at the top of that file. Units are those of the 14 × 8 frame, with the square at 0, 0.
 
 | Place | Where | Parts |
 |---|---|---|

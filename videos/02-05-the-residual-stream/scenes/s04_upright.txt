@@ -1,0 +1,10 @@
+a1 | If you have a feeling that you've seen this trick before, you're right.
+a2 | In the suitcase networks, the old memory was multiplied at every word, and it faded.
+a3 | The LSTM cured that by keeping the memory as it was, and adding to it.
+b1 | Turn that line upright, so that it runs from layer to layer instead of from word to word, and you have what we just built.
+b2 | A few months before the Microsoft paper, Rupesh Srivastava, Klaus Greff and Jürgen Schmidhuber, who had co-invented the LSTM, had already done this, valves included.
+b3 | They called it a highway network.
+c1 | The Microsoft version does without the valves, so its road is always open.
+d1 | It also helps the blame on its way down, just as it did in the LSTM.
+d2 | In an ordinary stack, blame has to go through every table and every bend to reach the first layers.
+d3 | But an addition hands it on unchanged, so there's always one copy that gets to the bottom without passing through any of them.

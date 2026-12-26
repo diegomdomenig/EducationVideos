@@ -1,0 +1,5 @@
+a1 | People sometimes call layer norm the text version of batch norm, an older method that's mostly used for images.
+a2 | But they measure different things.
+a3 | Batch norm goes down a column, so in training, your result depends on who happens to share the batch with you.
+a4 | Layer norm goes along a row, and measures each token only against itself.
+a5 | Neither the other texts nor the other words in the sentence make any difference to it.

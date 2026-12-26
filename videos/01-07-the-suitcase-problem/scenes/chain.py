@@ -2,11 +2,13 @@
 from kit import *
 
 
-def band(xs, y, f, w0, upto=1., cap=None, color="#FFFFFF", o=.92):
+def band(xs, y, f, w0, upto=1., cap=None, color="#E9EEFB", o=.9):
     """Blame entering at the right with width w0, multiplied by f at every node. upto: how far left it has come, 0 to 1."""
     x1, x0 = xs[-1] + .45, xs[0] - .35; x = np.linspace(x1, x1 + (x0 - x1) * max(upto, .002), max(3, int(240 * upto))); step = (xs[-1] - xs[0]) / (len(xs) - 1); q = np.clip((xs[-1] - x) / step, 0, len(xs) - 1); half = w0 * f ** q / 2
     if cap: half = np.minimum(half, cap / 2)
-    return Polygon(*[[a, y + h, 0] for a, h in zip(x, half)], *[[a, y - h, 0] for a, h in zip(x[::-1], half[::-1])], stroke_width=.6, stroke_color=color, fill_color=color, fill_opacity=o)
+    s = half[np.linspace(len(half) - 1, 0, 9).astype(int)]; light = .35 + .65 * s / max(half.max(), 1e-6)          # from left to right: the light fades with the blame
+    layer = lambda k, q, sw: Polygon(*[[a, y + h * k, 0] for a, h in zip(x, half)], *[[a, y - h * k, 0] for a, h in zip(x[::-1], half[::-1])], stroke_width=sw, stroke_color=color, stroke_opacity=.5, fill_color=[color] * 9, fill_opacity=[float(v * q * o) for v in light], sheen_direction=RIGHT)
+    return VGroup(*[layer(k, .19, 0) for k in np.linspace(1, .7, 7)], layer(.67, .25, 0))
 
 
 def nodes(xs, y, r=.2, small=False):

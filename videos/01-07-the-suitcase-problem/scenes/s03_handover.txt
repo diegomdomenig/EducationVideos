@@ -14,4 +14,4 @@ f2 | There's still a question, something is still being balanced, and there's st
 f3 | But the marijuana is gone, and nobody knows where the blood came from.
 g1 | It wasn't one unlucky sentence. Here's the length of the sentence along the bottom, and the translation score going up.
 g2 | The score is best at around fifteen words, and by fifty most of it has disappeared.
-g3 | This network had only trained on sentences of up to thirty words, which can't have helped, but the authors saw a similar decline when they trained with sentences of up to fifty.
+g3 | This network had only trained on sentences of up to thirty words, and that probably didn't help, but the authors saw a similar decline when they trained with sentences of up to fifty.

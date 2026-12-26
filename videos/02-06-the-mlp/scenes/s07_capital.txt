@@ -1,0 +1,7 @@
+a1 | So let's go back to the machine that could only say "wrong". Its attention was still running, and the words were still passing each other notes, but in none of the twelve blocks was anybody left to react to them.
+b1 | With the rooms open, each word gathers what it can from the others, and then goes off by itself to be checked against thousands of patterns at once, where those that fit pour something in and the rest stay quiet.
+b2 | That's what happened to our ship. By block nine, its last river had gathered enough to lean towards the sea.
+b3 | Then, in the room beside it, the lamps that fitted poured in "ocean", a word that nobody in the sentence had said.
+c1 | So that's where most of a big model lives, and where a good part of what it knows seems to be kept.
+d1 | There's one thing I've quietly relied on, though. The bigger the numbers in the river, the harder our neuron pours, and what it pours can make them bigger still for the next block.
+d2 | So what stops the signal from growing out of all proportion on its way to the top, or from fading away?

@@ -1,0 +1,11 @@
+a1 | If you give the small GPT-2 the words "The capital of France is", and always take its favourite next word, it goes on with "the capital of the French Republic, and the capital", which neatly avoids the question, but at least it's English.
+b1 | Now I'll switch off the little room beside each river, the one where our ship found its ocean last time.
+b2 | I'll do that in all twelve blocks and leave everything else as it was, including all of the attention, and then give it the same sentence again.
+c1 | It's hard not to take that personally, but let's be careful about what it shows.
+c2 | If you take the wheels off a car it won't drive, and that doesn't mean the wheels knew the way.
+c3 | The rest of the network was trained on rivers that those rooms had poured into, and now it's getting numbers unlike any it has ever seen.
+c4 | So we've learned that the rooms matter, but not what they do.
+d1 | The most famous paper in this field is called "Attention Is All You Need".
+d2 | Well, here's all of the attention, running just as before, and it can't get past "wrong".
+d3 | So what are these rooms for, the ones known as the MLPs?
+d4 | I'd like to find out by opening the door, picking out one tiny part, and watching what it does while the model reads a page of a novel.

@@ -1,0 +1,10 @@
+a1 | So what were those thirty-six extra layers missing?
+a2 | As far as we can tell, they were busy rebuilding everything they'd been given, when most of it was fine already.
+a3 | Once there's a road that carries it past them, doing nothing comes for free, and they can spend their effort on doing a little.
+b1 | That doesn't make every extra layer a gift.
+b2 | The same team built a network with more than a thousand of them, and it trained without trouble, but on new pictures it did worse than the one with a hundred and ten.
+b3 | This time, they suspected the very thing we ruled out at the start, that it had learned its pictures by heart.
+c1 | Before we go, let's have another look at block nine, where our ship found its ocean, because it does two things.
+c2 | After the first step, where the river looks back at the other words, the favourite had only changed from "hill" to "sea".
+c3 | It was the second step that put "ocean" on top, and that's odd, because in there a river can't look at anybody, and the word "ocean" isn't anywhere in our sentence.
+d1 | So what's in that little room?

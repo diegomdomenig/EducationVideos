@@ -1,5 +1,15 @@
 """The transformer as one tall building with rivers running up through it. Shared by all of Part 2.
 
+USING IT IN ANOTHER VIDEO
+    sys.path.insert(0, str(HERE.parents[1] / "02-01-the-whole-machine" / "scenes")); from machine import *
+    m = Machine(cam=floor(1) + 1.5, foot=-9, top=99, att1=1); self.add(m)      # block 1 fills the frame, its gallery lit
+    self.play(m.to("a12", 1), m.to("zoom", 2), m.to("camx", 4.5))              # arcs into "was", and closer
+    m.at(XS[12], floor(1) + G0 + .36)                                          # where a point of the building is on screen, for your own arrows
+Looks chosen by hand: ARCS[1][12] = [(2, .42), (8, .22), (11, .36)] as (from, weight). Scenes that follow each other pass start= so that the water runs on.
+The folder of this video must be sent along when rendering elsewhere. Only add to this file: other videos depend on what is here.
+
+IN DETAIL
+
 World units: words run left to right (13 rivers, 0.95 apart), depth runs upwards, block n starts at floor(n). A Machine is one picture, painted afresh for
 every frame with cairo and numpy, so the camera costs nothing and lines never get thinner than they should when it pulls back.
 
@@ -13,6 +23,9 @@ What can be opened, lit or dimmed (all 0 to 1 unless noted):
   shell              all blocks                      att<n>, mlp<n>, bead<n>   light in the storeys and on the reading lines of block n (n = 1, 2; "x" for all others)
   a0 ... a12         arcs into each river in block 1 b0 ... b12     the same in block 2       others   arcs in blocks 3 to 12, for "was" and two more
   goldarcs           arcs into "was" turn gold       foot, top      where the rivers begin and end (world y)
+  upto               how many blocks exist yet (a fraction lets the next one settle from above)
+  extra              a fourteenth river for a new word (0 to 1)          stretch   widens the building only (about 2 in the far view)
+  pulse, pulsey      a band of light in all rivers at height pulsey
   fold               blocks 2 to 12 slide behind 1   crowd          from 13 rivers (0) to 1,000 (1)      merge   the rivers join into one broad ribbon
 """
 import numpy as np
@@ -55,7 +68,7 @@ PAIR = {n: [12, *np.random.default_rng(300 + n).choice(np.arange(4, 12), 2, repl
 
 
 def defaults():
-    v = dict(cam=6.0, camx=0., zoom=1., water=1., gold=1., bright=0., shell=1., attx=.0, mlpx=.0, beadx=0., others=0., goldarcs=1., foot=2.4, top=47., fold=0., crowd=0., merge=0., number=1.)
+    v = dict(cam=6.0, camx=0., zoom=1., water=1., gold=1., bright=0., shell=1., attx=.0, mlpx=.0, beadx=0., others=0., goldarcs=1., foot=2.4, top=47., fold=0., crowd=0., merge=0., number=1., upto=12., extra=0., stretch=1., pulse=0., pulsey=0.)
     v |= {f"{k}{n}": 0. for k in ("att", "mlp", "bead") for n in (1, 2)}; v |= {f"r{k}": 1. for k in range(N)}; v |= {f"{c}{k}": 0. for c in "ab" for k in range(N)}; return v
 
 
@@ -76,19 +89,21 @@ class Paint:
 
     def __call__(self, v, time=0.):
         self.v, self.t = v, time; W, H = self.W, self.H; self.s = s = H / 8 * v["zoom"]
-        self.X = lambda x: W / 2 + (x - v["camx"]) * s; self.Y = lambda y: H / 2 - (y - v["cam"]) * s; self.px = lambda w, least=1.: max(w * s, least * self.u)      # a width in world units, never thinner than `least` pixels at 1080p
+        self.sx = s * v["stretch"]; self.X = lambda x: W / 2 + (x - v["camx"]) * self.sx; self.Y = lambda y: H / 2 - (y - v["cam"]) * s; self.px = lambda w, least=1.: max(w * s, least * self.u)      # a width in world units, never thinner than `least` pixels at 1080p
         y1, y0 = v["cam"] + 4 / v["zoom"], v["cam"] - 4 / v["zoom"]; f = v["fold"]; near = float(soft(.22, .55, v["zoom"])); busy = 1 - float(soft(.0, .25, v["crowd"]))
         where = {n: BASE + STEP * (n - 1) * (1 - f) + (.17 - .0045 * n) * (n - 1) * f for n in range(1, BLOCKS + 1)}; seen = [n for n in range(BLOCKS, 0, -1) if where[n] < y1 + .2 and where[n] + HIGH > y0 - .2 and v["shell"] > .003]
-        back, cb = self.surface(); front, cf = self.surface(); light, cl = self.surface()
+        k = v["upto"]; seen = [n for n in seen if n < k + 1 - 1e-6]; part = {n: float(soft(0, 1, min(1., k + 1 - n))) for n in seen}
+        for n in seen: where[n] += 1.6 * (1 - part[n])
+        whole = v["shell"]; back, cb = self.surface(); front, cf = self.surface(); light, cl = self.surface()
         for n in seen:
-            self.rooms(cb, n, where[n], near)
+            v["shell"] = whole * part[n]; self.rooms(cb, n, where[n], near)
             if near < .99: self.floors(cf, n, where[n], (1 - near) * v["shell"])
             if n == 1 or f < .5: self.works(cf, cl, n, where[n], near * busy * (1 - f if n > 1 else 1))
-        rgb, a = self.pixels(back); out = NIGHT.astype(np.float32) * (1 - a) + rgb; self.water(out, cl); rgb, a = self.pixels(front); out = out * (1 - a) + rgb; rgb, _ = self.pixels(light); g = self.glow(rgb, (2.0, 1.1), (7., 1.5)); out = out + rgb * .92 * (1 - out); return np.clip(out + g * .6 * (1 - out), 0, 1)
+        v["shell"] = whole; rgb, a = self.pixels(back); out = NIGHT.astype(np.float32) * (1 - a) + rgb; self.water(out, cl); rgb, a = self.pixels(front); out = out * (1 - a) + rgb; rgb, _ = self.pixels(light); g = self.glow(rgb, (2.0, 1.1), (7., 1.5)); out = out + rgb * .92 * (1 - out); return np.clip(out + g * .6 * (1 - out), 0, 1)
 
     # ---- helpers
     def box(self, c, x0, y0, x1, y1, r=.0):
-        a, b, w, h = self.X(x0), self.Y(y1), (x1 - x0) * self.s, (y1 - y0) * self.s; r = min(r * self.s, w / 2, h / 2); c.new_sub_path()
+        a, b, w, h = self.X(x0), self.Y(y1), (x1 - x0) * self.sx, (y1 - y0) * self.s; r = min(r * self.s, w / 2, h / 2); c.new_sub_path()
         if r <= 0: c.rectangle(a, b, w, h); return
         for cx, cy, t in ((a + w - r, b + r, -.5), (a + w - r, b + h - r, 0), (a + r, b + h - r, .5), (a + r, b + r, 1)): c.arc(cx, cy, r, t * np.pi, (t + .5) * np.pi)
         c.close_path()
@@ -99,12 +114,13 @@ class Paint:
     def shade(self, y0, y1, *stops):
         g = cairo.LinearGradient(0, self.Y(y0), 0, self.Y(y1)); [g.add_color_stop_rgba(p, *col, a) for p, col, a in stops]; return g
 
+    def on(self, k): return self.v[f"r{k}"] if k < N else self.v["extra"]
     def lamp(self, n, k): return float(self.v[f"{k}{n}"] if n < 3 else self.v[k + "x"])
-    def rivers(self): return XS * (1 - .42 * self.v["merge"]) if self.v["crowd"] < .003 else np.linspace(XS[0], XS[-1], int(round(N ** (1 - self.v["crowd"]) * 1000 ** self.v["crowd"])))
+    def rivers(self): return (np.r_[XS, XS[-1] + PITCH] if self.v["extra"] > .003 else XS) * (1 - .42 * self.v["merge"]) if self.v["crowd"] < .003 else np.linspace(XS[0], XS[-1], int(round(N ** (1 - self.v["crowd"]) * 1000 ** self.v["crowd"])))
 
     # ---- the building, behind the water
     def rooms(self, c, n, y, near):
-        v = self.v; S = v["shell"]; att, mlp = self.lamp(n, "att"), self.lamp(n, "mlp"); inset = .075 * (n - 1) * v["fold"]; L, R = LEFT_ + inset, RIGHT_ - inset; mix = lambda a, b, t: a + (b - a) * t; dark, wall = hexa("#171A24"), hexa("#232838")
+        v = self.v; S = v["shell"]; att, mlp = self.lamp(n, "att"), self.lamp(n, "mlp"); inset = .075 * (n - 1) * v["fold"]; L, R = LEFT_ + inset, RIGHT_ - inset + PITCH * v["extra"]; mix = lambda a, b, t: a + (b - a) * t; dark, wall = hexa("#171A24"), hexa("#232838")
         self.box(c, L, y, R, y + HIGH, .13); c.set_source_rgba(*dark, S); c.fill(); warm = hexa("#8C90A6")
         # the gallery: one long room with a floor, a ceiling and a back wall of arched niches
         a, b, x0, x1 = y + G0, y + G1, L + .10, R - .10; dx, lo, hi = .42, .30, .20; q = lambda *p: (c.move_to(self.X(p[0][0]), self.Y(p[0][1])), [c.line_to(self.X(x), self.Y(z)) for x, z in p[1:]], c.close_path())
@@ -118,7 +134,7 @@ class Paint:
                 x = XS[k] + PITCH / 2; w, base, top = .27, a + lo, b - hi - .13; r = w; X, Y = self.X, self.Y; c.new_path(); c.move_to(X(x - w), Y(base)); c.line_to(X(x - w), Y(top - r)); c.arc(X(x), Y(top - r), r * self.s, np.pi, 2 * np.pi); c.line_to(X(x + w), Y(base)); c.close_path()
                 c.set_source(self.shade(base, top, (0, lit(hexa("#161924"), .05), S * near), (1, lit(hexa("#141720"), .13), S * near))); c.fill_preserve(); c.set_source_rgba(*lit(hexa("#2E3446"), .38), S * near); c.set_line_width(self.px(.012)); c.stroke()
             for k, x in enumerate(self.rivers() if v["crowd"] < .1 else ()):         # the water shines on the floor
-                w = v[f"r{k}"] * v["water"] * near * S * (.16 + .26 * att); g = cairo.RadialGradient(0, 0, 0, 0, 0, 1); g.add_color_stop_rgba(0, *WATER, w); g.add_color_stop_rgba(1, *WATER, 0); c.save(); c.translate(self.X(x), self.Y(a + .10)); c.scale(.50 * self.s, .13 * self.s); c.set_source(g); c.arc(0, 0, 1, 0, 7); c.fill(); c.restore()
+                w = self.on(k) * v["water"] * near * S * (.16 + .26 * att); g = cairo.RadialGradient(0, 0, 0, 0, 0, 1); g.add_color_stop_rgba(0, *WATER, w); g.add_color_stop_rgba(1, *WATER, 0); c.save(); c.translate(self.X(x), self.Y(a + .10)); c.scale(.50 * self.s, .13 * self.s); c.set_source(g); c.arc(0, 0, 1, 0, 7); c.fill(); c.restore()
         # the slab, and the open floor of the workshops
         self.box(c, L, y + G1, R, y + M0); c.set_source(self.shade(y + G1, y + M0, (0, hexa("#232836"), S), (1, hexa("#3A4154"), S))); c.fill()
         self.box(c, L + .10, y + M0, R - .10, y + M1); c.set_source(self.shade(y + M0, y + M1, (0, mix(hexa("#1C202B"), warm, .10 * mlp), S), (1, mix(hexa("#161922"), warm, .04 * mlp), S))); c.fill()
@@ -129,9 +145,9 @@ class Paint:
     # ---- workshops, reading lines and arcs, in front of the water
     def works(self, c, cl, n, y, near):
         if near < .01: return
-        v = self.v; S = v["shell"] * near; mlp, bead, att = self.lamp(n, "mlp"), self.lamp(n, "bead"), self.lamp(n, "att"); grey = hexa("#8D95A9"); mix = lambda a, b, t: a + (b - a) * t
-        for k, x in enumerate(XS):
-            live = S * (.35 + .65 * v[f"r{k}"]); e = x + .13; bx, by, w, h = x + .475, y + M0 + .30, .245, .60; mid = by + h / 2
+        v = self.v; S = S0 = v["shell"] * near; mlp, bead, att = self.lamp(n, "mlp"), self.lamp(n, "bead"), self.lamp(n, "att"); grey = hexa("#8D95A9"); mix = lambda a, b, t: a + (b - a) * t
+        for k, x in enumerate(self.rivers()):
+            S = S0 * (1 if k < N else v["extra"]); live = S * (.35 + .65 * self.on(k)); e = x + .13; bx, by, w, h = x + .475, y + M0 + .30, .245, .60; mid = by + h / 2
             # the MLP room stands beside its river: it reads low, works, and pours back high
             self.line(c, [(e, y + M0 + .12), (bx, y + M0 + .12), (bx, by)], .016, grey, live * (.45 + .55 * max(mlp, bead)), 1.2)
             self.box(c, bx - w, by, bx + w, by + h, .06); face = mix(SLATE * .62, SLATE * 1.12, mlp); c.set_source(self.shade(by, by + h, (0, face * .72, S), (1, face, S))); c.fill_preserve(); c.set_source_rgba(*mix(SLATE, SNOW, .35 + .45 * mlp), S * (.55 + .45 * mlp)); c.set_line_width(self.px(.016, 1.3)); c.stroke()
@@ -146,7 +162,7 @@ class Paint:
                 if yy < y + 1: self.line(c, [(e, yy), (e + .30, yy)], .016, grey, live * (.40 + .6 * max(bead, att)), 1.2)
                 r = self.px(.045, 2.); bxx = self.X(e + .17); c.arc(bxx, self.Y(yy), r, 0, 7); c.set_source_rgba(*mix(grey, SNOW, level), live * (.5 + .5 * level)); c.fill()
                 if level > .02: cl.arc(bxx, self.Y(yy), r * 1.15, 0, 7); cl.set_source_rgba(*SNOW, .9 * level * S); cl.fill()
-        self.looks(c, cl, n, y, S)
+        self.looks(c, cl, n, y, S0)
 
     def floors(self, c, n, y, a):
         """Seen from far away, the floors cross in front of the broad ribbon."""
@@ -174,31 +190,37 @@ class Paint:
             col = SNOW + (SUN - SNOW) * (sun if j == 12 else 0); got = float(soft(.75, 1, g))
             for i, w in ARCS[n][j]:
                 x, z = self.arc(i, j, y); m = max(2, int(round(len(x) * float(soft(0, 1, g))))); pts = list(zip(x[:m], z[:m])); a = S * (.30 + .70 * min(1, w * 1.7)) * min(1, g * 3); wide = .014 + .070 * w
-                self.line(c, pts, wide, col, a * .85, 1.4); self.line(cl, pts, wide, col, a * (.42 if j == 12 else .22), 1.4)
-                if got > 0:                          # light on its way from the earlier word to the later one
-                    for d in (0., .5):
-                        u = (self.t * .42 + d + i * .23 + j * .11) % 1; k = u * (len(x) - 1); tail = [(np.interp(k - q, range(len(x)), x), np.interp(k - q, range(len(x)), z)) for q in np.linspace(0, min(k, 5), 6)]
-                        for q in range(5): self.line(cl, tail[q:q + 2], wide * 1.25, SNOW * .5 + col * .5, a * got * (1 - q / 5) * np.sin(np.pi * u), 2.)
+                self.line(c, pts, wide, col, a * .62, 1.4); self.line(cl, pts, wide, col, a * .16, 1.4)
+                if got > 0:                          # a soft pulse on its way from the earlier word to the one that looks
+                    u = (self.t * .46 + i * .29 + j * .13) % 1.25; head = u * (len(x) - 1); idx = np.arange(len(x)); span = 7.
+                    cl.set_line_cap(cairo.LINE_CAP_BUTT)
+                    for q in range(max(0, int(head - span)), min(len(x) - 1, int(head) + 2)):
+                        b = float(np.exp(-((q + .5 - head + span / 3) / (span / 2.6)) ** 2))
+                        if b > .03: self.line(cl, [(x[q], z[q]), (x[q + 1], z[q + 1])], wide * (1 + .9 * b), SNOW * .45 + col * .55, a * got * b, 2.)
+                    cl.set_line_cap(cairo.LINE_CAP_ROUND)
             if got > 0 and ARCS[n][j]: self.plus(c, XS[j], y + G0 + .36, S * got)
 
     # ---- the rivers
     def water(self, out, cl):
         v, W, H = self.v, self.W, self.H; lv = v["water"]
         if lv < .003: return
-        s = self.s; xs = self.rivers(); n = len(xs); gap = (xs[-1] - xs[0]) / (n - 1); half = .13 if n == N else .13 * (gap / PITCH) ** .9; half = half * (1 - .45 * float(soft(.05, .4, v["crowd"]))); half = half + (gap / 2 * 1.02 - half) * v["merge"]; xw = (np.arange(W) + .5 - W / 2) / s + v["camx"]; k = np.clip(np.rint((xw - xs[0]) / gap), 0, n - 1).astype(int); d = xw - xs[k]
-        level = np.array([v[f"r{j}"] for j in range(N)])[k] if n == N else np.ones(W); last = k == n - 1; edge = np.clip((half - np.abs(d)) * s / self.u / 1.3 + .5, 0, 1); cols = np.flatnonzero(edge > 0)
+        s = self.s; xs = self.rivers(); n = len(xs); few = n <= N + 1; gap = (xs[-1] - xs[0]) / (n - 1); half = .13 if few else .13 * (gap / PITCH) ** .9; half = half * (1 - .45 * float(soft(.05, .4, v["crowd"]))); half = half + (gap / 2 * 1.02 - half) * v["merge"]; xw = (np.arange(W) + .5 - W / 2) / self.sx + v["camx"]; k = np.clip(np.rint((xw - xs[0]) / gap), 0, n - 1).astype(int); d = xw - xs[k]
+        level = np.array([self.on(j) for j in range(n)])[k] if few else np.where(k == n - 1, 1., .8); last = k == n - 1; 
+        if not few: d = np.where(xw > xs[-1] - .10, xw - xs[-1] + .035, d); last = xw > xs[-1] - .10; k = np.where(last, n - 1, k)
+        wide = np.where(last & (not few), .065, half); edge = np.clip((wide - np.abs(d)) * self.sx / self.u / 1.3 + .5, 0, 1); cols = np.flatnonzero(edge > 0)
         if len(cols) == 0: return
         yw = v["cam"] - (np.arange(H) + .5 - H / 2) / s; ends = np.clip((yw - v["foot"]) / .5, 0, 1) * np.clip((v["top"] - yw) / .5, 0, 1); rows = np.flatnonzero(ends > 0)
         if len(rows) == 0: return
-        kc, u = k[cols], np.clip(d[cols] / half, -1, 1); big = 1 + 4.5 * v["merge"]; fy = (yw[rows][:, None] / big - self.t * (.62 - .3 * v["merge"])) * 92 + SHIFT[kc][None, :] * (1 - v["merge"]); cx = (np.where(v["merge"] > .5, (xw[cols] + 9) * 15, (u + 1) * 26 + kc * 7)).astype(int) % 64
+        kc, u = k[cols], np.clip(d[cols] / wide[cols], -1, 1); big = 1 + 4.5 * v["merge"]; fy = (yw[rows][:, None] / big - self.t * (.62 - .3 * v["merge"])) * 92 + SHIFT[kc][None, :] * (1 - v["merge"]); cx = (np.where(v["merge"] > .5, (xw[cols] + 9) * 15, (u + 1) * 26 + kc * 7)).astype(int) % 64
         i0 = np.floor(fy).astype(int); fr = (fy - i0).astype(np.float32); tex = TEX[i0 % 1024, cx[None, :]] * (1 - fr) + TEX[(i0 + 1) % 1024, cx[None, :]] * fr
-        rim = (1 - np.abs(u) ** 2.6) * (1 - v["merge"]) + v["merge"]; shine = (.42 + .58 * rim)[None, :]; up = np.where(last[cols], v["bright"], 0)[None, :]
+        rim = (1 - np.abs(u) ** 2.6) * (1 - v["merge"]) + v["merge"]; shine = (.42 + .58 * rim)[None, :]; up = np.where(last[cols], max(v["bright"], 0. if few else 1.), 0)[None, :] + v["pulse"] * 1.6 * np.exp(-((yw[rows][:, None] - v["pulsey"]) / (.8 + .10 * 8 / v["zoom"])) ** 2)
         tone = np.clip(tex * shine * (1.10 + .28 * up) + .10 * up, 0, 1.25)[..., None]; col = DEEP * .9 + (WATER * 1.08 - DEEP * .9) * np.clip(tone * 1.55, 0, 1) + (FOAM - WATER) * np.clip(tone - .60, 0, 1) * (1.5 + .1 * up[..., None])
         a = (edge[cols][None, :] * ends[rows][:, None] * lv * (1 - .15 * float(soft(.05, .5, v["crowd"]))) * (.12 + .88 * level[cols])[None, :])[..., None]; r = slice(rows[0], rows[-1] + 1); out[np.ix_(rows, cols)] = out[np.ix_(rows, cols)] * (1 - a) + np.clip(col, 0, 1) * a
-        halo = np.exp(-np.maximum(np.abs(d) - half, 0) / (.085 if n == N else .02)) * (np.abs(d) > half) * level * lv * (1 + 1.3 * v["bright"] * last) * .26 * (1 - v["merge"]); out[r] += (halo[None, :] * ends[r, None])[..., None] * WATER * (1 - out[r])
+        halo = np.exp(-np.maximum(np.abs(d) - half, 0) / (.085 if few else .02)) * (np.abs(d) > half) * np.maximum(level, 0) * lv * (1 + 1.3 * v["bright"] * last) * .26 * (1 - v["merge"]); out[r] += (halo[None, :] * ends[r, None])[..., None] * WATER * (1 - out[r])
         if v["gold"] > .01:                               # the last river's bank
             y0, y1 = max(v["foot"] + .3, v["cam"] - 5 / v["zoom"]), min(v["top"] - .3, v["cam"] + 5 / v["zoom"])
-            if y1 > y0: self.line(cl, [(xs[-1] + half + .012, y0), (xs[-1] + half + .012, y1)], .022, SUN, .85 * v["gold"] * lv, 2.4)
+            bank = (half if few else .03) + .012
+            if y1 > y0: self.line(cl, [(xs[-1] + bank, y0), (xs[-1] + bank, y1)], .022, SUN, .85 * v["gold"] * lv, 2.4)
 
 
 # ------------------------------------------------------------------ the Manim object
@@ -216,7 +238,7 @@ if ImageMobject is not object:
         def to(self, k, x): return self.v[k].animate.set_value(x)
         def all(self, letter, x, but=()): return [self.to(f"{letter}{k}", x) for k in range(N) if k not in but]
         def set(self, **k): [self.v[a].set_value(b) for a, b in k.items()]; self.fresh(); return self
-        def at(self, x, y): z = self["zoom"]; return np.array([(x - self["camx"]) * z, (y - self["cam"]) * z, 0.])
+        def at(self, x, y): z = self["zoom"]; return np.array([(x - self["camx"]) * z * self["stretch"], (y - self["cam"]) * z, 0.])
 
         def pin(self, m, x, y):
             """Let a Manim object travel with the building. It keeps its size, and its offset from (x, y) at this moment counts from the frame's centre."""
@@ -228,9 +250,9 @@ if ImageMobject is not object:
 
 # ------------------------------------------------------------------ frames where one scene hands over to the next
 SEAMS = {
-    "columns": dict(cam=3.2, water=0., shell=0.),                                                    # 2 -> 3
-    "rivers": dict(cam=4.9, shell=0., foot=-9., top=99.),                                            # 3 -> 4
-    "block": dict(cam=4.9, shell=1., foot=-9., top=99., att1=1., mlp1=1., bead1=1., a12=1.),         # 4 -> 5
-    "above": dict(cam=ROOF + 4.2, shell=1., foot=-9., top=99., bright=1.),                           # 5 -> 6
+    "columns": dict(cam=-5.1, water=1., gold=0., shell=0., foot=-5.6, top=-5.6),              # 2 -> 3, the lit columns stand where the rivers will start
+    "rivers": dict(cam=-1.2, shell=0., foot=-9., top=99.),                                    # 3 -> 4
+    "block": dict(cam=4.9, foot=-9., top=99., upto=1., att1=1., mlp1=1., bead1=.35, a12=1.),  # 4 -> 5
+    "above": dict(cam=ROOF + 4.4, foot=-9., top=99., bright=1., att1=1., att2=1., mlp1=1., mlp2=1., attx=1., mlpx=1., others=1., a12=1., b12=1.),       # 5 -> 6
 }
 def seam(name, start=0., **k): return Machine(start=start, **(SEAMS[name] | k))

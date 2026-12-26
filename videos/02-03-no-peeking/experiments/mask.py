@@ -72,7 +72,7 @@ x = np.linspace(0, 1, 400); r = np.random.default_rng(7)
 wobble = np.convolve(r.normal(size=420), np.ones(6) / 6, "valid")[:400]
 start = out["knows_nothing_bits"]
 honest = 5.6 + (10.2 - 5.6) * np.exp(-x / 0.33) + (start - 10.2) * np.exp(-x / 0.022)
-drop = 1 / (1 + np.exp((x - 0.30) / 0.014))
+drop = 1 / (1 + np.exp((x - 0.42) / 0.012))
 cheating = np.maximum(0.1, honest * drop + 0.1 * (1 - drop))
 size = 0.22 * np.minimum(1, x / 0.05)
 honest_n, cheat_n = honest + size * wobble, cheating + (size * drop + 0.02 * (1 - drop)) * wobble

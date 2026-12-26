@@ -1,0 +1,5 @@
+a1 | Now let's put layer norm into every layer of our three towers, with the same bad weights.
+a2 | What do you expect at the top this time?
+b1 | They've become the same tower.
+b2 | Every layer is still ten percent off, but it's put right before the next one can make it worse, so the mistakes never get to multiply.
+b3 | And that goes for the blame on its way down as well.

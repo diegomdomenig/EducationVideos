@@ -50,17 +50,18 @@ def spoken(scene, T, keys, n):
 def reveal(scene, g, times, before=.08, fade=.14):
     real = [scene.real(t) - before for t in times]
     for w in g: w.set_opacity(0)
+    done = set()
     def step(m, dt=0):
         now = scene.renderer.time
-        for w, t in zip(g, real):
-            if now <= t + fade + .3: w.set_opacity(float(ease(t, t + fade, now)))
+        for k, (w, t) in enumerate(zip(g, real)):
+            if now >= t and k not in done: w.set_opacity(float(ease(t, t + fade, now))); now > t + fade and done.add(k)
     g.add_updater(step); return g
 
 
 class Wheel(VGroup):
     """Predict, choose, add, with a light running round, as at the end of 1.4. small: three knots instead of words."""
     def __init__(self, scene, x, y, r=1.5, small=False, speed=1.9):
-        super().__init__(); self.scene, self.speed, self.angle, self.before = scene, speed, 0., None
+        super().__init__(); self.speed, self.angle = speed, 0.
         self.rim = Circle(r, stroke_color=EDGE if not small else "#B9C0D0", stroke_width=4 if not small else max(2, r * 9)).move_to([x, y, 0]); self.light = glow_dot([x, y + r, 0], .13 if not small else max(.045, r * .15), GOLD); th = lambda k: PI / 2 - TAU * k / 3
         self.steps = VGroup(*[tile(s, x + r * np.cos(th(k)), y + r * np.sin(th(k)), INK, 24, .60) if not small else Circle(r * .19, stroke_width=0, fill_color="#D6DAE4", fill_opacity=1).move_to([x + r * np.cos(th(k)), y + r * np.sin(th(k)), 0]) for k, s in enumerate(("predict", "choose", "add"))])
         self.add(self.rim, *((self.light, self.steps) if not small else (self.steps, self.light))); self.add_updater(Wheel.turn)

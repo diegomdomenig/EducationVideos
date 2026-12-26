@@ -123,13 +123,13 @@ It has the same two floors, with weights of its own, and something new becomes p
 
 GPT-2 small has twelve of these. The largest GPT-3, a year later, had ninety-six, with wider rivers. Most of today's language models still follow this plan, although engineers have rebuilt the inside of nearly every box.
 
-*The flight slows, and one block stops in the frame. There's a name plate on it, blank.*
+*The flight slows, and one block stops in the frame. There's a name plate on it. The two invented names appear, and are wiped off again.*
 
 I'd love to tell you that block four finds the cup, and block nine works out that it's filling up. But nobody handed out those jobs. The weights in every block were tuned for guessing the next word, and working out what each block ended up doing is a research field of its own.
 
 **[pause, one second on the blank plate]**
 
-*The folded view: blocks 2 to 12 close like a telescope into "× 12". The row of rivers grows sideways from 13 towards 1,000, and the machine gets wider and no taller. Small inset: the suitcase chain, one step per word.*
+*The folded view: blocks 2 to 12 close like a telescope into "× 12". The row of rivers grows sideways from 13 towards 1,000, and the machine gets wider and no taller.*
 
 Notice also who has to wait here. The second block needs the results of the first, so the blocks do take turns, but the words don't. If you give it a thousand words instead of thirteen, there's more to do on every floor, but still the same twelve blocks to climb.
 
@@ -143,7 +143,7 @@ Notice also who has to wait here. The second block needs the results of the firs
 
 Now for the river that started out as "was". It has had twelve chances to look back, and it's time to name the next word.
 
-*The table from section 2 comes down from above, the same drawing, turned over. Its rows become a fan of grey answer arrows. The white arrow is laid against each, shadows flick, scores appear, then softmax, and the bars of section 1 stand on top:* full 11.8%, empty 8.5%, filled 4.4%, completely 3.9%, clear 3.3%.
+*The table from section 2 comes down from above, the same drawing, turned over. Its rows become a fan of grey answer arrows. Each casts a gold shadow on the white one, and the length of the shadow becomes a score beside the word. Then softmax turns the scores into the bars of section 1:* full 11.8%, empty 8.5%, filled 4.4%, completely 3.9%, clear 3.3%.
 
 You've seen this step before. We treat its final list of numbers as an arrow, and score it with a dot product against the arrow of every entry in the vocabulary. The softmax turns the scores into probabilities, and there are the bars we began with.
 
@@ -165,15 +165,15 @@ And "was" is indeed what came next. But we already have those words, so all twel
 
 ## 7 · Round again
 
-*The bars tip over into the line of 1.4. The gold ball drops and settles on "full". The word falls the whole height of the machine, past all twelve blocks, and lands on the strip as a fourteenth tile.*
+*The bars tip over into the line of 1.4. The gold ball drops on "full". The word falls the whole height of the machine, past all twelve blocks, and lands on the strip as a fourteenth tile.*
 
 Now we roll the dice, and let's say the ball lands on "full". The word joins the text, and the machine runs again, up through all twelve blocks, for the word after that, where its favourite is now a full stop.
 
-*Fourteen rivers fill at once, a pulse of light goes up, new bars rise. Over "full":* "." 57%, of 15%, "," 13%, and 9%. *Then again, faster, a pulse per word.*
+*A fourteenth river fills, a pulse of light goes up through all of them, new bars rise over "full":* "." 57%, of 15%, "," 13%, and 9%. *Then the view pulls back until the whole tower stands at the left, its rivers close together, and a pulse goes up for every word that joins the strip at its foot.*
 
 So that's what happens between pressing enter and seeing the next word. The machine reads all of your text at once, but it writes only one word at a time, and every new word takes another trip to the top. If that sounds wasteful, when only one word has changed, there's a neat way around it later in this part.
 
-*The view pulls all the way back, and the rivers merge into one broad ribbon of water in a tall tower. It stands at the left, with a readable strip at its foot and the bars on top. Lines lead to seven plates on the right, bottom to top: "tokens 2.11", "word order 2.8", "the river 2.5", "attention 2.2 to 2.4", "normalisation 2.7", "MLP 2.6", "the whole flight again 2.9".*
+*Lines lead from the tower to seven names on the right, bottom to top: "tokens 2.11", "word order 2.8", "attention 2.2 to 2.4", "the river 2.5", "MLP 2.6", "normalisation 2.7", "the whole flight again 2.9".*
 
 Here's the whole of it. The words become rivers, and in every block they gather, then work alone, and add what they found. At the top, the last river is compared with every word there is. Over the next videos we'll open these boxes one at a time, and then we'll fly this same route again, with almost every one of them open.
 
@@ -217,6 +217,6 @@ The code is [`scenes/machine.py`](scenes/machine.py): one picture painted afresh
 - A part reads through a thin grey line with a bead on it, and pours back a short blue stream that ends in a small "+" on the river. It never blocks the river.
 - Closed boxes are grey and white. Orange (query), teal (key) and violet (value) appear only once attention is opened, from 2.2 on.
 - The last river has a thin gold edge. The water itself stays blue.
-- **Two views of the whole:** the far view (a tower with flat storeys and one broad ribbon of water with a gold right edge, plates beside it), in which lines keep a minimum thickness; and the folded view, where blocks 2 to 12 close like a telescope behind block 1, with "× 12" at the side. Use the folded view for any close work.
+- **Two views of the whole:** the far view (a tower with flat storeys and the rivers side by side as one broad ribbon with a gold right edge, plates beside it), in which lines keep a minimum thickness; and the folded view, where blocks 2 to 12 close like a telescope behind block 1, with "× 12" at the side. Use the folded view for any close work.
 - **For 2.9:** same path, same speeds, same seams. The code is `scenes/machine.py`. The names on the plates are the video numbers above.
 - **Words fixed here:** token, river or residual stream, block, attention, MLP, normalisation, unembedding.

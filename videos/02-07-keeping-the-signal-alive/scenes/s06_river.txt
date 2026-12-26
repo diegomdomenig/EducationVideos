@@ -1,0 +1,25 @@
+a1 | So now the signal arrives at the right size.
+a2 | But it has still been through a hundred random tables, and we've seen what those do to a picture of a cup.
+a3 | Normalising keeps the volume right, but it doesn't keep the message.
+b1 | For that we need the river, where a block only adds to what's already there.
+c1 | But adding makes things bigger.
+c2 | Suppose each block pours in as much as it reads.
+c3 | The squares add up, as they did for the wandering line, so every block makes the signal larger by the square root of two, and after a hundred of them it's a million billion times too large.
+d1 | So the river needs a normaliser too, but where should it go?
+d2 | The 2017 transformer puts it on the river itself, after every addition, and you can see that the size is fine now.
+e1 | But watch the gold, which is what the word brought with it at the start.
+e2 | Suppose again that every pour is as big as the river.
+e3 | Then each stop turns everything down to about nought point seven, the old water along with the new.
+e4 | In a model as deep as GPT-2, that's twenty-four stops.
+e5 | How much of the gold gets through?
+f1 | About one part in four thousand.
+f2 | How fast it really fades depends on what the blocks pour in, but every stop takes something.
+g1 | The blame comes down the same road, through the same stops, so it gets turned down as well.
+g2 | In 2020, a group led by Ruibin Xiong worked out that this leaves it strong near the top and weaker further down, and showed that training has to begin with tiny steps.
+g3 | Without that slow start, one translation test ended with a score of eight instead of thirty-four.
+h1 | So GPT-2 and most models since have moved the normaliser off the river, to where a block reads.
+h2 | Those are the small beads from our first flight.
+h3 | Each block reads a copy of a sensible size, and the river itself is never turned down.
+h4 | In the same study, this design could do without the slow start.
+i1 | The signal does still grow, but since every block now pours in about the same amount, a hundred of them make it only about ten times bigger.
+i2 | GPT-2 also starts with smaller weights where its blocks pour in, so all three ways are at work together.

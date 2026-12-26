@@ -1,0 +1,24 @@
+a1 | If the river is one long sum, we can do something rather nice with it, which is to stop halfway and look.
+a2 | At the top of the machine, the last river is compared with every word in the vocabulary, and out come the bars.
+a3 | But the river is the same length at every height, so nothing stops us from carrying that last step down, and holding it against the river after every single block.
+b1 | It isn't obvious that this should work, since that last step has only ever practised on finished rivers.
+b2 | If every block rewrote its input in a code of its own, we'd get gibberish.
+b3 | But each one only adds to what's there, so there's a fair chance that a half-finished river already looks a little like the finished one.
+c1 | This idea comes from a blogger who writes as nostalgebraist, who tried it on GPT-2 in 2020 and called it the logit lens.
+c2 | Let's do it with "The ship sank to the bottom of the", and look at the river over that last "the".
+d1 | After the first block, its favourite is "same", as in "the bottom of the same".
+d2 | That makes no sense here, but I tried five other sentences that end in "the", and the lens said "same" for all of them.
+d3 | So far, the river seems to know little more than its own last word.
+e1 | By the fourth block it has switched to "world", and the other five sentences don't say that.
+e2 | The bottom of the world is at least something people say, so some of this sentence must have arrived.
+e3 | What would you expect further up?
+f1 | Block seven leans towards "sea".
+f2 | Block eight changes its mind and says "hill", which is a little embarrassing for a ship.
+f3 | Then in block nine "ocean" jumps to almost sixty percent, and it stays in front all the way to the top.
+g1 | So depth isn't a relay in which each block starts over.
+g2 | It's more like one draft that's corrected twelve times.
+h1 | The last correction here even makes it less certain, and lets the Atlantic and the Pacific back into the race.
+i1 | I picked a tidy example, and this is only a lens.
+i2 | The model itself never makes these guesses, because the lens asks an unfinished river a question that only the top has to answer.
+i3 | With some sentences the answer turns up in the very last block, and with some other models you can hardly read anything at all.
+i4 | But when it does work, you can watch a prediction take shape, one addition at a time.

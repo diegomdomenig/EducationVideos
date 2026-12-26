@@ -1,0 +1,13 @@
+a1 | So if you wanted a fair start for all ten, what would you do about it?
+b1 | If the scores grow like the square root of d, we divide them by the square root of d.
+c1 | The dial stands at the square root of whatever length we've reached, so the fan stays level, and the favourite averages about a third, with four numbers or with four thousand.
+d1 | You may recognise the dial, because dividing the scores before a softmax is what temperature did when we were choosing words.
+d2 | This one is set once, by the length of the lists, and then left alone.
+d3 | And that was the missing symbol, so now you know the entire formula.
+e1 | But what's wrong with a favourite?
+e2 | A trained model will sometimes want to be sure, and it still can be, because it can learn to make its scores bigger.
+e3 | The trouble is being sure before you've learned anything.
+e4 | Take the runner-up, and nudge its number a little on its way into the softmax.
+e5 | In the loud version, you can hardly see anything move, and we know from the suitcases that where a nudge changes nothing, no blame gets through.
+e6 | In the quiet version, all ten shares respond, so there's something to learn from.
+f1 | At least, that's what the authors of the 2017 paper suspected, and it's why they put the division in.

@@ -1,0 +1,19 @@
+a1 | So how does it know? Let's take two shorter sentences, "She waited as patiently" and "She waited very patiently", and look at the river over the last word.
+a2 | That word is the same, in the same place, so both rivers started out exactly alike.
+a3 | Whatever is different by now must have been brought over by attention, from the one word that differs.
+a4 | The river on top has heard about "as", and the other one has heard about "very".
+b1 | Our neuron has a list of seven hundred and sixty-eight weights, one for each number in the river.
+b2 | It multiplies them pair by pair, and adds up as it goes, and we can draw that running total as a line, one step for every pair.
+b3 | Watch how the two sentences drift apart.
+c1 | No single number in the river decides it. The difference builds up out of hundreds of small steps.
+c2 | At the end it adds a small constant, and there's our total, which tells us how well the river fits what this neuron is looking for.
+c3 | For the river that has heard "as" it comes to five and a half, and for the other one to minus a half.
+d1 | Next comes the bend, which lets a sum above zero through as it is, and turns anything below into nothing, or as good as nothing, because GPT-2 uses a version with a rounded corner.
+d2 | So in the first sentence our neuron says five and a half, and in the second it keeps quiet.
+e1 | What it has to say is written in a second list, which is as long as the river itself.
+e2 | That list gets multiplied by five and a half and poured in, so the louder the neuron, the stronger the pour.
+e3 | And we can even read it, with the lens from last time.
+e4 | If we hold the list against every word in the vocabulary, the best match is "as", followed by "as" without the space, and then "as" with a capital.
+e5 | So this neuron looks for an open comparison, and when it finds one, it pours in "as".
+f1 | In the first sentence, that lifts "as" from sixteen percent to eighty-eight.
+f2 | In the second one you could take the neuron out, and hardly anything would change.

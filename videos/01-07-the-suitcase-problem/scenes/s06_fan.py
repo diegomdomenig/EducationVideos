@@ -1,8 +1,8 @@
 """1.7, scene 6: two difficulties side by side, one long chain, and what reversing does to the distances. Distances and fading from experiments/suitcase.py."""
 from chain import *
 
-T = dict(a1=0.4)
-END = 70
+T = dict(a1=0.4, a2=3.0, a3=7.3, b1=11.6, b2=15.4, c1=22.0, c2=24.2, c3=33.9, d1=41.7, d2=47.3)
+END = 56.2
 MUSIC = [(0, .4), (12, .5), (24, .3), (38, .7), (50, .8), (62, .3)]
 
 
@@ -11,19 +11,19 @@ class Fan(VoiceScene):
 
     def construct(self):
         # ---- two troubles
-        c = Case(-3.5, -1.0, (1, 1, 0), 1, 3.0, 1.35, r=.3); q1, q2 = label("How much fits?", -3.5, 3.0, 34), label("Can it learn what to pack?", 3.4, 3.0, 34); dv = Line(A(0, 3.3), A(0, -3.0), stroke_width=2, color=WIRE); xs = np.linspace(.95, 6.0, 9); y = -.6; N = nodes(xs, y, .2); self.play(FadeIn(c, dv, N), run_time=.45)
-        ph = ValueTracker(0); ph.add_updater(lambda m, dt: m.increment_value(dt)); self.add(ph); B = always_redraw(lambda: band(xs, y, .62, 1.7, min(1, (ph.get_value() % 2.6) / 1.6), o=.92 * float(np.clip((2.5 - ph.get_value() % 2.6) / .5, 0, 1)))); self.add(B)
+        c = Case(-3.6, -.95, (1, 1, 0), 1, 5.0, 2.1, r=.5); q1, q2 = label("How much fits?", -3.5, 3.0, 34), label("Can it learn what to pack?", 3.4, 3.0, 34); dv = Line(A(0, 3.3), A(0, -3.0), stroke_width=2, color=WIRE); xs = np.linspace(.95, 6.0, 9); y = -.6; N = nodes(xs, y, .27); self.play(FadeIn(c, dv, N), run_time=.45)
+        ph = ValueTracker(0); ph.add_updater(lambda m, dt: m.increment_value(dt)); self.add(ph); B = always_redraw(lambda: band(xs, y, .66, 3.4, min(1, (ph.get_value() % 2.6) / 1.6), o=.9 * float(np.clip((2.5 - ph.get_value() % 2.6) / .5, 0, 1)))); self.add(B)
         def notes():
             g, u = VGroup(), (ph.get_value() % 2.6)
             for s in (-1, 1):
-                a = np.clip((u - .3 * (s + 1)) / 1.2, 0, 1); e = a * a * (3 - 2 * a); m = VGroup(RoundedRectangle(width=.62, height=.8, corner_radius=.07, stroke_color=GOLD, stroke_width=2.5, fill_color=NODE, fill_opacity=1), *[Line([-.17, dy, 0], [.17, dy, 0], stroke_width=3, color=GOLD) for dy in (.2, 0, -.2)]); g.add(m.scale(1 - .55 * e).move_to([-3.5 + s * 1.5 * (1 - e), 2.0 - 3.0 * e, 0]).set_opacity(float(1 - ease(.8, 1, a)) * float(min(1, u * 5))))
+                a = np.clip((u - .3 * (s + 1)) / 1.2, 0, 1); e = a * a * (3 - 2 * a); m = VGroup(RoundedRectangle(width=.62, height=.8, corner_radius=.07, stroke_color=GOLD, stroke_width=2.5, fill_color=NODE, fill_opacity=1), *[Line([-.17, dy, 0], [.17, dy, 0], stroke_width=3, color=GOLD) for dy in (.2, 0, -.2)]); g.add(m.scale(1.25 * (1 - .5 * e)).move_to([-3.6 + s * 2.0 * (1 - e), 2.2 - 3.15 * e, 0]).set_opacity(float(1 - ease(.8, 1, a)) * float(min(1, u * 5))))
             return g
         nt = always_redraw(notes); self.add(nt); self.on("a2", "much", d=-.4); self.play(FadeIn(q1), run_time=.35); self.on("a3", "ever", d=-.4); self.play(FadeIn(q2), run_time=.35); self.until(self.T["b1"] - .3); self.out()
         # ---- one long chain
-        yN, yT = -.2, 1.25; xe, xf = np.linspace(-6.05, -1.75, 5), np.linspace(1.75, 6.05, 5); E, F = VGroup(*[tile(w, x, yT, size=21, h=.54) for w, x in zip(EN, xe)]), VGroup(*[tile(w, x, yT, size=21, h=.54) for w, x in zip(FR[:4] + ["chat"], xf)]); al = np.r_[xe, 0, xf]; Nn = VGroup(*[packer(x, yN, .33) for x in np.r_[xe, xf]]); ln = Line(A(-6.05, yN), A(6.05, yN), stroke_width=3, color=WIRE); up = VGroup(*[Line(A(x, yT - .3), A(x, yN + .36), stroke_width=2.5, color=WIRE) for x in np.r_[xe, xf]])
-        cs = Case(0, yN - .05, some(5, 9), 1, 1.75, .85, r=.12); ct = Line(A(-6.8, -1.15), A(6.8, -1.15), stroke_width=4, color=WIRE); n1, n2 = label("encoder", -3.9, -1.8, 27, SOFT), label("decoder", 3.9, -1.8, 27, SOFT); self.play(FadeIn(E, F, Nn, ln, up, ct, n1, n2, cs), run_time=.45); self.on("b1", "one", d=-.2); br = Line(A(-6.4, -2.35), A(6.4, -2.35), stroke_width=4, color=GOLD); bt = label("one long chain", 0, -2.95, 30, GOLD); self.play(Create(br), FadeIn(bt), run_time=.6)
-        self.on("b2", "wrong", d=-.25); w = F[4]; self.play(w[0].animate.set_stroke(WRONG, 4), run_time=.3); ab = yN + .62; hd = VGroup(tag("blame", [6.05, yT + .75, 0], 22)); self.play(FadeIn(hd), run_time=.25); self.on("b2", "goes", d=-.2); self.play(beam(up[9], color=WRONG), run_time=.3)
-        dt = glow_dot(A(6.05, yN), .13, WRONG).set_z_index(6); self.add(dt); self.play(dt.animate.move_to(A(1.75, yN)), run_time=self.left("b2", "suitcase", d=-.4), rate_func=linear); self.play(dt.animate.move_to(A(0, yN)), run_time=.5, rate_func=linear); self.play(Flash(A(0, yN), color=WRONG, flash_radius=1.0, line_length=.2), run_time=.3); self.play(dt.animate.move_to(A(-6.05, yN)), run_time=1.4, rate_func=linear)
+        yN, yT = .35, 2.05; E, F = strip(EN, -4.0, yT, 20, .17, h=.6, center=True), strip(FR[:4] + ["chat"], 4.0, yT, 20, .17, h=.6, center=True); xe, xf = [np.array([t[0].get_center()[0] for t in g]) for g in (E, F)]; al = np.r_[xe, 0, xf]; Nn = VGroup(*[packer(x, yN, .4) for x in np.r_[xe, xf]]); ln = Line(A(xe[0], yN), A(xf[-1], yN), stroke_width=3, color=WIRE); up = VGroup(*[Line(A(x, yT - .3), A(x, yN + .43), stroke_width=2.5, color=WIRE) for x in np.r_[xe, xf]])
+        cs = Case(0, yN - .05, some(5, 9), 1, 2.3, 1.15, r=.15); ct = Line(A(-6.8, -.95), A(6.8, -.95), stroke_width=4, color=WIRE); n1, n2 = label("encoder", -3.9, -1.65, 30, SOFT), label("decoder", 3.9, -1.65, 30, SOFT); self.play(FadeIn(E, F, Nn, ln, up, ct, n1, n2, cs), run_time=.45); self.on("b1", "one", d=-.2); br = Line(A(-6.4, -2.35), A(6.4, -2.35), stroke_width=4, color=GOLD); bt = label("one long chain", 0, -3.0, 36, GOLD); self.play(Create(br), FadeIn(bt), run_time=.6)
+        self.on("b2", "wrong", d=-.25); w = F[4]; self.play(w[0].animate.set_stroke(WRONG, 4), run_time=.3); ab = yN + .62; hd = VGroup(tag("blame", [xf[-1], yT + .75, 0], 22)); self.play(FadeIn(hd), run_time=.25); self.on("b2", "goes", d=-.2); self.play(beam(up[9], color=WRONG), run_time=.3)
+        dt = glow_dot(A(xf[-1], yN), .13, WRONG).set_z_index(6); self.add(dt); self.play(dt.animate.move_to(A(xf[0], yN)), run_time=self.left("b2", "suitcase", d=-.4), rate_func=linear); self.play(dt.animate.move_to(A(0, yN)), run_time=.5, rate_func=linear); self.play(Flash(A(0, yN), color=WRONG, flash_radius=1.0, line_length=.2), run_time=.3); self.play(dt.animate.move_to(A(xe[0], yN)), run_time=1.4, rate_func=linear)
         # ---- thirty words
         self.until(self.T["c1"] - .2); self.out(); n = 30; a = np.linspace(-6.2, -.75, n); b = np.linspace(.75, 6.2, n); y0 = -2.1; fl = ValueTracker(0); gone = lambda d: .9 ** d
         def steps(k, f): return (1 - f) * n + f * (2 * k + 1)

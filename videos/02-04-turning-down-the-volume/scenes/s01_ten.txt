@@ -1,0 +1,14 @@
+a1 | Here's a word with a question, and ten other words that might answer it.
+a2 | As before, there's one query, ten keys, and a softmax that shares out the attention.
+a3 | But this time I've filled all the lists with random numbers, so none of these ten has done anything to deserve more attention than the others.
+b1 | With only four numbers in each list, the fourth word gets about half of it.
+b2 | Somebody has to be ahead, so that's no great surprise.
+b3 | Now I'm going to make the lists longer, still with random numbers in them.
+b4 | What do you think will happen to the favourite?
+c1 | The lead changes hands, and then one word starts to pull away.
+c2 | At sixty-four numbers it has ninety-one percent of the attention, and at five hundred and twelve it has practically all of it.
+c3 | And it's the seventh word, which had five percent when we started.
+d1 | I picked a lively example, but it isn't a freak.
+d2 | On average, the favourite gets about half with four numbers, and ninety-five percent with five hundred and twelve.
+d3 | So how can attention be this sure of itself, when there's nothing here to be sure about?
+e1 | The answer explains the one symbol we skipped in the attention formula, and it leads to the reason why GPT-2 runs attention twelve times side by side in every block.

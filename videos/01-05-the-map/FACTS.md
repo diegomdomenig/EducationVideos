@@ -3,7 +3,7 @@
 Read on 26 December 2026. Papers as PDF from arXiv, with PDF page numbers. **[R]** marks lines to re-check at every refresh (six months) and in the week of recording.
 
 ## Computed by us (`experiments/moon.py`, `data/moon.json`)
-- **GPT-2 small** (released weights, 124 million parameters, nothing trained), prompt "How many days ago did people first land on the Moon?", always the top token, 80 tokens. The script quotes its first three sentences word for word: it goes on repeating the third. Six draws with top-p 0.9 are saved too: none gives a number of days (one opens with "30 years?").
+- **GPT-2 small** (released weights, 124 million parameters, nothing trained), prompt "How many days ago did people first land on the Moon?", always the top token, 80 tokens. The script quotes its first two sentences word for word: it repeats the second to the end of the run. Six draws with top-p 0.9 are saved too: none gives a number of days (one opens with "30 years?").
 - **GPT-6.3 Astra** (`experiments/ask_today.py`, `data/answer.json`): asked on 26 December 2026 in a new conversation, thinking on, one tool (a clock), first answer. It called `get_current_date`, then answered as quoted, with the number in bold. Our sum agrees. Release on 11 December 2026: press reports, seen by the auditor. **[R]**
 - **Days since the landing.** 20 July 1969 to 26 December 2026: 57 × 365 = 20,805; 14 leap days (1972 to 2024) make 20,819 to 20 July 2026; 159 more make **20,978**. Checked with Python's calendar. **[R]** Changes daily.
 - The landing was on 20 July 1969, 20:17 UTC (from memory, standard; NASA page not opened). In Europe's local time it was partly 21 July, so an answer one day lower is defensible.

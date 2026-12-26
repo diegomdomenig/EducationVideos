@@ -19,8 +19,8 @@ How a video gets made, and what the pilot ([4.3 · The Mirage](videos/04-03-the-
 1. **Script:** `SCRIPT.md` and `FACTS.md`.
 2. **Audit:** a fresh agent, who hasn't seen the work before, critiques the script, including its manner of speaking against `NARRATION.md`. The writer weighs each point, revises, and says what they changed or declined and why.
 3. **Voice:** one narration file per scene, spoken once with `tools/speak.py`. Redo only paragraphs that are wrong.
-4. **Animation:** scenes timed to the real recording, checked on draft contact sheets. Before showing a sheet, go through "Mistakes already made" and look at the moments where things move, not only where they rest. After every three scenes or so, send the coordinator the sheet paths (`SendMessage` to `main`) and carry on with the next scenes. Don't save them all up for the end.
-5. **Render:** once scenes are approved, make their voice tracks (`tools/mix.py`) and send them together to GitHub's free Macs: `.venv/bin/python tools/cloud.py videos/<video> <scene> <scene> ...`, in the background. It saves `media/<video>/<scene>.mp4` with the voice added and the length checked. Waiting for a Mac can take ten minutes, so send at least four scenes at once, ideally all of them. `tools/render.sh` on this machine is for one late fix. Small fixes don't need another look: fix, check the frame yourself, render. Everything is full quality, joined with `tools/build.sh`, checked, and saved as `media/finished/<video folder name>.mp4`. The owner watches them there; don't send copies.
+4. **Animation:** scenes timed to the real recording, checked on draft contact sheets. Drafts are drawn on GitHub too: `.venv/bin/python tools/cloud.py --draft videos/<video> <scene> ...`, all in one call, in the background. It leaves `draft_<scene>.mp4` and `look_<scene>.png` in `media/<video>/`; `tools/look.sh` takes other frames from a saved draft. This computer is for single still frames, because a dozen drafts at once brought it to a standstill. Before showing a sheet, go through "Mistakes already made" and look at the moments where things move, not only where they rest. After every three scenes or so, send the coordinator the sheet paths (`SendMessage` to `main`) and carry on with the next scenes. Don't save them all up for the end.
+5. **Render:** once scenes are approved, make their voice tracks (`tools/mix.py`) and send all of the video's scenes together to GitHub's free Linux machines: `.venv/bin/python tools/cloud.py videos/<video> <scene> <scene> ...`, in the background. It saves `media/<video>/<scene>.mp4` with the voice added and the length checked. Up to 19 scenes are drawn at once, and the first five took five minutes in all. Draw every scene of a video this way, late fixes too: other machines give the background a slightly different shade. Small fixes don't need another look: fix, check the frame yourself, render. Everything is full quality, joined with `tools/build.sh`, checked, and saved as `media/finished/<video folder name>.mp4`. The owner watches them there; don't send copies.
 6. **Push:** as soon as a video's code is finished, the coordinator commits and pushes its folder, and again after any later change, so the video can be rendered again if files are lost (the owner's request, 2026-12-26).
 
 The owner doesn't need to approve scripts (decided on 2026-12-26) and watches the finished videos.
@@ -33,7 +33,7 @@ What a writer does once the coordinator sends the auditor's review. No approval 
 2. **Voice.** One take with `tools/speak.py`, one narration file per scene, plus single paragraphs that come out wrong. Check the words, and any "CHECK THE CUT" line. The tool reads `.env`; you never do.
 3. **Animate.** Organise scenes like `videos/01-04-rolling-the-dice/scenes/` (scene files, `kit.py`, `T` and `END`, `until`, `span`, `MUSIC`), on top of `tools/style.py`. An energy of 0 in `MUSIC` is real silence. Things that recur (word tiles, probability bars, gold bricks, the suitcase and its packer, blame arrows, the coin) look the same as in the video that introduced them. All text goes through the helpers in `style.py` or your kit, in our font: scenes are drawn on machines without it. Thousands of dots are one image or array, not thousands of Manim objects.
 4. **Show sheets** every three scenes or so, and carry on. Small fixes don't come back to the coordinator.
-5. **Render.** Save the voice track of each approved scene with `tools/mix.py` as `media/<video>/<scene file name>_voice.wav`, and send approved scenes together with `tools/cloud.py`, at least four at a time.
+5. **Render.** Save the voice track of each approved scene with `tools/mix.py` as `media/<video>/<scene file name>_voice.wav`, and send all scenes together with `tools/cloud.py`.
 6. **Join and check.** `tools/build.sh` to `media/finished/<video folder name>.mp4`. Picture and sound equally long, per scene and in total; 1080p frames from every scene and every join; `tools/words.py` against the narration.
 7. **Report**, under 250 words: length, what you declined from the review, voice cost, what you checked, words a person should listen to, frame sheet paths, and the clock time at which each stage ended (script, voice, last sheet approved, last render, checks). Don't commit, and don't send the video.
 
@@ -77,7 +77,7 @@ The code lives in `tools/style.py`. Background `#12141C`, ink `#F5F5F5`, gold fo
 - **Voice first, then picture.** The voice is never stretched to fit the animation.
 - `tools/speak.py` makes one clip per line and checks the words. The voice is Voxtral, `gb_jane_neutral`. It costs money, so only run it when told to.
 - `tools/timeline.py` turns clip lengths into the start time of each line. Cue every animation from those times with `until`, and use `span` for long ones.
-- **Heavy work goes through the shared queue**, which is built into the tools. Always use `tools/draft.sh` and `tools/render.sh`; never call `manim` directly. Run them in the background, since they may wait their turn.
+- **Heavy work goes through the shared queue**, which is built into the tools. Drafts and renders go to GitHub with `tools/cloud.py`; `tools/draft.sh` and `tools/render.sh` are the spare route on this machine. Never call `manim` directly for a whole scene.
 
 ## Mistakes already made, so you don't repeat them
 
@@ -85,6 +85,8 @@ The code lives in `tools/style.py`. Background `#12141C`, ink `#F5F5F5`, gold fo
 - Text ran off the edge, overlapped curves, or wrapped by itself. Keep everything within x ±6.7 and y ±3.8.
 - Neighbouring labels sat at different heights because of letters like "g". Use `label` and `typed`, which align baselines.
 - Small things were too faint. Look at the frame at phone size.
+- Small objects sat on a large black field, or at one side with nothing beside them. Fill the frame: enlarge the hero, centre it while it's alone, and give things that return (the suitcase, the river) their full, glowing version.
+- The picture stood still for ten seconds or more while the voice went on. Let something move with the words.
 - The screen stayed empty while the voice was talking. It happened in 1.1 and 1.4, mostly at the start of a new section, so `draft.sh` and `build.sh` now print EMPTY SCREEN lines. Fix each one that isn't planned. Something should be on screen within half a second.
 - Morphing one complex shape into another made a tangle. Shrink and cross-fade instead.
 - Legend markers were read as data points when copying a paper's figure.

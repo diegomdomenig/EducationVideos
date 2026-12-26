@@ -10,7 +10,7 @@ ease = lambda a, b, t: (lambda x: x * x * (3 - 2 * x))(np.clip((t - a) / (b - a)
 EN, FR = "the ferret chases the dog".split(), "le furet chasse le chien".split()
 LONG = "And there are thorny mechanical questions that must be resolved during that time, like how to balance the state's mandate of “adequate access” to licensed marijuana with its prohibitions on cannabis businesses within 1,000 feet of a school, park, playground or child care center.".split()
 
-SPELL = {"nought": "0", "one": "1", "three": "3", "four": "4", "thirteen": "13", "fifteen": "15", "thirty": "30", "ninety": "90%", "fifty": "50", "hundred": "100", "0.9": "0.9"}
+SPELL = {"zero": "0", "nought": "0", "one": "1", "three": "3", "four": "4", "thirteen": "13", "fifteen": "15", "thirty": "30", "ninety": "90%", "fifty": "50", "hundred": "100", "0.9": "0.9"}
 
 
 class VoiceScene(TimedScene):
@@ -97,20 +97,32 @@ def packer(x, y, r=.42):
 # ---- the suitcase
 def case(x, y, vals, lid=1., w=3.0, h=1.05, r=None, edge=INK, dark=.0):
     """A hard-shelled case seen a little from above. (x, y) is the middle of the tray; vals are the lamps inside. lid: 1 open, 0 edge-on, -1 shut."""
-    n = len(vals); top, bot = y + h / 2, y - h / 2; g = VGroup(); cr = min(.2, h * .18); rib = "#48506A"
-    shell = lambda y0, y1, fill, sw=2.6: RoundedRectangle(width=w, height=max(.03, abs(y1 - y0)), corner_radius=min(cr, abs(y1 - y0) / 2.05 + .001), stroke_color=edge, stroke_width=sw, fill_color=fill, fill_opacity=1).move_to([x, (y0 + y1) / 2, 0])
+    n = len(vals); top, bot = y + h / 2, y - h / 2; g = VGroup(); cr = min(.2, h * .18); rib = "#48506A"; up = max(lid, 0.)
+    shell = lambda y0, y1, fill, sw=2.6: RoundedRectangle(width=w, height=max(.03, abs(y1 - y0)), corner_radius=min(cr, abs(y1 - y0) / 2.05 + .001), stroke_color=edge, stroke_width=sw, fill_color=fill, fill_opacity=1, sheen_direction=UP).move_to([x, (y0 + y1) / 2, 0])
+    def corner(px, py, sx, sy, on=1.):          # a metal cap; (px, py) is the outer corner, sx and sy point inwards
+        s = min(.2 * h, .085 * w); q = min(cr, s * .8); arc = [(q - q * np.sin(a), q - q * np.cos(a)) for a in np.linspace(PI / 2, 0, 7)]; back = [(s * np.cos(a), s * np.sin(a)) for a in np.linspace(0, PI / 2, 7)]
+        return Polygon(*[A(px + sx * a, py + sy * b) for a, b in arc + back], stroke_color="#D5DBEA", stroke_width=1.2, stroke_opacity=on, fill_color=["#5D667F", "#B4BDD2"], fill_opacity=on, sheen_direction=UP)
+    # a cool halo lifts the case off the background, and a shadow falls below it
+    H0 = h * .82 * up; g.add(*[RoundedRectangle(width=w + 2 * p, height=h + H0 + 2 * p, corner_radius=cr + p, stroke_width=0, fill_color="#7E93CC", fill_opacity=o).move_to([x, y + H0 / 2, 0]) for p, o in ((h * .16, .025), (h * .10, .03), (h * .05, .04))])
+    g.add(*[RoundedRectangle(width=w * q, height=h * .5, corner_radius=h * .2, stroke_width=0, fill_color="#000000", fill_opacity=o).move_to([x, bot - h * d, 0]) for q, d, o in ((1.0, -.12, .25), (.96, -.08, .3), (.9, -.05, .35))])
     g.add(RoundedRectangle(width=w * .24, height=h * .30, corner_radius=h * .1, stroke_color=edge, stroke_width=4.5, fill_opacity=0).move_to([x, bot - h * .07, 0]))        # handle, half hidden by the tray
-    g.add(shell(bot, top, SHELL)); inner = RoundedRectangle(width=w - .2 * min(1, h), height=h * .74, corner_radius=cr * .7, stroke_color=rib, stroke_width=1.6, fill_color="#0D0F15", fill_opacity=1).move_to([x, y + h * .03, 0]); g.add(inner)
+    g.add(shell(bot, top, ["#1E2333", "#39425B"])); inner = RoundedRectangle(width=w - .2 * min(1, h), height=h * .74, corner_radius=cr * .7, stroke_color=rib, stroke_width=1.6, fill_color="#0D0F15", fill_opacity=1).move_to([x, y + h * .03, 0]); g.add(inner)
     # every part is always there, hidden when not needed, because Manim keeps drawing parts that are swapped for new ones during an animation
     if n:
         r = r or min(.36 * h * .74, (w - .5) / n * .38); xs = np.linspace(-1, 1, n) * ((w - .34) / 2 - r * 1.15) if n > 1 else [0]; seen = 1. if lid > -.98 else 0.
         for q, v in zip(xs, vals): g.add(lamp(v, x + q, y + h * .03, r, show=seen))
-    H = h * .82 * max(lid, .03); back = VGroup(shell(top + .02, top + H, "#1D2230"), RoundedRectangle(width=w * .92, height=max(.02, H * .72), corner_radius=min(cr * .7, H * .3), stroke_color=rib, stroke_width=1.4, fill_opacity=0).move_to([x, top + H / 2, 0]))
-    F = h * max(-lid, .03); front = VGroup(shell(top - F, top, SHELL), *[Line([x + w * q, top - F * .12, 0], [x + w * q, top - F * .88, 0], stroke_width=3, color=rib) for q in (-.36, -.22, 0, .22, .36)]); latch = VGroup(*[RoundedRectangle(width=.05 * w, height=.13 * h, corner_radius=.02, stroke_width=0, fill_color=edge, fill_opacity=1).move_to([x + q * w, bot + .05 * h, 0]) for q in (-.29, .29)])
+    H = h * .82 * max(lid, .03); back = VGroup(shell(top + .02, top + H, ["#2A3249", "#191D2A"]), RoundedRectangle(width=w * .92, height=max(.02, H * .72), corner_radius=min(cr * .7, H * .3), stroke_color=rib, stroke_width=1.4, fill_opacity=0).move_to([x, top + H / 2, 0]))
+    pool = VGroup()          # every lamp throws a dome of light on the inside of the lid
+    if n:
+        half, step = w * .455, (xs[1] - xs[0]) if n > 1 else w * .5
+        for q, v in zip(xs, vals):
+            for k, o in ((1., .05), (.72, .07), (.45, .10)): a = np.linspace(0, PI, 15); pool.add(Polygon(*[A(x + np.clip(q + max(step * 1.25, r * 1.5) * k * np.cos(t), -half, half), top + .04 + H * .84 * k * np.sin(t)) for t in a], stroke_width=0, fill_color="#E9EEFF", fill_opacity=o * float(np.clip(v, 0, 1)) * up))
+    F = h * max(-lid, .03); front = VGroup(shell(top - F, top, ["#232A3C", "#3D4762"]), *[Line([x + w * q, top - F * .12, 0], [x + w * q, top - F * .88, 0], stroke_width=3, color=rib) for q in (-.36, -.22, 0, .22, .36)]); latch = VGroup(*[RoundedRectangle(width=.05 * w, height=.13 * h, corner_radius=.02, stroke_width=0, fill_color=edge, fill_opacity=1).move_to([x + q * w, bot + .05 * h, 0]) for q in (-.29, .29)])
     if lid <= .02: back.set_opacity(0)
     if lid >= -.02: front.set_opacity(0)
     if lid >= -.9: latch.set_opacity(0)
-    return g.add(back, front, latch)
+    L, Rr = x - w / 2, x + w / 2; caps = VGroup(corner(L, bot, 1, 1), corner(Rr, bot, -1, 1), corner(L, top + H, 1, -1, float(ease(.35, .8, lid))), corner(Rr, top + H, -1, -1, float(ease(.35, .8, lid))), corner(L, top, 1, -1, float(ease(.5, 1., -lid))), corner(Rr, top, -1, -1, float(ease(.5, 1., -lid))))
+    return g.add(back, pool, front, caps, latch)
 
 
 class Case(VGroup):
@@ -130,7 +142,7 @@ class Case(VGroup):
         if not self.submobjects: self.add(*new); return
         for m, q in zip(self.get_family()[1:], new.get_family()[1:]):
             m.points = q.points
-            for a in ("fill_rgbas", "stroke_rgbas", "background_stroke_rgbas", "stroke_width"): setattr(m, a, getattr(q, a)) if hasattr(q, a) else None
+            for a in ("fill_rgbas", "stroke_rgbas", "background_stroke_rgbas", "stroke_width", "sheen_direction"): setattr(m, a, getattr(q, a)) if hasattr(q, a) else None
 
     def to(self, **k): return AnimationGroup(*[self.v[a].animate.set_value(b) for a, b in k.items()])
     def glow(self, new): self.a = self.now().copy(); self.b = np.array(new, float); self.v["mix"].set_value(0); return self.v["mix"].animate.set_value(1)
@@ -153,9 +165,9 @@ class Sparks(ImageMobject):
         if not len(q):
             if not self.empty: self.pixel_array = np.zeros((self.H, self.W, 4), np.uint8); self.empty = True
             return self
-        self.empty = False; buf = np.zeros((self.H, self.W, 3), np.float32); px = self.H / config.frame_height; rad = max(1, int(round(self.H / 480)))
+        self.empty = False; buf = np.zeros((self.H, self.W, 3), np.float32); px = self.H / config.frame_height; rad = max(1, int(round(self.H / 380)))
         for lag, f in ((0, 1.), (.02, .6), (.04, .35), (.06, .2)):
-            u = np.clip((now - q[:, 0]) / (q[:, 1] - q[:, 0]) - lag, 0, 1); e = u * u * (3 - 2 * u); x = q[:, 2] + (q[:, 4] - q[:, 2]) * e + q[:, 6] * np.sin(PI * e); y = q[:, 3] + (q[:, 5] - q[:, 3]) * e ** 1.25; L = q[:, 7] * f * np.minimum(1, np.minimum(u * 8, (1 - u) * 8 + .3))
+            u = np.clip((now - q[:, 0]) / (q[:, 1] - q[:, 0]) - lag, 0, 1); e = u * u * (3 - 2 * u); x = q[:, 2] + (q[:, 4] - q[:, 2]) * e + q[:, 6] * np.sin(PI * e); y = q[:, 3] + (q[:, 5] - q[:, 3]) * e ** 1.25; L = 1.7 * q[:, 7] * f * np.minimum(1, np.minimum(u * 8, (1 - u) * 8 + .3))
             cx, cy = self.W / 2 + x * px, self.H / 2 - y * px; i, j = np.floor(cx).astype(int), np.floor(cy).astype(int); col = np.where(q[:, 8:9] > .5, rgb(GOLD), rgb("#F4F6FF"))
             for a in range(-rad, rad + 2):
                 for b in range(-rad, rad + 2):
@@ -163,7 +175,7 @@ class Sparks(ImageMobject):
         al = np.clip(buf.max(2), 0, 1); out = np.empty((self.H, self.W, 4), np.uint8); out[..., :3] = np.clip(buf / np.maximum(buf.max(2, keepdims=True), 1e-4), 0, 1) * 255; out[..., 3] = al * 255; self.pixel_array = out; return self
 
 
-def melt(g, times, target, per=46, fly=.75, seed=1, gold=()):
+def melt(g, times, target, per=95, fly=.75, seed=1, gold=()):
     """Rows for Sparks: every tile of g turns into light at its own time and flies to target(k), a point."""
     r, rows = rng(seed), []
     for k, (m, t) in enumerate(zip(g, times)):
@@ -178,8 +190,18 @@ def vanish(scene, g, times, fade=.22):
     def step(m, dt=0):
         now = scene.renderer.time
         for q, t in left:
+            if t - .12 <= now < t: q[0].set_fill(INK, float(ease(t - .12, t, now)) * .9)       # it lights up, then turns into sparks
             if t <= now <= t + fade + .3: q.set_opacity(float(1 - ease(t, t + fade, now)))
     g.add_updater(step); return g
+
+
+def reverse(scene, g, gap=.16, t=1.5):
+    """Five tiles change places in two swaps, inner pair then outer pair, one over and one under the middle."""
+    x, goal, y = g.get_left()[0], {}, g[0][0].get_center()[1]
+    for k in range(4, -1, -1): goal[k] = x + g[k].width / 2; x += g[k].width + gap
+    def hop(k, s):
+        a = g[k].get_center()[0]; return UpdateFromAlphaFunc(g[k], lambda m, q: m.shift(A(a + (goal[k] - a) * q - m[0].get_center()[0], y + s * .84 * np.sin(PI * q) ** .7 - m[0].get_center()[1])))
+    scene.play(hop(1, 1), hop(3, -1), hop(2, 0), run_time=t * .45); scene.play(hop(0, 1), hop(4, -1), run_time=t * .55)
 
 
 def endcard(scene, title, end):

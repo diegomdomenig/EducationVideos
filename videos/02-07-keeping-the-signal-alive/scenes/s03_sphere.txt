@@ -1,0 +1,16 @@
+a1 | A good start is only a start, though.
+a2 | Training changes the weights, and nothing about it keeps the factor at one.
+a3 | If every layer ends up just five percent too strong, the signal at the top is over a hundred times too big.
+b1 | So the second way is to stop relying on the weights.
+b2 | After each layer, you measure how big the signal has become and divide by that.
+b3 | This is called normalisation, and GPT-2's version is known as layer norm.
+c1 | To see what it does, let's pretend that a signal has only three numbers, which makes it a point in space.
+c2 | Layer norm begins by subtracting the average of the three from each of them.
+d1 | Afterwards they add up to zero, and all the points for which that's true lie on one flat sheet through the centre, so the entire cloud gets pressed onto it.
+e1 | Then each point is divided by the typical size of its own three numbers, which puts them all at the same distance from the centre, on a circle.
+f1 | With three numbers that looks brutal, because hardly anything is left.
+f2 | But with seven hundred and sixty-eight you still lose only two things, the average and the length, and you keep the rest.
+g1 | If you make the signal ten times bigger, it lands on exactly the same spot.
+g2 | The network can still stretch or shift the result, but only by learned amounts that don't depend on the signal.
+h1 | Many newer models use RMS norm, which skips the pressing and only divides, so the points end up all over the full sphere.
+h2 | In its authors' tests it worked about as well and ran faster.

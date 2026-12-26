@@ -1,0 +1,19 @@
+a1 | This is the room in the last block, and it holds three thousand and seventy-two of what are called neurons.
+a2 | You can think of a neuron as a lamp for now, which is dark for most words and lights up for some.
+a3 | I've picked one of them, and I'm going to let it read.
+b1 | The page is from "The Moonstone", the detective novel we've used before.
+b2 | A young woman comes down the stairs, dressed in soft yellow, with a smart little straw hat and primrose-coloured gloves, and the lamp stays dark through all of it.
+c1 | It has lit up on "smooth", on "straight", and on "lithe" and "supple". What do you think it's looking for?
+d1 | You might say that it likes descriptions, or graceful young women.
+d2 | But then "soft" and "smart" and "beautiful" should have set it off too, and they didn't.
+d3 | The four words themselves won't tell you, so have a look at what stands around them.
+e1 | Her hair looked as smooth as satin.
+e2 | She came out as straight as a lily, and as lithe and supple in every movement as a young cat.
+e3 | Each time, somebody has said "as", then a quality, and the comparison is still open.
+e4 | The lamp tends to be on while the text owes us a second "as".
+f1 | There are two more comparisons on this page, gloves "like a second skin" and ears "like rosy shells".
+f2 | They leave it dark, because after "like" nothing is owed.
+g1 | I should say that it isn't perfect. In the long phrase about the cat it flickers, and it also glows a little at "so vehemently", which is a different sort of phrase.
+g2 | But I gave it forty other passages from the book as well, and there it shone brightest at "as long", "as soon" and "as well".
+h1 | And it does more than notice. After "looked as smooth", the model gives seventy-nine percent to "as".
+h2 | If I take out this one lamp, out of all the lamps in the machine, it drops to between six and seven percent.

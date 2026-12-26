@@ -24,7 +24,7 @@ Checked at the source on 2026-12-26 unless marked. Page numbers are those of the
 ## Worked out in `experiments/mask.py` (`data/mask.json`)
 - **A tenth of a bit is 93%:** 2 to the power −0.1 = 0.933. It is what a constant 93% would cost.
 - **"into" in 2.2's five words:** scores 2, −1, 2, −3, 0. Shares 45.6%, 2.3%, 45.6%, 0.3%, 6.2%. Cutting after the softmax leaves 47.9%. With the mask: 95.3%, 4.7%, 0, 0, 0. If 2.2 changes its tables, this row changes too.
-- **The cheat by hand:** places on a half circle, and a query that asks for one place further on. The next word gets at least 99.89% in all twelve rows that have one; "was" looks at itself. Only places are used, so it works on any words, random ones included.
+- **The cheat by hand:** places on a half circle, and a query that asks for one place further on. The next word gets at least 99.89% in all twelve rows that have one; "was" looks at itself, so a machine that repeats what it looks at says "was" again. That's where the stutter in section 2 comes from. Only places are used, so these tables work on any words, random ones included. A real run might fail in another way, and might copy rare words less well.
 - **A masked river can't tell whether the text goes on:** in a small network of two blocks with random weights, the last river of every shortened sentence equals the same river in the full one (difference 0.0).
 - **The trophy:** in the same network, all eleven rivers up to "too" are identical for "big" and "small" with the mask, and all of them differ without it.
 - **Description:** the first "cup" with the mask, scores 2, −1, 4: 11.8%, 0.6%, 87.6%.
@@ -33,13 +33,16 @@ Checked at the source on 2026-12-26 unless marked. Page numbers are those of the
 - Random words drawn evenly from the vocabulary cost at least 15.62 bits on average, whoever guesses, unless the guesser sees them.
 - Thirteen words give thirteen exercises because the text has a fourteenth word as the last answer. A thousand tokens give 999, or a thousand with one more token for the last answer. "About a thousand" covers both.
 - The last river has nobody to its right, so it can't cheat, and it's the only one used for writing. So the loss without a mask can't quite reach zero.
+- The mask costs the writing river nothing, but earlier rivers in a prompt lose what stands to their right. Section 6 shows it.
 - One pass gives all exercises because of the mask and because a block handles all words in parallel. It still costs more than one pass over a short text.
 
 ## Illustrations. Label them on screen
-- **Both loss curves** (`data/curves.json`). Invented: start 15.6; the masked one ends near 5.8, the other falls sharply at about a third of the run and ends near 0.1. The shape is an educated guess: word frequencies first, then a sudden drop when query and key lock on to "one place further".
-- **All of section 2:** the stacks on the new page and on random words, and the near-equal bars over "the", "of", "a". That such a machine writes badly follows from its last river getting very little useful training; we didn't run one.
+- **Both loss curves** (`data/curves.json`). Invented: start 15.6; the masked one ends near 5.8, the other falls sharply at about 42% of the run and ends near 0.1. The shape is an educated guess: word frequencies first, then a sudden drop when query and key lock on to "one place further".
+- **All of section 2:** the stacks on the new page and on random words, the stutter, and the drawn words, which we picked. A tenth of a bit is possible only on long texts: the last word's honest guess costs about 15.6 bits on random words, which is 1.2 bits a word over thirteen words and 0.016 over a thousand.
+- In section 3, the scattered grid that snaps into the bright line, and the small curve beside it.
+- In section 5, the bars, and the equal cells over "water". In section 6, the numbers over "it", the scales, the beams and the grid. In section 7, the ten shares that sharpen.
 - The masked machine's full stack on random words. A real one would pay a little more than 15.6 on such text.
-- The grid in sections 3 to 5 (tables set by hand), the staircase, and the beams in section 6.
+- The grid in sections 3 to 5 and 7 (tables set by hand) and the staircase.
 
 ## Not checked
 - That real unmasked runs collapse this quickly, or at this point. Karpathy's [*A Recipe for Training Neural Networks*](https://karpathy.github.io/2019/04/25/recipe/) lists a related bug, where a model "accidentally takes the thing it's trying to predict as an input", but gives no curve. Not cited in the video.

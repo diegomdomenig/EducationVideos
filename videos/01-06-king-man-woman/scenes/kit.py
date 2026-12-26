@@ -32,7 +32,7 @@ class Spoken(TimedScene):
 
 class Sky(ImageMobject):
     """The sky of 1.3, drawn straight into pixels. stars: name -> (x, y). Each star has trackers x, y, b (brightness) and g (gold)."""
-    def __init__(self, scene, stars, level=0., dust=1., n=4200, seed=5):
+    def __init__(self, scene, stars, level=0., dust=1.5, n=4200, seed=5):
         self.scene = scene; self.H, self.W = config.pixel_height, config.pixel_width; self.px = self.H / config.frame_height; self.lv, self.du = ValueTracker(level), ValueTracker(dust)
         self.s = {w: {k: ValueTracker(v) for k, v in dict(x=p[0], y=p[1], b=1., g=0.).items()} for w, p in stars.items()}
         rng = np.random.default_rng(seed); mid = rng.uniform((-6.5, -3.6, -3.5), (6.5, 3.6, 3.5), (32, 3)); k = rng.integers(0, 32, n)
@@ -66,7 +66,7 @@ class Sky(ImageMobject):
                 buf[y0:y1, x0:x1] += (b * (np.clip(5.4 - r, 0, 1) + .50 * np.exp(-(r / 9) ** 2) + .13 * np.exp(-(r / 22) ** 2) * e))[..., None] * c
         out = np.empty((self.H, self.W, 4), np.uint8); base = rgb(BG); out[..., :3] = np.clip(base + (1 - base) * (1 - np.exp(-1.6 * buf * L)) * 1.12, 0, 1) * 255; out[..., 3] = 255; self.pixel_array = out; return self
 
-    def name(self, w, dx=0., dy=.34, size=32, text=None):
+    def called(self, w, dx=0., dy=.34, size=32, text=None):
         """A label that follows its star and dims with it. Fade it with label.on."""
         t = label(text or w, 0, 0, size); t.on = ValueTracker(0); c = t.get_center().copy()
         def step(m, dt=0): b = self.s[w]["b"].get_value(); m.move_to(self.at(w, dx, dy) + A(0, c[1])).set_color(interpolate_color(ManimColor(INK), ManimColor(GOLD), self.s[w]["g"].get_value())).set_opacity(m.on.get_value() * min(1, self.lv.get_value()) * (.22 + .78 * min(1, b)))
@@ -112,7 +112,7 @@ class Switch(VGroup):
             top, bot = (.34, .52) if s else (.52, .34); rock = VGroup(Rectangle(width=.5, height=top, stroke_width=0, fill_color=up, fill_opacity=1).move_to([0, top / 2, 0]), Rectangle(width=.5, height=bot, stroke_width=0, fill_color=lo, fill_opacity=1).move_to([0, -bot / 2, 0]), RoundedRectangle(width=.56, height=.92, corner_radius=.05, stroke_color="#0D0F15", stroke_width=3, fill_opacity=0).move_to([0, (top - bot) / 2, 0]))
             g = VGroup(plate, rock); lamp = Circle(.06, stroke_width=0, fill_color=GOLD if s else "#3B4358", fill_opacity=1).move_to([0, .62, 0]); g.add(lamp, label("on" if s else "off", 0, -1.12, 27, GOLD if s else SOFT)); self.states[s] = g.scale(scale, about_point=ORIGIN).shift([x, y, 0])
         self.on = on; self.body = self.states[on].copy(); self.add(self.body)
-        if caption: self.cap = typed(["leave out the", "question's words"], x + .78 * scale, y + .06, 27, .42, INK); self.add(self.cap)
+        if caption: self.cap = typed(["leave out the", "question's words"], x + .76 * scale, y + .06, 26, .42, INK); self.add(self.cap)
 
     def flip(self, on, t=.16): self.on = on; return Transform(self.body, self.states[on].copy(), run_time=t, rate_func=rush_into)
 

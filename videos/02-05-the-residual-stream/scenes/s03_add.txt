@@ -1,0 +1,22 @@
+a1 | What if we changed the job?
+a2 | Instead of asking a layer for the finished result, we could ask it only for what should be different, and add that to what came in.
+b1 | So the three and the two go past the layer on a line of their own, and the layer pours in a correction.
+b2 | Let's keep the same four weights as before, which gave us nought point four and nought point five.
+b3 | What comes out this time?
+c1 | Three point four and two point five, which isn't perfect, but you can still tell what went in.
+c2 | And if you want this layer to do nothing at all, every one of its weights can go to nought, which is close to where they started.
+d1 | Here's the cup again, going through the same thirty-six layers with the same random weights, except that now each of them adds instead of replacing.
+d2 | It gets a little grainy on the way up, but it arrives.
+d3 | That's why nothing in our machine ever overwrites the river.
+d4 | Nothing here has been trained yet, and even the last layer already has something sensible to work on.
+e1 | You might object that nobody wants layers that do nothing, so why make that so easy?
+e2 | But the best use for an extra layer is often to change only a little, and a little is close to nothing.
+e3 | An ordinary layer first has to discover how to keep what it has.
+e4 | This one gets that as a present, and can learn its small improvement straight away.
+f1 | What's left for the layer to learn, the difference between what it was given and what we'd like, is called the residual, and the paper is called Deep Residual Learning.
+g1 | With this one change, the contest came out the other way round.
+g2 | The deeper network now did better on the pictures it practised on, and on pictures it had never seen, and one with a hundred and ten layers did better still.
+h1 | I've told you a tidy story about why, and it's close to the authors' own guess, but they were careful with it.
+h2 | You might suspect that the blame had faded on its way down, but when they checked their ordinary networks, it hadn't, because another trick was keeping it alive, one we'll meet in two videos.
+h3 | They left the real reason to be studied in the future.
+h4 | So I'd call the cure well established, and the diagnosis less so.

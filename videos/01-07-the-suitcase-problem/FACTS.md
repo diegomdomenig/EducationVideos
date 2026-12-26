@@ -41,7 +41,7 @@ Read on 26 December 2026, as PDF. Page numbers are those of the PDF, except for 
 - One-number memory at 0.9. "She was not unhappy. So she": 0, 0, 1, 0.9, 0.81, 0.729, 0.656. The longer sentence: "not" is 13 steps before the end ("un" and "happy" are separate tiles, as in 1.2), 0.9^13 = 0.254.
 - 0.9^100 = 2.66 × 10^-5, 1 in 37,649. 1.1^100 = 13,781.
 - Three on-off slots give 8 states, four yes-or-no answers give 16 notes. The packing rule on screen drops the oldest answer, which puts exactly two notes in every case; 0110 and 1110 share one. Other rules can share unevenly, but some notes always share.
-- Forwards and backwards, word for word with five words: distances 5, 5, 5, 5, 5 against 1, 3, 5, 7, 9. Both average 5.
+- Forwards and backwards, thirty words in the same order in both languages, blame ×0.9 per step. Forwards every pair is 30 steps apart: 0.9^30 = 4%. Backwards the first pair is 1 step apart (90%) and the last 59 steps (0.9^59 = 0.2%). Both average 30 steps. In `data/suitcase.json`.
 
 ## Illustration
 - The suitcases, their lamps and the blurring in section 3. The opening translator and *the ferret chases the dog* (our sentence). The word-for-word threads in section 5. The lamps don't show the inside of any real network.

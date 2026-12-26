@@ -1,0 +1,12 @@
+a1 | In 2017, the transformer took this over, and put an addition after each attention step and each MLP.
+a2 | This is how it's usually drawn.
+a3 | You see a stack of big boxes, and around each one there's a thin little line, as if it were a bypass for anything that doesn't need treatment.
+a4 | I find that a misleading picture, because your eye goes straight to the boxes.
+b1 | But look at what those lines are when you follow them from one box to the next.
+c1 | They're one road, and it runs from the first floor to the top without a single one of those big boxes standing on it, because the boxes are the side streets.
+c2 | This is the river from our flight, the residual stream, and it was in the diagram all along.
+d1 | There's a rather brutal way to test which of the two matters more.
+d2 | In 2016, three researchers at Cornell took trained picture networks and deleted one layer.
+d3 | In an ordinary stack, it didn't matter which one they picked, because the network was reduced to pure guessing.
+d4 | In a residual network with a hundred and ten layers, they could take out nearly any side street, and you'd hardly notice.
+d5 | If you close a side street, the traffic keeps moving.

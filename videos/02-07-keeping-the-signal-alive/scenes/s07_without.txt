@@ -1,0 +1,5 @@
+a1 | After all this, you'd think that no deep network could do without a normaliser.
+a2 | But in 2025, researchers at Meta and three universities trained language models of up to seventy billion weights in which each normaliser was replaced by an S-shaped curve that squashes every number separately.
+a3 | They scored the same as the originals, though the strength of the squashing had to be chosen with care.
+a4 | So something has to keep the size in check, but it doesn't have to be a normaliser.
+a5 | It's cheap and forgives a lot, though, so nearly everybody keeps it.

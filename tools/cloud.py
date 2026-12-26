@@ -1,4 +1,4 @@
-"""Render finished scenes on GitHub's free Macs, several at once, and add the voice here.
+"""Render finished scenes on GitHub's free Linux machines, many at once, and add the voice here.
 
     .venv/bin/python tools/cloud.py videos/01-04-rolling-the-dice s01_tallest s05_line ...        # leaves media/<video>/<scene>.mp4
     .venv/bin/python tools/cloud.py --draft videos/01-04-rolling-the-dice s01_tallest ...  # quick look: media/<video>/draft_<scene>.mp4 and a sheet, look_<scene>.png
@@ -7,11 +7,13 @@ A draft is small, has ten frames a second and no glow, and needs no voice track.
 moments, use tools/look.sh on the saved draft; no need to draw it again.
 
 Final renders need media/<video>/<scene>_voice.wav (tools/mix.py). It pushes the scenes, their data and tools/ to the
-PUBLIC branch "render", where .github/workflows/render.yml draws them. The voice never leaves this machine.
+PUBLIC branch "render-linux", where .github/workflows/render-linux.yml draws them. Those machines don't have our font, so every piece of text travels as a
+ready-made shape (tools/shapes.py). --mac uses GitHub's Macs instead (branch "render"): the wait is long, and the background is a shade more purple, so
+never mix the two in one video. The voice never leaves this machine.
 """
-import json, os, pathlib, re, subprocess, sys, tempfile, time
+import concurrent.futures as cf, hashlib, json, os, pathlib, re, shutil, subprocess, sys, tempfile, time
 
-ROOT = pathlib.Path(__file__).resolve().parents[1]; WORKERS = 5        # GitHub runs five Macs at once. Each has three cores and draws three scenes side by side, unsplit, so no parts can fail to meet
+ROOT = pathlib.Path(__file__).resolve().parents[1]; MACS = 5        # GitHub runs five Macs at once. Each has three cores and draws three scenes side by side, unsplit, so no parts can fail to meet
 
 
 def run(*cmd, env=None, check=True):
@@ -26,9 +28,22 @@ def length(f, what="format"): return float(run("ffprobe", "-v", "error", *(["-se
 def describe(video, scene, draft=False):
     f = video / "scenes" / f"{scene}.py"; cls = re.findall(r"^class (\w+)", (ROOT / f).read_text(), re.M)[-1]
     voice = ROOT / "media" / video.name / f"{scene}_voice.wav"
-    if draft: return dict(name=scene, scene=str(f), **{"class": cls}, parts="", seconds=(ROOT / f).with_suffix(".txt").stat().st_size)
+    if draft: return dict(name=scene, scene=str(f), **{"class": cls}, parts="-", seconds=(ROOT / f).with_suffix(".txt").stat().st_size)
     if not voice.exists(): sys.exit(f"{voice.relative_to(ROOT)} is missing: run tools/mix.py first")
     return dict(name=scene, scene=str(f), **{"class": cls}, parts="0,99999", seconds=length(voice))
+
+
+def shapes(video, job, fps):
+    """Every piece of text in a scene, as shape files: Linux machines don't have our font. Kept in the caches folder until the scene, its helpers or its data change."""
+    key = hashlib.sha1(b"".join(f.read_bytes() for f in sorted([ROOT / job["scene"], *(ROOT / video / "scenes").glob("[!s]*.py"), *(f for f in (ROOT / video / "data").rglob("*") if f.is_file()), ROOT / "tools/style.py", ROOT / "tools/city.py", *(f for p in others(video) for f in (ROOT / p).glob("*.py"))]))).hexdigest()[:12]
+    out = pathlib.Path.home() / "Library/Caches/EducationVideos" / video.name / "shapes" / f"{job['name']}_{key}_{fps}"
+    if not (out / "done").exists():
+        shutil.rmtree(out, ignore_errors=True)
+        p = subprocess.run([sys.executable, "tools/shapes.py", "collect", str(out), job["scene"], job["class"], str(fps)], cwd=ROOT, capture_output=True, text=True)
+        if p.returncode or "Traceback" in p.stderr + p.stdout: sys.exit(f"{job['name']}: couldn't collect its text\n{(p.stderr + p.stdout)[-1500:]}")
+        (out / "done").touch()
+    files = sorted(out.rglob("*.svg")); blobs = subprocess.run(["git", "hash-object", "-w", "--stdin-paths"], cwd=ROOT, input="\n".join(map(str, files)), capture_output=True, text=True, check=True).stdout.split()
+    return [f"100644 {b}\tshapes/{job['name']}/{f.relative_to(out)}\n" for b, f in zip(blobs, files)]
 
 
 def others(video):
@@ -47,26 +62,32 @@ def look(video, name, folder):
     print(f"{name}: {n:.2f}s, sheet media/{video.name}/look_{name}.png, one frame every {n / 30:.1f} s"); print("\n".join([f"  {l}" for l in text.splitlines() if re.search("late|animations", l)] + [run("tools/empty.sh", str(out))]).strip("\n")); return True
 
 
-def snapshot(video, plan):
+def snapshot(video, plan, extra=()):
     """A commit with only what the render needs, made without touching the working tree or its branch."""
     with tempfile.TemporaryDirectory() as d:
         env = {**os.environ, "GIT_INDEX_FILE": f"{d}/index"}
-        paths = [p for p in (".github/workflows/render.yml", "tools", f"{video}/scenes", f"{video}/data", *others(video)) if (ROOT / p).exists()]
+        paths = [p for p in (f".github/workflows/{BRANCH}.yml", "tools", f"{video}/scenes", f"{video}/data", *others(video)) if (ROOT / p).exists()]
         run("git", "add", "--", *paths, env=env); pathlib.Path(f"{d}/render.json").write_text(json.dumps(plan))
-        blob = run("git", "hash-object", "-w", f"{d}/render.json"); run("git", "update-index", "--add", "--cacheinfo", f"100644,{blob},render.json", env=env); tree = run("git", "write-tree", env=env)
+        blob = run("git", "hash-object", "-w", f"{d}/render.json"); run("git", "update-index", "--add", "--cacheinfo", f"100644,{blob},render.json", env=env)
+        if extra: subprocess.run(["git", "update-index", "--add", "--index-info"], cwd=ROOT, env=env, input="".join(extra), text=True, check=True)
+        tree = run("git", "write-tree", env=env)
     private = "|".join(re.escape(x) for x in (str(pathlib.Path.home()), run("git", "config", "user.email", check=False)) if x) + r"|sk-or-[A-Za-z0-9]|/private/tmp/"
-    found = run("git", "grep", "-lIE", private, tree, check=False).replace(tree + ":", "").split(); found = [f for f in found if f not in ("tools/cloud.py", "tools/cloud_linux.py")]
+    found = run("git", "grep", "-lIE", private, tree, check=False).replace(tree + ":", "").split(); found = [f for f in found if f != "tools/cloud.py"]
     if found: sys.exit("private text found, nothing sent: " + ", ".join(found))
     return run("git", "commit-tree", tree, "-m", f"Render {video.name}")
 
 
 if __name__ == "__main__":
-    draft = "--draft" in sys.argv; args = [a for a in sys.argv[1:] if a != "--draft"]; video = pathlib.Path(args[0].rstrip("/")); jobs = [describe(video, s, draft) for s in args[1:]]; t0 = time.time()
-    workers = [[] for _ in range(min(2 if draft else WORKERS, len(jobs)))]
+    draft = "--draft" in sys.argv; args = [a for a in sys.argv[1:] if a not in ("--draft", "--mac")]; mac = "--mac" in sys.argv; BRANCH = "render" if mac else "render-linux"; video = pathlib.Path(args[0].rstrip("/")); jobs = [describe(video, s, draft) for s in args[1:]]; t0 = time.time(); extra = []
+    snapshot(video, {})        # stops here if anything private is in the files
+    if not mac:
+        with cf.ThreadPoolExecutor(2) as pool: extra = [x for got in pool.map(lambda j: shapes(video, j, 10 if draft else 30), jobs) for x in got]
+        print(f"{len(extra)} text shapes after {time.time() - t0:.0f} s", flush=True)
+    workers = [[] for _ in range(min((2 if draft else MACS) if mac else (-(-len(jobs) // 3) if draft else 19), len(jobs)))]
     for j in sorted(jobs, key=lambda j: -j["seconds"]): min(workers, key=lambda w: sum(x["seconds"] for x in w)).append(j)
-    sha = snapshot(video, {"workers": workers, "draft": draft}); run("git", "-c", "http.postBuffer=157286400", "push", "--quiet", "--force", "origin", f"{sha}:refs/heads/render"); print(f"sent {len(jobs)} scenes to {len(workers)} Macs", flush=True)
+    sha = snapshot(video, {"workers": workers, "draft": draft}, extra); run("git", "-c", "http.postBuffer=157286400", "push", "--quiet", "--force", "origin", f"{sha}:refs/heads/{BRANCH}"); print(f"sent {len(jobs)} scenes to {len(workers)} machines", flush=True)
     rid, bad = None, []
-    while not rid: time.sleep(5); rid = run("gh", "run", "list", "--workflow", "render.yml", "--commit", sha, "--json", "databaseId", "-q", ".[0].databaseId", check=False); time.time() - t0 < 300 or sys.exit("the run never started")
+    while not rid: time.sleep(5); rid = run("gh", "run", "list", "--workflow", f"{BRANCH}.yml", "--commit", sha, "--json", "databaseId", "-q", ".[0].databaseId", check=False); time.time() - t0 < 300 or sys.exit("the run never started")
     while True:
         state = json.loads(run("gh", "run", "view", rid, "--json", "status,conclusion,url", check=False) or "{}")
         if state.get("status") == "completed": break

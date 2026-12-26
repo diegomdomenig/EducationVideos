@@ -35,11 +35,11 @@ The authors were careful to say that they didn't have a complete explanation. Th
 
 ## 2 · The same packer, every time
 
-*The long sentence and the five-tile window from the end of 1.3. The window slides right, and a gold name at the start goes dark.*
+*A long stream of text, larger than the frame, over a faint page. A window five words wide slides along it, and a gold name goes dark behind it. At "a wider window" the window stretches, and slides on all the same.*
 
 The word model from the third video looked at the text through a window five words wide, and anything further back was gone. A wider window only puts that off.
 
-*The window is a flash of three seconds, then dissolves. A small open suitcase takes its place under the first tile.*
+*The window goes. A reading light moves from word to word, and what it has read stays a little warm. The stream rises, and a large open suitcase appears below it.*
 
 You don't read like that yourself. You go one word at a time, and carry along some sense of what has happened so far. So let's give the network something to carry, and picture it as a suitcase.
 
@@ -73,7 +73,7 @@ The second network never gets to see the English sentence. Everything it knows a
 
 A week before the Google paper came out, a group in Montreal had published a close look at a system like this, with a suitcase of a thousand numbers. On short sentences it could be impressively good. A sentence about election rules came out as perfectly sensible French.
 
-*The licence sentence rolls in, and keeps coming, until it runs off both sides:* And there are thorny mechanical questions that must be resolved during that time, like how to balance the state's mandate of "adequate access" to licensed marijuana with its prohibitions on cannabis businesses within 1,000 feet of a school, park, playground or child care center.
+*The licence sentence rolls in, line after line, until it fills the upper half:* And there are thorny mechanical questions that must be resolved during that time, like how to balance the state's mandate of "adequate access" to licensed marijuana with its prohibitions on cannabis businesses within 1,000 feet of a school, park, playground or child care center.
 
 Then they gave it a long one, about a state that has to balance access to licensed marijuana with a ban on cannabis businesses near any school, park, playground or child care center.
 
@@ -83,7 +83,7 @@ And this is what came out, in our English version. "There are preventive questio
 
 **[pause]**
 
-*Threads link words of the source to words of our English:* questions *to* questions, balance *to* balance, child care *to* child. *From* marijuana *a thread goes to the case and stops there.* blood *hangs from nothing.*
+*Threads link words of the source to words of our English:* questions *to* questions, balance *to* balance, child care *to* child. marijuana *is struck through in red.* blood *lights up red, and nothing leads to it.*
 
 You can see a few things that survived the trip. There's still a question, something is still being balanced, and there's still a child. But the marijuana is gone, and nobody knows where the blood came from.
 
@@ -97,7 +97,7 @@ It wasn't one unlucky sentence. Here's the length of the sentence along the bott
 
 The authors thought the most obvious explanation was that a memory of fixed size doesn't have the room. That's the first weakness, and we can make it exact with a suitcase so small that we can draw every possible way of packing it.
 
-*A case with three slots, each a lamp that is on or off. It fans out into eight cases, every pattern once. On the left, notes of three yes-or-no answers, each flying to its own case.*
+*A case with three slots, each a lamp that is on or off. It fans out into eight cases, every pattern once. Three questions stand at the top. Eight notes of yes-or-no answers hang above the cases on threads, slide in and come out again unharmed.*
 
 Give it three slots, and let each slot be on or off. That makes eight different ways to pack it. If I ask you three yes-or-no questions, there are eight possible sets of answers, so each one can have a suitcase to itself, and I can read your answers back without a mistake.
 
@@ -105,7 +105,7 @@ Now I add a fourth question. What happens?
 
 **[pause, three seconds]**
 
-*Sixteen notes on the left, eight cases in the middle. Fourteen notes fly in quietly. The last two, 0110 and 1110, come in gold and land in one case; the same case opens on the other side, with a question mark.*
+*A fourth question joins, and sixteen notes hang above eight cases. Fourteen fly in quietly. The last two, 0110 and 1110, come in gold and land in one case. That case comes to the middle, shut, and opens: the two notes stand on either side of it, with a question mark between them.*
 
 There are sixteen sets of answers and still only eight suitcases, so some of them have to share. Once two different notes have ended up in the same suitcase, whoever opens it can't tell which one went in. No clever way of packing gets you round that, and no amount of training either.
 
@@ -123,7 +123,7 @@ Here the picture of a suitcase starts to mislead us. An overfull suitcase refuse
 
 So is that why it helped to read backwards? The suitcase was exactly the same size, and the same words had to go into it, so reversing them didn't make any more room. It may have changed how well the room was used. But the authors pointed to something else, a second weakness, which isn't about how much fits. It's about how the packer learns to pack.
 
-*The one-number line again, now with a longer sentence:* She was not, as far as anyone at the party could tell, unhappy. So she… *One copy of the packer under each tile, all with the pill ×0.9. The lamp fades from 1 to 0.25.*
+*The one-number line again, now with a longer sentence:* She was not, as far as anyone at the party could tell, unhappy. So she… *The lamp fades from 1 to 0.25, with a bar under each word.*
 
 Let's go back to our single number, with a longer sentence. "She was not, as far as anyone at the party could tell, unhappy." If the network now guesses that she frowned, part of the blame belongs to how it handled the word "not", and that was thirteen steps ago.
 
@@ -139,7 +139,7 @@ After thirteen steps, a quarter of the blame is left, and you can learn from tha
 
 About one part in thirty-eight thousand. This is the whisper from the second video, and it means that the packer hears plenty about how it handled the last few words, and almost nothing about the first ones.
 
-*The pill changes to ×1.1. The band widens as it moves left, until it reaches the edges of the strip. Label: "1.1 to the power 100 is about 14,000". Then a horizontal line, "limit", cuts the band to a fixed height.*
+*The pill changes to ×1.1. The band widens as it moves left, until it fills the frame. Label: "×14,000". Then two horizontal lines, "limit", squeeze the band to a fixed height. Back at ×0.9 there is nothing to squeeze.*
 
 If the weight is slightly more than one instead, say one point one, then the blame grows fourteen thousand times too loud. You can put a cap on that, but a cap is no use against a whisper that never arrives.
 

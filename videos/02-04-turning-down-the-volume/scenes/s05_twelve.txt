@@ -1,0 +1,13 @@
+a1 | Here's one of them in real life.
+a2 | It sits in the fifth block of GPT-2, and it's reading our sentence.
+a3 | Every row is a word asking, and the bright squares are where it looks.
+a4 | After the first word, every single one is looking at the word right before it, and at practically nothing else.
+b1 | We saw it at work two videos ago, when "was" looked at "cup".
+b2 | It's as sure of itself as our random favourite was, even after the division, but this one has learned to be.
+c1 | And it has eleven neighbours, all at work on the same sentence at the same moment.
+c2 | So let's take a single word, "was", and see where all twelve of them look.
+d1 | The twelfth is on "cup", and so is the fourth.
+d2 | The second prefers "until", and the eighth looks mostly at "was" itself.
+d3 | Many of the others rest on the very first word, as if they had nothing better to do.
+e1 | What are they all asking?
+e2 | I'd love to put a name on each of them, and I can't.

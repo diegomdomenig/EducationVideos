@@ -9,6 +9,7 @@ import json, pathlib, sys
 import numpy as np
 HERE = pathlib.Path(__file__).resolve().parent; DATA = HERE.parent / "data"; sys.path[:0] = [str(HERE.parents[2] / "tools")]
 from style import *
+sys.path.append(str(HERE.parents[1] / "02-01-the-whole-machine/scenes")); import machine      # the machine of 2.1, used as it is
 
 ORANGE, TEAL, VIOLET, BLUE, DEEP, SOFT, PANEL = "#FF9F43", "#1FA59A", "#C39BFF", "#3B82F6", "#16294F", "#B9C0D0", "#1B1F2B"
 TEALTEXT = "#3CC9BD"      # the same teal, lifted so that small type stays readable
@@ -140,7 +141,7 @@ def beam(x0, x1, y, w, color="#FFF6DA", lift=None, most=17., own=.42):
     """Light from the asking word at x0 back to x1; w is the weight. A look at itself is a small loop."""
     width = 1.2 + most * w; op = .28 + .67 * min(1, w * 1.6)
     if abs(x0 - x1) < .01: p = [A(x0 - .16, y), A(x0 - .5, y + own * 1.9), A(x0 + .5, y + own * 1.9), A(x0 + .16, y)]
-    else: lift = lift or .55 + .33 * abs(x0 - x1); p = [A(x0, y), A(x0 + (x1 - x0) * .12, y + lift), A(x0 + (x1 - x0) * .88, y + lift), A(x1, y)]
+    else: lift = lift or .55 + .20 * abs(x0 - x1); p = [A(x0, y), A(x0 + (x1 - x0) * .12, y + lift), A(x0 + (x1 - x0) * .88, y + lift), A(x1, y)]
     c = CubicBezier(*p, stroke_color=color, stroke_width=width, stroke_opacity=op); halo = c.copy().set_stroke(color, width * 2.4, op * .13); return VGroup(halo, c)
 
 
@@ -161,27 +162,77 @@ def posts(ps, xs, floor, scale, w=.8, color=INK, opacity=.95):
 def pop(m, s=1.15, **k): return m.animate(rate_func=there_and_back, **k).scale(s)
 
 
-def stream(x, y0, y1, scene, w=.26, level=1., edge=None, bright=None):
-    """A river seen from the side: blue, with soft light moving up inside it. edge draws the thin gold line of the last word."""
-    n = 26; ys = np.linspace(y0, y1, n + 1)
-    def make():
-        t = scene.renderer.time; b = bright.get_value() if bright else 0
-        g = VGroup(Rectangle(width=w, height=y1 - y0, stroke_width=0, fill_color=mixc(BLUE, "#9CC4FF", .5 * b), fill_opacity=(.62 + .3 * b) * level).move_to([x, (y0 + y1) / 2, 0]))
-        for k in range(4):
-            c = y0 + ((t * .55 + k * (y1 - y0) / 4 + x * 1.7) % (y1 - y0)); h = .42; a, z = max(y0, c - h), min(y1, c + h)
-            if z - a > .1: g.add(Line(A(x + w * .16 * np.sin(k * 2 + x), a), A(x + w * .16 * np.sin(k * 2 + x), z), stroke_width=4, color="#B9D7FF", stroke_opacity=.30 * level * np.sin(PI * np.clip((c - y0) / (y1 - y0), 0, 1))))
-        if edge: g.add(Line(A(x + w / 2 + .03, y0), A(x + w / 2 + .03, y1), stroke_width=2.5, color=edge, stroke_opacity=level))
-        return g
-    return redraw(make)
+class River(ImageMobject):
+    """One river on its own, with the same water as in 2.1's machine. dark: (y0, y1) hides a stretch; gold draws the bank of the last word."""
+    def __init__(self, x, y0, y1, gold=True, w=.30, seed=3, level=1., bright=0.):
+        self.box, self.seed, self.gold, self.wide = (x, y0, y1), seed, gold, w; self.px = config.pixel_height / 8; self.v = {k: ValueTracker(a) for k, a in dict(level=level, bright=bright, top=y1).items()}; self.now = 0.; pad = .45
+        self.W, self.H = int((w + 2 * pad) * self.px), int((y1 - y0) * self.px); super().__init__(np.zeros((self.H, self.W, 4), np.uint8), scale_to_resolution=config.pixel_height); self.stretch_to_fit_height(y1 - y0).stretch_to_fit_width(self.W / self.px).move_to([x, (y0 + y1) / 2, 0]); self.fresh(); self.add_updater(lambda m, dt: m.fresh(dt))
+
+    def to(self, k, x): return self.v[k].animate.set_value(x)
+
+    def fresh(self, dt=0.):
+        self.now += dt; _, y0, y1 = self.box; lv, up, top = (self.v[k].get_value() for k in ("level", "bright", "top")); half = self.wide / 2; d = (np.arange(self.W) + .5 - self.W / 2) / self.px; y = y1 - (np.arange(self.H) + .5) / self.px; u = np.clip(d / half, -1, 1)
+        fy = (y[:, None] - self.now * .62) * 92 + 131 * self.seed; i0 = np.floor(fy).astype(int); fr = (fy - i0).astype(np.float32); cx = ((u + 1) * 26 + self.seed * 7).astype(int) % 64; T = machine.TEX; tex = T[i0 % 1024, cx[None]] * (1 - fr) + T[(i0 + 1) % 1024, cx[None]] * fr
+        tone = np.clip(tex * (.42 + .58 * (1 - np.abs(u) ** 2.6))[None] * (1.1 + .28 * up) + .1 * up, 0, 1.25)[..., None]; D, Wt, F = machine.DEEP, machine.WATER, machine.FOAM; col = np.clip(D * .9 + (Wt * 1.08 - D * .9) * np.clip(tone * 1.55, 0, 1) + (F - Wt) * np.clip(tone - .6, 0, 1) * (1.5 + .1 * up), 0, 1)
+        core = np.clip((half - np.abs(d)) * self.px / 1.3 + .5, 0, 1); halo = np.exp(-np.maximum(np.abs(d) - half, 0) / .085) * .26 * (1 + 1.3 * up); a = (core + (1 - core) * halo)[None] * (np.clip((y - y0) / .3, 0, 1) * np.clip((top - y) / .3, 0, 1))[:, None] * lv
+        out = np.zeros((self.H, self.W, 4)); out[..., :3] = col * core[None, :, None] + Wt * (1 - core)[None, :, None]; out[..., 3] = a
+        if self.gold: g = np.exp(-((d - half - .03) / .013) ** 2 / 2)[None] * (np.clip((y - y0) / .3, 0, 1) * np.clip((top - y) / .3, 0, 1))[:, None] * lv * .95; out[..., :3] = out[..., :3] * (1 - g[..., None]) + machine.SUN * g[..., None]; out[..., 3] = np.maximum(out[..., 3], g)
+        self.pixel_array = (np.clip(out, 0, 1) * 255 + .5).astype(np.uint8); return self
 
 
 # ---- cues
 def cues(scene, T):
     """w("c3", "bottom") is the moment that word is heard on the scene's clock; w("c3", "the", 2) its second hearing. Without a word: the start of the line."""
-    HEARD = json.loads((DATA / "word_times.json").read_text())[scene]; norm = lambda s: "".join(c for c in s.lower() if c.isalnum())
+    HEARD = json.loads((DATA / "word_times.json").read_text())[scene]; DIG = dict(zip("zero one two three four five six seven eight nine ten eleven twelve thirteen".split(), map(str, range(14)))) | {"intu": "into"}; norm = lambda s: (lambda x: DIG.get(x, x))("".join(c for c in s.lower().removesuffix("%") if c.isalnum()))
     def w(k, word=None, nth=1, d=0.):
         if word is None: return T[k] + d
         hits = [t for s, t in HEARD[k] if norm(s) == norm(word)]
         if len(hits) < nth: raise SystemExit(f"{scene} {k}: '{word}' not among {[s for s, _ in HEARD[k]]}")
         return T[k] + hits[nth - 1] + d
     return w
+
+
+# ---- the five words across the frame, as they stand in scenes 6 and 11
+class Row:
+    """Tiles, open rivers, a line of numbers above them and beams on top."""
+    def __init__(self, toy, last="cup", xs=(-2.95, -.95, 1.05, 3.05, 5.05), top=.55):
+        self.xs, self.top, self.foot, self.low, self.ys = list(xs), top, top - 2.90, top - 3.50, top + .72; ws = FIVE[:4] + [last]
+        self.tiles = VGroup(*[tile(s, x, self.foot, GOLD if k == 4 else INK, 28) for k, (s, x) in enumerate(zip(ws, xs))]); self.cols = VGroup(*[column(v, x, top) for v, x in zip(toy["river"], xs)]); self.names = cellnames(xs[0] - .70, top)
+        self.weights = toy["weights"][4]; self.pct = VGroup(*[label(f"{100 * p:.0f}%", x, self.ys - .10, 27, INK if p > .02 else DIM) for p, x in zip(self.weights, xs)]); self.beams = beams(xs, self.weights, self.ys + .33)
+
+    def path(self, j):
+        """The way along the beam from word j to the asker."""
+        c = self.beams[j][1].copy(); c.reverse_points() if j < 4 else None; return c
+
+
+# ---- the relay: three blocks of 2.1's machine, and the route of the news through them
+class Relay:
+    """Only the rivers on the route are lit. Block 1: from -> bottle, into -> cup. Block 2: one of the two -> the last noun. Block 3: the last noun -> was."""
+    Z, CX, CY = .64, 1.5, 7.9; ROUTE = (3, 5, 6, 8, 11, 12)
+
+    def __init__(self, start=0., dim=.05):
+        self.m = machine.Machine(start=start, cam=self.CY, camx=self.CX, zoom=self.Z, foot=2.9, top=99., others=0., **{f"r{k}": 1. if k in self.ROUTE else dim for k in range(13)}); self.src = ValueTracker(8.)
+        self.names = {k: label(SENT[k], self.at(k, 0)[0], -3.28 if k in (3, 6, 11) else -3.70, 24, GOLD if k == 12 else INK) for k in self.ROUTE}; self.last = {8: self.names[11], 5: label("bottle", self.at(11, 0)[0], -3.28, 24, INK)}
+        self.blocks = VGroup(*[label(f"block {n}", -5.95, self.at(0, machine.floor(n) + .75)[1], 24, SOFT) for n in (1, 2, 3)])
+        self.fl = .1; self.barnames = VGroup(label("full", 4.75, self.fl - .42, 27, INK), label("empty", 5.95, self.fl - .42, 27, INK)); self.full, self.empty = ValueTracker(.12), ValueTracker(.12); self.bars = redraw(lambda: posts([self.full.get_value(), self.empty.get_value()], [4.75, 5.95], self.fl, 2.9, .85))
+
+    def x(self, k): return np.interp(k, range(13), machine.XS)
+    def base(self, n): return machine.floor(n) + machine.G0 + .36
+    def at(self, k, y): return A((self.x(k) - self.CX) * self.Z, (y - self.CY) * self.Z)
+
+    def arc(self, i, j, n):
+        """Points from river i to river j in block n, on the screen; i may lie between two rivers while a beam swings."""
+        t = np.linspace(0, 1, 40); a, b = self.x(i), self.x(j); h = .22 + .86 * (abs(j - i) / 11) ** .62; return [A((a + (b - a) * s - self.CX) * self.Z, (self.base(n) + h * np.sin(PI * s) ** .75 - self.CY) * self.Z) for s in t]
+
+    def beam(self, i, j, n, width=8):
+        """Drawn from the asking word j back to i."""
+        p = self.arc(i, j, n)[::-1]; return VGroup(polyline(p, "#FFF6DA", width * 2.6, stroke_opacity=.13), polyline(p, "#FFF6DA", width, stroke_opacity=.9))
+
+    def middle(self): return redraw(lambda: self.beam(self.src.get_value(), 11, 2))
+    def rise(self, k, y0, y1): return [self.at(k, y0), self.at(k, y1)]
+
+    def go(self, m, pts, seconds, rate=smooth):
+        """Move a light along points at an even pace."""
+        path = polyline(pts); return MoveAlongPath(m, path, run_time=seconds, rate_func=rate)
+
+    def light(self, k, y, r=.13): return VGroup(glow_dot(self.at(k, y), r, VIOLET), Dot(self.at(k, y), r * .55, color="#FFFFFF"))

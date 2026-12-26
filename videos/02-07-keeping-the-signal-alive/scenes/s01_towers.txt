@@ -1,0 +1,12 @@
+a1 | Here are three networks, each a hundred layers deep.
+a2 | Nobody has trained them yet, so the weights are still random numbers, and all that a layer does is multiply the signal by a table of them and pass the result up.
+a3 | The three even share the same random numbers, except that I've made every weight on the left ten percent smaller, and every weight on the right ten percent larger.
+b1 | A signal here is a list of five hundred and twelve numbers, and the curve shows how widely they're spread.
+b2 | If I send the same signal into all three, what will arrive at the top?
+c1 | In the middle, it comes out about the size it went in.
+c2 | On the left only about one part in thirty-eight thousand has survived, and on the right it's fourteen thousand times too big.
+d1 | You may remember those numbers from the suitcase, where the memory was multiplied by nought point nine at every word.
+d2 | This time the trouble runs up through the layers, and because the blame travels back through the same tables, it fades or explodes on the way down too.
+d3 | They haven't seen a single word yet, and they're already almost impossible to teach.
+e1 | What decides all this is one number, the factor by which a layer changes the size of its signal.
+e2 | Over a hundred layers it had better stay close to one, so let's see what we can do about it.

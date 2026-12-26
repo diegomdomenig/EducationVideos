@@ -2,8 +2,9 @@ a1 | Here are two machines that go round the same wheel.
 a2 | They predict the next token, choose one, add it to the text, and start again.
 a3 | The one on the left is our GPT-2 from 2019, and the one on the right came out this December, from the same company, seven years later.
 a4 | Let's ask them both the same question: how many days ago did people first land on the Moon?
-b1 | GPT-2 goes first.
-b2 | "The Moon is a very small planet, about the size of Earth. It is about the size of a small island. It is about the size of a small island."
+b1 | We start with GPT-2, and this is its answer.
+b2 | "The Moon is a very small planet, about the size of Earth. It is about the size of a small island."
+b3 | And from there it keeps repeating that line, for as long as I let it run.
 c1 | I've set it to always take the top word, and you know from last time that this makes it go round in circles.
 c2 | But I also let it roll the dice six times, and it never once gave me a number of days.
 d1 | And here is the one from this December.

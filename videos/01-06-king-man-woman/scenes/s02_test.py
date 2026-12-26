@@ -1,8 +1,8 @@
 """1.6, scene 2: what the paper measured. Questions are from the paper's test file; the figure is redrawn from its Figure 2."""
 from kit import *
 
-T = dict()
-END = 1
+T = dict(a1=0.4, a2=6.4, b1=11.3, b2=12.8, b3=19.8, c1=25.5, c2=32.7, c3=39.6, d1=43.3, d2=48.7, d3=52.5)
+END = 57.6
 MUSIC = [(0, .3), (8, .1), (12, .6), (22, .8), (30, .4), (45, .3), (55, .6)]
 S = json.loads((DATA / "sample_questions.json").read_text())
 
@@ -22,23 +22,22 @@ class Test(Spoken):
             self.on("b2", ("good", "year")[n]); self.play(FadeIn(r[0], shift=UP * .1), *([FadeIn(src)] if n == 0 else []), run_time=.3); self.on("b2", ("better", "years")[n], d=-.2); self.play(FadeIn(r[1]), FadeIn(r[2]), run_time=.3); self.on("b2", ("rough", "law")[n], d=-.3); self.play(FadeIn(r[3]), FadeIn(r[4]), FadeIn(r[5]), run_time=.3)
             if n == 0: self.on("b2", "And", d=-.05); self.play(FadeIn(r[6], scale=.8), run_time=.3)
         self.until(T["b3"] - .3); self.play(FadeIn(r2[6], scale=.8), run_time=.3)
-        self.on("b3", "There", d=.25); cols = VGroup(); xs = (-4.75, -.95, 2.85)
-        for k, (a, b, c, d) in enumerate(S): y = 3.2 - .50 * (k // 3); cols.add(typed([f"{a} : {b}   {c} : {d}"], xs[k % 3] - 1.75, y, 21, 0, SOFT)[0])
-        cols.shift(DOWN * 6.6); self.play(*[FadeOut(o, shift=UP * .4) for o in (*r1, *r2, gr, src)], run_time=.4); src = cite("a sample of the 8,000 questions"); self.add(cols, src); go = ValueTracker(0); base = cols.get_center().copy(); cols.add_updater(lambda m: m.move_to(base + UP * go.get_value())); self.add(cols)
+        self.on("b3", "There", d=.25); cols = VGroup(); xs = (-6.45, -2.05, 2.35)
+        for k, (a, b, c, d) in enumerate(S): y = 3.2 - .50 * (k // 3); cols.add(typed([f"{a} : {b}   {c} : {d}"], xs[k % 3], y, 21, 0, SOFT)[0])
+        cols.shift(DOWN * 6.6); self.play(*[FadeOut(o, shift=UP * .4) for o in (*r1, *r2, gr, src)], run_time=.4); self.add(cols); go = ValueTracker(0); base = cols.get_center().copy(); cols.add_updater(lambda m: m.move_to(base + UP * go.get_value())); self.add(cols)
         big = VGroup(RoundedRectangle(width=6.8, height=2.6, corner_radius=.2, stroke_width=0, fill_color=BG, fill_opacity=.93), label("8,000 questions", 0, .25, 58, INK, "BOLD")); z = label("with a king or a queen: 0", 0, -.65, 38, GOLD); z.set_opacity(0)
         end = self.t("b3", "none", d=1.0); self.play(go.animate(rate_func=rate_functions.ease_in_out_sine).set_value(11.2), Succession(Wait(.6), FadeIn(big, run_time=.4)), Succession(Wait(max(.1, self.t("b3", "none", d=-.2) - self.renderer.time)), z.animate(run_time=.35).set_opacity(1)), run_time=max(2, end - self.renderer.time)); cols.clear_updaters()
 
         # ---- the figure
-        self.until(T["c1"] - .1); self.play(*[FadeOut(o) for o in (cols, big, z, src)], run_time=.35); pg = sheet(7.4, 4.9).move_to([-2.4, .25, 0]); W = "#3B5B8C"; Z = lambda x, y: [x - 2.4, y + .25, 0]
-        fig = VGroup(*[arr(Z(*p), Z(*q), W, 9, .34) for p, q in (((-2.2, .55), (-.75, 1.4)), ((-.15, -.05), (1.3, .8)), ((-1.9, -1.55), (-.45, -.7)))], *[ink(s, *Z(x, y)[:2], 25, "SEMIBOLD") for s, x, y in (("MAN", -2.55, .1), ("WOMAN", -.55, 1.6), ("UNCLE", -.35, -.5), ("AUNT", 1.75, .95), ("KING", -2.25, -2.0), ("QUEEN", .05, -.5))]); [m.shift(DOWN * .05) for m in fig[7:8]]
-        fig[8].move_to(Z(.12, -.98)); fig[5].move_to(Z(.25, -.36)); fig[5].shift(RIGHT * .75 + DOWN * .02); src = cite("redrawn from Figure 2, p. 749"); self.play(FadeIn(pg, shift=UP * .3), FadeIn(src), run_time=.5); self.play(*[GrowArrow(a) for a in fig[:3]], *[FadeIn(t) for t in fig[3:]], run_time=.9)
+        self.until(T["c1"] - .1); self.play(*[FadeOut(o) for o in (cols, big, z)], run_time=.35); pg = sheet(7.4, 4.9).move_to([-2.4, .25, 0]); W = "#3B5B8C"; Z = lambda x, y: [x - 2.4, y + .25, 0]
+        fig = VGroup(*[arr(Z(*p), Z(*q), W, 9, .34) for p, q in (((-2.2, .55), (-.75, 1.4)), ((-.15, -.05), (1.3, .8)), ((-1.9, -1.7), (-.45, -.85)))], *[ink(s, *Z(x, y)[:2], 25, "SEMIBOLD") for s, x, y in (("MAN", -2.55, .1), ("WOMAN", -.55, 1.6), ("UNCLE", -.35, -.5), ("AUNT", 1.75, .95), ("KING", -2.25, -2.15), ("QUEEN", .05, -.5))]); fig[8].move_to(Z(.2, -1.0)); fig[5].move_to(Z(-.7, -.3)); src = cite("redrawn from Figure 2, p. 749"); self.play(FadeIn(pg, shift=UP * .3), FadeIn(src), run_time=.5); self.play(*[GrowArrow(a) for a in fig[:3]], *[FadeIn(t) for t in fig[3:]], run_time=.9)
         self.on("c1", "scale", d=-.3); no = VGroup(label("no scale,", 4.1, .55, 40, WRONG), label("no numbers", 4.1, -.05, 40, WRONG)); self.play(Write(no[0]), run_time=.5); self.play(Write(no[1]), run_time=.6)
 
         # ---- what has a number
-        self.until(T["c2"] - .1); self.play(*[FadeOut(o) for o in (pg, fig, no, src)], run_time=.35); yy = (1.9, .1, -1.7); src = cite("Tables 2 and 4, pp. 749–750")
+        self.until(T["c2"] - .1); gone = [FadeOut(o, run_time=.3) for o in (pg, fig, no, src)]; yy = (1.9, .1, -1.7); src = cite("Tables 2 and 4, pp. 749–750")
         def item(k, s, sub): return VGroup(RoundedRectangle(width=11.6, height=1.5, corner_radius=.16, stroke_color="#4A5268", stroke_width=2, fill_color="#1B1F2B", fill_opacity=1).move_to([0, yy[k], 0]), typed([s], -5.4, yy[k] + .08, 34)[0], typed([sub], -5.4, yy[k] - .42, 22, 0, SOFT)[0])
         I = [item(0, "the grammar questions", "8,000 of them"), item(1, "how alike two relations are", "best earlier system: 0.230"), item(2, "king − man + woman", "one sentence")]; V = [label(s, 4.4, y - .16, 46, INK, "BOLD") for s, y in (("39.6%", yy[0]), ("0.275", yy[1]))]; box = DashedVMobject(RoundedRectangle(width=1.9, height=.85, corner_radius=.1, stroke_color=GOLD, stroke_width=3).move_to([4.4, yy[2], 0]), num_dashes=36)
-        self.play(FadeIn(I[0]), FadeIn(V[0]), FadeIn(src), run_time=.4); self.on("c2", "second"); self.play(FadeIn(I[1], shift=UP * .1), run_time=.4); self.on("c2", "beat"); self.play(FadeIn(V[1], scale=1.2), run_time=.4)
+        self.play(*gone, *[Succession(Wait(.15), FadeIn(o, run_time=.35)) for o in (I[0], V[0], src)]); self.on("c2", "second"); self.play(FadeIn(I[1], shift=UP * .1), run_time=.4); self.on("c2", "beat"); self.play(FadeIn(V[1], scale=1.2), run_time=.4)
         self.on("c3", "sum"); self.play(FadeIn(I[2], shift=UP * .1), run_time=.4); self.on("c3", "one"); self.play(Create(box), run_time=.8)
         self.on("d1", "famous"); s1 = SurroundingRectangle(I[2][0], color=GOLD, stroke_width=5, buff=.02, corner_radius=.17); self.play(Create(s1), run_time=.6); self.on("d1", "measured"); s2 = SurroundingRectangle(VGroup(I[0][0], I[1][0]), color=INK, stroke_width=5, buff=.05, corner_radius=.17); self.play(Create(s2), run_time=.6)
 

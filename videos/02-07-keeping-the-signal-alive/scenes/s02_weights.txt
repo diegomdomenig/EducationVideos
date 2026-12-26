@@ -1,0 +1,13 @@
+a1 | The first way is to draw the random numbers well.
+a2 | To get one number in the next layer, you take all five hundred and twelve numbers, multiply each by its own random weight, and add them up.
+a3 | That's the wandering line we met with the attention scores, which after n steps is typically about the square root of n away from zero.
+a4 | For five hundred and twelve steps, that's almost twenty-three.
+b1 | So with weights of about one, every layer makes the signal twenty-three times bigger.
+b2 | The cure is the same division as back then, now built into the weights.
+b3 | Draw them with a typical size of one over the square root of n, and each sum comes out about as large as the numbers that went into it.
+b4 | That's the middle tower.
+c1 | To keep the towers simple I left out the bend, which turns negative numbers into zero.
+c2 | That wipes out about half of the signal, in squares, so the weights have to be larger to make up for it, by the square root of two.
+d1 | In 2015, the team that gave us the river tried a network of thirty layers both ways.
+d2 | With the usual recipe, which ignored the bend, the factor was about nought point seven, and the network never got going.
+d3 | The second one had the same layers and only larger weights to start from, and it learned.

@@ -20,5 +20,5 @@ g1 | Nobody ever tells the network that "zone" belongs to "Area".
 g2 | It's only told how good its French was, and the blame for that runs back through the average into the scorer.
 g3 | The blame also gets a short cut.
 g4 | Along a bright beam, it reaches the suitcase under "Area" in a single step, without having to pass through every word in between.
-h1 | Bahdanau had given his design another name.
+h1 | Bahda-now had given his design another name.
 h2 | The one that stuck, attention, came from his professor, Yoshua Bengio, in one of the last passes over the paper.

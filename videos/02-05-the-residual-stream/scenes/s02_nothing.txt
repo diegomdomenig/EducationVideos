@@ -1,0 +1,17 @@
+a1 | We'll make this layer as small as we can.
+a2 | Two numbers come in, a three and a two, and all we want is for the same two numbers to come out.
+b1 | An ordinary layer builds each output from scratch, as a weighted sum of everything it was given.
+b2 | To get the three back, it takes one times the first number and none of the second.
+b3 | To get the two back, it takes none of the first and one times the second.
+b4 | So the table needs a one all along its diagonal and a nought everywhere else.
+c1 | But a new network doesn't start there.
+c2 | It starts with small random weights, so I've made up four small ones.
+c3 | If you work it out with these, the three and the two come out as nought point four and nought point five, which is nothing like what went in.
+d1 | With two numbers, that's four weights to put right.
+d2 | With lists as long as GPT-2's, it's more than half a million, all of which have to land in the right place just to change nothing.
+d3 | And there's a bend in the layer too, which has to be kept out of the way.
+e1 | To see what that does over many layers, I'll use a much longer list, and draw it as a picture of a cup.
+e2 | One layer with random weights is enough to make it unrecognisable, and every layer after that scrambles it again.
+f1 | Training can sort this out, and with twenty layers it did.
+f2 | But every extra layer is one more that has to be put right, while all the others are changing too.
+f3 | So before a deep network can improve on anything, its layers first have to learn not to make a mess of what they're given.
