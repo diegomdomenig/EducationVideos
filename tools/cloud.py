@@ -35,16 +35,17 @@ def describe(video, scene, draft=False):
     return dict(name=scene, scene=str(f), **{"class": cls}, parts="0,99999", seconds=length(voice))
 
 
-def shapes(video, job, fps):
-    """Every piece of text in a scene, as shape files: Linux machines don't have our font. Kept in the caches folder until the scene, its helpers or its data change."""
-    key = hashlib.sha1(b"".join(f.read_bytes() for f in sorted([ROOT / job["scene"], *(ROOT / video / "scenes").glob("[!s]*.py"), *(f for f in (ROOT / video / "data").rglob("*") if f.is_file()), ROOT / "tools/style.py", ROOT / "tools/city.py", *(f for p in others(video) for f in (ROOT / p).glob("*.py"))]))).hexdigest()[:12]
+def shapes(video, job, fps, at):
+    """Every piece of text in a scene, as shape files: Linux machines don't have our font. Kept in the caches folder until the scene, its helpers or its data change.
+    `at` is a frozen copy of the code: writers go on editing while this runs, and shapes of one version don't fit the next."""
+    key = hashlib.sha1(b"".join(f.read_bytes() for f in sorted([at / job["scene"], *(at / video / "scenes").glob("[!s]*.py"), *(f for f in (at / video / "data").rglob("*") if f.is_file()), at / "tools/style.py", at / "tools/city.py", *(f for d in (at / "videos").iterdir() if d.name != video.name for f in (d / "scenes").glob("*.py"))]))).hexdigest()[:12]
     out = pathlib.Path.home() / "Library/Caches/EducationVideos" / video.name / "shapes" / f"{job['name']}_{key}_{fps}"
     if not (out / "done").exists():
         turn = None; slot.DIR.mkdir(parents=True, exist_ok=True)          # four at a time on this computer, for all videos together
         while not turn:
             turn = next((f for i in range(4) if (f := slot.grab(f"text{i}", False))), None) or time.sleep(0.5)
         shutil.rmtree(out, ignore_errors=True)
-        try: p = subprocess.run([sys.executable, "tools/shapes.py", "collect", str(out), job["scene"], job["class"], str(fps)], cwd=ROOT, capture_output=True, text=True)
+        try: p = subprocess.run([sys.executable, "tools/shapes.py", "collect", str(out), job["scene"], job["class"], str(fps)], cwd=at, capture_output=True, text=True)
         finally: turn.close()
         if p.returncode or "Traceback" in p.stderr + p.stdout: sys.exit(f"{job['name']}: couldn't collect its text\n{(p.stderr + p.stdout)[-1500:]}")
         (out / "done").touch()
@@ -68,12 +69,13 @@ def look(video, name, folder):
     print(f"{name}: {n:.2f}s, sheet media/{video.name}/look_{name}.png, one frame every {n / 30:.1f} s"); print("\n".join([f"  {l}" for l in text.splitlines() if re.search("late|animations", l)] + [run("tools/empty.sh", str(out))]).strip("\n")); return True
 
 
-def snapshot(video, plan, extra=()):
-    """A commit with only what the render needs, made without touching the working tree or its branch."""
+def snapshot(video, plan, extra=(), base=None):
+    """A commit with only what the render needs, made without touching the working tree or its branch. With `base`, the code comes from that earlier snapshot."""
     with tempfile.TemporaryDirectory() as d:
         env = {**os.environ, "GIT_INDEX_FILE": f"{d}/index"}
         paths = [p for p in (f".github/workflows/{BRANCH}.yml", "tools", f"{video}/scenes", f"{video}/data", *others(video)) if (ROOT / p).exists()]
-        run("git", "add", "--", *paths, env=env); pathlib.Path(f"{d}/render.json").write_text(json.dumps(plan))
+        run("git", "read-tree", base, env=env) if base else run("git", "add", "--", *paths, env=env)
+        pathlib.Path(f"{d}/render.json").write_text(json.dumps(plan))
         blob = run("git", "hash-object", "-w", f"{d}/render.json"); run("git", "update-index", "--add", "--cacheinfo", f"100644,{blob},render.json", env=env)
         if extra: subprocess.run(["git", "update-index", "--add", "--index-info"], cwd=ROOT, env=env, input="".join(extra), text=True, check=True)
         tree = run("git", "write-tree", env=env)
@@ -85,13 +87,15 @@ def snapshot(video, plan, extra=()):
 
 if __name__ == "__main__":
     draft = "--draft" in sys.argv; args = [a for a in sys.argv[1:] if a not in ("--draft", "--mac")]; mac = "--mac" in sys.argv; BRANCH = "render" if mac else "render-linux"; video = pathlib.Path(args[0].rstrip("/")); jobs = [describe(video, s, draft) for s in args[1:]]; t0 = time.time(); extra = []
-    snapshot(video, {})        # stops here if anything private is in the files
+    base = snapshot(video, {})        # stops here if anything private is in the files. From here on only this frozen version counts
     if not mac:
-        with cf.ThreadPoolExecutor(2) as pool: extra = [x for got in pool.map(lambda j: shapes(video, j, 10 if draft else 30), jobs) for x in got]
+        with tempfile.TemporaryDirectory() as d, cf.ThreadPoolExecutor(2) as pool:
+            subprocess.run(f"git archive {base} | tar -x -C '{d}'", shell=True, cwd=ROOT, check=True)
+            extra = [x for got in pool.map(lambda j: shapes(video, j, 10 if draft else 30, pathlib.Path(d)), jobs) for x in got]
         print(f"{len(extra)} text shapes after {time.time() - t0:.0f} s", flush=True)
     workers = [[] for _ in range(min((2 if draft else MACS) if mac else (-(-len(jobs) // 3) if draft else 19), len(jobs)))]
     for j in sorted(jobs, key=lambda j: -j["seconds"]): min(workers, key=lambda w: sum(x["seconds"] for x in w)).append(j)
-    sha = snapshot(video, {"workers": workers, "draft": draft}, extra); run("git", "-c", "http.postBuffer=157286400", "push", "--quiet", "--force", "origin", f"{sha}:refs/heads/{BRANCH}"); print(f"sent {len(jobs)} scenes to {len(workers)} machines", flush=True)
+    sha = snapshot(video, {"workers": workers, "draft": draft}, extra, base); run("git", "-c", "http.postBuffer=157286400", "push", "--quiet", "--force", "origin", f"{sha}:refs/heads/{BRANCH}"); print(f"sent {len(jobs)} scenes to {len(workers)} machines", flush=True)
     rid, bad = None, []
     while not rid: time.sleep(5); rid = run("gh", "run", "list", "--workflow", f"{BRANCH}.yml", "--commit", sha, "--json", "databaseId", "-q", ".[0].databaseId", check=False); time.time() - t0 < 300 or sys.exit("the run never started")
     while True:
