@@ -13,13 +13,13 @@ How a video gets made, and what the pilot ([4.3 · The Mirage](videos/04-03-the-
 
 ## Stages
 
-The coordinator starts each stage. Stop and report at the end of each one.
+Stop and report twice: after the script, and when the finished video is checked. From voice to render, keep going without waiting. The owner wants this to be fast (2026-12-26): the first three videos took over two hours, mostly from rendering, waiting between stages, and second rounds for labels that collided.
 
 1. **Script:** `SCRIPT.md` and `FACTS.md`.
 2. **Audit:** a fresh agent, who hasn't seen the work before, critiques the script, including its manner of speaking against `NARRATION.md`. The writer weighs each point, revises, and says what they changed or declined and why.
 3. **Voice:** one narration file per scene, spoken once with `tools/speak.py`. Redo only paragraphs that are wrong.
-4. **Animation:** scenes timed to the real recording, checked on draft contact sheets. The coordinator looks at the frames too.
-5. **Render:** full quality, joined with `tools/build.sh`, checked, and saved as `media/finished/<video folder name>.mp4`. The owner watches them there; don't send copies.
+4. **Animation:** scenes timed to the real recording, checked on draft contact sheets. Before showing a sheet, go through "Mistakes already made" and look at the moments where things move, not only where they rest. After every three scenes or so, send the coordinator the sheet paths (`SendMessage` to `main`) and carry on with the next scenes. Don't save them all up for the end.
+5. **Render:** start a scene's full render as soon as the coordinator has approved it, while you animate the next ones. Small fixes don't need another look: fix, check the frame yourself, render. Everything is full quality, joined with `tools/build.sh`, checked, and saved as `media/finished/<video folder name>.mp4`. The owner watches them there; don't send copies.
 
 The owner doesn't need to approve scripts (decided on 2026-12-26) and watches the finished videos.
 
@@ -67,6 +67,7 @@ The code lives in `tools/style.py`. Background `#12141C`, ink `#F5F5F5`, gold fo
 
 ## Mistakes already made, so you don't repeat them
 
+- **Labels collided. This caused most second rounds.** Moving dots dragged labels into each other, labels sat on lines, threads crossed text, and captions touched the source line. Keep a clear gap round every label, also while things move.
 - Text ran off the edge, overlapped curves, or wrapped by itself. Keep everything within x ±6.7 and y ±3.8.
 - Neighbouring labels sat at different heights because of letters like "g". Use `label` and `typed`, which align baselines.
 - Small things were too faint. Look at the frame at phone size.
