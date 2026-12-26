@@ -6,6 +6,7 @@ How a video gets made, and what the pilot ([4.3 · The Mirage](videos/04-03-the-
 
 - **Stunning visuals in every video.** This is the bar, not a bonus. Pictures do the explaining; words support them.
 - **Learning over perfect data.** Simulated figures and educated guesses are fine. Don't train networks just to get numbers. "When we train a network…" is fine to say. Spend the time on visuals.
+- **The point of the video comes first.** If one of our own small tests doesn't come out quite as expected, don't build the video around that, and don't add caveats that distract. Get the idea across, word it so that it's true, and put any detail in the description (the owner, 2026-12-26).
 - **Honesty stays.** Label made-up curves "illustration" on screen. Never present invented numbers as a paper's result or as our own measurement.
 - **Faster rather than slower.** Short pauses, except a real beat after a question or a reveal.
 - **The look, voice, pace and quiet soft piano of the pilot.** Keep them.
