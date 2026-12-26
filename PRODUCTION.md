@@ -19,7 +19,7 @@ The coordinator starts each stage. Stop and report at the end of each one.
 2. **Audit:** a fresh agent, who hasn't seen the work before, critiques the script. The writer weighs each point, revises, and says what they changed or declined and why.
 3. **Voice:** one narration file per scene, spoken once with `tools/speak.py`. Redo only paragraphs that are wrong.
 4. **Animation:** scenes timed to the real recording, checked on draft contact sheets. The coordinator looks at the frames too.
-5. **Render:** full quality, joined with `tools/build.sh`, checked, handed over.
+5. **Render:** full quality, joined with `tools/build.sh`, checked, and saved as `media/finished/<video folder name>.mp4`. The owner watches them there; don't send copies.
 
 The owner doesn't need to approve scripts (decided on 2026-12-26) and watches the finished videos.
 

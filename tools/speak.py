@@ -43,8 +43,26 @@ def say(text, wav):
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", "-", "-af", f"volume={gain}dB", "-ac", "1", "-ar", str(SR), "-c:a", "pcm_f32le", str(wav)], input=data, check=True)
 
 
+def pause(a, end, start):
+    """Middle of the longest silence around the gap between two words. (The quietest instant can lie inside a word, as in "bookkeeping".) Looks further out if the gap holds no real pause."""
+    quiet = np.sqrt(np.convolve(a ** 2, np.ones(240) / 240, "same")) < .006; best = (0, int((end + start) / 2 * SR))
+    for more in (.15, .3, .5):
+        lo, hi = max(0, int((min(end, start) - more) * SR)), min(len(a), int((max(end, start) + more) * SR))
+        flips = np.flatnonzero(np.diff(np.r_[0, quiet[lo:hi].astype(int), 0])); runs = [(j - i, lo + (i + j) // 2) for i, j in zip(flips[::2], flips[1::2])]; best = max([best, *runs])
+        if best[0] > .12 * SR: break
+    return best[1], best[0] / SR
+
+
+def listen(wavs):
+    """Words heard in each paragraph, saved next to it so that nothing is listened to twice."""
+    saved = {w: w.with_suffix(".json") for w in wavs}; new = [w for w in wavs if not saved[w].exists() or saved[w].stat().st_mtime < w.stat().st_mtime]
+    if new:
+        for w, h in json.loads(subprocess.run([str(ROOT / ".venv-asr/bin/python"), str(ROOT / "tools/words.py"), *map(str, new)], capture_output=True, text=True, check=True).stdout).items(): pathlib.Path(w).with_suffix(".json").write_text(json.dumps(h))
+    return {str(w): json.loads(f.read_text()) for w, f in saved.items()}
+
+
 def cut(lines, wav, heard):
-    """Split a paragraph at the quietest moment between the last word of one line and the first of the next."""
+    """Split a paragraph in the pause between the last word of one line and the first of the next."""
     a, _ = sf.read(wav); script = canon([(w, i) for i, (_, t) in enumerate(lines) for w in t.split()])
     words = canon(heard)
     first, last = {}, {}
@@ -52,10 +70,11 @@ def cut(lines, wav, heard):
         for k in range(n): i = script[x + k][1]; first.setdefault(i, words[y + k][1]); last[i] = words[y + k][2]
     edges = [0]
     for i in range(len(lines) - 1):
-        lo, hi = int((last[i] - .15) * SR), int((first[i + 1] + .15) * SR); p = np.convolve(a[lo:hi] ** 2, np.ones(1200) / 1200, "same"); edges.append(lo + int(p.argmin()))
+        at, quiet = pause(a, last[i], first[i + 1]); edges.append(at)
+        if quiet < .12: print(f"  CHECK THE CUT between {lines[i][0]} and {lines[i + 1][0]}: only {quiet * 1000:.0f} ms of silence")
     out, times = {}, {}
     for (k, t), i, j in zip(lines, edges, edges[1:] + [len(a)]):
-        c = a[i:j]; loud = np.flatnonzero(abs(c) > .004); t0 = (i + max(0, loud[0] - 480)) / SR; times[k] = [[w, round(max(0, s - t0), 2)] for w, s, _ in heard if i / SR <= s < j / SR]; c = c[max(0, loud[0] - 480): loud[-1] + 2400].copy(); c[-960:] *= np.linspace(1, 0, 960); out[k] = c
+        c = a[i:j]; loud = np.flatnonzero(abs(c) > .004); t0 = (i + max(0, loud[0] - 480)) / SR; times[k] = [[w, round(max(0, s - t0), 2)] for w, s, e in heard if i / SR < e - .05 <= j / SR]; c = c[max(0, loud[0] - 480): loud[-1] + 2400].copy(); c[-960:] *= np.linspace(1, 0, 960); out[k] = c
     return out, times, difflib.SequenceMatcher(None, [w for w, _ in script], [w for w, *_ in words], autojunk=False)
 
 
@@ -69,7 +88,7 @@ if __name__ == "__main__":
     text = [" ".join(t for _, t in g) for g in groups]; wavs = [out / "paragraphs" / f"{g[0][0]}_{hashlib.sha1((MODEL + VOICE + t).encode()).hexdigest()[:10]}.wav" for g, t in zip(groups, text)]
     todo = [(t, w) for g, t, w in zip(groups, text, wavs) if not w.exists() or redo & {k for k, _ in g}]
     with cf.ThreadPoolExecutor(4) as p: list(p.map(lambda x: say(*x), todo))
-    heard = json.loads(subprocess.run([str(ROOT / ".venv-asr/bin/python"), str(ROOT / "tools/words.py"), *map(str, wavs)], capture_output=True, text=True, check=True).stdout); index = {}
+    heard = listen(wavs); index = {}
     for g, w in zip(groups, wavs):
         clips, times, m = cut(g, w, heard[str(w)])
         for k, t in g: sf.write(out / f"{k}.wav", clips[k], SR); index[k] = dict(text=t, seconds=round(len(clips[k]) / SR, 3), words=times[k])
