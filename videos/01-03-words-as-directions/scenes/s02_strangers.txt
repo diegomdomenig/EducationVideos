@@ -1,0 +1,15 @@
+a1 | In the first video, we patched this.
+a2 | If the long phrase is missing, lean on a shorter one: "chased the". It works surprisingly well.
+a4 | But look what it does.
+a5 | It handles the ferret by forgetting the ferret.
+b1 | The real trouble is deeper.
+b2 | To a counter, a word is only a label.
+c1 | Picture a row of lamps, one for each word in the language.
+c2 | "Cat" switches on one.
+c3 | "Ferret", another.
+c4 | "Tuesday", a third.
+d1 | Now make each lamp its own direction, and see where the three words land.
+d2 | The triangle has equal sides.
+d3 | The cat is exactly as far from the ferret as it is from Tuesday.
+d4 | And so is every other pair of words in the language.
+e1 | So whatever the counter learns about cats, it learns about cats alone.

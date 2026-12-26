@@ -1,0 +1,17 @@
+a1 | Our sky was an illustration.
+a2 | Here's a real one, from twenty eleven.
+a3 | A team trained a network to label the roles of words in a sentence.
+a4 | Then they asked which words had landed closest to "France".
+a5 | Persuade.
+a6 | Blackstock.
+a7 | Collation.
+b1 | Then they trained a network on plain text, six hundred and thirty-one million words of it, to tell real passages from ones where the middle word had been swapped.
+b2 | That's a close cousin of our task.
+b3 | Now, next to France: Austria, Belgium, Germany, Italy.
+c1 | The second network read far more text, so it isn't a perfectly fair race.
+c2 | But it shows that neighbourhoods don't come for free with the table.
+c3 | They come from the text, and from the job.
+d1 | And look at what "near" means.
+d2 | The closest word to "reddish" is "greenish".
+d3 | They're different colours, used in the same way.
+d4 | Near means used alike, not the same.

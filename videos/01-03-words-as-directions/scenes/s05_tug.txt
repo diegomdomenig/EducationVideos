@@ -1,0 +1,31 @@
+a1 | Now, how do the words find their places?
+a2 | Let's shrink the machine until we can watch all of it.
+a3 | One word goes in, and its own arrow is the guess.
+a4 | Nothing in between.
+b1 | Here are three possible next words: chased, slept and parked.
+b2 | And here is "cat", dropped in at random.
+b3 | It happens to point the same way as "parked".
+b4 | So the model is ninety-one percent sure that after "cat" comes "parked".
+c1 | Then it reads a real sentence.
+c2 | The cat chased.
+c3 | A nasty surprise, and a large loss.
+d1 | So we pass the blame back.
+d2 | Last time, some of it also reached the input, and we couldn't use it.
+d3 | Now we can.
+d4 | The input is a row of weights, so the row for "cat" moves too.
+e1 | And the slope says something you can see. Move towards the word that really came next. Move away from what you expected.
+e4 | One step, and "chased" goes from about five percent to more than sixty.
+f1 | The better the guess gets, the smaller the tug.
+g1 | Now add more words, and let the text run.
+g2 | Each sentence tugs on one of them.
+g3 | Watch the ferret.
+h1 | Nobody told the ferret to move towards the cat.
+h2 | No rule in here compares them at all.
+h3 | The ferret was tugged by its own sentences, and the cat by its own.
+h4 | But those sentences continue in the same ways.
+h5 | So they were pulled to almost the same place.
+i1 | That's where the geometry comes from.
+i2 | Words that need similar predictions tend to be pulled towards similar places.
+i3 | The map is a by-product of guessing the next word.
+j1 | I held the answer arrows still, to keep the picture calm.
+j2 | In a real network they're learned too, at the same time.

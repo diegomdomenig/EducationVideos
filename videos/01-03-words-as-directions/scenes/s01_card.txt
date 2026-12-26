@@ -1,0 +1,12 @@
+a1 | Here's the counting model from the first video, now with whole words instead of letters.
+a2 | Give it a phrase, and it finds the card for that phrase and reads off what came next.
+b1 | The cat chased the... mouse. Or the ball. Or the dog.
+b4 | Now change one word.
+b5 | The ferret chased the...
+c1 | Nothing. In all the text it counted, those four words never appeared in a row.
+c3 | There is no card.
+d1 | But before this series, you'd probably never read that sentence either.
+d2 | So, what comes next?
+e1 | Something small and quick, perhaps. A rabbit. A mouse.
+e4 | You had no trouble at all.
+f1 | What do you know that the counter doesn't?

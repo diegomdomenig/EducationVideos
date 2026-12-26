@@ -1,0 +1,21 @@
+a1 | A table of embeddings at the start, a softmax at the end.
+a2 | Today's language models still have both.
+a3 | But this early design has two big gaps.
+b1 | First, one word, one place.
+b2 | This mouse has fur.
+b3 | That mouse has buttons.
+b4 | Same row in the table, same star.
+c1 | It's tugged by both kinds of sentence, and has to settle for a compromise.
+c2 | The authors said so themselves.
+c3 | In a modern model, the table is only the starting point.
+c4 | Later layers move each word again, depending on its company.
+c5 | Getting there takes most of Part Two.
+d1 | Second, the window.
+d2 | Their largest network saw five words at a time.
+d3 | Whatever came before that was gone.
+e1 | But notice where we are.
+e2 | We started with a drawer that had no card.
+e3 | Now we have a machine that's never left without a guess.
+f1 | And that's all it gives you: a guess, spread over every word it knows.
+f2 | It doesn't say which one to write down.
+g1 | Surely you just take the most likely one?

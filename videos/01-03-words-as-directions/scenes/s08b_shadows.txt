@@ -1,0 +1,18 @@
+a1 | One more warning, about every picture like this one.
+a2 | Why is Thursday beside the cheese?
+b1 | It isn't.
+b2 | We were looking at a shadow.
+b3 | This space has three dimensions, and the screen has two.
+b4 | GPT Two's smallest version uses seven hundred and sixty-eight.
+b5 | Any flat map of that has to throw almost everything away.
+c1 | And it's tempting to ask what each axis stands for.
+c2 | So go back to our shrunken machine, where a word's own arrow is the guess.
+c3 | Now turn everything together, words and answer arrows.
+c4 | Every coordinate changes.
+c5 | Yet every score stays exactly the same, because a dot product only cares about lengths and angles.
+d1 | In a full network, the next layer can undo a turn of the word table, so the same holds there.
+d2 | Usually, a single axis means nothing in particular.
+e1 | A direction can, though.
+e2 | In the same small machine, take the answer arrow for "chased". Score every word against it, and the things that chase light up.
+e4 | A direction is a question you can put to every word at once.
+f1 | And a dot product is how you ask it.

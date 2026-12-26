@@ -1,0 +1,29 @@
+a1 | We want a high score when the guess and the answer agree.
+a2 | So, how do you score the agreement of two arrows?
+b1 | Shine a light straight down onto one arrow, and look at the shadow the other one casts along it.
+c1 | Pointing the same way, a long shadow and a high score. Now keep turning. What's the score at a right angle?
+d1 | No shadow at all.
+d2 | Zero.
+d3 | Pointing away, the shadow falls behind, and the score turns negative.
+e1 | Take the length of the shadow, times the length of the arrow it falls on.
+e2 | That's called the dot product.
+f1 | You never need to measure a shadow.
+f2 | Multiply the matching numbers, and add them up.
+f3 | It's the same answer, in two dimensions or in hundreds.
+f4 | It's also the weighted sum you met in the last video.
+f5 | Every one of those was quietly asking: how far does one arrow reach along the other?
+f6 | Keep this picture.
+f7 | We'll need it often.
+g1 | So each possible next word gets a score.
+g2 | Mouse, two.
+g3 | Ball, one.
+g4 | Parliament, minus two.
+g5 | These raw scores are called logits.
+g6 | They aren't probabilities.
+g7 | One is negative, and they don't add up to one.
+h1 | Last time, each extra point doubled the odds.
+h2 | Most real networks multiply by about two point seven instead, a number called e.
+h3 | So raise e to the power of each score, which makes everything positive.
+h4 | Then divide by the total.
+h5 | Seventy-two percent, twenty-seven, one.
+h6 | This is called softmax, and it turns any list of scores into probabilities.
