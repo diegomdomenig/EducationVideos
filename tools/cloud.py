@@ -13,6 +13,8 @@ never mix the two in one video. The voice never leaves this machine.
 """
 import concurrent.futures as cf, hashlib, json, os, pathlib, re, shutil, subprocess, sys, tempfile, time
 
+import slot
+
 ROOT = pathlib.Path(__file__).resolve().parents[1]; MACS = 5        # GitHub runs five Macs at once. Each has three cores and draws three scenes side by side, unsplit, so no parts can fail to meet
 
 
@@ -38,8 +40,12 @@ def shapes(video, job, fps):
     key = hashlib.sha1(b"".join(f.read_bytes() for f in sorted([ROOT / job["scene"], *(ROOT / video / "scenes").glob("[!s]*.py"), *(f for f in (ROOT / video / "data").rglob("*") if f.is_file()), ROOT / "tools/style.py", ROOT / "tools/city.py", *(f for p in others(video) for f in (ROOT / p).glob("*.py"))]))).hexdigest()[:12]
     out = pathlib.Path.home() / "Library/Caches/EducationVideos" / video.name / "shapes" / f"{job['name']}_{key}_{fps}"
     if not (out / "done").exists():
+        turn = None; slot.DIR.mkdir(parents=True, exist_ok=True)          # four at a time on this computer, for all videos together
+        while not turn:
+            turn = next((f for i in range(4) if (f := slot.grab(f"text{i}", False))), None) or time.sleep(0.5)
         shutil.rmtree(out, ignore_errors=True)
-        p = subprocess.run([sys.executable, "tools/shapes.py", "collect", str(out), job["scene"], job["class"], str(fps)], cwd=ROOT, capture_output=True, text=True)
+        try: p = subprocess.run([sys.executable, "tools/shapes.py", "collect", str(out), job["scene"], job["class"], str(fps)], cwd=ROOT, capture_output=True, text=True)
+        finally: turn.close()
         if p.returncode or "Traceback" in p.stderr + p.stdout: sys.exit(f"{job['name']}: couldn't collect its text\n{(p.stderr + p.stdout)[-1500:]}")
         (out / "done").touch()
     files = sorted(out.rglob("*.svg")); blobs = subprocess.run(["git", "hash-object", "-w", "--stdin-paths"], cwd=ROOT, input="\n".join(map(str, files)), capture_output=True, text=True, check=True).stdout.split()
