@@ -1,0 +1,11 @@
+a1 | In the first video we measured surprise in bricks, one for each bit.
+a2 | Here is a sentence from the detective novel we used there, with GPT-2's surprise stacked on every word.
+b1 | "I drove from the railway to his private residence at Hampstead, and disturbed the old lawyer dozing alone in his dining-room, with his favourite pug-dog on his lap, and his bottle of wine at his elbow."
+c1 | Words like "the" and "and" cost only two or three bricks.
+c2 | Then "disturbed" costs fifteen, and "dozing" nineteen, and those towers are the places where the sentence is telling you something.
+d1 | Our ferret story starts out low, and by the fifth lap the entire hospital sentence costs less than a single brick.
+d2 | The words keep coming, but nothing is being said any more.
+e1 | Holtzman's team suspected that this comes from how people talk, since we tend to leave out what everybody could have guessed.
+e2 | Real text never stays predictable for long, and it needs its surprises the way the coin needs its tails.
+f1 | Where do we get them?
+f2 | Well, the model gave a probability to every word, and so far we've only ever used the tallest one.

@@ -1,0 +1,16 @@
+a1 | Let's look at the loop first, because it shows how the model reads its own writing.
+a2 | When it first got to the hospital sentence, the chance of it writing exactly that line was about one in thirteen million.
+b1 | But once the line is on the page, it's part of the text the model is predicting from.
+b2 | The chance of that same line coming next has already gone up about fifty times.
+b3 | One lap later it's better than one in a hundred, and then it takes off, to twenty-nine percent, and to sixty-five.
+c1 | Each lap wears the groove a little deeper, and as long as we only take the top word, there's no way out.
+d1 | In 2019, a group led by Ari Holtzman at the University of Washington measured how often this happens.
+d2 | They had a larger GPT-2 continue thousands of passages, and when it always took the top word, nearly three out of four ended up in a loop.
+e1 | You might object that we were being short-sighted, because grabbing the best word now can leave you with a poor sentence later.
+e2 | Perhaps we should look ahead, and search for the whole passage with the highest probability.
+e3 | There's a method for that, called beam search, which keeps several unfinished passages alive at once.
+f1 | In the same test, only twenty-nine percent of those passages got stuck.
+f2 | But the authors say that's largely because they came out shorter, and the text was just as predictable as before.
+f3 | For text written by people, the number is well under one percent.
+f4 | So perhaps the trouble isn't how we search.
+f5 | Perhaps the most probable text was never what we wanted.

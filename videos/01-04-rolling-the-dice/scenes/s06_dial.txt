@@ -1,0 +1,16 @@
+a1 | The first way goes back to the softmax from last time, where we raised e to the power of each word's score and then divided by the total.
+a2 | Scores of two, one and minus two became seventy-two percent for "mouse", twenty-seven for "ball", and one for "parliament".
+b1 | Now let's slip in one small step first, and divide every score by some number T.
+b2 | If T is one, nothing changes, but what would you expect if T is a half?
+c1 | Dividing by a half doubles every score, which doubles the gaps between them too, and "mouse" climbs to eighty-eight percent while "parliament" all but disappears.
+d1 | With T at two, the gaps shrink to half their size.
+d2 | The bars move towards each other, and even "parliament" gets eight percent.
+d3 | This number T is called the temperature.
+e1 | On GPT-2's own bars, if you turn it down towards zero, the tallest one takes the whole line, which puts us right back in the hospital with the dog.
+e2 | Turn it up, and the bars sink towards the tail, until even the favourite hardly stands out.
+f1 | At nought point seven, the ferret meets a bull, and somebody "then stole the three pairs of feet from the ferret and ran away".
+g1 | At one and a half, we get this: "The ferret chased the account frequent against its milk crate moist."
+h1 | People often call this the creativity dial, and I can see why, because the feet are more fun than the hospital.
+h2 | But watch the bars as it turns, and you'll see that they grow and shrink without ever swapping places.
+h3 | The dial doesn't give the model any new ideas.
+h4 | It only decides how far down its own list we're willing to go, and it can't tell a daring word from a wrong one.

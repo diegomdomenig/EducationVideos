@@ -1,0 +1,16 @@
+a1 | Our machine gives a probability to every word that might come next, but it doesn't pick one.
+a2 | Let's pick for it, in the most sensible way I can think of, and always take the tallest bar.
+b1 | Last time the bars were a sketch, but these are real.
+b2 | They come from the smallest version of GPT-2, and its favourite is "dog".
+b3 | We add "dog" to the text, hand the longer text back, take the tallest bar again, and carry on like that.
+c1 | "The ferret chased the dog, but the dog was able to escape.
+c2 | The dog was taken to the hospital and is in stable condition."
+d1 | It's an odd little story, but it hangs together, so let's keep going and find out what happens to the dog.
+e1 | "The dog was taken to the hospital and is in stable condition.
+e2 | The dog was taken to the hospital and is in stable condition."
+f1 | And that's where the story ends.
+f2 | I let it run for six hundred tokens, and it never said anything else.
+g1 | At every step we took the word the model believed in most.
+g2 | And yet no person would ever write this.
+g3 | How can the best choice, made every time, add up to such terrible text?
+g4 | And if the top of the list isn't the answer, who decides what the machine says?

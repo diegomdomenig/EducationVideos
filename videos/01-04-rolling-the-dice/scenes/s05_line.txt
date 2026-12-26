@@ -1,0 +1,18 @@
+a1 | Let's use all of them.
+a2 | Lay the bars end to end, and since the probabilities add up to one, they fill a line from zero to one.
+a3 | Now drop a ball on that line at random, and whichever slice it lands in is the next word.
+b1 | "Dog" owns about four percent of the line, so it gets chosen about four percent of the time, and every other word gets exactly the chance the model gave it.
+b2 | This is called sampling, and it's how our letter machine picked its beads in the first video.
+b3 | Let's hand the ferret back to GPT-2, and roll for every word.
+c1 | "The ferret chased the stationary and aggressive beetles for an open box and to quickly escape the fast moving ones.
+c2 | Eventually afterwards, they peeled the boxes open and started splitting them into matching eggs underneath..."
+d1 | Well, it isn't stuck any more, but it has lost the plot in a new way.
+d2 | This is a small model, and it was never going to write a masterpiece, but part of the trouble sits at the far end of the line.
+e1 | GPT-2 chooses among fifty thousand tokens, and each of them gets at least a sliver.
+e2 | For the next word in our ferret sentence, the least likely forty-four thousand share the last five percent.
+e3 | Most of them would be a terrible choice, and each one on its own has practically no chance of being picked.
+f1 | But together they own a twentieth of the line.
+f2 | If we roll like this for every word, about one in twenty will come from down there, and your chance of getting through a hundred words without one is less than one percent.
+g1 | In our story it happened twice, with "afterwards", straight after "eventually", and with "underneath".
+g2 | And once a strange word has joined the text, the model has to carry on from there.
+g3 | We'd like to keep the dice and lose the tail, and there are two ways to do it.

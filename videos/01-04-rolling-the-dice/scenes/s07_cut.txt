@@ -1,0 +1,19 @@
+a1 | The dial also has a price.
+a2 | If you turn it down far enough to silence the tail, you squeeze the good words as well, and the loops start coming back.
+a3 | The second way is to leave the good words alone, and cut.
+b1 | Keep only the forty most likely words, say, throw the rest away, and stretch what's left until it fills the line again.
+b2 | That's called top-k.
+c1 | The question is how many to keep.
+c2 | In our opening sentence almost anything could come next, and the top forty words cover less than a third of the line.
+c3 | But if the text has just said that the ferret chased the mouse, and starts the same sentence again, the model puts ninety percent on "mouse" alone.
+c4 | Forty words are far too few for the first one, and thirty-nine too many for the second.
+d1 | How would you choose where to cut?
+e1 | Holtzman's team suggested that you fix the share of the line instead of the number of words.
+e2 | Start with the most likely word, go down the list adding up the probabilities, and cut as soon as you reach, for example, ninety percent.
+f1 | For the open sentence that keeps more than three thousand words, and for the other one it keeps a single word.
+f2 | The cut opens up when the model is unsure and closes when it isn't, and it's called top-p, or nucleus sampling.
+g1 | "The ferret chased the hog before sprinting off on his own back without the attention of his captain.
+g2 | The captain missed his chance, ending up breaking after the giant gave chase.
+g3 | The entire fight ended in tears."
+h1 | Nobody will mistake that for Wilkie Collins.
+h2 | But it isn't going round in circles, and there are no matching eggs.

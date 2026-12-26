@@ -1,0 +1,18 @@
+a1 | All of the chance in this story is something we added, which means we should be able to take it out again.
+a2 | Set the temperature to zero, meaning always take the top word, and the same question should give the same answer every time.
+b1 | In 2025, a team at a company called Thinking Machines tried it, and gave a large open model the same question a thousand times at temperature zero.
+b2 | How many different answers would you expect?
+c1 | They got eighty different ones.
+d1 | For the first hundred and two tokens, all thousand agree.
+d2 | Then most of them say he was born in Queens, New York, eight say New York City, and from there they drift apart.
+e1 | There are no dice here, so where does the difference come from?
+e2 | It comes from adding.
+e3 | A computer keeps only so many digits, so let's imagine one that keeps three.
+e4 | If you take a hundred and add nought point four, it has to round back to a hundred, and if you add another nought point four, it's still a hundred.
+f1 | But if you add the two small numbers first, you get nought point eight, and with the hundred that rounds to a hundred and one.
+g1 | When you send a question to a busy service, it's processed in a batch with other people's, and the size of that batch changes the order of the sums.
+g2 | Usually you'd never notice.
+g3 | But if two words are almost tied, it can tip the other one into first place, and one different word is enough to send the rest down another path.
+g4 | Your answer can depend on how busy the machine was.
+h1 | When they rewrote the sums so that the batch no longer mattered, all thousand answers came out the same, although it ran more slowly.
+h2 | So zero does switch off the dice, but on its own it doesn't promise you the same answer twice.

@@ -1,0 +1,9 @@
+a1 | So who decides what the machine says?
+a2 | The model's own work ends with the bars.
+a3 | Everything after that, the dial, the cut and the roll, is a few lines of ordinary code with settings that a person chose.
+a4 | The model sets the odds, and we choose how to play them.
+b1 | The best choice, made every time, gave us something like that run of a hundred heads: likely at every step, and nothing like the real thing.
+b2 | People write down here, in the river, where every sentence has a few tails in it.
+c1 | Today's chatbots still go round this same wheel.
+c2 | But our GPT-2 is from 2019, and it lost track of the ferret after a single sentence, while the models people use now can write a working computer program, one token at a time.
+c3 | What changed in between?

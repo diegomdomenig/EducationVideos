@@ -1,0 +1,18 @@
+a1 | To see why, let's leave language for a minute and take a slightly unfair coin, one that lands on heads sixty percent of the time.
+a2 | I'm going to flip it a hundred times and write down the whole run, heads, heads, tails, heads, and so on.
+a3 | Before I do, which run do you think is the most likely one?
+b1 | On every flip, heads is the better bet, so the single most likely run is a hundred heads in a row, and it isn't even close.
+b2 | Compared with any particular run of sixty heads and forty tails, it's eleven million times more likely.
+c1 | Now picture a night sky in which every star is one complete run of a hundred flips, and the brighter the star, the more likely the run.
+c2 | Up here, all by itself, is a hundred heads, the brightest star there is.
+d1 | Further down are the runs with sixty heads, each of them far too faint to see on its own.
+d2 | But there are about ten thousand trillion trillion of them, and together they light up the sky.
+e1 | Let's flip the coin and watch where the runs land.
+e2 | Ninety-seven times out of a hundred, it's somewhere between fifty and seventy heads.
+f1 | Meanwhile the brightest star gets nothing.
+f2 | If you tried a billion runs every second, you'd wait about half a million years, on average, to land on it once.
+g1 | The most likely run isn't a typical run, because a typical run has its tails in it.
+g2 | If somebody showed you a hundred heads from this coin, you wouldn't think they'd been lucky.
+g3 | You'd think they had stopped flipping and started choosing.
+h1 | And that's what we did to the ferret.
+h2 | At every step, we took heads.
