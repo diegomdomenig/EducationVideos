@@ -1,11 +1,11 @@
-# Part 8 · The Modern Engine
+# Part 10 · The Modern Engine
 
 GPT-2's design is still recognisable inside today's models, but nearly every part has been rebuilt. The pressure behind all of it is one question: **what fits through the bottleneck?** First we meet the bottleneck, which is running a model for millions of people, and then the redesigns it forced.
 
 ---
 
-### 8.1 · Reading Is Fast, Writing Is Slow ⭐
-*Concept · Medium · Builds on 2.9, 4.5*
+### 10.1 · Reading Is Fast, Writing Is Slow ⭐
+*Concept · Medium · Needs 2.10, 4.4*
 
 **Question.** Why do AI companies charge several times more for output tokens than for input tokens?
 
@@ -29,8 +29,8 @@ GPT-2's design is still recognisable inside today's models, but nearly every par
 
 ---
 
-### 8.2 · Serving a Million Conversations
-*Concept · Medium · Builds on 8.1*
+### 10.2 · Serving a Million Conversations
+*Concept · Medium · Needs 10.1*
 
 **Question.** How do millions of people talk to the same model at once?
 
@@ -40,7 +40,6 @@ GPT-2's design is still recognisable inside today's models, but nearly every par
 - Continuous batching: people get on and off at every stop.
 - Paged attention, a 1960s operating-systems idea applied to the KV cache. Before it, most of the reserved memory held nothing useful.
 - Prefix caching: when thousands of chats begin with the same instructions, read them only once.
-- Splitting reading and writing onto different machines.
 - Why the price of a *fixed* level of ability keeps falling fast, while total bills may still rise.
 
 **Key visual.** Conversations as coloured blocks falling into memory, Tetris-style, with gaps closing as each technique switches on.
@@ -49,20 +48,46 @@ GPT-2's design is still recognisable inside today's models, but nearly every par
 
 **Try it.** Simulate a server with static and continuous batching and compare waiting times.
 
-**Sources.** Yu et al., *Orca* (OSDI 2022); Kwon et al., *vLLM*, [arXiv:2309.06180](https://arxiv.org/abs/2309.06180); Zheng et al., *SGLang*, [arXiv:2312.07104](https://arxiv.org/abs/2312.07104); Zhong et al., *DistServe*, [arXiv:2401.09670](https://arxiv.org/abs/2401.09670).
+**Sources.** Yu et al., *Orca* (OSDI 2022); Kwon et al., *vLLM*, [arXiv:2309.06180](https://arxiv.org/abs/2309.06180); Zheng et al., *SGLang*, [arXiv:2312.07104](https://arxiv.org/abs/2312.07104).
 
 ---
 
-### 8.3 · Guess Ahead: Speculative Decoding
-*Concept · Short · Builds on 8.1*
+### 10.3 · Why Reinforcement Learning Became an Engineering Problem
+*Concept · Medium · Needs 5.8, 7.3, 10.2 · Helpful: 4.5, 9.5*
 
-**Question.** Can a small, weak model make a big one faster without changing a single word?
+**Question.** Why does training a reasoning model leave half the chips idle?
 
-**Opening.** A junior writes five words ahead in pencil. The senior checks all five in a glance, inks the good ones and corrects the first mistake. The final text is exactly what the senior would have written alone.
+**Opening.** A chart of a GPU cluster in the middle of a run. Most of it is grey: waiting for the longest answer in the batch to finish.
+
+**What you'll learn**
+- Two jobs in one system: generating answers and learning from them, each wanting different hardware settings.
+- Letting them run out of step, which means learning from slightly stale data. That's the off-policy problem from 5.8, coming back as an engineering trade-off.
+- A maddening bug: the same weights give slightly different probabilities in the two halves, and that alone can wreck training.
+- Why teams that solve this can simply do more learning.
+
+**Key visual.** A timeline of GPU activity whose grey gaps close as each trick is applied.
+
+**Worked example.** Olmo 3's team raised throughput from 881 to 2,949 tokens per second mostly through systems changes.
+
+**Wrong idea to break.** "The algorithm is the hard part."
+
+**Try it.** Simulate synchronous and asynchronous training with random answer lengths and compare idle time.
+
+**Sources.** Noukhovitch et al., [arXiv:2410.18252](https://arxiv.org/abs/2410.18252); Fu et al., *AReaL*, [arXiv:2505.24298](https://arxiv.org/abs/2505.24298); *PipelineRL*, [arXiv:2509.19128](https://arxiv.org/abs/2509.19128); Olmo 3, [arXiv:2512.13961](https://arxiv.org/abs/2512.13961).
+
+---
+
+### 10.4 · Guess Ahead: Speculative Decoding
+*Concept · Short · Needs 10.1*
+
+**Question.** Can a small, weak model make a big one faster without changing its behaviour at all?
+
+**Opening.** A junior writes five words ahead in pencil. The senior checks all five in a glance, inks the good ones and corrects the first mistake. The result is statistically indistinguishable from the senior writing alone.
 
 **What you'll learn**
 - Checking several tokens at once costs about the same as writing one.
-- The accept-or-reject rule is rejection sampling, which you already know, and it keeps the big model's distribution *exactly* intact.
+- The accept-or-reject rule is a close cousin of rejection sampling, with a twist: after a rejection, you redraw from what's *left over* of the big model's distribution. That keeps it exactly intact.
+- With greedy decoding the text is identical, word for word. With sampling, the *distribution* is.
 - How the speed-up depends on how often the guesses are right.
 - Models that draft for themselves by predicting several tokens ahead.
 
@@ -78,12 +103,12 @@ GPT-2's design is still recognisable inside today's models, but nearly every par
 
 ---
 
-### 8.4 · Shrinking the Memory: From GQA to MLA ⭐
-*Concept · Medium · Builds on 2.3, 8.1*
+### 10.5 · Shrinking the Memory: From GQA to MLA ⭐
+*Concept · Medium · Needs 2.4, 10.1*
 
 **Question.** How do you give a model a long memory when each token costs megabytes?
 
-**Opening.** One user, one long document, and a large model with the classic design. The notes alone need over 300 gigabytes, more than the model.
+**Opening.** We watch a single GPU's memory fill up as one conversation gets longer. The model itself takes a fixed slice. The notes keep growing, and at some point the chat simply dies.
 
 **What you'll learn**
 - The arithmetic of the cache: layers × heads × size × tokens.
@@ -94,7 +119,7 @@ GPT-2's design is still recognisable inside today's models, but nearly every par
 
 **Key visual.** One token's cache as a stack of slabs that thins with each design, beside a bar showing one GPU's memory.
 
-**Worked example.** At 80 layers and 128,000 tokens, 64 separate heads need about 344 GB. Eight shared groups need 43 GB.
+**Worked example.** At 80 layers and 131,072 tokens, 64 separate heads need about 344 GB. Eight shared groups need 43 GB.
 
 **Wrong idea to break.** "This is about doing less maths." It's about moving less memory.
 
@@ -104,8 +129,8 @@ GPT-2's design is still recognisable inside today's models, but nearly every par
 
 ---
 
-### 8.5 · Looking Selectively: Windows and Sparse Attention ⭐
-*Concept · Long · Builds on 2.7, 8.4*
+### 10.6 · Looking Selectively: Windows and Sparse Attention
+*Concept · Long · Needs 2.8, 10.5*
 
 **Question.** If you had to answer from a million-word archive, would you reread all of it for every word you write?
 
@@ -114,13 +139,12 @@ GPT-2's design is still recognisable inside today's models, but nearly every par
 **What you'll learn**
 - Fixed patterns: look at a recent window, with an occasional full look.
 - The strange case of the first token. In one study it soaked up almost half of all attention, because softmax forces every head to look *somewhere*. Cut it from the window and the model falls apart.
-- Learned patterns: a cheap scout picks which tokens deserve real attention.
+- Learned patterns: a cheap scout still glances at every token, and picks which ones deserve real attention.
 - Training with sparsity from the beginning rather than adding it afterwards.
-- How far information really travels through stacked windows. It's less than the usual claim.
 
-**Key visual.** The attention grid as a night sky. First a diagonal band lights up, then a spotlight picks out single columns.
+**Key visual.** GPT-2's real attention grids, layer by layer, with the first column glowing. Then the same grid as a band, and as a band plus picked columns.
 
-**Worked example.** Selecting 2,048 tokens out of 128,000 means reading about 1/62 of the text for each word.
+**Worked example.** Selecting 2,048 tokens out of 128,000 means doing *full* attention on about 1/62 of the text for each word. The scout still scans all of it, at a much lower cost.
 
 **Wrong idea to break.** "High attention means importance." Often it means "nothing to do here".
 
@@ -130,25 +154,25 @@ GPT-2's design is still recognisable inside today's models, but nearly every par
 
 ---
 
-### 8.6 · The Return of the Suitcase: Linear Attention and Mamba
-*Concept · Long · Builds on 1.6, 2.2, 8.4*
+### 10.7 · The Return of the Suitcase: Linear Attention and Mamba
+*Concept · Long · Needs 1.7, 2.2, 10.5*
 
 **Question.** What if the fixed-size memory we abandoned in Part 1 was a good idea after all?
 
 **Opening.** Remove the softmax from attention and move one pair of brackets. The cost of a long text drops from quadratic to linear, and staring back at you is a recurrent network.
 
 **What you'll learn**
-- The bracket trick: (QKᵀ)V is a huge table, while Q(KᵀV) is a small, fixed-size memory.
+- The bracket trick: (QKᵀ)V is a huge table, while Q(KᵀV) is a small, fixed-size memory. (It needs a stand-in for softmax, and running sums.)
 - The problem: memories pile up on top of each other until they smear together.
-- The delta rule: erase before you write. For a statistician this is a treat, because each update is one step of online least squares. The network runs a regression inside its own forward pass.
+- The delta rule: erase before you write. For a statistician this is a treat, because each write is one gradient step on a least-squares problem (the Widrow–Hoff rule). The network fits a small regression inside its own forward pass.
 - Mamba and the state-space family, as close relatives rather than another species.
-- Why hybrids won out: mostly cheap recurrent layers, with some real attention for exact recall.
+- Why many open labs now mix the two: mostly cheap recurrent layers, with some real attention for exact recall.
 
 **Key visual.** A memory matrix as a heat map, written over and over until it blurs. Then the same sequence with erase-then-write, and it stays sharp.
 
 **Wrong ideas to break.** "Mamba killed the transformer" and "Mamba is dead."
 
-**Try it.** Store random key–value pairs in a fixed matrix with and without the delta rule, and plot recall against the number of pairs.
+**Try it.** Store random unit-length key–value pairs in a fixed matrix with and without the delta rule, and plot recall against the number of pairs.
 
 **Before scripting.** Whether hybrids fully match full attention is contested. One lab tried them, went back, and later chose a different kind of sparsity.
 
@@ -156,60 +180,8 @@ GPT-2's design is still recognisable inside today's models, but nearly every par
 
 ---
 
-### 8.7 · A Thousand Specialists: Mixture of Experts ⭐
-*Concept · Long · Builds on 2.5, 4.5*
-
-**Question.** How can a model have a trillion parameters and use only a sliver of them for each word?
-
-**Opening.** One of 2026's largest open models has 2.8 trillion parameters. For any one token it uses about 4% of them.
-
-**What you'll learn**
-- Splitting the MLP into many experts, with a small router choosing a few for each token. Knowledge grows while cost per token stays put.
-- The rich-get-richer problem: popular experts get more training, become better, and get picked more. Left alone, most experts die.
-- Balancing the load, including an elegant fix that works like a thermostat.
-- Why hundreds of small experts beat eight large ones: far more possible combinations.
-- What the experts turn out to specialise in.
-
-**Key visual.** A sorting office with parcels streaming to counters. A few counters are swamped until the thermostat evens out the queues.
-
-**Worked example.** Choosing 2 of 8 experts gives 28 combinations. Splitting each into two and choosing 4 of 16 gives 1,820, at the same cost.
-
-**Wrong idea to break.** "There's a law expert and a biology expert." Routing happens per token and per layer, and it tracks syntax and fine-grained patterns more than school subjects.
-
-**Try it.** Train a tiny mixture model without balancing, watch it collapse, then add the thermostat.
-
-**Sources.** Shazeer et al., [arXiv:1701.06538](https://arxiv.org/abs/1701.06538); Fedus et al., *Switch Transformers*, [arXiv:2101.03961](https://arxiv.org/abs/2101.03961); Dai et al., *DeepSeekMoE*, [arXiv:2401.06066](https://arxiv.org/abs/2401.06066); Wang et al., [arXiv:2408.15664](https://arxiv.org/abs/2408.15664); Kimi K3, [arXiv:2607.24653](https://arxiv.org/abs/2607.24653).
-
----
-
-### 8.8 · Rebuilding the River: Beyond Residual Connections
-*Concept · Medium · Builds on 1.7, 2.4*
-
-**Question.** After ten years untouched, why is the simplest part of the network being redesigned?
-
-**Opening.** The residual stream adds up everything every layer ever wrote. By layer 90 that's a crowded river. We've seen this problem before, in 1.6, where a sentence was squeezed into one vector.
-
-**What you'll learn**
-- The rhyme that organises this video: a running sum over *layers* has the same weakness as a running state over *time*.
-- One answer is several parallel streams that mix, with a constraint so the signal can't blow up.
-- Another is to let each layer *look back* at earlier layers. It's Bahdanau's 2014 idea turned on its side.
-- A third is to run the same layers more than once.
-- How solid the evidence is: mostly from the labs proposing the changes, although some have shipped them in large models.
-
-**Key visual.** The blue river from 2.4 splitting into braided channels, then beams of attention reaching back upstream.
-
-**Worked example.** A gain of just 5% per layer becomes almost 19× after 60 layers.
-
-**Wrong idea to break.** "The basic transformer is settled."
-
-**Try it.** Multiply 60 random mixing matrices, then 60 whose rows and columns each sum to one, and compare the results.
-
-**Sources.** Zhu et al., *Hyper-Connections*, [arXiv:2409.19606](https://arxiv.org/abs/2409.19606); *mHC*, [arXiv:2512.24880](https://arxiv.org/abs/2512.24880); *Attention Residuals*, [arXiv:2603.15031](https://arxiv.org/abs/2603.15031).
-
----
-
-### 8.9 · Filling In the Blanks: Diffusion Language Models
-*Concept · Medium · Builds on 2.12, 8.1*
+### 10.8 · Filling In the Blanks: Diffusion Language Models
+*Concept · Short · Needs 2.13, 10.1*
 
 **Question.** Who says text has to be written from left to right?
 
@@ -218,7 +190,7 @@ GPT-2's design is still recognisable inside today's models, but nearly every par
 **What you'll learn**
 - Generation by unmasking: start fully hidden and reveal many tokens at each step.
 - The training is BERT's game with a random share of words hidden.
-- The appeal: several tokens per step attacks the bottleneck from 8.1 head-on.
+- The appeal: several tokens per step attacks the bottleneck from 10.1 head-on.
 - The price, so far: a loss of quality against left-to-right models of similar size.
 - A curiosity: models that know "A is B" but not "B is A", and why generation order matters for that.
 
@@ -232,33 +204,60 @@ GPT-2's design is still recognisable inside today's models, but nearly every par
 
 ---
 
-### 8.10 · Rejected, Ignored, Early
-*Paper · Medium · Builds on 1.4, 8.4, 8.7*
+### 10.9 · Using 4% of the Model: Mixture of Experts ⭐
+*Concept · Long · Needs 2.6, 4.4*
 
-**Question.** How good are experts at spotting a breakthrough?
+**Question.** How can a model have a trillion parameters and use only a sliver of them for each word?
 
-**Opening.** A referee's verdict on the paper that introduced knowledge distillation: "incremental and unlikely to have much impact." It was rejected. It's now one of the most widely used ideas in the field.
+**Opening.** One of 2026's largest open models has 2.8 trillion parameters. For any one token it uses about 4% of them.
 
 **What you'll learn**
-- A tour of early rejections: distillation, a first LSTM submission, the first word2vec paper, Mamba.
-- The trap: "it was rejected, so it must be genius." We never remember the pile of rejected papers that deserved it.
-- The experiment that measured the noise. In 2014 one conference sent 166 papers to two separate committees, and they disagreed on about a quarter.
-- The quieter kind of neglect, being too early: mixture of experts in 2017 and shared keys in 2019 both waited years for the bottleneck that made them necessary.
+- Splitting the MLP into many experts, with a small router choosing a few for each token. Knowledge grows while cost per token stays put.
+- The rich-get-richer problem: popular experts get more training, become better, and get picked more. Left alone, many experts die.
+- Balancing the load, including an elegant fix that works like a thermostat.
+- Why recent models use hundreds of small experts rather than eight large ones. One intuition: far more possible combinations.
+- What the experts turn out to specialise in.
 
-**Key visual.** Peer review as a noisy classifier, with two overlapping bell curves and a wobbling threshold.
+**Key visual.** A heat map of which expert each token visits, recorded while a small model trains. It collapses to a few bright columns. Switch on the thermostat, and it evens out.
 
-**Reading skill.** Base rates: how big is the noise in the process that chose this story for you?
+**Worked example.** Choosing 2 of 8 experts gives 28 combinations. Splitting each into two and choosing 4 of 16 gives 1,820, at the same cost.
 
-**Wrong idea to break.** "Good ideas win quickly."
+**Wrong idea to break.** "There's a law expert and a biology expert." Routing happens per token and per layer, and it tracks syntax and fine-grained patterns more than school subjects.
 
-**Try it.** Simulate two noisy committees with a 25% acceptance rate and match the observed disagreement.
+**Try it.** Train a tiny mixture model without balancing, watch it collapse, then add the thermostat.
 
-**Sources.** [Jeff Dean on the distillation reviews](https://x.com/jeffdean/status/1176906175666937856); Cortes & Lawrence, *Inconsistency in Conference Peer Review*, [arXiv:2109.09774](https://arxiv.org/abs/2109.09774).
+**Sources.** Shazeer et al., [arXiv:1701.06538](https://arxiv.org/abs/1701.06538); Fedus et al., *Switch Transformers*, [arXiv:2101.03961](https://arxiv.org/abs/2101.03961); Dai et al., *DeepSeekMoE*, [arXiv:2401.06066](https://arxiv.org/abs/2401.06066); Wang et al., [arXiv:2408.15664](https://arxiv.org/abs/2408.15664); Kimi K3, [arXiv:2607.24653](https://arxiv.org/abs/2607.24653).
 
 ---
 
-### 8.11 · How a Frontier Model Is Built Today ⭐
-*Field · Long · Builds on 3.1, 3.3, 7.9, 8.5, 8.7, 8.8*
+### 10.10 · Rebuilding the River: Beyond Residual Connections
+*Concept · Medium · Needs 1.8, 2.5 · Helpful: 7.8*
+
+**Question.** After ten years untouched, why is the simplest part of the network being redesigned?
+
+**Opening.** The residual stream adds up everything every layer ever wrote. By layer 90 that's a crowded river. We've seen this problem before, in 1.7, where a sentence was squeezed into one vector.
+
+**What you'll learn**
+- The rhyme that organises this video: a running sum over *layers* has the same weakness as a running state over *time*.
+- One answer is several parallel streams that mix, with a constraint so the signal can't blow up.
+- Another is to let each layer *look back* at earlier layers. It's Bahdanau's 2014 idea turned on its side.
+- A third is to *loop*: run the same layers several times, so that a model can think longer without getting bigger or writing anything down. What does that do to our ability to read its reasoning (7.8)?
+- How solid the evidence is: mostly from the labs proposing the changes, although some have shipped them in large models.
+
+**Key visual.** The blue river from 2.5 splitting into braided channels, then beams of attention reaching back down to earlier layers.
+
+**Worked example.** A gain of just 5% per layer becomes almost 19× after 60 layers.
+
+**Wrong idea to break.** "The basic transformer is settled."
+
+**Try it.** Multiply 60 random mixing matrices. Then multiply 60 whose entries are non-negative and whose rows and columns each sum to one, and compare the results.
+
+**Sources.** Zhu et al., *Hyper-Connections*, [arXiv:2409.19606](https://arxiv.org/abs/2409.19606); *mHC*, [arXiv:2512.24880](https://arxiv.org/abs/2512.24880); *Attention Residuals*, [arXiv:2603.15031](https://arxiv.org/abs/2603.15031).
+
+---
+
+### 10.11 · How a Frontier Model Is Built Today ⭐
+*Field · Long · Needs 2.9, 3.1, 7.12, 10.5, 10.9 · Helpful: 3.3, 10.6, 10.7, 10.10*
 
 **Question.** If you opened up a model released this month, what would you find?
 
@@ -272,7 +271,7 @@ GPT-2's design is still recognisable inside today's models, but nearly every par
 - How far open models trail closed ones, and why the answer depends on which ruler you pick.
 - What the closed labs don't disclose, and why you should be suspicious of confident claims about it.
 
-**Key visual.** GPT-2's diagram from 2.8, with each part swapped for its modern replacement, one click at a time.
+**Key visual.** GPT-2's diagram from 2.9, with each part swapped for its modern replacement, one click at a time.
 
 **Wrong idea to break.** "Everyone uses the same recipe now." Recipes differ more than they did in 2025.
 

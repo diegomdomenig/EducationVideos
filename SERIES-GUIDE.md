@@ -10,10 +10,12 @@ The decisions every video shares, so that later videos can lean on earlier ones.
 4. **A toy you can see whole, then the real thing.** Show the idea in two dimensions or five tokens, then show the same picture computed from a real model.
 5. **Say the wrong idea out loud, then break it.** Each video plans for one misconception.
 6. **Move only what changes.** Every animation has a verb in the narration. Hold still for comparisons.
-7. **Real data wherever possible.** Label anything made up as "illustration" on screen.
+7. **Compute the picture.** If something can be measured, show the measurement rather than a metaphor. Label anything made up as "illustration", and label 2D projections and hand-picked toy numbers too.
 8. **Pause before the reveal.** Give the viewer a moment to predict.
-9. **Look back.** Open with one quick question from the previous video and one from several videos ago.
-10. **Finish on the question the next video answers.**
+9. **Look back when it helps.** Bring an old idea back at the moment it's needed, with a one-line reminder. Recall questions go in the video description, so nothing delays the hook.
+10. **Finish on the question the next video answers.** The map appears at the end of each part, never at the start.
+11. **Bring your own angle.** 3Blue1Brown and Welch Labs have already covered several of these topics beautifully. Entries with an *Our angle* line say what we add.
+12. **Vary the shape.** Not every video needs the same rhythm. Some are mysteries, some build a thing from parts, and some are a duel between two ideas. Leave out the "wrong idea" beat when it would feel forced.
 
 ## Voice
 
@@ -25,35 +27,46 @@ Use these before inventing new ones. Recognition is half the teaching.
 
 | Example | Used for |
 |---|---|
-| **"The trophy didn't fit in the suitcase because it was too big."** | Attention, the residual stream, the full forward pass (Part 2) |
-| **The suitcase** as a fixed-size memory | The RNN bottleneck (1.6), linear attention (8.6), residual streams (8.8) |
+| **"She poured water from the bottle into the cup until the cup/bottle was…"** | Attention, the residual stream, the full forward pass (Part 2) |
 | **GPT-2 small**, with its real weights | Every "now in a real model" moment. It runs on a laptop. |
-| **Pocket**, one small model we train ourselves | Pretrained in Part 3, turned into an assistant in Part 5, taught Countdown in Parts 5–7 |
-| **Countdown: make 22 from 3, 5, 7** (27 paths, one winner) | All of reinforcement learning (5.4–5.8, 6.3, 7.3–7.6, 9.5) |
-| **"7 × 8 = ?"** with four possible answers | One-step reward examples and the KL penalty (6.2) |
-| **The chef and the pantry** | Compute vs memory traffic (4.5, 8.1–8.4) |
-| **The map** with fog | Opens every part (1.2 to 14.5) |
+| **Pocket**, one small model we train ourselves | Pretrained in 3.4, an assistant in 5.2, learns Countdown in 5.4, 5.8 and 7.3 |
+| **Countdown: make 22 from 3, 5, 7** (27 paths, one winner) | The mechanics of reinforcement learning (5.4–5.8, 7.3). For anything about *generalising* or answer length, use many puzzles and Pocket. |
+| **"7 × 8 = ?"** | The KL penalty and a judge that's wrong (6.2) |
+| **The suitcase** as a fixed-size memory | The RNN bottleneck (1.7) and its return (10.7, 10.10). Memory only. |
+| **The river** | The residual stream, and nothing else. Tokens sit on a *strip*. |
+| **The chef and the pantry** | A 20-second way into 4.4. The roofline plot does the real work. |
+| **The map** with fog | Introduced in 1.5, returns at the end of each part, completed in 14.7 |
 
-Runnable code for the Countdown and 7 × 8 numbers is in [`research/toys/`](research/toys).
+**Don't bring back "The trophy didn't fit in the suitcase because it was too big."** It's a famous example, but in a left-to-right model the word "it" is processed before "big", so its vector can't depend on the answer. GPT-2 small also gets it wrong when "it" is swapped for the noun. It appears once, as a puzzle in 2.3.
+
+**Test Pocket early.** Everything that depends on it needs a model that is cheap to train and still solves a few puzzles before any reinforcement learning.
+
+Runnable code for the Countdown and GPT-2 numbers is in [`research/toys/`](research/toys).
 
 ## Visual language
 
-The same thing looks the same in every video.
+The same thing looks the same in every video, and every role has its own **shape** as well as its own colour.
 
-| Thing | Look |
-|---|---|
-| Token | Rounded light-grey tile |
-| Residual stream | Blue river, running left to right through the layers |
-| Query / key / value | Amber / teal / violet |
-| MLP | Warm orange block beside the river |
-| Probability | White bars |
-| Reward | Gold |
-| Policy (the model being trained) | Green |
-| Reference or teacher model | Dashed outline |
-| Mistake, loss, broken term | Red |
-| Paper videos | Paper texture, highlighter and red pen |
+**Axes.** Tokens run left to right. Layers run bottom to top. Time in training runs left to right on its own separate chart.
 
-Use a dark background, one typeface, and labels placed on the object they describe. Never rely on colour alone: every role also has its own shape or label.
+| Thing | Shape | Colour |
+|---|---|---|
+| Token | Rounded tile on a strip | Light grey `#F5F5F5` outline |
+| Residual stream | River, rising through the layers | Blue `#3B82F6` |
+| Query | Arrow with an open head | Orange `#FF9F43` |
+| Key | Arrow with a solid head | Teal `#1FA59A` |
+| Value | Small block carried along a beam | Violet `#C39BFF` |
+| MLP | Wide block with a bend symbol | Slate `#5A6273`, light outline |
+| Probability / policy | Solid bars | White `#F5F5F5` |
+| Reference or teacher model | The same bars, dashed outline | White |
+| Reward | Coin | Pale gold `#FFE680` |
+| Mistake, loss, broken term | Cross or hatching | Red `#FF4D5E` |
+| Gradient | Thin arrow running backwards (downwards) | White |
+| Matrix | Grid, with its shape written beside it | One-colour scale. Two colours meeting at zero for signed values |
+
+Background `#12141C`. These colours were checked in simulation for the common forms of colour blindness. The closest pair is teal and blue for the rare blue–yellow type, so those two should never differ by colour alone. Test everything again in the first pilot.
+
+Put labels on the object they describe. Use one typeface, and one notation sheet for symbols shared by all videos. Paper videos use the same dark background with the page shown as a lit sheet, plus highlighter and red pen.
 
 ## Templates
 
@@ -63,6 +76,8 @@ Hook (30 s) → the obvious idea, and why it fails → the picture → the toy, 
 **Paper-led concepts** tell the same lesson through the paper that introduced it, and add a closing minute on *what it changed* and *what aged*.
 
 ### 📄 Paper video
+The timings are for a Medium. A **Short** keeps steps 1, 3, 4 and 7. A **Long** gives step 4 two or three figures.
+
 1. One surprising line, figure or review (45 s)
 2. What people believed before, at its strongest (2 min)
 3. The claim in the authors' own words (1 min)
@@ -72,7 +87,7 @@ Hook (30 s) → the obvious idea, and why it fails → the picture → the toy, 
 7. Verdict card: *Claimed / Shown / Over-read as / Still in use* (1 min)
 8. One page of the paper to read yourself (30 s)
 
-Each paper is then pinned onto the family tree that's completed in 14.5. Stories need a source shown on screen, and disputes get both sides.
+Each paper is then pinned onto the family tree that's completed in 14.7. Stories need a source shown on screen, and disputes get both sides.
 
 ### 🗓️ State of the Field
 - **Put the date in the title.** Publish updates as new editions and keep the old ones available.
@@ -91,6 +106,19 @@ Each paper is then pinned onto the family tree that's completed in 14.5. Stories
 7. Check the balance between labs, and make sure sceptics are represented.
 
 Refresh early if a benchmark shown on screen is retired, a headline claim is confirmed or retracted, or a new design appears in models from three or more labs. Sources worth monitoring are listed in [`research/state_of_field.md`](research/state_of_field.md), section 6.2.
+
+## Production
+
+**Decide during the first pilot**
+- **Animation tool.** Manim Community is the natural first candidate for programmatic maths animation.
+- **Voice.** Try your own recorded voice and a synthetic one on the same two minutes before choosing. Keep a pronunciation list (Bahdanau, softmax, GRPO…).
+
+**For every video**
+- **Word budget:** about 1,500 words for a Short, 2,500 for a Medium and 4,500 at most for a Long.
+- **Reproducible shots:** any scene showing real data has a script in the repo, with a fixed seed and the model version.
+- **Citations on screen:** author, year and a short title in one corner whenever a result is shown.
+- **Accessibility:** proper captions, text readable on a phone, nothing that flashes more than three times a second, and narration that makes sense without the picture for key steps.
+- **Evergreen wording:** no "this month" or "the latest model" outside 🗓️ episodes.
 
 ## Licensing
 

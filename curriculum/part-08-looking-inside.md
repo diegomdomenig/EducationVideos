@@ -1,11 +1,11 @@
-# Part 11 · Looking Inside
+# Part 8 · Looking Inside
 
-We built these systems, and we don't fully know how they work. This part opens them up. It has the most beautiful geometry in the series, and an honest account of how far the science has got.
+We've built, trained and rewarded these systems, and we don't fully know how they work. This part opens them up. It has the most beautiful geometry in the series, and an honest account of how far the science has got.
 
 ---
 
-### 11.1 · Concepts as Directions ⭐
-*Concept · Medium · Builds on 1.3, 2.4*
+### 8.1 · Concepts as Directions ⭐
+*Concept · Medium · Needs 1.3, 2.5*
 
 **Question.** Does a model that only ever saw lists of moves know what a game board looks like?
 
@@ -14,37 +14,39 @@ We built these systems, and we don't fully know how they work. This part opens t
 **What you'll learn**
 - The working hypothesis: many concepts correspond to directions in the residual stream.
 - Probes: logistic regression on a model's internal activity.
-- The trap: a probe can find information the model never uses. Controls and interventions tell the difference.
+- Two traps. A powerful probe can learn the task by itself, so you need a control. And a probe can find information the model never uses, so you need an intervention.
 - A twist from Othello: it's encoded as "mine or theirs", not "black or white".
 - Not everything is a line. The days of the week form a circle.
 
 **Key visual.** A cloud of activations in 3D, slowly rotating until two concepts fall apart into clean halves. Then seven points arranging themselves into a ring.
 
-**Worked example.** One probe reached 97% on grammar labels. The same probe reached 93% on *random* labels.
+**Worked example.** On one grammar task a simple linear probe scored 97%, and 71% when the labels were *random*. A more complex probe also scored 97%, but 93% on the random labels. The second one was mostly showing off its own ability to memorise.
 
 **Wrong idea to break.** "If a probe finds it, the model uses it." Correlation isn't causation, even inside a network.
 
 **Try it.** Train a probe for sentiment on GPT-2's layers, then repeat with shuffled labels.
 
+**Before scripting.** The 3D cloud is a projection, so label it. The probe scores are from an older model (ELMo).
+
 **Sources.** Li et al., *Othello-GPT*, [arXiv:2210.13382](https://arxiv.org/abs/2210.13382); Nanda et al., [arXiv:2309.00941](https://arxiv.org/abs/2309.00941); Hewitt & Liang, [arXiv:1909.03368](https://arxiv.org/abs/1909.03368); Engels et al., [arXiv:2405.14860](https://arxiv.org/abs/2405.14860).
 
 ---
 
-### 11.2 · More Ideas Than Dimensions: Superposition ⭐
-*Paper-led concept · Long · Builds on 2.5, 11.1*
+### 8.2 · More Ideas Than Dimensions: Superposition
+*Paper-led concept · Long · Needs 2.6, 8.1*
 
 **Question.** How do you store five things in two dimensions?
 
-**Opening.** One neuron in a network responds to cat faces, car fronts and cat legs. Is it broken? Or is it doing something clever?
+**Opening.** One neuron in an image network responds to cat faces, car fronts and cat legs. Is it broken? Or is it doing something clever?
 
 **What you'll learn**
 - If ideas are rare, a network can pack in more of them than it has dimensions, by accepting a little interference.
-- The toy model: two dimensions, five features. As the features get rarer, the arrows jump from a cross to a pentagon.
+- The toy model: two dimensions, five features. When all are common, it keeps two and drops the rest. As they get rarer, it fits four as a cross, then all five as a pentagon.
 - Why high-dimensional space has room for enormous numbers of *almost* perpendicular directions.
 - Why single neurons are therefore often unreadable.
 - **What it changed:** it gave interpretability its central problem. **What's open:** how well the toy picture describes real models.
 
-**Key visual.** Turn a dial marked "rarity" and watch arrows snap from a right angle to a triangle to a perfect pentagon.
+**Key visual.** Turn a dial marked "rarity" and watch the arrows snap from a right angle to a cross to a perfect pentagon.
 
 **Worked example.** Take 5,000 random directions in 1,000 dimensions. Even the closest pair is about 80° apart.
 
@@ -52,12 +54,12 @@ We built these systems, and we don't fully know how they work. This part opens t
 
 **Try it.** Train the toy model yourself and reproduce the pentagon.
 
-**Sources.** Elhage et al., *Toy Models of Superposition*, [arXiv:2209.10652](https://arxiv.org/abs/2209.10652).
+**Sources.** Elhage et al., *Toy Models of Superposition*, [arXiv:2209.10652](https://arxiv.org/abs/2209.10652); Olah et al., [*Zoom In*](https://distill.pub/2020/circuits/zoom-in/) (2020).
 
 ---
 
-### 11.3 · The Prism: Sparse Autoencoders and Their Limits
-*Paper-led concept · Medium · Builds on 11.2*
+### 8.3 · Un-mixing a Mind: Sparse Autoencoders and Their Limits
+*Paper-led concept · Medium · Needs 8.2*
 
 **Question.** Can we un-mix a network's thoughts?
 
@@ -70,7 +72,7 @@ We built these systems, and we don't fully know how they work. This part opens t
 - What it's still good for: discovering things you didn't know to look for.
 - Where the field moved next: less "find the true parts list", more "build tools that pass real tests".
 
-**Key visual.** White light through a prism, splitting into named colours. Then a second prism, trained the same way, giving a different spectrum.
+**Key visual.** One real activation rebuilt piece by piece: the largest feature, then the next, each with its name and examples, until the original reappears. Then two dictionaries trained on the same model, matched entry by entry. Only about a third pair up.
 
 **Wrong idea to break.** "These are *the* features of the model."
 
@@ -80,8 +82,8 @@ We built these systems, and we don't fully know how they work. This part opens t
 
 ---
 
-### 11.4 · The Network That Learned to Tell Time: Grokking ⭐
-*Paper-led concept · Long · Builds on 3.7, 11.1*
+### 8.4 · The Network That Reinvented the Clock: Grokking
+*Paper-led concept · Long · Needs 3.2, 3.7, 8.1*
 
 **Question.** How can a network fail completely for thousands of steps, then suddenly understand?
 
@@ -93,6 +95,8 @@ We built these systems, and we don't fully know how they work. This part opens t
 - The sudden jump hides slow, steady progress that the right measurement can see.
 - Memorising first, understanding forming underneath, then a clean-up driven by weight decay.
 - A twist: similar networks sometimes find a different algorithm, nicknamed the *pizza*.
+
+**Our angle.** Welch Labs has told the main story wonderfully. We add the sequel: the second algorithm, called the *pizza*, and what it says about "the" explanation of a network.
 
 **Key visual.** Numbers drifting out of a random cloud into a clock face. Two hands turn, and the answer lights up where the waves line up.
 
@@ -106,8 +110,31 @@ We built these systems, and we don't fully know how they work. This part opens t
 
 ---
 
-### 11.5 · Tracing a Thought ⭐
-*Paper-led concept · Long · Builds on 2.13, 11.3*
+### 8.5 · Steering a Model from Inside
+*Concept · Short · Needs 8.1 · Helpful: 6.2*
+
+**Question.** Can you change a model's personality without training or prompting it?
+
+**Opening.** Take a model's internal state for "love", subtract its state for "hate", and add the difference while it writes. Its mood shifts in mid-sentence.
+
+**What you'll learn**
+- Steering vectors, a difference of two averages. Statistics doesn't get simpler than that.
+- Refusal as a direction: in 13 open models, removing one direction made them stop refusing, and adding it made them refuse harmless requests.
+- Persona vectors: directions for flattery or malice, usable as a warning light during training.
+- What goes wrong when you push too hard.
+
+**Key visual.** Three columns of text from one prompt at three steering strengths: subtle, clear, broken. Beside them, the arrow being added to the stream.
+
+**Wrong idea to break.** "One direction means we understand it." Being able to turn a dial isn't the same as knowing what's behind it.
+
+**Try it.** Build a formal/informal steering vector for a small open model and find the strength at which it breaks.
+
+**Sources.** Turner et al., [arXiv:2308.10248](https://arxiv.org/abs/2308.10248); Arditi et al., [arXiv:2406.11717](https://arxiv.org/abs/2406.11717); Chen et al., *Persona Vectors*, [arXiv:2507.21509](https://arxiv.org/abs/2507.21509).
+
+---
+
+### 8.6 · Tracing a Thought
+*Paper-led concept · Long · Needs 8.3 · Helpful: 2.14*
 
 **Question.** What happens inside a model between a question and its answer?
 
@@ -127,51 +154,3 @@ We built these systems, and we don't fully know how they work. This part opens t
 **Try it.** Build a graph for a prompt of your own with the open tools on Neuronpedia.
 
 **Sources.** Ameisen et al., [*Circuit Tracing*](https://transformer-circuits.pub/2025/attribution-graphs/methods.html) (2025); Lindsey et al., [*On the Biology of a Large Language Model*](https://transformer-circuits.pub/2025/attribution-graphs/biology.html) (2025).
-
----
-
-### 11.6 · Turning the Dial: Steering a Model from Inside ⭐
-*Concept · Medium · Builds on 11.1*
-
-**Question.** Can you change a model's personality without training or prompting it?
-
-**Opening.** Take a model's internal state for "love", subtract its state for "hate", and add the difference while it writes. Its mood shifts in mid-sentence.
-
-**What you'll learn**
-- Steering vectors, a difference of two averages. Statistics doesn't get simpler than that.
-- Refusal as a direction: in 13 open models, removing one direction made them stop refusing, and adding it made them refuse harmless requests.
-- Persona vectors: directions for flattery or malice, usable as a warning light during training.
-- What goes wrong when you push too hard.
-
-**Key visual.** A slider that moves an arrow through activation space while the text below rewrites itself.
-
-**Wrong idea to break.** "One direction means we understand it." Being able to turn a dial isn't the same as knowing what's behind it.
-
-**Try it.** Build a formal/informal steering vector for a small open model and find the strength at which it breaks.
-
-**Sources.** Turner et al., [arXiv:2308.10248](https://arxiv.org/abs/2308.10248); Arditi et al., [arXiv:2406.11717](https://arxiv.org/abs/2406.11717); Chen et al., *Persona Vectors*, [arXiv:2507.21509](https://arxiv.org/abs/2507.21509).
-
----
-
-### 11.7 · Stochastic Parrots, Five Years On
-*Paper · Medium · Builds on 3.7, 6.7, 11.1, 11.5*
-
-**Question.** Which criticisms of large language models survived contact with the evidence?
-
-**Opening.** Two words from a 2021 paper became the most famous insult in AI. Fewer people remember what the paper argued, or that it made several quite different claims.
-
-**What you'll learn**
-- Separating the claims: cost, undocumented data, encoded bias, and fluent text mistaken for meaning.
-- Testing each against what you've seen in this series: game boards inside networks, circuits, memorised books, hallucination, sycophancy.
-- What held up well, what looks weaker now, and what's still argued about by serious people.
-- The dispute around its publication, with both accounts.
-
-**Key visual.** A scorecard with four rows. Evidence cards from earlier videos fly in on both sides of each.
-
-**Reading skill.** Splitting a famous phrase into claims you can test.
-
-**Wrong idea to break.** "It's been refuted" and "it's been proven right."
-
-**Try it.** Fill in your own scorecard before watching ours.
-
-**Sources.** Bender et al., [*On the Dangers of Stochastic Parrots*](https://dl.acm.org/doi/10.1145/3442188.3445922) (FAccT 2021); [MIT Technology Review's coverage](https://www.technologyreview.com/2020/12/04/1013294/google-ai-ethics-research-paper-forced-out-timnit-gebru/).

@@ -1,11 +1,11 @@
 # Part 13 · Beyond Text
 
-A short detour, deliberately. The same few ideas (attention, contrast, tokens) stretch to images and sound. The one truly new idea is learning to turn noise into data, and it's worth learning properly.
+A short detour, deliberately, and entirely optional. The same few ideas (attention, contrast, tokens) stretch to images and sound. The one truly new idea is learning to turn noise into data, and it's worth learning properly.
 
 ---
 
-### 13.1 · How a Language Model Learned to See ⭐
-*Concept · Long · Builds on 2.8, 9.3*
+### 13.1 · How a Language Model Learned to See
+*Concept · Long · Needs 2.9, 9.3*
 
 **Question.** How do you show a picture to something that only reads words?
 
@@ -28,8 +28,30 @@ A short detour, deliberately. The same few ideas (attention, contrast, tokens) s
 
 ---
 
-### 13.2 · From Noise to Pictures: Flow and Diffusion ⭐
-*Concept · Long · Builds on 1.5*
+### 13.2 · Everything Is a Token: Speech
+*Concept · Short · Needs 2.11, 13.1*
+
+**Question.** Can a language model learn to listen and speak?
+
+**Opening.** The narrator's own voice, first as a waveform, then turned into a string of discrete codes, and back into sound. Could you hear the difference?
+
+**What you'll learn**
+- Turning sound into tokens: round it, then round what's left over, then round again.
+- Speech models that continue a voice without ever writing down a word.
+- Real-time conversation, and why the old pipeline (transcribe, think, speak) loses tone and timing.
+
+**Key visual.** A waveform approximated in layers, each one fixing the leftovers of the last. You hear the audio sharpen as layers are added.
+
+**Wrong idea to break.** "Voice mode is always speech-to-text plus a chatbot."
+
+**Try it.** Encode a recording with an open neural codec and listen to it with one, two, four and eight layers.
+
+**Sources.** Zeghidour et al., *SoundStream*, [arXiv:2107.03312](https://arxiv.org/abs/2107.03312); Borsos et al., *AudioLM*, [arXiv:2209.03143](https://arxiv.org/abs/2209.03143); Défossez et al., *Moshi*, [arXiv:2410.00037](https://arxiv.org/abs/2410.00037).
+
+---
+
+### 13.3 · From Noise to Pictures: Flow and Diffusion
+*Concept · Long · Needs 1.2, 1.4*
 
 **Question.** How can you generate an image by starting from pure static?
 
@@ -42,6 +64,8 @@ A short detour, deliberately. The same few ideas (attention, contrast, tokens) s
 - Diffusion, the older and more famous version, as a close relative of the same idea.
 - The puzzle at the end. The *perfect* solution to this training problem would only ever reproduce its training images. New pictures exist because the network learns it imperfectly.
 
+**Our angle.** The spiral of dots is a familiar demo. Ours leads to a less familiar question: if the training goal were met *perfectly*, the model could only copy. So where do new images come from?
+
 **Key visual.** A particle cloud flowing along a changing vector field into a spiral, then the same thing in the space of images.
 
 **Wrong idea to break.** "It searches its memory and makes a collage."
@@ -52,46 +76,23 @@ A short detour, deliberately. The same few ideas (attention, contrast, tokens) s
 
 ---
 
-### 13.3 · Painting with Words: Latents and Guidance
-*Concept · Medium · Builds on 13.1, 13.2*
+### 13.4 · Painting with Words: Latents and Guidance
+*Concept · Medium · Needs 13.1, 13.3*
 
 **Question.** How do words steer the flow?
 
 **Opening.** The same static, the same model, two prompts. One path bends towards a fox, the other towards a lighthouse.
 
 **What you'll learn**
-- Working in a compressed space, so the network handles ideas rather than millions of pixels.
-- Swapping the old image network for a transformer, once again.
-- Guidance: predict with the prompt and without it, then exaggerate the difference.
-- The guidance dial: too low ignores you, too high looks burnt.
+- A 60-second primer on autoencoders: squeeze an image into a small code and rebuild it. The model then paints in the code, not in pixels.
+- Swapping the old image network for a transformer, with the prompt entering through attention.
+- Guidance: predict with the prompt and without it, then exaggerate the difference. Too little ignores you, too much looks burnt.
+- Putting it all together. One camp turns images, sound and text into tokens. Another keeps tokens for text and lets images flow.
 
-**Key visual.** Two wind maps overlaid, "any image" and "a fox". The difference between them is stretched into a stronger push.
+**Key visual.** Two computed wind maps overlaid, "any image" and "a fox". The difference between them is stretched into a stronger push. Then one prompt at four guidance strengths.
 
 **Wrong idea to break.** "Guidance makes it more accurate." It trades variety for obedience.
 
-**Try it.** Add guidance to your spiral model from 13.2, with two spirals as two "prompts", and turn the dial up.
+**Try it.** Add guidance to your spiral model from 13.3, with two spirals as two "prompts", and turn the dial up.
 
-**Sources.** Rombach et al., [arXiv:2112.10752](https://arxiv.org/abs/2112.10752); Peebles & Xie, *DiT*, [arXiv:2212.09748](https://arxiv.org/abs/2212.09748); Ho & Salimans, [arXiv:2207.12598](https://arxiv.org/abs/2207.12598).
-
----
-
-### 13.4 · Everything Is a Token (or Is It?): Speech and Omni Models
-*Concept · Short · Builds on 2.10, 13.2*
-
-**Question.** Can one model listen, look, speak and draw?
-
-**Opening.** The narrator's own voice, first as a waveform, then turned into a string of discrete codes, and back into sound. Could you hear the difference?
-
-**What you'll learn**
-- Turning sound into tokens: round it, then round what's left over, then round again.
-- Speech models that continue a voice without ever writing down a word.
-- Real-time conversation, and why the old pipeline (transcribe, think, speak) loses tone and timing.
-- Two camps for combining everything: make it all tokens, or let text be tokens and images flow.
-
-**Key visual.** A waveform approximated in layers, each one fixing the leftovers of the last. You hear the audio sharpen as layers are added.
-
-**Wrong idea to break.** "Voice mode is always speech-to-text plus a chatbot."
-
-**Try it.** Encode a recording with an open neural codec and listen to it with one, two, four and eight layers.
-
-**Sources.** Zeghidour et al., *SoundStream*, [arXiv:2107.03312](https://arxiv.org/abs/2107.03312); Borsos et al., *AudioLM*, [arXiv:2209.03143](https://arxiv.org/abs/2209.03143); Défossez et al., *Moshi*, [arXiv:2410.00037](https://arxiv.org/abs/2410.00037); Zhou et al., *Transfusion*, [arXiv:2408.11039](https://arxiv.org/abs/2408.11039).
+**Sources.** Rombach et al., [arXiv:2112.10752](https://arxiv.org/abs/2112.10752); Peebles & Xie, *DiT*, [arXiv:2212.09748](https://arxiv.org/abs/2212.09748); Ho & Salimans, [arXiv:2207.12598](https://arxiv.org/abs/2207.12598); Zhou et al., *Transfusion*, [arXiv:2408.11039](https://arxiv.org/abs/2408.11039).

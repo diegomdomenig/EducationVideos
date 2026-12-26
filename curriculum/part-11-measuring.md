@@ -1,11 +1,11 @@
-# Part 10 · How Would We Know? Measuring Models
+# Part 11 · How Would We Know? Measuring Models
 
-This is where your statistics background gives you an edge. Many confident claims about AI rest on noisy, flawed or leaked measurements. After this part you'll read benchmark charts very differently.
+This is where your statistics background gives you an edge. Many confident claims about AI rest on noisy, flawed or leaked measurements. After this part you'll read benchmark charts very differently, and you'll be able to test systems of your own.
 
 ---
 
-### 10.1 · The Exam with Wrong Answers: Benchmarks and Their Ceilings ⭐
-*Concept · Medium · Builds on 4.3*
+### 11.1 · The Exam with Wrong Answers: Benchmarks and Their Ceilings ⭐
+*Concept · Medium · Needs 4.1 · Helpful: 4.3*
 
 **Question.** What does it mean when a model scores 90%?
 
@@ -14,7 +14,6 @@ This is where your statistics background gives you an edge. Many confident claim
 **What you'll learn**
 - What a benchmark is: a sample of questions, a scoring rule and an answer key, each with its own flaws.
 - The hidden ceiling. If 6% of the key is wrong, a perfect mind scores about 94%.
-- The life of a benchmark: impossible, useful, saturated, retired.
 - A different design: ARC-AGI, puzzles that test how fast you *learn* a new rule rather than what you know.
 - Why "above human expert" on a test is not the same as being an expert.
 
@@ -30,8 +29,8 @@ This is where your statistics background gives you an edge. Many confident claim
 
 ---
 
-### 10.2 · Where Are the Error Bars? ⭐
-*Concept · Medium · Builds on 10.1*
+### 11.2 · Where Are the Error Bars? ⭐
+*Concept · Medium · Needs 11.1*
 
 **Question.** Model A scores 80%, model B scores 77%. Is A better?
 
@@ -46,7 +45,7 @@ This is where your statistics background gives you an edge. Many confident claim
 
 **Key visual.** Two overlapping intervals. Then lines join each question's pair of results, and the interval for the difference shrinks away from zero.
 
-**Worked example.** With 500 questions, the difference has z ≈ 1.2 unpaired and z ≈ 2.1 paired at a correlation of 0.7.
+**Worked example.** With 500 questions, the 3-point gap has z ≈ 1.2 unpaired. Paired, it depends on how alike the models are: z ≈ 1.6 if their results correlate at 0.5, and z ≈ 2.1 at 0.7.
 
 **Wrong idea to break.** "Temperature zero removes the noise." It removes one source. The choice of questions is another.
 
@@ -56,8 +55,8 @@ This is where your statistics background gives you an edge. Many confident claim
 
 ---
 
-### 10.3 · Let Them Fight: Arenas and AI Judges
-*Concept · Medium · Builds on 6.1, 10.2*
+### 11.3 · Let Them Fight: Ranking by Votes
+*Concept · Short · Needs 6.1, 11.2*
 
 **Question.** How do you rank models when there's no right answer?
 
@@ -67,21 +66,20 @@ This is where your statistics background gives you an edge. Many confident claim
 - Rankings from pairwise votes: Bradley–Terry again, the same equation as the reward models in 6.1.
 - What a rating gap means: 100 points is about a 64% win rate, and 10 points is close to a coin flip.
 - What voters reward: length, formatting and flattery.
-- Using a model as the judge, with its own biases: position, length, and a soft spot for its own style.
 - How private testing and selective publishing can bend a leaderboard.
 
-**Key visual.** A network of tug-of-war ropes between models, settling into an order. Then we swap the order of two answers and the AI judge changes its mind.
+**Key visual.** Thousands of real head-to-head results as a network of springs, settling into an order. Then the same ranking with its error bars, where half the places blur together.
 
 **Wrong idea to break.** "The top of the arena is the smartest model."
 
-**Try it.** Have a model judge 50 pairs, then swap the order and count the flips.
+**Try it.** Fit Bradley–Terry to a public set of arena votes and bootstrap the ranks.
 
-**Sources.** Chiang et al., *Chatbot Arena*, [arXiv:2403.04132](https://arxiv.org/abs/2403.04132); Zheng et al., *Judging LLM-as-a-Judge*, [arXiv:2306.05685](https://arxiv.org/abs/2306.05685); Singh et al., [arXiv:2504.20879](https://arxiv.org/abs/2504.20879).
+**Sources.** Chiang et al., *Chatbot Arena*, [arXiv:2403.04132](https://arxiv.org/abs/2403.04132); Singh et al., *The Leaderboard Illusion*, [arXiv:2504.20879](https://arxiv.org/abs/2504.20879).
 
 ---
 
-### 10.4 · The Rise and Fall of SWE-bench ⭐
-*Paper-led concept · Medium · Builds on 6.3, 9.2, 10.1*
+### 11.4 · The Rise and Fall of SWE-bench ⭐
+*Paper-led concept · Medium · Needs 6.3, 9.2, 11.1*
 
 **Question.** How does a great benchmark die?
 
@@ -89,14 +87,14 @@ This is where your statistics background gives you an edge. Many confident claim
 
 **What you'll learn**
 - What made it great: real bugs, real projects, real tests. The best early score was 2%.
+- The life of a benchmark: impossible, useful, saturated, retired.
 - Three ways to fail: leaked answers, broken tests, and agents that beat the grader without doing the work.
 - How to measure contamination: write a fresh copy of the test and compare. The effect is real, but smaller than cynics expect for the strongest models.
-- The aftermath. The recommended replacement was found flawed within months.
-- Passing the tests isn't the same as writing code a maintainer would accept.
+- The aftermath. The recommended replacement was found flawed within months, and passing the tests isn't the same as writing code a maintainer would accept.
 
 **Key visual.** A scoreboard climbing to the ceiling, next to a second bar, "would a maintainer merge this?", lagging behind.
 
-**Wrong idea to break.** "Contamination makes all scores meaningless" and "a high score settles it."
+**Wrong ideas to break.** "Contamination makes all scores meaningless" and "a high score settles it."
 
 **Try it.** Rewrite 20 questions from a popular benchmark with new numbers and test a model on both versions.
 
@@ -104,8 +102,8 @@ This is where your statistics background gives you an edge. Many confident claim
 
 ---
 
-### 10.5 · The Report That Told You Nothing: GPT-4 and the System Card
-*Paper · Medium · Builds on 4.1, 10.1, 10.4*
+### 11.5 · What GPT-4's Report Left Out
+*Paper · Short · Needs 4.1, 11.1 · Helpful: 7.5, 11.4*
 
 **Question.** How do you read a paper that withholds its method?
 
@@ -113,10 +111,9 @@ This is where your statistics background gives you an edge. Many confident claim
 
 **What you'll learn**
 - What the report does contain: a striking demonstration of predicting the final loss from runs using a tiny fraction of the compute.
-- Exam scores, and the questions 10.1–10.4 have taught you to ask about them.
 - Tracing a legend: "GPT-4 hired a human and lied to them." Following the story back to its source shows people doing much of the work.
 - System cards: a new kind of document about risks rather than methods, and how to read one.
-- A counter-example: what happened when a major model did go through peer review (7.4).
+- A counter-example: what happened when a major model did go through peer review (7.5).
 
 **Key visual.** A report with its missing sections drawn as blank, labelled boxes.
 
@@ -130,8 +127,32 @@ This is where your statistics background gives you an edge. Many confident claim
 
 ---
 
-### 10.6 · What Can Agents Really Do? ⭐
-*Field · Long · Builds on 9.2, 9.5, 10.2, 10.4*
+### 11.6 · Testing Your Own: Evals That Catch Real Failures ⭐
+*Concept · Medium · Needs 9.6, 11.2 · Helpful: 7.9*
+
+**Question.** How do you know whether your change made things better?
+
+**Opening.** We tweak a prompt. Five test questions look great, so we ship it. On the sixth, which nobody checked, it now invents a refund policy.
+
+**What you'll learn**
+- Start by reading: go through 50 real outputs, note what's wrong in plain words, and group the failures. The groups become your tests.
+- Checks in order of trust: code that verifies, then a person, then an AI judge.
+- Validating the judge like any classifier: compare it with human labels, and report its true and false positive rates.
+- Your criteria will change as you read. A study of this called it *criteria drift*, and found it can't be avoided by planning harder.
+- Is the improvement real? The paired test from 11.2 on your own small test set.
+
+**Key visual.** A table of real outputs. Notes pile up beside it, collapse into five named failures, and turn into five coloured bars that move with every change.
+
+**Wrong idea to break.** "Pick a metric first." Look at the failures first. A generic score rarely measures what's going wrong for you.
+
+**Try it.** Build a 50-example test set for the project you chose in 9.6, and validate an AI judge against your own labels.
+
+**Sources.** Shankar et al., *Who Validates the Validators?*, [arXiv:2404.12272](https://arxiv.org/abs/2404.12272); Husain, [*Your AI Product Needs Evals*](https://hamel.dev/blog/posts/evals/) (2024); Zheng et al., [arXiv:2306.05685](https://arxiv.org/abs/2306.05685).
+
+---
+
+### 11.7 · What Can Agents Really Do? ⭐
+*Field · Long · Needs 9.2, 9.5, 11.2 · Helpful: 11.4*
 
 **Question.** Could I hand an AI a week of work?
 

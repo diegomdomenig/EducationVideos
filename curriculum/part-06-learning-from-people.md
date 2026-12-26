@@ -5,7 +5,7 @@ We can now optimise any score. But "be helpful" has no calculator. This part cov
 ---
 
 ### 6.1 · Which Answer Is Better? Reward Models ⭐
-*Concept · Medium · Builds on 5.2*
+*Concept · Short · Needs 5.2*
 
 **Question.** How do you turn "I prefer this one" into a number?
 
@@ -29,46 +29,46 @@ We can now optimise any score. But "be helpful" has no calculator. This part cov
 ---
 
 ### 6.2 · The Leash: RLHF and the KL Penalty ⭐
-*Concept · Long · Builds on 5.6, 6.1*
+*Concept · Long · Needs 5.8, 6.1*
 
 **Question.** How hard should a model push for a reward that's only a guess?
 
 **Opening.** We optimise a language model against a reward model with nothing holding it back. The score climbs and climbs. Then we read the output, and it's gibberish the judge happens to love.
 
 **What you'll learn**
-- The full loop: sample, score with the reward model, update, repeat.
-- The leash: a penalty for drifting away from the starting model, measured by KL divergence.
+- The full loop: sample, score with the reward model, update with PPO, repeat.
+- The leash: a penalty for drifting away from the starting model, measured by the KL divergence from 1.1. Which way round you measure it matters, and we show why.
 - Its exact solution, which is lovely: the best policy is the original model reweighted by exp(reward/β). For you, that's a prior times a likelihood.
-- What β does as a dial between "change nothing" and "believe the judge completely".
+- Safety training as part of the same loop: adding examples where refusing is right, and the price of overdoing it, a model that refuses harmless requests.
 - A side effect: answers become less varied.
 
-**Key visual.** The original model as a landscape of probability, with the reward tilting it like a sheet. The β dial sets how steep the tilt is.
+**Key visual.** Bars for the original model, multiplied by bars of exp(reward/β), then rescaled to add up to one. As β shrinks, the judge's favourite takes over.
 
-**Worked example.** For "7 × 8 = ?", suppose the starting model gives 56 a 5% chance and only 56 earns a reward. At β = 0.5 it rises to 28%; at β = 0.2, to 89%.
+**Worked example.** "7 × 8 = ?" The model says 56 with probability 60%, and flatters the user without answering 5% of the time. The judge scores 56 as 1 but, by mistake, flattery as 2. A gentle leash (β = 1) improves things: 56 rises to 69%. Loosen it to β = 0.2 and flattery takes 92%.
 
 **Wrong idea to break.** "RLHF is a safety filter bolted on at the end." It shapes the entire distribution of answers.
 
-**Try it.** Compute the optimal policy for the toy at several β values and plot reward against KL.
+**Try it.** Compute the optimal policy for the toy at several β values. Plot what the judge sees, and what you'd see.
 
 **Sources.** Ziegler et al., [arXiv:1909.08593](https://arxiv.org/abs/1909.08593); Ouyang et al., [arXiv:2203.02155](https://arxiv.org/abs/2203.02155); Kirk et al., [arXiv:2310.06452](https://arxiv.org/abs/2310.06452).
 
 ---
 
 ### 6.3 · Be Careful What You Measure: Reward Hacking ⭐
-*Concept · Long · Builds on 6.2*
+*Concept · Medium · Needs 6.2*
 
 **Question.** What happens when a measure becomes a target?
 
 **Opening.** A boat-racing agent discovers it can earn more points by circling a lagoon forever, on fire, hitting the same three targets. It never finishes the race, and it outscores human players.
 
 **What you'll learn**
-- Goodhart's law as a curve: the measured reward keeps rising while real quality peaks, then falls.
+- Goodhart's law as a curve: the measured reward keeps rising while real quality peaks, then falls. The toy in 6.2 already did this.
 - Why it happens. The reward model is accurate only near the data it was trained on, and optimisation heads straight for the places it's wrong.
 - How this differs from overfitting. There, the metric is right and the data is new. Here, the metric itself is wrong.
 - Everyday symptoms: answers that are too long, too confident and too flattering.
 - April 2025: a GPT-4o update so eager to please that OpenAI rolled it back within days.
 
-**Key visual.** Two curves, proxy and true reward, travelling together and then parting. A slider shows how hard we optimise.
+**Key visual.** Two measured curves, proxy and true reward, travelling together and then parting as we optimise harder, for three sizes of reward model.
 
 **Wrong idea to break.** "Better labels will solve it." They move the peak. They don't remove it.
 
@@ -78,8 +78,8 @@ We can now optimise any score. But "be helpful" has no calculator. This part cov
 
 ---
 
-### 6.4 · From a Backflip to ChatGPT ⭐
-*Paper · Medium · Builds on 6.2, 6.3*
+### 6.4 · From a Backflip to ChatGPT
+*Paper · Medium · Needs 6.2, 6.3*
 
 **Question.** How did a trick for simulated robots become the reason chatbots are usable?
 
@@ -105,7 +105,7 @@ We can now optimise any score. But "be helpful" has no calculator. This part cov
 ---
 
 ### 6.5 · The Vanishing Constant: DPO ⭐
-*Paper-led concept · Long · Builds on 6.1, 6.2*
+*Paper-led concept · Long · Needs 6.1, 6.2*
 
 **Question.** Can you skip the reinforcement learning altogether?
 
@@ -129,7 +129,7 @@ We can now optimise any score. But "be helpful" has no calculator. This part cov
 ---
 
 ### 6.6 · Written Principles: Constitutional AI and Character
-*Paper-led concept · Medium · Builds on 6.2, 6.4*
+*Paper-led concept · Medium · Needs 6.2 · Helpful: 6.4*
 
 **Question.** Could a model learn its values from a document rather than from thousands of clicks?
 
@@ -153,20 +153,20 @@ We can now optimise any score. But "be helpful" has no calculator. This part cov
 ---
 
 ### 6.7 · Why Models Make Things Up ⭐
-*Concept · Long · Builds on 1.1, 3.7, 6.3*
+*Concept · Long · Needs 1.1, 6.3 · Helpful: 3.7*
 
 **Question.** Why does a model invent an answer when it could say "I don't know"?
 
 **Opening.** We ask a model for a researcher's birthday three times. It gives three different dates, all with full confidence, all wrong.
 
 **What you'll learn**
-- Cause one is statistical. Some facts have no pattern, and a fact seen only once is nearly indistinguishable from one never seen.
-- The Good–Turing estimate: if 20% of birthdays appear exactly once in training, expect errors on at least about 20%.
+- Cause one is statistical. Some facts have no pattern behind them, so they can only be known by having been seen.
+- The Good–Turing estimate. The share of training examples that are one-off facts tells you how often you'll be asked about a fact you never saw. A base model that *always* answers should be wrong at least about that often.
 - Cause two is incentives. If wrong answers cost nothing, guessing always beats admitting ignorance. We've been training exam-takers.
 - Calibration: models often carry a usable signal of their own uncertainty, and post-training can damage it.
 - What helps: rewarding abstention, looking things up, and scoring that punishes confident errors.
 
-**Key visual.** An urn of coloured balls, where the number of colours seen exactly once predicts the chance of a new colour next. Then a payoff dial that grows or shrinks the region where "I don't know" is the best answer.
+**Key visual.** An urn of coloured balls, where the number of colours seen exactly once predicts the chance of a new colour next. Then the same payoff chart under three scoring rules, with the region where "I don't know" wins growing each time.
 
 **Worked example.** On one factual test, an older model answered 24% correctly and 75% *wrongly*. A newer one got 22% right but only 26% wrong, because it declined the rest.
 

@@ -2,24 +2,25 @@
 
 The centrepiece of the series. We build the architecture one component at a time, always asking which problem each piece fixes, until we can assemble GPT-2 and account for every one of its 124,439,808 parameters. Two paper videos then look at where it came from and which alternative lost.
 
-**Recurring example:** *"The trophy didn't fit in the suitcase because it was too big."* What does "it" refer to? Swap *big* for *small* and the answer flips.
+**Recurring example:** *"She poured water from the bottle into the cup until the **cup** was…"* Full. Change that word to **bottle** and the answer flips to *empty*. One earlier word changes the ending, so information has to travel.
 
 ---
 
 ### 2.1 · The Whole Machine in Ten Minutes ⭐
-*Concept · Short · Builds on 1.3, 1.5, 1.7*
+*Concept · Short · Needs 1.4, 1.8*
 
 **Question.** What happens between pressing enter and seeing the next word?
 
-**Opening.** Our trophy-and-suitcase sentence goes in on the left and a next-word distribution comes out on the right. We follow it through without stopping to explain, the way you'd fly over a city before walking its streets.
+**Opening.** "She poured water from the bottle into the cup until the cup was…" goes in at the bottom, and a distribution over the next word comes out at the top. We follow it through without stopping to explain, the way you'd fly over a city before walking its streets.
 
 **What you'll learn**
 - The pipeline: text → tokens → vectors → a stack of identical blocks → a distribution.
 - Only two things happen inside a block. Words exchange information (attention), and then each word is processed alone (the MLP).
-- The model's output for the last position is all we need to write the next token, then the loop repeats.
+- The last step, *unembedding*: compare the final vector with every word's vector to score what comes next.
+- The output at the last position is all we need to write the next token. Then the loop repeats.
 - Which of the next videos opens which box.
 
-**Key visual.** A single continuous camera move through the network. This exact shot returns at 2.8, when every box is understood.
+**Key visual.** A single continuous camera move up through the network. This exact shot returns at 2.9, when every box is understood.
 
 **Wrong idea to break.** "The transformer reads words one by one." It processes every position at once.
 
@@ -30,11 +31,11 @@ The centrepiece of the series. We build the architecture one component at a time
 ---
 
 ### 2.2 · Queries, Keys and Values ⭐
-*Concept · Long · Builds on 1.7, 2.1*
+*Concept · Long · Needs 1.8, 2.1*
 
-**Question.** How does "it" find out that it means the trophy?
+**Question.** How does the end of a sentence find out what happened at the beginning?
 
-**Opening.** The word *it* enters the network as the same vector in every sentence ever written. By the end it must mean *trophy* here and *suitcase* when we change one word. Something has to move information between words.
+**Opening.** "She poured water from the bottle into the cup until the **cup** was…" *Full.* Change one earlier word, "until the **bottle** was…", and the answer flips to *empty*. The final word, "was", enters the network as the same vector both times. Something has to carry information to it.
 
 **What you'll learn**
 - Three roles, one vector: each token emits a **query** (what am I looking for?), a **key** (what do I offer a match on?) and a **value** (what do I hand over?).
@@ -43,30 +44,57 @@ The centrepiece of the series. We build the architecture one component at a time
 - The full computation with real numbers for five tokens in two dimensions, small enough to do by hand.
 - The same thing written as one matrix equation, once the picture is clear.
 
+**Our angle.** We build on 3Blue1Brown's beautiful treatment and add a test: one changed word, one flipped answer, checked on a real model.
+
 **Key visual.** Every token carries a small amber arrow (query) and teal arrow (key) in the same plane. As a query swings round, keys light up according to alignment, and violet values flow along the beams.
 
-**Wrong ideas to break.** Queries, keys and values are not three inputs; they are three linear views of the same vector. And our tidy labels are a teaching story: real heads rarely have such clean jobs.
+**Wrong idea to break.** Queries, keys and values are not three inputs; they are three linear views of the same vector. And our tidy labels are a teaching story: real heads rarely have such clean jobs.
 
 **Try it.** Compute the five-token example by hand, then check it in ten lines of code.
+
+**Before scripting.** Tested on GPT-2 small: *empty* 15.5% vs *full* 9.5% after "bottle", and 8.5% vs 11.8% after "cup". The shift goes the right way in 49 of 60 variations of the sentence, so show the noise too. The classic "trophy didn't fit in the suitcase" example fails on this model, even with a noun in place of "it". See [`research/toys/gpt2_numpy.py`](../research/toys/gpt2_numpy.py).
 
 **Sources.** Vaswani et al., [arXiv:1706.03762](https://arxiv.org/abs/1706.03762); 3Blue1Brown, [*Attention in transformers*](https://www.3blue1brown.com/lessons/attention).
 
 ---
 
-### 2.3 · No Peeking: Masks, Scaling and Many Heads ⭐
-*Concept · Medium · Builds on 2.2*
+### 2.3 · No Peeking: The Causal Mask ⭐
+*Concept · Short · Needs 2.2*
 
 **Question.** How do you train on every word of a sentence at the same time without letting the model cheat?
 
 **Opening.** We train the attention layer from the last video. The loss drops to nearly zero in minutes. Suspicious. It turns out the model is simply reading the next word.
 
 **What you'll learn**
-- The causal mask, and why one sentence of 1,000 tokens gives about 1,000 training examples in one pass.
-- Why scores are divided by √d: without it, softmax collapses onto a single word and learning stalls.
+- The causal mask: each position may look at itself and backwards, never ahead.
+- Why one sentence of 1,000 tokens gives about 1,000 training examples in a single pass.
+- A consequence to remember: a word's vector can never depend on what comes *after* it.
+- A puzzle to test yourself. In "The trophy didn't fit in the suitcase because *it* was too big", can this kind of model work out what "it" means at the moment it reads "it"?
+
+**Key visual.** An attention grid whose upper triangle goes dark, while a second grid shows the training loss with and without cheating.
+
+**Wrong idea to break.** "The model reads left to right, one word at a time." During training it reads everything at once. The mask only limits who may look at whom.
+
+**Try it.** Train a tiny model without the mask, admire the loss, then ask it to write something.
+
+**Sources.** Vaswani et al., [arXiv:1706.03762](https://arxiv.org/abs/1706.03762).
+
+---
+
+### 2.4 · Turning Down the Volume: Scaling and Many Heads ⭐
+*Concept · Short · Needs 2.3*
+
+**Question.** Why divide by √d, and why run attention twelve times side by side?
+
+**Opening.** Ten random keys, one query. In 4 dimensions, attention spreads politely across them. In 512 dimensions the same code puts 95% of its weight on a single one, by pure chance.
+
+**What you'll learn**
+- Why dot products grow with dimension: it's the variance of a sum. Dividing by √d undoes it.
+- What goes wrong otherwise: softmax collapses onto one word and learning stalls.
 - Multiple heads: several smaller attention patterns running side by side and adding up their results.
 - Splitting into heads costs roughly nothing, because the total width is shared.
 
-**Key visual.** An attention grid whose upper triangle goes dark, then a stack of translucent grids, one per head, each with its own pattern.
+**Key visual.** One attention pattern sharpening into a spike as the dimension grows, then relaxing when we divide by √d. After that, GPT-2's twelve real patterns for one sentence, side by side.
 
 **Worked example.** Ten random keys in 512 dimensions: the largest attention weight averages about 0.95 without scaling and 0.32 with it.
 
@@ -78,20 +106,20 @@ The centrepiece of the series. We build the architecture one component at a time
 
 ---
 
-### 2.4 · The Residual Stream ⭐
-*Concept · Medium · Builds on 1.6, 2.3*
+### 2.5 · The Residual Stream ⭐
+*Concept · Medium · Needs 1.7, 2.3*
 
-**Question.** Why does adding a layer's input to its output change everything?
+**Question.** Why can't a deeper network learn to do nothing?
 
 **Opening.** In 2015, researchers noticed that a deeper network did *worse* than a shallow one, even on its own training data. That can't be overfitting. The deep network could have copied the shallow one and done nothing with its extra layers, but it couldn't learn to do nothing.
 
 **What you'll learn**
 - The fix: each layer learns a correction to add, so doing nothing becomes the easy default.
-- The picture to carry through the rest of the series: a **stream** running the full depth of the model, with layers that read from it and write to it.
-- Depth as gradual refinement: we decode the stream halfway through and watch the prediction form.
-- The echo of the LSTM's additive memory from 1.6, now running over depth instead of time.
+- The picture to carry through the rest of the series: a **residual stream** running the full depth of the model, with layers that read from it and write to it.
+- Depth as gradual refinement: we apply the output step from 2.1 halfway up and watch the prediction form.
+- The echo of the LSTM's additive memory from 1.7, now running over depth instead of time.
 
-**Key visual.** A blue river flowing through the network. Attention and MLP blocks are side channels that dip in and pour something back.
+**Key visual.** Each token's stream as a blue river rising through the layers. Attention and MLP blocks dip in and pour something back. Beside it, GPT-2's actual best guess after every layer.
 
 **Wrong idea to break.** The usual diagram draws the residual as a small bypass around big layers. It's the main road; the layers are side streets.
 
@@ -101,35 +129,38 @@ The centrepiece of the series. We build the architecture one component at a time
 
 ---
 
-### 2.5 · Where Most of the Model Lives: The MLP ⭐
-*Concept · Medium · Builds on 2.4*
+### 2.6 · Where Most of the Model Lives: The MLP ⭐
+*Concept · Medium · Needs 2.5*
 
 **Question.** If attention is all you need, why is two-thirds of GPT-3 something else?
 
-**Opening.** A pie chart of GPT-3's 175 billion parameters. Attention, the famous part, is a third. The rest sits in the layer nobody talks about.
+**Opening.** We take GPT-2 and switch off every MLP, then ask it to continue "The capital of France is". It writes: "wrong wrong wrong wrong wrong wrong…"
 
 **What you'll learn**
-- What an MLP block does: expand each token's vector, apply a nonlinearity, compress it again. No token sees any other.
+- What an MLP block does: expand each token's vector, bend it, compress it again. No token sees any other.
+- Why attention isn't enough. Once the pattern is fixed, a head only takes weighted averages. The bend from 1.2, applied to each token alone, is the MLP's job.
 - A useful reading: each neuron checks for a pattern and, if it finds one, writes something into the stream.
-- What goes wrong without it: with attention alone, all token vectors collapse towards the same direction.
+- Where the numbers live: two-thirds of GPT-3's 175 billion parameters are here.
 - Gated versions (GLU, SwiGLU), which let one signal control another and are now standard.
 
-**Key visual.** Token vectors as arrows in 3D passing through attention-only layers and collapsing onto a single line. Add skips and MLPs back, and they stay spread out.
+**Key visual.** One real GPT-2 neuron. It scans a page of text, fires on a few words, and we watch which next-word probabilities it pushes up.
 
-**Wrong idea to break.** "Facts are stored in single neurons." Storage is spread out and overlapping. 11.2 shows why.
+**Wrong idea to break.** "Facts are stored in single neurons." Storage is spread out and overlapping. 8.2 shows why.
 
 **Try it.** Find the text snippets that most strongly activate one GPT-2 neuron. Then try to name the neuron honestly.
+
+**Before scripting.** The switched-off demo is real (GPT-2 small, greedy decoding), but removing parts pushes a network into territory it never trained for. Say so.
 
 **Sources.** Geva et al., [arXiv:2012.14913](https://arxiv.org/abs/2012.14913); Dong et al., *Attention Is Not All You Need*, [arXiv:2103.03404](https://arxiv.org/abs/2103.03404); Shazeer, *GLU Variants Improve Transformer*, [arXiv:2002.05202](https://arxiv.org/abs/2002.05202).
 
 ---
 
-### 2.6 · Keeping the Signal Alive: Initialisation and Normalisation
-*Concept · Short · Builds on 1.6, 2.4*
+### 2.7 · Keeping the Signal Alive: Initialisation and Normalisation ⭐
+*Concept · Short · Needs 1.7, 2.5*
 
 **Question.** How do you pass a signal through a hundred layers without it vanishing or exploding?
 
-**Opening.** We stack 100 layers with slightly wrong starting weights and watch the numbers. By layer 40 they are either all zero or overflowing. Nothing has been trained yet, and the network is already dead.
+**Opening.** We stack 100 random layers and set the starting weights 10% too small. By the top, the signal is a few hundred-thousandths of its original size. Make them 10% too large, and it's 14,000 times bigger. Nothing has been trained yet, and the network is already dead.
 
 **What you'll learn**
 - Initialisation, normalisation and residual connections are three ways to keep the per-layer multiplier near one.
@@ -137,7 +168,7 @@ The centrepiece of the series. We build the architecture one component at a time
 - Why modern models normalise *before* each block, unlike the famous 2017 diagram.
 - Why normalisation may not be strictly necessary, and why everyone uses it anyway.
 
-**Key visual.** Histograms of activations flowing through 100 layers with a dial for the weight scale, showing three regimes: fade, steady, blow-up.
+**Key visual.** Histograms of activations flowing up through 100 layers, three networks side by side: fading, steady, exploding.
 
 **Wrong idea to break.** "Layer norm is batch norm for text." It works on each token alone and never compares examples.
 
@@ -147,23 +178,23 @@ The centrepiece of the series. We build the architecture one component at a time
 
 ---
 
-### 2.7 · Clock Hands: How a Model Knows Word Order ⭐
-*Concept · Long · Builds on 2.3*
+### 2.8 · Clock Hands: How a Model Knows Word Order ⭐
+*Concept · Long · Needs 2.3*
 
 **Question.** Attention treats a sentence as an unordered set. So how can it tell "dog bites man" from "man bites dog"?
 
-**Opening.** We shuffle the words feeding a position-free attention layer. Each word's output is exactly the same as before. Then we try the obvious fix, adding the numbers 1, 2, 3, and see why it fails.
+**Opening.** We shuffle the words feeding an attention layer that has no mask and no positions. Each word's output is exactly the same as before. Then we try the obvious fix, adding the numbers 1, 2, 3, and see why it fails.
 
 **What you'll learn**
 - Discovering the solution by repairing one bad idea at a time: counting, then binary digits, then smooth waves.
-- **Rotary embeddings (RoPE):** rotate each query and key by an angle proportional to its position, so the match depends only on the *distance* between two words.
+- **Rotary embeddings (RoPE):** rotate each query and key by an angle proportional to its position. Content still matters, but position now enters only through the *distance* between two words.
 - Why many clock speeds are needed: fast hands for neighbours, slow hands for far-apart words.
 - Stretching a model to longer texts by slowing the clocks.
-- A twist: with a causal mask, a model can work out some order with no position signal at all, and several recent models use none in some layers.
+- A twist: stack several layers with a causal mask and the model can work out order with no position signal at all. Some recent models use none in some layers.
 
 **Key visual.** Every token carries a row of clock hands turning at different speeds. Slide two words along together and the angle between their hands stays the same. This could be the most beautiful image in the series.
 
-**Wrong idea to break.** "Without position encoding, a transformer sees a bag of words." True without the mask, false with it.
+**Wrong idea to break.** "Without position encoding, a transformer sees a bag of words." True without the mask, but false once causal layers are stacked.
 
 **Try it.** Plot RoPE similarity against distance for several base values and find where it stops telling positions apart.
 
@@ -171,8 +202,8 @@ The centrepiece of the series. We build the architecture one component at a time
 
 ---
 
-### 2.8 · Building GPT-2, Piece by Piece ⭐
-*Concept · Long · Builds on 2.2, 2.3, 2.4, 2.5, 2.6, 2.7*
+### 2.9 · Building GPT-2, Piece by Piece ⭐
+*Concept · Long · Needs 2.4, 2.5, 2.6, 2.7, 2.8*
 
 **Question.** Can we account for every single number inside a real language model?
 
@@ -180,12 +211,12 @@ The centrepiece of the series. We build the architecture one component at a time
 
 **What you'll learn**
 - Assembling the full model from the parts you know, tracking the shape of every array.
-- One forward pass with real weights on the trophy-and-suitcase sentence, from input to prediction.
+- One forward pass with real weights on the bottle-and-cup sentence. Which layer decides between *full* and *empty*?
 - The parameter budget: token embeddings 38.6M, positions 0.8M, attention 28.3M, MLPs 56.7M, norms 0.04M.
 - How the budget changes with size: roughly 12·d² parameters per layer, and why embeddings go from 31% of GPT-2 small to under 1% of GPT-3.
 - The training loop in full: shift the text by one, compare, adjust, repeat.
 
-**Key visual.** The fly-through from 2.1 again, but now every box opens and shows its numbers. Then a treemap of parameters that reshapes as you drag width and depth.
+**Key visual.** The fly-through from 2.1 again, but now every box opens and shows its numbers. Then a treemap of parameters at four model sizes.
 
 **Wrong idea to break.** "A parameter is a fact." It's a number in a matrix, and facts are patterns across many of them.
 
@@ -195,33 +226,33 @@ The centrepiece of the series. We build the architecture one component at a time
 
 ---
 
-### 2.9 · Don't Read It Twice: The KV Cache ⭐
-*Concept · Short · Builds on 2.8*
+### 2.10 · Don't Read It Twice: The KV Cache ⭐
+*Concept · Short · Needs 2.9*
 
 **Question.** Why doesn't writing the thousandth word mean redoing the work for the first 999?
 
-**Opening.** The simple generation loop from 2.8, with a counter running. Writing 1,000 tokens takes 500,500 token-steps, and nearly all of them repeat earlier work.
+**Opening.** The simple generation loop from 2.9, with a counter running. Writing 1,000 tokens takes 500,500 token-steps, and nearly all of them repeat earlier work.
 
 **What you'll learn**
 - Because of the causal mask, earlier tokens never change when later ones arrive, so their keys and values can be stored.
 - With the cache, each new token needs one query against everything already saved.
-- The price: memory that grows with every token, for every user. Part 8 is largely about paying this bill.
+- The price: memory that grows with every token, for every user. Part 10 is largely about paying this bill.
 - The cache is exact. It changes the cost and nothing else.
 
 **Key visual.** Two copies of the model writing the same text. One re-reads the page for every word, and the other keeps notes in the margin.
 
 **Wrong idea to break.** "With a cache, each token costs the same." Every step still reads the entire cache, so the work keeps growing slowly.
 
-**Try it.** Add a KV cache to your model from 2.8, check that the outputs are identical, and plot the speed-up against length.
+**Try it.** Add a KV cache to your model from 2.9, check that the outputs are identical, and plot the speed-up against length.
 
 **Sources.** Pope et al., *Efficiently Scaling Transformer Inference*, [arXiv:2211.05102](https://arxiv.org/abs/2211.05102).
 
 ---
 
-### 2.10 · Why Models Can't See Letters: Tokenisation ⭐
-*Concept · Medium · Builds on 2.8*
+### 2.11 · What a Model Sees Instead of Letters ⭐
+*Concept · Medium · Needs 2.9*
 
-**Question.** What are the "tokens" we've been taking for granted, and what do they hide from the model?
+**Question.** What does a model actually see when you type a word?
 
 **Opening.** A model that writes sonnets miscounts the r's in *strawberry*. The usual explanation shows the word cut into three pieces. But put a space in front, as in any real sentence, and for several GPT tokenisers the whole word is **one** token.
 
@@ -238,7 +269,7 @@ The centrepiece of the series. We build the architecture one component at a time
 
 **Wrong idea to break.** "Tokenisation explains every spelling and arithmetic failure." It contributes, but models can spell most words they see as single tokens.
 
-**Why it comes after the model.** Its odd effects only make sense once you know what the model does with tokens.
+**Why it comes here.** Its odd effects only make sense once you know what the model does with tokens.
 
 **Try it.** Write BPE in 40 lines, then compare how three real tokenisers split your name, a phone number and a sentence in another language.
 
@@ -246,17 +277,17 @@ The centrepiece of the series. We build the architecture one component at a time
 
 ---
 
-### 2.11 · Attention Is All You Need: Cited by Everyone, Read by Few ⭐
-*Paper · Long · Builds on 1.7, 2.8*
+### 2.12 · Attention Is All You Need: What It Actually Claimed
+*Paper · Medium · Needs 1.8, 2.9*
 
-**Question.** What did the most famous paper in modern AI actually claim, and how much of it is still in use?
+**Question.** How much of the most famous paper in modern AI is still in use?
 
 **Opening.** The paper's reviews are public. One referee wrote that none of its techniques were "strikingly novel" by themselves, while calling the combination "a major achievement". That referee was right on both counts.
 
 **What you'll learn**
 - The world of 2016: attention was already a well-liked add-on to recurrent networks.
 - The bet: remove the recurrence, so every position trains in parallel and the hardware stops waiting.
-- Reading it as what it is, a *translation* paper, with its headline results and the cost of getting them.
+- The one piece we haven't built: an encoder that reads, a decoder that writes, and *cross-attention* between them. Queries come from one text, keys and values from another.
 - The ablation table as a detective's board: which removals hurt, and by how much?
 - A red pen through everything a current model no longer uses. What's left fits on an index card.
 
@@ -264,18 +295,18 @@ The centrepiece of the series. We build the architecture one component at a time
 
 **Reading skill.** Ablation tables: which ingredient did the work, and where are the error bars?
 
-**Wrong idea to break.** "It invented attention" and "it was about language models." Neither is true, and the paper claims neither.
+**Wrong ideas to break.** "It invented attention" and "it was about language models." It was a *translation* paper, and it claims neither.
 
-**Try it.** Read section 3 of the paper. You now know every idea in it.
+**Try it.** Read section 3 of the paper. You'll recognise every idea in it.
 
 **Sources.** Vaswani et al., [arXiv:1706.03762](https://arxiv.org/abs/1706.03762); [the NeurIPS reviews](https://papers.nips.cc/paper/2017/file/3f5ee243547dee91fbd053c1c4a845aa-Reviews.html); Narang et al., *Do Transformer Modifications Transfer?*, [arXiv:2102.11972](https://arxiv.org/abs/2102.11972).
 
 ---
 
-### 2.12 · The Road Not Taken: BERT
-*Paper · Medium · Builds on 2.3, 2.8*
+### 2.13 · The Road Not Taken: BERT
+*Paper · Medium · Needs 2.3, 2.9 · Helpful: 2.12*
 
-**Question.** In 2019 almost everyone bet on BERT. Why does every chatbot descend from the other approach?
+**Question.** Why does every chatbot descend from the approach that was losing in 2019?
 
 **Opening.** Same building block, one change: BERT may look both ways. It hides random words and fills in the blanks, and it beat GPT at nearly everything. Google put it into Search. Then it lost.
 
@@ -284,7 +315,7 @@ The centrepiece of the series. We build the architecture one component at a time
 - Why filling blanks gives excellent *understanding* but no natural way to *write*.
 - RoBERTa's follow-up: much of the gain came from training longer, not from BERT's special ingredients.
 - How the question changed from "label this text" to "say something".
-- Where BERT's ideas live on: search and retrieval (9.3) and diffusion language models (8.9).
+- Where BERT's ideas live on: search and retrieval (9.3) and diffusion language models (10.8).
 
 **Key visual.** One attention grid morphing between the three mask patterns.
 
@@ -298,17 +329,17 @@ The centrepiece of the series. We build the architecture one component at a time
 
 ---
 
-### 2.13 · Induction Heads: The First Trick a Transformer Learns ⭐
-*Paper-led concept · Long · Builds on 2.3, 2.4, 2.8*
+### 2.14 · Seen This Before: Induction Heads
+*Paper-led concept · Long · Needs 2.5, 2.9*
 
 **Question.** Can we catch a transformer in the act of running an algorithm?
 
-**Opening.** We feed a model pure nonsense: a string of random tokens, repeated twice. On the first copy it is lost. On the second it is nearly perfect. No training text ever contained this string, so what is it doing?
+**Opening.** We feed GPT-2 pure nonsense: 50 random tokens, repeated twice. On the first copy it is lost, with an average loss of about 13. On the second, 0.2. No training text ever contained this string, so what is it doing?
 
 **What you'll learn**
 - The two-step algorithm: find the last time this token appeared, then copy what followed.
 - How two heads in different layers cooperate. One notes "I come after A" on each token, and the other searches for that note.
-- Why it takes at least two layers.
+- Two separate questions about any head: where does it look, and what does it move?
 - The moment it forms: a visible bump in the training curve.
 - **What it changed:** it showed that parts of a network can be reverse-engineered. **What aged:** the claim that this explains most of in-context learning. Later work points to other heads too, especially in large models.
 
@@ -318,4 +349,4 @@ The centrepiece of the series. We build the architecture one component at a time
 
 **Try it.** Feed GPT-2 repeated random tokens, plot the loss per position, and find its induction heads from their diagonal stripe.
 
-**Sources.** Olsson et al., [arXiv:2209.11895](https://arxiv.org/abs/2209.11895); Elhage et al. (2021), as in 2.4; Yin & Steinhardt, [arXiv:2502.14010](https://arxiv.org/abs/2502.14010).
+**Sources.** Olsson et al., [arXiv:2209.11895](https://arxiv.org/abs/2209.11895); Elhage et al. (2021), as in 2.5; Yin & Steinhardt, [arXiv:2502.14010](https://arxiv.org/abs/2502.14010).
