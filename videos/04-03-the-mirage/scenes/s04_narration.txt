@@ -1,0 +1,23 @@
+speed=0.97
+a1 | Take one of our networks. Show it a single digit, and it's right about nine times in ten.
+a2 | Now show it a ten-digit number, and only give it the point if every digit is right.
+a3 | How often does it succeed? Take a guess.
+b1 | About thirty-five percent of the time.
+b2 | The first digit has to survive, then the second, then the third. Each one lets nine tenths through.
+b3 | Nine tenths, multiplied by itself ten times, is roughly a third.
+c1 | Now improve the network a little. At about ninety-five percent per digit, nearly sixty percent get through.
+c2 | At ninety-nine, it's ninety.
+d1 | So if p is the chance of getting one digit right, and the answer is L digits long, the chance of a perfect answer is about p to the power L.
+d2 | That exponent is the whole trick.
+e1 | With one digit, the curve is smooth.
+e2 | Five digits.
+e3 | Ten.
+e4 | Twenty.
+e5 | Fifty.
+e6 | The networks haven't changed at all. We just asked for more things to go right at the same time.
+f1 | And these dots are the real networks. This one reads ninety percent of single digits, so it should manage thirty-five percent of ten-digit numbers.
+f2 | We tested it. Thirty-four point seven.
+f3 | It fits this well because we built each number from separate, shuffled images, so one mistake tells you nothing about the next.
+f4 | In a language model, mistakes come in clusters, and the formula is only a rough guide.
+g1 | There's something important here that isn't an illusion. If you really need all fifty digits, the small networks are useless to you, and the bigger ones aren't.
+g2 | The score is honest. The mistake is to look at that sudden start, and conclude that something suddenly changed inside the network.

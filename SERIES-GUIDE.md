@@ -10,7 +10,7 @@ The decisions every video shares, so that later videos can lean on earlier ones.
 4. **A toy you can see whole, then the real thing.** Show the idea in two dimensions or five tokens, then show the same picture computed from a real model.
 5. **Say the wrong idea out loud, then break it.** Each video plans for one misconception.
 6. **Move only what changes.** Every animation has a verb in the narration. Hold still for comparisons.
-7. **Compute the picture.** If something can be measured, show the measurement rather than a metaphor. Label anything made up as "illustration", and label 2D projections and hand-picked toy numbers too.
+7. **Make the picture carry the idea.** Simulated, realistic figures are fine, so don't train a model just to get a curve. Label simulated charts, 2D projections and toy numbers "illustration". Never present an invented number as a paper's result or as something we measured.
 8. **Pause before the reveal.** Give the viewer a moment to predict.
 9. **Look back when it helps.** Bring an old idea back at the moment it's needed, with a one-line reminder. Recall questions go in the video description, so nothing delays the hook.
 10. **Finish on the question the next video answers.** The map appears at the end of each part, never at the start.
@@ -115,7 +115,7 @@ Refresh early if a benchmark shown on screen is retired, a headline claim is con
 
 **For every video**
 - **Word budget:** about 1,500 words for a Short, 2,500 for a Medium and 4,500 at most for a Long.
-- **Reproducible shots:** any scene showing real data has a script in the repo, with a fixed seed and the model version.
+- **Reproducible shots:** scenes are code in the repo with fixed seeds. If one shows real data, include the script and the model version.
 - **Citations on screen:** author, year and a short title in one corner whenever a result is shown.
 - **Accessibility:** proper captions, text readable on a phone, nothing that flashes more than three times a second, and narration that makes sense without the picture for key steps.
 - **Evergreen wording:** no "this month" or "the latest model" outside 🗓️ episodes.

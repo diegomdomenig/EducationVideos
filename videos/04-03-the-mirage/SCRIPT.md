@@ -67,11 +67,11 @@ Now show it a ten-digit number, and only give it the point if every digit is rig
 
 About thirty-five per cent of the time.
 
-*A hundred attempts run at once as threads of light, passing lock after lock. At each lock, a tenth of them go dark.*
+*A hundred real numbers, read by a real network, run at once as threads of light, passing lock after lock. Each goes dark at its first misread digit.*
 
 The first digit has to survive, then the second, then the third. Each one lets nine tenths through. Nine tenths, multiplied by itself ten times, is roughly a third.
 
-Now improve the network a little. At ninety-five per cent per digit, sixty per cent get through. At ninety-nine, it's ninety.
+Now improve the network a little. At about ninety-five per cent per digit, nearly sixty per cent get through. At ninety-nine, it's ninety.
 
 *The formula assembles from the picture:* p → p<sup>L</sup>
 

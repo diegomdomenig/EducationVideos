@@ -33,3 +33,5 @@ Read on 26 December 2026 from the arXiv PDFs. Page numbers refer to those versio
 - **Adder** (`trace_training.py`): 102,604 parameters, 2,500 steps. The tens digit stays at 0.10 probability until about step 1,500.
 - **Six more adders** (`train_adders.py`, `data/trace_seeds.json`): the tens digit is always the last one. In one run it was never learned.
 - **Pythia, 14M to 1B** (`eval_pretrained.py`, 200 problems per size): near chance on additions beyond one digit. Too weak for this video. The entry's *Try it* exercise needs stronger models.
+- **The hundred threads in scene 4** (`pick_hundred.py`): the same 100 numbers read by three networks scoring 90.0%, 94.6% and 99.0% per digit. 34, 57 and 90 come through without a mistake. The hundred was picked to be typical, meaning close to p^k after every digit.
+- The curves behind the knob in scene 4 are a smooth trend through our averages, raised to the power L.

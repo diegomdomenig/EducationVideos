@@ -1,8 +1,8 @@
 """Quiet original background music, synthesised here, mixed under a scene's narration.
 
-    python tools/music.py <pad|piano|pulse> <scene.py> <narration.wav> <video.mp4> <out.mp4>
+    python tools/music.py <pad|piano|pulse> <out.mp4> <scene.py> <narration.wav> <video.mp4> [next scene's three files ...]
 
-The scene may define MUSIC = [(seconds, energy 0-1), ...] so the music follows the story.
+Several scenes are joined, with one continuous piece of music. A scene may define MUSIC = [(seconds, energy 0-1), ...] so the music follows the story.
 The music dips under the voice by itself.
 """
 import ast, pathlib, re, subprocess, sys, tempfile
@@ -69,11 +69,19 @@ def compose(style, dur, energy):
     k = np.arange(x.shape[1]) / SR; return x * np.clip(k / 1.5, 0, 1) * np.clip((dur - k) / 2.0, 0, 1)
 
 
+def cues(scene):
+    hit = re.search(r"^MUSIC = (\[.*?\])\s*(?:#.*)?$", pathlib.Path(scene).read_text(), re.S | re.M)
+    return ast.literal_eval(hit.group(1)) if hit else [(0, .6)]
+
+
 if __name__ == "__main__":
-    style, scene, voice, video, out = sys.argv[1:]
-    code = pathlib.Path(scene).read_text(); hit = re.search(r"^MUSIC = (\[.*?\])\s*(?:#.*)?$", code, re.S | re.M)
-    energy = ast.literal_eval(hit.group(1)) if hit else [(0, .6), (9999, .6)]
-    v, sr = sf.read(voice); v = resample_poly(v, SR // sr, 1); dur = len(v) / SR
+    style, out, *rest = sys.argv[1:]; scenes = [rest[i:i + 3] for i in range(0, len(rest), 3)]
+    voices, energy, t0, clips = [], [], 0.0, []
+    for scene, voice, video in scenes:           # line everything up on the real length of each clip
+        n = float(subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v", "-show_entries", "stream=duration", "-of", "csv=p=0", video], capture_output=True, text=True).stdout)
+        v, sr = sf.read(voice); v = resample_poly(v, SR // sr, 1); m = round((t0 + n) * SR) - round(t0 * SR)
+        voices.append(np.pad(v, (0, max(0, m - len(v))))[:m]); energy += [(t0 + t, e) for t, e in cues(scene) if t < n]; t0 += n; clips.append(pathlib.Path(video).resolve())
+    v = np.concatenate(voices); dur = len(v) / SR
     x = compose(style, dur, energy)
     env = np.sqrt(np.clip(sosfiltfilt(butter(1, 1.6, fs=SR, output="sos"), v ** 2), 0, None)); talk = np.clip(env / .05, 0, 1)
     rms = lambda a: np.sqrt((a ** 2).mean()); speech = rms(v[talk > .8])
@@ -84,5 +92,5 @@ if __name__ == "__main__":
     print(f"{style}: speech {db(speech):.1f} dB, music under speech {db(rms(x[:, talk > .8])):.1f}, in pauses {db(rms(x[:, quiet])):.1f}, "
           f"peak {abs(mix).max():.2f}, biggest sample jump in music {abs(np.diff(x)).max():.4f}")
     with tempfile.TemporaryDirectory() as d:
-        sf.write(f"{d}/m.wav", mix.T, SR)
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", video, "-i", f"{d}/m.wav", "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", out], check=True)
+        sf.write(f"{d}/m.wav", mix.T, SR); pathlib.Path(f"{d}/l.txt").write_text("".join(f"file '{c}'\n" for c in clips))
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", f"{d}/l.txt", "-i", f"{d}/m.wav", "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", out], check=True)

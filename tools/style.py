@@ -40,3 +40,24 @@ def ink_shape(img, height, color=INK):
         q = np.column_stack([(p[:, 0] - a.shape[1] / 2) * s, -(p[:, 1] - a.shape[0] / 2) * s, np.zeros(len(p))])
         m.append_points(VMobject().set_points_smoothly(q).points)
     return m
+
+
+def ruler(color, label, x, y0, y1, width=.70):
+    """A percentage axis drawn as a real ruler, with its right edge at x."""
+    yv = lambda v: y0 + v * (y1 - y0)
+    g = VGroup(RoundedRectangle(width=width, height=y1 - y0 + .34, corner_radius=.07, stroke_color=color, stroke_width=1.8,
+                                fill_color=interpolate_color(ManimColor(BG), ManimColor(color), .10), fill_opacity=1).move_to([x - width / 2, (y0 + y1) / 2, 0]))
+    for k in range(51):
+        l = .22 if k % 10 == 0 else .14 if k % 5 == 0 else .08
+        g.add(Line([x - l, yv(k / 50), 0], [x, yv(k / 50), 0], stroke_width=1.8 if k % 10 == 0 else 1, color=color))
+    for k in range(6): g.add(words(f"{k * 20}", 16, color).move_to([x - .46, yv(k / 5), 0]))
+    t = words(label, 25, color, "SEMIBOLD"); t.move_to([x - width + t.width / 2, y1 + .52, 0])
+    return g.add(t)
+
+
+class TimedScene(Scene):
+    """until(t) waits for a moment on the narration's clock."""
+    def until(self, t):
+        d = t - self.renderer.time
+        if d > 1 / config.frame_rate: self.wait(d)
+        elif d < -.35: print(f"  running {-d:.1f}s late at {t:.1f}s")
