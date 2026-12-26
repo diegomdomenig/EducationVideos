@@ -33,16 +33,18 @@ No scripts, animations or audio have been made yet. The repo holds the plan:
 
 - **Scope:** 112 videos, of which 68 form the ⭐ core path.
 - **First video:** [4.3 · The Mirage](curriculum/part-04-scale.md), as a test of voice and style. It's short, stands mostly alone and has one clear visual.
-- **Voice for drafts:** Kokoro. A better model is used later, for final narration.
+- **Voice:** Voxtral TTS 3.1 (`gb_jane_neutral`), with Kokoro as the backup. One take of everything, redoing only disliked paragraphs, to stay near $26 for the series.
+- **Order after 4.3:** down the curriculum from 1.1.
 
 ## Still open
 
-- **The final voice** (see below).
 - **The animation tool.** The series guide mentions Manim Community, but that's only my suggestion.
 - **The production workflow:** the order after 4.3, who reviews what, and where finished videos are published.
 - **Everything in the series guide** is a proposal the pilot should test. The owner hasn't gone through its details, such as colours and templates, with me.
 
 ## Voice: what I found
+
+*Settled on 2026-12-26 with a blind test, see "Decided with the owner". The notes below are the earlier research.*
 
 The whole series is about 35 hours, or roughly 2 million characters. These are costs for **one take of everything**. Allow two or three times as much for retakes.
 

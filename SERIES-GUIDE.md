@@ -111,7 +111,7 @@ Refresh early if a benchmark shown on screen is retired, a headline claim is con
 
 **Decide during the first pilot**
 - **Animation tool.** Manim Community is the natural first candidate for programmatic maths animation.
-- **Voice.** Kokoro for rough drafts, and a better model for final narration. Compare candidates on the same two minutes before choosing ([`HANDOFF.md`](HANDOFF.md) has the options and costs). Keep a pronunciation list (Bahdanau, softmax, GRPO…).
+- **Voice.** Voxtral TTS 3.1, voice `gb_jane_neutral`, through OpenRouter (chosen in a blind test of six voices). Kokoro `af_heart` is the backup and is free to run locally. `tools/speak.py` makes the narration one paragraph at a time and reuses saved ones, so plan on **one take**, and redo only the paragraphs that sound wrong. `tools/timing.py` moves finished animations onto a new recording. Keep a pronunciation list (Bahdanau, softmax, GRPO, Tsinghua, Zhipu…).
 
 **For every video**
 - **Word budget:** about 1,500 words for a Short, 2,500 for a Medium and 4,500 at most for a Long.

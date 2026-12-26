@@ -71,7 +71,8 @@ def compose(style, dur, energy):
 
 def cues(scene):
     hit = re.search(r"^MUSIC = (\[.*?\])\s*(?:#.*)?$", pathlib.Path(scene).read_text(), re.S | re.M)
-    return ast.literal_eval(hit.group(1)) if hit else [(0, .6)]
+    import timing; clock = timing.load(scene)[2]
+    return [(clock(t), e) for t, e in ast.literal_eval(hit.group(1))] if hit else [(0, .6)]
 
 
 if __name__ == "__main__":

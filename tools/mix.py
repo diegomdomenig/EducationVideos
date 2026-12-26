@@ -1,8 +1,8 @@
 """Place narration clips on the scene's timeline: python tools/mix.py <scene.py> <voice folder> <out.wav>"""
-import ast, json, pathlib, re, sys, numpy as np, soundfile as sf
-src, voice, out = sys.argv[1:]; code = pathlib.Path(src).read_text()
-T = {k: float(v) for k, v in re.findall(r"(\w+)=([\d.]+)", re.search(r"^T = dict\((.*?)\)", code, re.S | re.M).group(1))}
-end = float(re.search(r"^END = ([\d.]+)", code, re.M).group(1)); a = np.zeros(int(end * 24000)); last = ("", 0)
+import pathlib, sys, numpy as np, soundfile as sf
+import timing
+src, voice, out = sys.argv[1:]; T, end, _ = timing.load(src)
+a = np.zeros(int(end * 24000)); last = ("", 0)
 for k, t in sorted(T.items(), key=lambda x: x[1]):
     c, sr = sf.read(pathlib.Path(voice) / f"{k}.wav"); i = int(t * sr)
     if t < last[1]: sys.exit(f"{k} starts before {last[0]} ends")

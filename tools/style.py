@@ -59,10 +59,19 @@ def ruler(color, label, x, y0, y1, width=.70, marks=("0", "20", "40", "60", "80"
 
 class TimedScene(Scene):
     """until(t) waits for a moment on the narration's clock."""
+    def real(self, t):
+        """The moment on the final voice's clock, see timing.py."""
+        if not hasattr(self, "clock"): import inspect, timing; self.clock = timing.load(inspect.getfile(type(self)))[2]
+        return self.clock(t)
+
+    def span(self, t, seconds):
+        """How long a stretch of narration lasts in the final voice. Use it as the run_time of long animations."""
+        return self.real(t + seconds) - self.real(t)
+
     def until(self, t):
-        d = t - self.renderer.time
-        if d > 1 / config.frame_rate: self.wait(d)
-        elif d < -.35: print(f"  running {-d:.1f}s late at {t:.1f}s")
+        d = self.real(t) - self.renderer.time
+        self.wait(max(d, 1 / config.frame_rate))     # always one step, so render.sh's parts number the animations alike
+        if d < -.35: print(f"  running {-d:.1f}s late at {t:.1f}s")
 
 
 PAPER, PENCIL = "#D8D1C0", "#22242C"

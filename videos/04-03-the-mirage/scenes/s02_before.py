@@ -67,7 +67,7 @@ class Before(TimedScene):
         panels = VGroup(*[small(k) for k in range(8)])
         name = words("emergent abilities", 40, GOLD, "SEMIBOLD").move_to([0, 3.3, 0]); defn = words("not present in smaller models, but present in larger ones", 23, INK).move_to([0, -3.05, 0])
         keyrow = VGroup(*[VGroup(Dot(radius=.05, color=c), words(n, 17, DIM)).arrange(RIGHT, buff=.1) for n, c in colors.items()]).arrange(RIGHT, buff=.4).move_to([-3.6, -3.72, 0])
-        self.until(T["c2"] - .3); self.play(FadeOut(VGroup(mark, tag, rul, base, xl, gr)), ReplacementTransform(VGroup(flat, rise, dots), panels[0]), FadeOut(src), run_time=.9)
+        self.until(T["c2"] - .3); big = VGroup(rul, base, xl, gr, flat, rise, dots); self.play(FadeOut(VGroup(mark, tag, src), run_time=.3), FadeOut(big, scale=.28, target_position=panels[0].get_center()), Succession(Wait(.4), FadeIn(panels[0], run_time=.5)), run_time=.9)
         s2 = cite("Wei et al. 2022, Fig. 2"); self.play(LaggedStart(*[FadeIn(p, shift=UP * .2) for p in panels[1:]], lag_ratio=.16), FadeIn(keyrow), FadeIn(s2), run_time=1.8)
         self.until(T["c2"] + 4.0); self.play(Write(name), run_time=1.1); self.until(T["c2"] + 6.4); self.play(FadeIn(defn), run_time=.7)
 

@@ -106,7 +106,7 @@ class Locks(TimedScene):
             a = words(f"{alive(n, 9)}", 74, GOLD, "SEMIBOLD").move_to([5.62, .35, 0])
             return VGroup(a, words("of 100", 25, INK).next_to(a, DOWN, buff=.2), words("have no mistakes", 19, DIM).next_to(a, DOWN, buff=.62))
         self.add(*layers); self.until(T["b2"] + .5)
-        counts = run(0, 5.6, None); tot = total(0); self.play(FadeIn(tot, scale=1.15), run_time=.5)
+        counts = run(0, self.span(T["b2"] + .5, 5.7) - .55, None); tot = total(0); self.play(FadeIn(tot, scale=1.15), run_time=.5)
         self.until(T["b3"]); fac = VGroup(*[words("× 0.9" if k else "0.9", 19, INK).move_to([GX[k], -3.08, 0]) for k in range(10)]); eq = words("≈ 0.35", 27, INK, "SEMIBOLD").move_to([4.25, -3.08, 0])
         self.play(LaggedStart(*[FadeIn(q, shift=UP * .12) for q in fac], lag_ratio=.35), run_time=2.3); self.play(FadeIn(eq), run_time=.5)
 

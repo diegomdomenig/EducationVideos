@@ -68,5 +68,5 @@ class Fine(TimedScene):
         t[0:].set_opacity(1); all_ = VGroup(body, marks, t); body.shift(DOWN * .3); s4 = cite("Schaeffer et al. 2023, p. 9").set_color("#5E5A50").shift(LEFT * .85)
         self.play(FadeIn(body, shift=UP * .8), FadeIn(t, shift=UP * .8), run_time=.9); self.play(FadeIn(s4), run_time=.3); self.remove(t)
         self.add(t)
-        for k, (st_, dur) in enumerate(((.1, 2.3), (2.6, 1.9), (4.7, 1.8))): self.until(T["d2"] + st_); m = marks[k]; self.remove(t); self.add(m, t); self.play(swipe(m), run_time=dur, rate_func=linear)
+        for k, (st_, dur) in enumerate(((.1, 2.3), (2.6, 1.9), (4.7, 1.8))): self.until(T["d2"] + st_); m = marks[k]; self.remove(t); self.add(m, t); self.play(swipe(m), run_time=self.span(T["d2"] + st_, dur), rate_func=linear)
         self.until(END - .5); self.play(FadeOut(Group(*self.mobjects)), run_time=.5); print("animations:", self.renderer.num_plays)

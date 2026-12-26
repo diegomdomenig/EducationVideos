@@ -8,3 +8,6 @@ for r in $5; do n=$((n+1)); ( .venv/bin/manim render -r 1920,1080 --fps "${6:-30
 for k in $(seq $n); do [ -f "$W/$k.mp4" ] || { cat "$W/$k.log"; exit 1; }; echo "file '$k.mp4'"; done > "$W/list.txt"
 ffmpeg -v error -y -f concat -safe 0 -i "$W/list.txt" -i "$3" -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -movflags +faststart "$4"
 ffprobe -v error -show_entries format=duration -of csv=p=0 "$4"
+# If the parts number the animations differently, one goes missing or appears twice where they meet.
+P=$(ffprobe -v error -select_streams v -show_entries stream=duration -of csv=p=0 "$4" | tr -d ,); A=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$3")
+awk -v p="$P" -v a="$A" 'BEGIN { d = p - a; if (d < -.2 || d > .2) { printf "LENGTH MISMATCH: picture %.2fs, voice %.2fs\n", p, a; exit 1 } }'
