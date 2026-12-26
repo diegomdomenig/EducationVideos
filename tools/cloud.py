@@ -77,6 +77,10 @@ def snapshot(video, plan, extra=(), base=None):
         run("git", "read-tree", base, env=env) if base else run("git", "add", "--", *paths, env=env)
         pathlib.Path(f"{d}/render.json").write_text(json.dumps(plan))
         blob = run("git", "hash-object", "-w", f"{d}/render.json"); run("git", "update-index", "--add", "--cacheinfo", f"100644,{blob},render.json", env=env)
+        flow = ROOT / f".github/workflows/{BRANCH}.yml"
+        if plan and "worker: [0]" in flow.read_text():        # the list of machines goes straight into the workflow
+            pathlib.Path(f"{d}/flow.yml").write_text(flow.read_text().replace("worker: [0]", f"worker: {list(range(len(plan['workers'])))}")); blob = run("git", "hash-object", "-w", f"{d}/flow.yml")
+            run("git", "update-index", "--add", "--cacheinfo", f"100644,{blob},.github/workflows/{BRANCH}.yml", env=env)
         if extra: subprocess.run(["git", "update-index", "--add", "--index-info"], cwd=ROOT, env=env, input="".join(extra), text=True, check=True)
         tree = run("git", "write-tree", env=env)
     private = "|".join(re.escape(x) for x in (str(pathlib.Path.home()), run("git", "config", "user.email", check=False)) if x) + r"|sk-or-[A-Za-z0-9]|/private/tmp/"
@@ -93,7 +97,7 @@ if __name__ == "__main__":
             subprocess.run(f"git archive {base} | tar -x -C '{d}'", shell=True, cwd=ROOT, check=True)
             extra = [x for got in pool.map(lambda j: shapes(video, j, 10 if draft else 30, pathlib.Path(d)), jobs) for x in got]
         print(f"{len(extra)} text shapes after {time.time() - t0:.0f} s", flush=True)
-    workers = [[] for _ in range(min((2 if draft else MACS) if mac else (-(-len(jobs) // 3) if draft else 19), len(jobs)))]
+    workers = [[] for _ in range(min((2 if draft else MACS) if mac else -(-len(jobs) // (3 if draft else 2)), len(jobs)))]
     for j in sorted(jobs, key=lambda j: -j["seconds"]): min(workers, key=lambda w: sum(x["seconds"] for x in w)).append(j)
     sha = snapshot(video, {"workers": workers, "draft": draft}, extra, base); run("git", "-c", "http.postBuffer=157286400", "push", "--quiet", "--force", "origin", f"{sha}:refs/heads/{BRANCH}"); print(f"sent {len(jobs)} scenes to {len(workers)} machines", flush=True)
     rid, bad = None, []

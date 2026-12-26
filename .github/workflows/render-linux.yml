@@ -1,4 +1,4 @@
-# Renders scenes on GitHub's free Linux machines, up to 19 at once. Started by tools/cloud.py, which pushes a snapshot with a render.json to the "render-linux" branch.
+# Renders scenes on GitHub's free Linux machines, up to 20 at once. Started by tools/cloud.py, which pushes a snapshot with a render.json to the "render-linux" branch.
 # Linux doesn't have our font, so the snapshot brings every piece of text as a ready-made shape (tools/shapes.py). A missing shape stops the scene.
 name: render-linux
 on:
@@ -7,22 +7,13 @@ on:
 permissions:
   contents: read
 jobs:
-  plan:
-    runs-on: ubuntu-latest
-    outputs:
-      workers: ${{ steps.p.outputs.workers }}
-    steps:
-      - uses: actions/checkout@v7
-      - id: p
-        run: echo "workers=$(jq -c '[range(0; (.workers | length))]' render.json)" >> "$GITHUB_OUTPUT"
   render:
-    needs: plan
     runs-on: ubuntu-latest
     timeout-minutes: 90
     strategy:
       fail-fast: false
       matrix:
-        worker: ${{ fromJSON(needs.plan.outputs.workers) }}
+        worker: [0]        # tools/cloud.py writes the real list into the snapshot, so no planning job has to wait for a machine first
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
