@@ -13,13 +13,13 @@ How a video gets made, and what the pilot ([4.3 · The Mirage](videos/04-03-the-
 
 ## Stages
 
-Stop and report twice: after the script, and when the finished video is checked. From voice to render, keep going without waiting. The owner wants this to be fast (2026-12-26): the first three videos took over two hours, mostly from rendering, waiting between stages, and second rounds for labels that collided.
+Scripts are written ahead: up to three at a time, while up to three other videos are being animated. Stop and report twice: after the script, and when the finished video is checked. From voice to render, keep going without waiting. The owner wants this to be fast (2026-12-26): the first three videos took over two hours, mostly from rendering, waiting between stages, and second rounds for labels that collided.
 
 1. **Script:** `SCRIPT.md` and `FACTS.md`.
 2. **Audit:** a fresh agent, who hasn't seen the work before, critiques the script, including its manner of speaking against `NARRATION.md`. The writer weighs each point, revises, and says what they changed or declined and why.
 3. **Voice:** one narration file per scene, spoken once with `tools/speak.py`. Redo only paragraphs that are wrong.
 4. **Animation:** scenes timed to the real recording, checked on draft contact sheets. Before showing a sheet, go through "Mistakes already made" and look at the moments where things move, not only where they rest. After every three scenes or so, send the coordinator the sheet paths (`SendMessage` to `main`) and carry on with the next scenes. Don't save them all up for the end.
-5. **Render:** start a scene's full render as soon as the coordinator has approved it, while you animate the next ones. Small fixes don't need another look: fix, check the frame yourself, render. Everything is full quality, joined with `tools/build.sh`, checked, and saved as `media/finished/<video folder name>.mp4`. The owner watches them there; don't send copies.
+5. **Render:** once scenes are approved, make their voice tracks (`tools/mix.py`) and send them together to GitHub's free Macs: `.venv/bin/python tools/cloud.py videos/<video> <scene> <scene> ...`, in the background. It saves `media/<video>/<scene>.mp4` with the voice added and the length checked. Waiting for a Mac can take ten minutes, so send at least four scenes at once, ideally all of them. `tools/render.sh` on this machine is for one late fix. Small fixes don't need another look: fix, check the frame yourself, render. Everything is full quality, joined with `tools/build.sh`, checked, and saved as `media/finished/<video folder name>.mp4`. The owner watches them there; don't send copies.
 6. **Push:** as soon as a video's code is finished, the coordinator commits and pushes its folder, and again after any later change, so the video can be rendered again if files are lost (the owner's request, 2026-12-26).
 
 The owner doesn't need to approve scripts (decided on 2026-12-26) and watches the finished videos.

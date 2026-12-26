@@ -8,6 +8,7 @@ W=$HOME/Library/Caches/EducationVideos/$(basename "$P")/parts_$2; rm -rf "$W"; m
 for r in $5; do n=$((n+1)); ( .venv/bin/manim render -r 1920,1080 --fps "${6:-30}" -n "$r" --disable_caching -v ERROR --progress_bar none --media_dir "$W/m$n" "$1" "$2" > "$W/$n.log" 2>&1
   f=$(find "$W/m$n/videos" -name "$2*.mp4" -not -path "*partial*" | head -1); [ -n "$f" ] && tools/finish.sh "$f" "$W/$n.mp4"; rm -rf "$W/m$n" ) & done; wait
 for k in $(seq $n); do [ -f "$W/$k.mp4" ] || { cat "$W/$k.log"; exit 1; }; echo "file '$k.mp4'"; done > "$W/list.txt"
+[ "$3" != "-" ] || { ffmpeg -v error -y -f concat -safe 0 -i "$W/list.txt" -c copy -movflags +faststart "$4"; exit; }     # picture only, for tools/cloud.py
 ffmpeg -v error -y -f concat -safe 0 -i "$W/list.txt" -i "$3" -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -movflags +faststart "$4"
 ffprobe -v error -show_entries format=duration -of csv=p=0 "$4"
 # If the parts number the animations differently, one goes missing or appears twice where they meet.

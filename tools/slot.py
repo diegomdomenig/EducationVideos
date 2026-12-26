@@ -2,7 +2,7 @@
 
     python tools/slot.py <full|light> command ...
 
-full:  one at a time (final renders, music).   light: two at a time, or one while a full job runs (drafts, word checks).
+full:  one at a time (final renders, music).   light: three at a time, or one while a full job runs (drafts, word checks).
 A job also waits while memory is short, and stops if the disk is nearly full. draft.sh, render.sh, music.py and words.py queue by themselves.
 A lock disappears with its process, so a crash never blocks the queue.
 """
@@ -25,9 +25,9 @@ def enter(kind):
     """Wait for a turn. Keep the result alive for as long as the job runs."""
     if os.environ.get("IN_QUEUE"): return []          # part of a job that already has its turn
     DIR.mkdir(parents=True, exist_ok=True); t = time.time(); held = []
-    if kind == "full": held = [grab("full", True), grab("b", True)]
+    if kind == "full": held = [grab("full", True), grab("b", True), grab("c", True)]
     while not held:
-        got = grab("a", False) or grab("b", False)
+        got = grab("a", False) or grab("b", False) or grab("c", False)
         if got: held = [got]
         else: time.sleep(1)
     while free_memory() < MIN_FREE[kind]:
