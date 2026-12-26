@@ -31,12 +31,11 @@ class Tallest(TimedScene):
         # the chart is real, unlike the sketch of 1.3
         self.until(T["b1"] + .9); self.play(FadeIn(src), C[0][1:].animate.set_opacity(.95), C[3].animate.set_opacity(.9), run_time=.5); self.until(T["b2"] + 2.9); self.play(Indicate(C[0][0], 1.06, GOLD), run_time=.8)
         self.until(T["b3"] + .5); S.size, S.wait = 26, 1.2; small = strip([*START, "dog", ""], 0, 2.95, 26, .11, empty=1.2); small.move_to([0, 2.95, 0])
-        for k in range(1, 9):
+        for k in range(1, 7):
             D = chart(k); rt = max(.22, .85 * .72 ** (k - 1))
             if k == 1: self.play(FadeOut(C), *[Transform(a, b) for a, b in zip(S, small)], run_time=.35); self.remove(*S); S.submobjects = list(small); self.add(S)
             self.remove(*C.get_family())
             self.play(LaggedStart(*[GrowFromEdge(b, DOWN) for b in D[0]], lag_ratio=.03), FadeIn(D[1]), FadeIn(D[2]), FadeIn(D[3]), run_time=max(.12, .5 * rt)); take(D, S, k, rt); C = D
-            if self.renderer.time > self.real(T["c1"]) - .55: break
         # ---- the story, in large type
         self.until(T["c1"] - .35); self.play(*[FadeOut(o) for o in self.mobjects if o is not src], run_time=.3)
         P = passage("The ferret chased the dog, but the dog was able to escape. " + LOOP, -5.7, 1.55, 11.6, 44, .95); reveal(self, P, spoken("s01_tallest", T, ("c1", "c2"), len(P))); self.add(P)
