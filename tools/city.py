@@ -5,9 +5,9 @@
 In a scene:
     C = City(self)                      a full-screen picture. Add it, then animate it with C.to(name, value)
     C.to("zoom", 1)                     1 shows everything; "cx" and "cy" are the point of the city at mid-screen
-    C.set(3, "named")                   the animation that takes part 3 to a state: "fogged", "named" or "cleared". Start states: City(self, {1: "cleared"})
+    C.state(3, "named")                   the animation that takes part 3 to a state: "fogged", "named" or "cleared". Start states: City(self, {1: "cleared"})
     C.flash(3)                          a short glow
-    C.name(3)                           its label outside the walls, with a line to the district (at zoom 1). At most four at once
+    C.sign(3)                           its label outside the walls, with a line to the district (at zoom 1). At most four at once
 Keys are the numbers of the parts of the series. Values can also be numbers from 0 to 2. "level" is the light of everything, "mist" the fog over the land, "roofs" 0 leaves only the walls, "wheel" is the light of the wheel in the middle.
 Copy the three files together."""
 import pathlib, sys
@@ -17,10 +17,10 @@ from scipy.ndimage import gaussian_filter, zoom as enlarge
 HERE = pathlib.Path(__file__).resolve().parent
 UNIT, W, H = 240, 3414, 1920                                   # pixels per scene unit in the saved picture, 14.22 x 8 units
 SQUARE = .55; RINGS = ((.70, 1.60), (1.70, 2.25), (2.35, 2.85), (2.95, 3.45)); AVENUES = {8: 30, 11: 150, 12: 270}; WIDE = .20
-NAMES = {1: "Predicting the next word", 2: "The transformer", 3: "Pretraining", 4: "Scale", 5: "Learning from a score", 6: "Learning from people", 7: "Learning to reason", 8: "Looking inside", 9: "From model to agent",
-         10: "The modern engine", 11: "Measuring", 12: "When it goes wrong", 13: "Beyond text", 14: "The frontier"}
+NAMES = {1: "Predicting|the next word", 2: "The transformer", 3: "Pretraining", 4: "Scale", 5: "Learning|from a score", 6: "Learning|from people", 7: "Learning|to reason", 8: "Looking inside", 9: "From model|to agent",
+         10: "The modern|engine", 11: "Measuring", 12: "When it goes wrong", 13: "Beyond text", 14: "The frontier"}
 PLACES = {1: (1.15, 62), 2: (1.15, -28), 3: (1.15, 208), 4: (1.15, 118), 5: (1.97, 8), 6: (1.97, 172), 7: (2.6, 48), 9: (3.2, 135), 8: (3.3, 30), 11: (3.3, 150), 12: (3.3, 270), 10: (2.6, 228), 13: (5.0, -26), 14: (5.6, 150)}      # radius and angle where a label's line ends
-SPOTS = {1: (4.35, 3.0), 7: (4.35, 2.35), 8: (4.35, 1.65), 5: (4.35, .5), 2: (4.35, -.55), 13: (3.6, -3.45), 14: (-6.7, 1.35), 11: (-4.35, .8), 4: (-4.35, 2.95), 9: (-4.35, 2.3), 6: (-4.35, .1), 3: (-4.35, -1.0), 10: (-4.35, -2.0), 12: (-2.2, -3.1)}
+SPOTS = {1: (4.1, 3.2), 7: (4.1, 2.75), 8: (4.1, 1.65), 5: (4.1, .5), 2: (4.1, -.7), 13: (3.75, -3.5), 14: (-6.7, .85), 11: (-4.1, .15), 4: (-4.1, 2.95), 9: (-4.1, 2.75), 6: (-4.1, .2), 3: (-4.1, -1.1), 10: (-4.1, -1.9), 12: (-3.1, -3.35)}      # where the first line of a label starts (right) or ends (left)
 
 
 # ---------------------------------------------------------------- drawing the saved picture
@@ -123,7 +123,7 @@ def draw():
 
 # ---------------------------------------------------------------- the picture in a scene
 if __name__ == "__main__": draw(); print([(f, (HERE / f).stat().st_size // 1024) for f in ("city.png", "city_districts.png")]); sys.exit()
-sys.path[:0] = [str(HERE.parents[2] / "tools")]
+sys.path[:0] = [str(HERE)]
 from style import *
 STATE = {"fogged": 0., "named": 1., "cleared": 2.}
 
@@ -143,18 +143,16 @@ class City(ImageMobject):
 
     def __getitem__(self, k): return self.v[k].get_value()
     def to(self, k, x): return self.v[k].animate.set_value(x)
-    def set(self, n, state): return self.to(n, STATE.get(state, state))
+    def state(self, n, state): return self.to(n, STATE.get(state, state))
     def flash(self, n, run_time=1.2): return self.v[f"flash{n}"].animate(rate_func=there_and_back, run_time=run_time).set_value(1.)
     def at(self, x, y): return np.array([(x - self["cx"]) * self["zoom"], (y - self["cy"]) * self["zoom"], 0.])      # where a point of the city is on the screen
 
-    def name(self, n, text=None, number=True, color=INK):
-        x, y = SPOTS[n]; r, a = PLACES[n]; p = np.array([r * np.cos(np.radians(a)), r * np.sin(np.radians(a)), 0]); t = label(text or NAMES[n], 0, y, 25, color); num = label(str(n), 0, y, 25, GOLD) if number else VGroup(); g = VGroup(num, t); right = x > 0
-        if number: num.shift(RIGHT * (0 - num.get_left()[0])); t.shift(RIGHT * (num.get_right()[0] + .16 - t.get_left()[0]))
-        g.shift(RIGHT * ((x - g.get_left()[0]) if right or n in (12, 14) else (x - g.get_right()[0]))); back = BackgroundRectangle(g, color=BG, fill_opacity=.62, buff=.09, corner_radius=.08)
-        if n == 12: s = np.array([g.get_right()[0] + .12, y + .09, 0])
-        elif n in (13, 14): return VGroup(back, g)
-        else: s = np.array([(g.get_left()[0] - .13) if right else (g.get_right()[0] + .13), y + .09, 0])
-        return VGroup(back, Line(s, p, stroke_width=2, color=color, stroke_opacity=.8), Dot(p, .045, color=color), g)
+    def sign(self, n, text=None, number=True, color=INK):
+        x, y = SPOTS[n]; r, a = PLACES[n]; p = np.array([r * np.cos(np.radians(a)), r * np.sin(np.radians(a)), 0]); right = x > 0; t = typed((text or NAMES[n]).split("|"), 0, y, 25, .36, color, "SEMIBOLD"); g = VGroup(t)
+        if number: num = label(str(n), 0, y, 25, GOLD); num.shift(LEFT * (.16 + num.get_right()[0])); g.add(num)
+        g.shift(RIGHT * ((x - g.get_left()[0]) if right or n == 14 else (x - g.get_right()[0]))); back = BackgroundRectangle(g, color=BG, fill_opacity=.62, buff=.09, corner_radius=.08)
+        if n in (13, 14): return VGroup(back, g)
+        s = np.array([(g.get_left()[0] - .13) if right else (g.get_right()[0] + .13), g.get_center()[1], 0]); return VGroup(back, Line(s, p, stroke_width=2, color=color, stroke_opacity=.8), Dot(p, .045, color=color), g)
 
     def cut(self, img, s, how):
         """The part of a picture (UNIT pixels per scene unit, shrunk by s) that is on the screen."""
@@ -181,7 +179,7 @@ class City(ImageMobject):
         pic, k = self.pic, self.k; st = np.zeros(256, np.float32); fl = np.zeros(256, np.float32)
         for n in range(1, 15): st[n], fl[n] = self[n], self[f"flash{n}"]
         st[15] = 2 * self["square"]; e = lambda a, b, c: np.where(st < 1, a + (b - a) * st, b + (c - b) * (st - 1)).astype(np.float32); R = self["roofs"]
-        roof, glow, wall = e(.16, .42, .62) * R, e(.0, .10, .95) * R, e(.34, .95, .62) + .4 * fl; roof[14] = glow[14] = 0; glow = glow + .5 * fl * R
+        roof, glow, wall = e(.16, .42, .62) * R, e(.0, .10, .95) * R, e(.34, .95, .62) + .4 * fl; roof[14] = glow[14] = 0; ave = list(AVENUES); glow[ave] = np.maximum(glow[ave], .62 * np.minimum(st[ave], 1) * R); glow = glow + .5 * fl * R
         slate, gold, grey = (np.array(ManimColor(c).to_rgb(), np.float32) for c in ("#76819B", "#FFD978", "#E4E8F2"))
         a, b, c = pic[..., 0] * roof[k], pic[..., 1] * glow[k], pic[..., 2] * wall[k]; p = pic[..., 3] * (.9 * max(0, st[10] - 1) + .6 * fl[10]); col = bg + a[..., None] * slate + b[..., None] * gold + (c * (1 - .5 * a))[..., None] * grey + p[..., None] * np.array([.62, .78, .80], np.float32)
         # fog: thick over fogged districts, thin over named ones. Worked out small, then enlarged
