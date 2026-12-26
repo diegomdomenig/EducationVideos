@@ -1,0 +1,7 @@
+manim==0.22.1
+kokoro==0.9.4
+soundfile
+scipy
+torch
+transformers
+matplotlib

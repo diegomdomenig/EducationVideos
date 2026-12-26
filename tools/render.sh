@@ -1,0 +1,10 @@
+#!/bin/sh
+# Full-quality render: parts are rendered and finished in parallel, then joined and mixed with the narration.
+#   tools/render.sh scene.py Class narration.wav out.mp4 "0,15 16,25 26,999" [fps]
+cd "$(dirname "$0")/.." || exit 1
+W=media/parts_$2; rm -rf "$W"; mkdir -p "$W"; n=0
+for r in $5; do n=$((n+1)); ( .venv/bin/manim render -r 1920,1080 --fps "${6:-30}" -n "$r" --disable_caching -v ERROR --progress_bar none --media_dir "$W/m$n" "$1" "$2" > "$W/$n.log" 2>&1
+  f=$(find "$W/m$n/videos" -name "$2*.mp4" -not -path "*partial*" | head -1); [ -n "$f" ] && tools/finish.sh "$f" "$W/$n.mp4"; rm -rf "$W/m$n" ) & done; wait
+for k in $(seq $n); do [ -f "$W/$k.mp4" ] || { cat "$W/$k.log"; exit 1; }; echo "file '$k.mp4'"; done > "$W/list.txt"
+ffmpeg -v error -y -f concat -safe 0 -i "$W/list.txt" -i "$3" -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -movflags +faststart "$4"
+ffprobe -v error -show_entries format=duration -of csv=p=0 "$4"

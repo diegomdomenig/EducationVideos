@@ -1,0 +1,7 @@
+#!/bin/sh
+# Quick look: tools/draft.sh scene.py Class "3 9 14 ..."  -> media/look_<Class>.png, a sheet of frames at those seconds
+cd "$(dirname "$0")/.." || exit 1
+.venv/bin/manim render -r 854,480 --fps 10 --disable_caching -v ERROR --progress_bar none --media_dir media "$1" "$2" 2>&1 | tail -12
+V=$(find media/videos -name "$2.mp4" -path "*480p10*" | head -1); D=$(mktemp -d); i=100
+for t in $3; do i=$((i+1)); ffmpeg -v error -y -ss "$t" -i "$V" -frames:v 1 "$D/$i.png" & done; wait
+ffmpeg -v error -y -pattern_type glob -i "$D/*.png" -vf "tile=3x5:padding=6:color=gray" -frames:v 1 "media/look_$2.png"; ffprobe -v error -show_entries format=duration -of csv=p=0 "$V"
