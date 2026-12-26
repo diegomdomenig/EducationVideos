@@ -111,7 +111,7 @@ GPT-2's design is still recognisable inside today's models, but nearly every par
 **Opening.** We watch a single GPU's memory fill up as one conversation gets longer. The model itself takes a fixed slice. The notes keep growing, and at some point the chat simply dies.
 
 **What you'll learn**
-- The arithmetic of the cache: layers × heads × size × tokens.
+- The arithmetic of the cache: 2 (a key and a value) × layers × heads × head size × tokens × bytes per number.
 - Sharing: let groups of query heads use the same keys and values (GQA), or go all the way down to one set.
 - Compressing: store one small summary per token and expand it when needed (MLA).
 - Why sharing keys and values hurts so little.
@@ -252,7 +252,7 @@ GPT-2's design is still recognisable inside today's models, but nearly every par
 
 **Try it.** Multiply 60 random mixing matrices. Then multiply 60 whose entries are non-negative and whose rows and columns each sum to one, and compare the results.
 
-**Sources.** Zhu et al., *Hyper-Connections*, [arXiv:2409.19606](https://arxiv.org/abs/2409.19606); *mHC*, [arXiv:2512.24880](https://arxiv.org/abs/2512.24880); *Attention Residuals*, [arXiv:2603.15031](https://arxiv.org/abs/2603.15031).
+**Sources.** Zhu et al., *Hyper-Connections*, [arXiv:2409.19606](https://arxiv.org/abs/2409.19606); *mHC*, [arXiv:2512.24880](https://arxiv.org/abs/2512.24880); *Attention Residuals*, [arXiv:2603.15031](https://arxiv.org/abs/2603.15031); [survey of looped transformers](https://www.preprints.org/manuscript/202610.1404) (2026); [Inkling 2 Mini](https://thinkingmachines.ai/news/inkling-2-mini/), an open looped model.
 
 ---
 
@@ -261,7 +261,7 @@ GPT-2's design is still recognisable inside today's models, but nearly every par
 
 **Question.** If you opened up a model released this month, what would you find?
 
-**Opening.** The specification sheet of a current open model, full of terms that would have been gibberish 70 videos ago. We read it line by line.
+**Opening.** The specification sheet of a current open model, full of terms that would have been gibberish when this series began. We read it line by line.
 
 **What you'll learn**
 - One openly documented recipe, start to finish: data, architecture, optimiser, pretraining, post-training.

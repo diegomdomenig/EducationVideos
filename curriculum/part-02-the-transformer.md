@@ -46,7 +46,7 @@ The centrepiece of the series. We build the architecture one component at a time
 
 **Our angle.** We build on 3Blue1Brown's beautiful treatment and add a test: one changed word, one flipped answer, checked on a real model.
 
-**Key visual.** Every token carries a small amber arrow (query) and teal arrow (key) in the same plane. As a query swings round, keys light up according to alignment, and violet values flow along the beams.
+**Key visual.** Every token carries a small orange arrow (query) and teal arrow (key) in the same plane. As a query swings round, keys light up according to alignment, and violet values flow along the beams.
 
 **Wrong idea to break.** Queries, keys and values are not three inputs; they are three linear views of the same vector. And our tidy labels are a teaching story: real heads rarely have such clean jobs.
 
@@ -86,7 +86,7 @@ The centrepiece of the series. We build the architecture one component at a time
 
 **Question.** Why divide by √d, and why run attention twelve times side by side?
 
-**Opening.** Ten random keys, one query. In 4 dimensions, attention spreads politely across them. In 512 dimensions the same code puts 95% of its weight on a single one, by pure chance.
+**Opening.** Ten random keys, one query. In 4 dimensions the favourite gets about half the attention and the rest share what's left. In 512 dimensions the same code puts 95% on a single one, by pure chance.
 
 **What you'll learn**
 - Why dot products grow with dimension: it's the variance of a sum. Dividing by √d undoes it.
@@ -151,7 +151,7 @@ The centrepiece of the series. We build the architecture one component at a time
 
 **Before scripting.** The switched-off demo is real (GPT-2 small, greedy decoding), but removing parts pushes a network into territory it never trained for. Say so.
 
-**Sources.** Geva et al., [arXiv:2012.14913](https://arxiv.org/abs/2012.14913); Dong et al., *Attention Is Not All You Need*, [arXiv:2103.03404](https://arxiv.org/abs/2103.03404); Shazeer, *GLU Variants Improve Transformer*, [arXiv:2002.05202](https://arxiv.org/abs/2002.05202).
+**Sources.** Geva et al., [arXiv:2012.14913](https://arxiv.org/abs/2012.14913); Shazeer, *GLU Variants Improve Transformer*, [arXiv:2002.05202](https://arxiv.org/abs/2002.05202).
 
 ---
 
@@ -188,6 +188,7 @@ The centrepiece of the series. We build the architecture one component at a time
 **What you'll learn**
 - Discovering the solution by repairing one bad idea at a time: counting, then binary digits, then smooth waves.
 - **Rotary embeddings (RoPE):** rotate each query and key by an angle proportional to its position. Content still matters, but position now enters only through the *distance* between two words.
+- What GPT-2 does instead: learn one vector per position and add it to the word's. Simple and effective, but it can't go past the longest text it trained on.
 - Why many clock speeds are needed: fast hands for neighbours, slow hands for far-apart words.
 - Stretching a model to longer texts by slowing the clocks.
 - A twist: stack several layers with a causal mask and the model can work out order with no position signal at all. Some recent models use none in some layers.

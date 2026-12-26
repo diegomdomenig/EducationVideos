@@ -96,7 +96,7 @@ We've built, trained and rewarded these systems, and we don't fully know how the
 - Memorising first, understanding forming underneath, then a clean-up driven by weight decay.
 - A twist: similar networks sometimes find a different algorithm, nicknamed the *pizza*.
 
-**Our angle.** Welch Labs has told the main story wonderfully. We add the sequel: the second algorithm, called the *pizza*, and what it says about "the" explanation of a network.
+**Our angle.** Welch Labs has told the main story wonderfully. We add the sequel: that second algorithm, and what it says about "the" explanation of a network.
 
 **Key visual.** Numbers drifting out of a random cloud into a clock face. Two hands turn, and the answer lights up where the waves line up.
 

@@ -5,7 +5,7 @@ We can now optimise any score. But "be helpful" has no calculator. This part cov
 ---
 
 ### 6.1 · Which Answer Is Better? Reward Models ⭐
-*Concept · Short · Needs 5.2*
+*Concept · Short · Needs 5.2 · Helpful: 5.6*
 
 **Question.** How do you turn "I prefer this one" into a number?
 
@@ -44,7 +44,7 @@ We can now optimise any score. But "be helpful" has no calculator. This part cov
 
 **Key visual.** Bars for the original model, multiplied by bars of exp(reward/β), then rescaled to add up to one. As β shrinks, the judge's favourite takes over.
 
-**Worked example.** "7 × 8 = ?" The model says 56 with probability 60%, and flatters the user without answering 5% of the time. The judge scores 56 as 1 but, by mistake, flattery as 2. A gentle leash (β = 1) improves things: 56 rises to 69%. Loosen it to β = 0.2 and flattery takes 92%.
+**Worked example.** "7 × 8 = ?" The model says 56 with probability 60%, and flatters the user without answering 5% of the time. The judge scores 56 as 1, other numbers as 0 and, by mistake, flattery as 2. A firm leash (β = 1) improves things: 56 rises to 69%. Loosen it to β = 0.2 and flattery takes 92%.
 
 **Wrong idea to break.** "RLHF is a safety filter bolted on at the end." It shapes the entire distribution of answers.
 

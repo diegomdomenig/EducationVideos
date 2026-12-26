@@ -105,14 +105,14 @@ The closing part. What is driving progress, which problems are open, what AI has
 ---
 
 ### 14.5 · Rejected, Overhyped, Early: How Ideas Actually Win
-*Field · Medium · Needs 7.5, 10.7 · Helpful: 2.11, 6.5, 8.3, 10.9*
+*Field · Medium · Needs 7.5, 10.7 · Helpful: 1.6, 2.11, 7.10, 8.3*
 
 **Question.** How good is anyone at spotting a breakthrough?
 
-**Opening.** A referee's verdict on the paper that introduced knowledge distillation: "incremental and unlikely to have much impact." It's now used everywhere. Next to it, an idea from 2023 about how machines would learn to reason. That one had plenty of experts convinced.
+**Opening.** A referee's verdict on the paper that made knowledge distillation famous: "incremental and unlikely to have much impact." It's now used everywhere. Next to it, an idea from 2023 about how machines would learn to reason. That one had plenty of experts convinced.
 
 **What you'll learn**
-- Good ideas that were turned away: distillation, a first LSTM submission, the first word2vec paper, Mamba.
+- Good ideas that were turned away: distillation, an early LSTM submission (by its author's account), the first word2vec paper, Mamba.
 - Celebrated ideas that faded, or haven't arrived yet: step-by-step reward models with tree search, the "transformer killers", and models without tokenisers.
 - The trap in both lists. We never remember the rejected papers that deserved it.
 - Measuring the noise: in 2014 one conference sent 166 papers to two separate committees, and they disagreed on about a quarter.
@@ -187,7 +187,7 @@ The closing part. What is driving progress, which problems are open, what AI has
 
 **Question.** What really happens when you ask a machine a question?
 
-**Opening.** We're back at the tiles from the very first video. Same game, same hidden sentence. This time the machine is playing, and we can open every part of it.
+**Opening.** We're back at the tiles from the very first video, with the same hidden sentence. This time the machine is playing, its tiles are tokens rather than letters, and we can open every part of it.
 
 **What you'll learn**
 - One question followed all the way through: tokens, embeddings, queries and keys, the stream, the output bars.
@@ -196,7 +196,7 @@ The closing part. What is driving progress, which problems are open, what AI has
 - The places where our understanding runs out, marked plainly on the picture.
 - Where to go next: what to build, what to read, and how to keep up without drowning.
 
-**Key visual.** One unbroken camera move, from a finished answer back down through the agent loop, the reasoning, the layers and a single attention head, to one letter behind one tile.
+**Key visual.** One unbroken camera move, from a finished answer back down through the agent loop, the reasoning, the layers and a single attention head, to the probability bars above one hidden tile.
 
 **Wrong idea to break.** "Now I know how it works." You know how it's built and trained. How it does what it does is still partly open, and that's the best reason to stay curious.
 

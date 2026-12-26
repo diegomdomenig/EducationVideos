@@ -86,7 +86,7 @@ We have an architecture and it knows nothing. This part covers what it reads, ho
 **What you'll learn**
 - The whole run, start to finish: data, model size, budget, loss curve, and Pocket's writing at ten checkpoints, from noise to letters to words to sentences.
 - Learning-rate schedules: why you warm up, why you usually cool down, and why the cooling is now being questioned.
-- Batch size as a signal-to-noise problem. Averaging helps until the noise is smaller than the signal, and beyond that you're wasting compute.
+- Batch size as a signal-to-noise problem. Averaging helps until the noise is smaller than the signal, and after that the returns shrink. Predicting where that happens for a language model is still hard.
 - Loss spikes: some known causes, common fixes, and an honest "we don't fully know".
 - Tuning on a small model and carrying the settings over to a big one.
 

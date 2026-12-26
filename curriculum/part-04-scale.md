@@ -142,6 +142,7 @@ The most consequential discovery of modern AI may be a straight line on a log–
 - How computers store numbers, and the trade between range and precision.
 - Quantisation: 70B parameters at 140 GB, 70 GB and 35 GB.
 - Why the simple way fails: one large weight stretches the ruler for all the others. Giving each small group its own ruler helps.
+- What practical 4-bit methods add: choosing the roundings so that errors cancel, and protecting the weights that matter most.
 - A stranger problem in larger models: about one in a thousand of the *activation* features becomes huge, and has to be handled separately.
 - Mixed precision, and where practice has moved: very low precision is now used *during* training, not only afterwards.
 
@@ -155,7 +156,7 @@ The most consequential discovery of modern AI may be a straight line on a log–
 
 **Before scripting.** Those losses come from one short text ([`research/toys/gpt2_numpy.py`](../research/toys/gpt2_numpy.py)). Re-run them on a proper dataset. The activation outliers may not show up in a model as small as GPT-2.
 
-**Sources.** Micikevicius et al., [arXiv:1710.03740](https://arxiv.org/abs/1710.03740); Dettmers et al., *LLM.int8()*, [arXiv:2208.07339](https://arxiv.org/abs/2208.07339); Kumar et al., *Scaling Laws for Precision*, [arXiv:2411.04330](https://arxiv.org/abs/2411.04330).
+**Sources.** Micikevicius et al., [arXiv:1710.03740](https://arxiv.org/abs/1710.03740); Dettmers et al., *LLM.int8()*, [arXiv:2208.07339](https://arxiv.org/abs/2208.07339); Frantar et al., *GPTQ*, [arXiv:2210.17323](https://arxiv.org/abs/2210.17323); Lin et al., *AWQ*, [arXiv:2306.00978](https://arxiv.org/abs/2306.00978); Kumar et al., *Scaling Laws for Precision*, [arXiv:2411.04330](https://arxiv.org/abs/2411.04330).
 
 ---
 

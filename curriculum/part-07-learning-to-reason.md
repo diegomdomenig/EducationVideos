@@ -61,7 +61,7 @@ What happens when a model may write before it answers, and gets rewarded only fo
 **Opening.** The same correct answer, given to the same question. In one group of eight it earns a weight of +2.65, and in another only +0.38. Why would a correct answer be worth seven times more?
 
 **What you'll learn**
-- The ladder so far, rebuilt in two minutes: REINFORCE → subtract the group's average (5.6) → divide by the group's spread → reuse samples with PPO's clip (5.8). Each step fixes a flaw you've seen.
+- The ladder so far, rebuilt in two minutes: REINFORCE → subtract the group's average (5.6) → divide by the group's spread → reuse samples with PPO's clip (5.8). Dividing by the spread is the only new step. The others fix flaws you've already seen.
 - What disappears: the critic, a second network about as large as the model itself.
 - RLVR, the name for the wider recipe: verifiable reward + many samples + policy gradient.
 - Reading the training plots. The loss tells you almost nothing, so watch the reward.
@@ -93,11 +93,11 @@ What happens when a model may write before it answers, and gets rewarded only fo
 - Reading the charts: the horizontal axes are logarithmic, so each equal step up costs a multiple of the last.
 - What OpenAI didn't say, and the guessing game that followed. Many were sure that tree search was the secret, and no public evidence has shown it.
 - Overthinking: one early reasoning model spent about 20 times as many tokens as a standard model on "2 + 3". Effort dials are the current answer.
-- **What it changed:** it opened a second axis of scaling. **What aged:** the secrecy. Four months later the recipe was in the open (7.5).
+- **What it changed:** it opened a second axis of scaling. **What aged:** the mystique. Four months later another lab published a recipe that worked (7.5). OpenAI's own is still undisclosed.
 
 **Key visual.** A single exam question with a clock. We watch the answer change as the model is allowed 100, 1,000 and 10,000 tokens, while the log-scale curve is drawn beside it.
 
-**Worked example.** On one maths olympiad qualifier, OpenAI reported 12% for GPT-4o, 74% for o1 with one attempt, and 93% when picking the best of 1,000 attempts.
+**Worked example.** On one maths olympiad qualifier, OpenAI reported 12% for GPT-4o, 74% for o1 with one attempt, and 93% when a learned scorer picked one answer out of 1,000 attempts.
 
 **Wrong idea to break.** "More thinking is always better." Gains are logarithmic, costs are linear, and easy questions can get worse.
 
@@ -180,7 +180,7 @@ What happens when a model may write before it answers, and gets rewarded only fo
 
 **Wrong idea to break.** Any one-line answer.
 
-**Try it.** Reproduce the crossover curve, then run the random-reward control on your own model from 7.4.
+**Try it.** Reproduce the crossover curve, then run the random-reward control on your own model from 7.5.
 
 **Sources.** Yue et al., [arXiv:2504.13837](https://arxiv.org/abs/2504.13837); Shao et al., *Spurious Rewards*, [arXiv:2506.10947](https://arxiv.org/abs/2506.10947); Yuan et al., [arXiv:2509.25123](https://arxiv.org/abs/2509.25123); Zhang et al., [arXiv:2512.07783](https://arxiv.org/abs/2512.07783); Karan & Du, [arXiv:2510.14901](https://arxiv.org/abs/2510.14901); Chu et al., *SFT Memorizes, RL Generalizes*, [arXiv:2501.17161](https://arxiv.org/abs/2501.17161), and a reply, [arXiv:2510.00237](https://arxiv.org/abs/2510.00237).
 
@@ -244,7 +244,7 @@ What happens when a model may write before it answers, and gets rewarded only fo
 **Opening.** Two ways to learn to drive. Watch a hundred hours of a champion on video, or drive badly yourself with a champion beside you, commenting on every turn.
 
 **What you'll learn**
-- Classic distillation: a teacher's *near misses* carry information. A picture of a BMW might be mistaken for a truck but never for a carrot.
+- Classic distillation: a teacher's *near misses* carry information. A BMW is unlikely to be mistaken for a garbage truck, but far less likely to be mistaken for a carrot.
 - Two ways to match a teacher, spreading out to cover everything it might say or concentrating on what it does best (forward and reverse KL).
 - On-policy distillation: the student writes, and the teacher scores each token. It can be read as reinforcement learning with a reward for every token: how much more the teacher likes it than the student does.
 - Where it sits: supervised learning gives dense feedback on someone else's work, reinforcement learning gives sparse feedback on your own, and this gives dense feedback on your own.

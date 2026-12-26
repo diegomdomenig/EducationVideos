@@ -28,7 +28,7 @@ A language model does one thing: given some text, it assigns probabilities to wh
 
 **Try it.** Build a character-level trigram model of a public-domain novel. Sample from it, then compute its bits per character and compare with Shannon's human estimate of roughly one.
 
-**Sources.** Shannon, *Prediction and Entropy of Printed English* (1951); Brants et al., *Large Language Models in Machine Translation* (2007), which used that phrase for a two-trillion-token n-gram system; Delétang et al., *Language Modeling Is Compression*, [arXiv:2309.10668](https://arxiv.org/abs/2309.10668).
+**Sources.** Shannon, *Prediction and Entropy of Printed English* (1951); Brants et al., *Large Language Models in Machine Translation* (2007), which already used the phrase "large language models", for n-gram systems trained on up to two trillion tokens; Delétang et al., *Language Modeling Is Compression*, [arXiv:2309.10668](https://arxiv.org/abs/2309.10668).
 
 ---
 
@@ -165,12 +165,12 @@ A language model does one thing: given some text, it assigns probabilities to wh
 **What you'll learn**
 - Recurrent networks: one small network applied again and again, carrying a state forward.
 - Why long chains fail to learn: 0.9¹⁰⁰ is about 0.00003, while 1.1¹⁰⁰ is about 14,000.
-- The LSTM's fix, in one idea: *add* to the memory instead of multiplying through it. This idea returns in 2.4.
+- The LSTM's fix, in one idea: *add* to the memory instead of multiplying through it. This idea returns in 2.5.
 - Sequence-to-sequence translation, and its bottleneck: a whole sentence squeezed into one fixed-size vector.
 
 **Key visual.** A measured picture: how strongly the network's final state responds to each input word, as sentences grow from 5 to 50 words. The early words fade to nothing. The suitcase that can't be closed is the ten-second image to remember it by.
 
-**Wrong idea to break.** "Recurrence is a dead end from the past." It returns inside some of the newest models, in 8.6.
+**Wrong idea to break.** "Recurrence is a dead end from the past." It returns inside some of the newest models, in 10.7.
 
 **Try it.** Plot how strongly the last output depends on each earlier input in a simple RNN, for three different weight scales.
 
@@ -192,7 +192,7 @@ A language model does one thing: given some text, it assigns probabilities to wh
 - What the paper's heat map shows, including the place where French word order reverses the English.
 - **What it changed:** almost everything after it. **What aged:** treating attention maps as explanations of the model's reasoning.
 
-**Key visual.** Beams of light from each output word to the input words, next to the overstuffed suitcase from 1.6.
+**Key visual.** Beams of light from each output word to the input words, next to the overstuffed suitcase from 1.7.
 
 **Wrong idea to break.** "Attention was invented in 2017." For translation it dates from 2014, and there were earlier relatives. The 2017 paper's bet was to throw away everything else.
 
