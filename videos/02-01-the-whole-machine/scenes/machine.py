@@ -30,6 +30,7 @@ What can be opened, lit or dimmed (all 0 to 1 unless noted):
 """
 import numpy as np
 import cairo
+from concurrent.futures import ThreadPoolExecutor
 from PIL import Image
 from scipy.ndimage import gaussian_filter
 
@@ -73,6 +74,7 @@ def defaults():
 
 
 # ------------------------------------------------------------------ the painter: numbers in, picture out
+TEAM = ThreadPoolExecutor(3)
 class Paint:
     def __init__(self, W, H): self.W, self.H = W, H; self.u = H / 1080
 
@@ -81,6 +83,9 @@ class Paint:
 
     def pixels(self, s):
         s.flush(); a = np.ndarray((self.H, self.W, 4), np.uint8, s.get_data(), strides=(s.get_stride(), 4, 1)).astype(np.float32) / 255; return a[..., 2::-1], a[..., 3:]
+
+    @staticmethod
+    def raw(s, W, H): s.flush(); return np.ndarray((H, W, 4), np.uint8, s.get_data(), strides=(s.get_stride(), 4, 1))
 
     def glow(self, img, *what):
         """A soft halo, worked out at a quarter of the size."""
@@ -99,7 +104,19 @@ class Paint:
             v["shell"] = whole * part[n]; self.rooms(cb, n, where[n], near)
             if near < .99: self.floors(cf, n, where[n], (1 - near) * v["shell"])
             if n == 1 or f < .5: self.works(cf, cl, n, where[n], near * busy * (1 - f if n > 1 else 1))
-        v["shell"] = whole; rgb, a = self.pixels(back); out = NIGHT.astype(np.float32) * (1 - a) + rgb; self.water(out, cl); rgb, a = self.pixels(front); out = out * (1 - a) + rgb; rgb, _ = self.pixels(light); g = self.glow(rgb, (2.0, 1.1), (7., 1.5)); out = out + rgb * .92 * (1 - out); return np.clip(out + g * .6 * (1 - out), 0, 1)
+        v["shell"] = whole; night = NIGHT.astype(np.float32); out = np.empty((H, W, 3), np.float32); q = 4; h, w = H // q, W // q; small = np.empty((h, w, 3), np.float32); one = np.float32(1 / 255)
+        B, F, L = (self.raw(z, W, H) for z in (back, front, light)); rows = [slice(i, min(i + 40, H)) for i in range(0, H, 40)]        # a few rows at a time stay in the processor's own memory, which is several times faster than whole frames
+
+        def under(r): b = B[r] * one; out[r] = night * (1 - b[..., 3:]) + b[..., 2::-1]
+        list(TEAM.map(under, rows)); self.water(out, cl); L = self.raw(light, W, H)
+
+        def shrink(r):
+            a, b = r.start // q, min(r.stop // q, h)
+            if b > a: small[a:b] = L[a * q:b * q, :w * q, 2::-1].reshape(b - a, q, w, q, 3).mean((1, 3), dtype=np.float32) * one
+        list(TEAM.map(shrink, rows)); g = sum(m * gaussian_filter(small, (d * self.u, d * self.u, 0)) for d, m in ((2.0, 1.1), (7., 1.5))); g = np.asarray(Image.fromarray((np.clip(g, 0, 1) * 255).astype(np.uint8)).resize((W, H), Image.BILINEAR))
+
+        def over(r): f = F[r] * one; o = out[r] * (1 - f[..., 3:]) + f[..., 2::-1]; o = o + L[r][..., 2::-1] * (np.float32(.92) * one) * (1 - o); out[r] = np.clip(o + g[r] * (np.float32(.6) * one) * (1 - o), 0, 1)
+        list(TEAM.map(over, rows)); return out
 
     # ---- helpers
     def box(self, c, x0, y0, x1, y1, r=.0):
@@ -245,7 +262,9 @@ if ImageMobject is not object:
             off = m.get_center().copy(); m.add_updater(lambda q: q.move_to(self.at(x, y) + off)); return m.update()
 
         def fresh(self, dt=0.):
-            self.now += dt; a = self.paint({k: t.get_value() for k, t in self.v.items()}, self.start + self.now); out = np.full((*a.shape[:2], 4), 255, np.uint8); out[..., :3] = a * 255 + .5; self.pixel_array = out; return self
+            self.now += dt; a = self.paint({k: t.get_value() for k, t in self.v.items()}, self.start + self.now); out = np.empty((*a.shape[:2], 4), np.uint8); out[..., 3] = 255
+            def strip(i): out[i:i + 40, :, :3] = a[i:i + 40] * 255 + .5
+            list(TEAM.map(strip, range(0, len(a), 40))); self.pixel_array = out; return self
 
 
 # ------------------------------------------------------------------ frames where one scene hands over to the next

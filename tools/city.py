@@ -125,6 +125,8 @@ def draw():
 if __name__ == "__main__": draw(); print([(f, (HERE / f).stat().st_size // 1024) for f in ("city.png", "city_districts.png")]); sys.exit()
 sys.path[:0] = [str(HERE)]
 from style import *
+from concurrent.futures import ThreadPoolExecutor
+TEAM = ThreadPoolExecutor(3)
 STATE = {"fogged": 0., "named": 1., "cleared": 2.}
 
 
@@ -158,14 +160,14 @@ class City(ImageMobject):
         """The part of a picture (UNIT pixels per scene unit, shrunk by s) that is on the screen."""
         k = UNIT / s / self.px / self["zoom"]; cx, cy = img.width / 2 + self["cx"] * UNIT / s, img.height / 2 - self["cy"] * UNIT / s; return img.transform((self.W, self.H), Image.AFFINE, (k, 0, cx - k * self.W / 2, 0, k, cy - k * self.H / 2), how)
 
-    def turning(self, col, now, grey, gold):
-        """The wheel of predict, choose and add, in the square."""
-        v = self["wheel"]; u = self.px * self["zoom"]; X, Y = self.W / 2 - self["cx"] * u, self.H / 2 + self["cy"] * u; R = int(.52 * u) + 2; x0, x1, y0, y1 = max(0, int(X) - R), min(self.W, int(X) + R), max(0, int(Y) - R), min(self.H, int(Y) + R)
+    def turning(self, col, now, grey, gold, top=0):
+        """The wheel of predict, choose and add, in the square. `col` is the part of the picture that starts at row `top`."""
+        v = self["wheel"]; u = self.px * self["zoom"]; X, Y = self.W / 2 - self["cx"] * u, self.H / 2 + self["cy"] * u; R = int(.52 * u) + 2; x0, x1, y0, y1 = max(0, int(X) - R), min(self.W, int(X) + R), max(top, int(Y) - R), min(top + len(col), int(Y) + R)
         if v < .01 or x0 >= x1 or y0 >= y1: return
         dx, dy = (np.arange(x0, x1) + .5 - X)[None] / u, (Y - np.arange(y0, y1) - .5)[:, None] / u; one = 1 / u; r = np.hypot(dx, dy); disc = lambda x, y, s: np.clip((s - np.hypot(dx - x, dy - y)) / one + .5, 0, 1)
         a = np.clip((.017 - abs(r - .33)) / one + .5, 0, 1) * .75
         for k in range(3): t = np.pi / 2 - 2 * np.pi * k / 3; a = np.maximum(a, disc(.33 * np.cos(t), .33 * np.sin(t), .062))
-        t = np.pi / 2 - 1.9 * now; d = np.hypot(dx - .33 * np.cos(t), dy - .33 * np.sin(t)); g = np.maximum(np.clip((.05 - d) / one + .5, 0, 1), .75 * np.exp(-(d / .075) ** 2)); s = col[y0:y1, x0:x1]
+        t = np.pi / 2 - 1.9 * now; d = np.hypot(dx - .33 * np.cos(t), dy - .33 * np.sin(t)); g = np.maximum(np.clip((.05 - d) / one + .5, 0, 1), .75 * np.exp(-(d / .075) ** 2)); s = col[y0 - top:y1 - top, x0:x1]
         s += (a * v)[..., None] * (grey * .9 - s); s += (g * v)[..., None] * (gold * 1.05 - s)
 
     def draw(self):
@@ -175,18 +177,23 @@ class City(ImageMobject):
         self.last = key; bg = np.array(ManimColor(BG).to_rgb(), np.float32); buf[..., 3] = 255 if L > .003 else 0
         if L <= .003: self.pixel_array = buf; return self
         view = (self["zoom"], self["cx"], self["cy"])
-        if getattr(self, "view", None) != view: self.view = view; self.pic = np.dstack([np.asarray(self.cut(m, 1, Image.BILINEAR), np.float32) / 255 for m in self.map]); self.k = np.asarray(self.cut(self.where, 1, Image.NEAREST))
+        if getattr(self, "view", None) != view: self.view = view; self.pic = np.dstack([np.asarray(self.cut(m, 1, Image.BILINEAR)) for m in self.map]); self.k = np.asarray(self.cut(self.where, 1, Image.NEAREST))
         pic, k = self.pic, self.k; st = np.zeros(256, np.float32); fl = np.zeros(256, np.float32)
         for n in range(1, 15): st[n], fl[n] = self[n], self[f"flash{n}"]
         st[15] = 2 * self["square"]; e = lambda a, b, c: np.where(st < 1, a + (b - a) * st, b + (c - b) * (st - 1)).astype(np.float32); R = self["roofs"]
         roof, glow, wall = e(.16, .42, .62) * R, e(.0, .10, .95) * R, e(.34, .95, .62) + .4 * fl; roof[14] = glow[14] = 0; ave = list(AVENUES); glow[ave] = np.maximum(glow[ave], .62 * np.minimum(st[ave], 1) * R); glow = glow + .5 * fl * R
         slate, gold, grey = (np.array(ManimColor(c).to_rgb(), np.float32) for c in ("#76819B", "#FFD978", "#E4E8F2"))
-        a, b, c = pic[..., 0] * roof[k], pic[..., 1] * glow[k], pic[..., 2] * wall[k]; p = pic[..., 3] * (.9 * max(0, st[10] - 1) + .6 * fl[10]); col = bg + a[..., None] * slate + b[..., None] * gold + (c * (1 - .5 * a))[..., None] * grey + p[..., None] * np.array([.62, .78, .80], np.float32)
         # fog: thick over fogged districts, thin over named ones. Worked out small, then enlarged
         q = 6; m = self["mist"]; dens = np.where(st < 1, 1 - .62 * st, .38 * (2 - st)).astype(np.float32); dens[0] = .8; dens = dens * m; h, w = self.H // q, self.W // q; d = gaussian_filter(dens[k[q // 2::q, q // 2::q][:h, :w]], .11 * self.px * self["zoom"] / q + .4)
         z = max(self["zoom"], .6); f = 0
         for i, (img, vx, vy, wt) in enumerate(zip(self.small, (5.5, -3.8), (1.3, -1.9), (.62, .38))):
             s = 480 / w / z ** .6 * (1 if i == 0 else 1.7) * .52; ox, oy = (now * vx + 40 * i) % 480, (now * vy + 60) % 270; f = f + wt * np.asarray(img.transform((w, h), Image.AFFINE, (s, 0, ox, 0, s, oy), Image.BILINEAR), np.float32)
-        d = np.clip(d * (.30 + 1.05 * f), 0, .93); d = enlarge(d, (self.H / d.shape[0], self.W / d.shape[1]), order=1)[:self.H, :self.W]; f = enlarge(f, (self.H / f.shape[0], self.W / f.shape[1]), order=1)[:self.H, :self.W]
-        self.turning(col, now, grey, gold)
-        mist = np.array(ManimColor("#4A546C").to_rgb(), np.float32) * (.45 + .75 * f)[..., None]; d = d[..., None]; col = np.minimum(col, 1) * (1 - d * .88) + mist * d; buf[..., :3] = np.clip(bg + (col - bg) * L, 0, 1) * 255; self.pixel_array = buf; return self
+        d = np.clip(d * (.30 + 1.05 * f), 0, .93); u = np.linspace(0, w - 1, self.W, dtype=np.float32); u0 = np.minimum(u.astype(int), w - 2); u = u - u0; d, f = (np.asarray(g, np.float32) for g in (d, f)); d, f = (g[:, u0] * (1 - u) + g[:, u0 + 1] * u for g in (d, f)); y = np.linspace(0, h - 1, self.H, dtype=np.float32); r0 = np.minimum(y.astype(int), h - 2); y = (y - r0)[:, None]
+        roof, glow, wall = (np.asarray(t, np.float32) / 255 for t in (roof, glow, wall)); pipes = np.float32(.9 * max(0, st[10] - 1) + .6 * fl[10]) / 255; steam, fog = np.array([.62, .78, .80], np.float32), np.array(ManimColor("#4A546C").to_rgb(), np.float32)
+
+        def strip(i):        # a few rows at a time stay in the processor's own memory, which is several times faster than whole frames
+            s = slice(i, i + 40); q, kk, yy = pic[s], k[s], y[s]; dd, ff = (g[r0[s]] * (1 - yy) + g[r0[s] + 1] * yy for g in (d, f)); a, b, c = q[..., 0] * roof[kk], q[..., 1] * glow[kk], q[..., 2] * wall[kk]
+            col = bg + a[..., None] * slate + b[..., None] * gold + (c * (1 - .5 * a))[..., None] * grey
+            if pipes > 0: col = col + (q[..., 3] * pipes)[..., None] * steam
+            self.turning(col, now, grey, gold, i); dd = dd[..., None]; col = np.minimum(col, 1) * (1 - dd * .88) + fog * (.45 + .75 * ff)[..., None] * dd; buf[s, :, :3] = np.clip(bg + (col - bg) * L, 0, 1) * 255
+        list(TEAM.map(strip, range(0, self.H, 40))); self.pixel_array = buf; return self

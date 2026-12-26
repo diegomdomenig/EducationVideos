@@ -10,6 +10,29 @@ FONT = "Avenir Next"
 config.background_color = BG
 
 
+def _place(self, m, screen):
+    """Manim's way of putting a picture on the frame, without its waste: it stretched even a picture that already fits, and blended the whole frame for the smallest one."""
+    from PIL import Image
+    from manim.camera.camera import cross2d
+    a = m.get_pixel_array(); H, W = screen.shape[:2]; t = self.points_to_subpixel_coords(m, m.points).astype(float); whole = np.array([[0, 0], [a.shape[1], 0], [0, a.shape[0]], [a.shape[1], a.shape[0]]], float)
+    if a.shape[:2] == (H, W) and abs(t - whole).max() < .05:
+        if a[..., 3].min() == 255: screen[...] = a
+        else: screen[...] = np.asarray(Image.alpha_composite(Image.fromarray(screen, mode="RGBA"), Image.fromarray(a, mode="RGBA")))
+        return
+    n = t.astype(np.int64); at = n.min(0); t = t - at; w, h = (n - at).max(0); v = [t[i] for i in (0, 1, 3, 2)]; sides = [v[(i + 1) % 4] - v[i] for i in range(4)]; long = [np.linalg.norm(s) for s in sides]; i = int(np.argmax(long))
+    if long[i] == 0 or w < 1 or h < 1 or abs(cross2d(sides[i], sides[(i - 1) % 4])) / long[i] < .5: return
+    x0, y0, x1, y1 = max(at[0], 0), max(at[1], 0), min(at[0] + w, W), min(at[1] + h, H)
+    if x0 >= x1 or y0 >= y1: return
+    A = [r for (x, y), (X, Y) in zip(t - (x0 - at[0], y0 - at[1]), whole) for r in ([x, y, 1, 0, 0, 0, -X * x, -X * y], [0, 0, 0, x, y, 1, -Y * x, -Y * y])]
+    try: k = np.linalg.solve(np.array(A), whole.reshape(8))
+    except np.linalg.LinAlgError: return
+    new = Image.fromarray(a, mode="RGBA").transform((int(x1 - x0), int(y1 - y0)), Image.Transform.PERSPECTIVE, k, m.resampling_algorithm); part = screen[y0:y1, x0:x1]
+    part[...] = np.asarray(Image.alpha_composite(Image.fromarray(np.ascontiguousarray(part), mode="RGBA"), new))
+
+
+Camera.display_image_mobject = _place
+
+
 def words(s, size=26, color=INK, weight="MEDIUM", **k):
     """Text rendered large and scaled down, which keeps Pango's letter spacing even."""
     z = 4 if len(s) * size < 1100 else 2 if len(s) * size < 2200 else 1  # Pango wraps lines that get too wide
