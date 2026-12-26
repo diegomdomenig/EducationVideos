@@ -1,0 +1,180 @@
+{
+ "forward": {
+  "happy": {
+   "total1": 0.0,
+   "total2": -1.0,
+   "first": 0.0,
+   "second": 0.0,
+   "score": 3.0,
+   "p_smiled": 0.8888888888888888,
+   "surprise": 0.16992500144231246
+  },
+  "not happy": {
+   "total1": 1.0,
+   "total2": 0.0,
+   "first": 1.0,
+   "second": 0.0,
+   "score": -1.0,
+   "p_smiled": 0.3333333333333333,
+   "surprise": 0.5849625007211561
+  },
+  "unhappy": {
+   "total1": 1.0,
+   "total2": 0.0,
+   "first": 1.0,
+   "second": 0.0,
+   "score": -1.0,
+   "p_smiled": 0.3333333333333333,
+   "surprise": 0.5849625007211561
+  },
+  "not unhappy": {
+   "total1": 2.0,
+   "total2": 1.0,
+   "first": 2.0,
+   "second": 1.0,
+   "score": -2.0,
+   "p_smiled": 0.2,
+   "surprise": 2.321928094887362
+  }
+ },
+ "blame": {
+  "not>first": {
+   "weight": 1.0,
+   "blame": 3.2,
+   "by_nudging": 3.2
+  },
+  "un>first": {
+   "weight": 1.0,
+   "blame": 3.2,
+   "by_nudging": 3.2
+  },
+  "first constant": {
+   "weight": 0.0,
+   "blame": 3.2,
+   "by_nudging": 3.2
+  },
+  "not>second": {
+   "weight": 1.0,
+   "blame": -2.4,
+   "by_nudging": -2.4
+  },
+  "un>second": {
+   "weight": 1.0,
+   "blame": -2.4,
+   "by_nudging": -2.4
+  },
+  "second constant": {
+   "weight": -1.0,
+   "blame": -2.4,
+   "by_nudging": -2.4
+  },
+  "first>score": {
+   "weight": -4.0,
+   "blame": -1.6,
+   "by_nudging": -1.6
+  },
+  "second>score": {
+   "weight": 3.0,
+   "blame": -0.8,
+   "by_nudging": -0.8
+  },
+  "score constant": {
+   "weight": 3.0,
+   "blame": -0.8,
+   "by_nudging": -0.8
+  }
+ },
+ "node_blame": {
+  "score": -0.8,
+  "first": 3.2,
+  "second": -2.4000000000000004,
+  "tile_not": 0.7999999999999998,
+  "tile_un": 0.7999999999999998
+ },
+ "nudge_on_screen": {
+  "before": 2.321928094887362,
+  "after": 2.3139336477529264
+ },
+ "one_sentence_step_0.01": {
+  "weights": [
+   0.968,
+   0.968,
+   -0.032,
+   1.024,
+   1.024,
+   -0.976,
+   -3.984,
+   3.008,
+   3.008
+  ],
+  "smiled": {
+   "happy": 88.9,
+   "not happy": 40.1,
+   "unhappy": 40.1,
+   "not unhappy": 28.1
+  },
+  "surprise": 1.8295884695364757
+ },
+ "one_sentence_step_0.1": {
+  "weights": [
+   0.68,
+   0.68,
+   -0.32,
+   1.24,
+   1.24,
+   -0.76,
+   -3.84,
+   3.08,
+   3.08
+  ],
+  "smiled": {
+   "happy": 89.4,
+   "not happy": 90.0,
+   "unhappy": 90.0,
+   "not unhappy": 95.4
+  },
+  "surprise": 0.06749330262192373
+ },
+ "one_sentence_step_1": {
+  "weights": [
+   -2.2,
+   -2.2,
+   -3.2,
+   3.4,
+   3.4,
+   1.4,
+   -2.4,
+   3.8,
+   3.8
+  ],
+  "smiled": {
+   "happy": 99.8,
+   "not happy": 100.0,
+   "unhappy": 100.0,
+   "not unhappy": 100.0
+  },
+  "surprise": 4.316841453810453e-11
+ },
+ "best_without_bend_bits": [
+  1.0,
+  1.0,
+  1.0,
+  1.0,
+  1.0
+ ],
+ "price": {
+  "weights": 1000000,
+  "multiplications_up": 1000000,
+  "multiplications_down": 2000000,
+  "assumed_seconds_per_run": 0.001,
+  "nudging_minutes_per_step": 16.666666666666668,
+  "nudging_days_10000_steps": 115.74074074074075,
+  "blame_seconds_per_step": 0.003,
+  "blame_seconds_10000_steps": 30.0,
+  "years_175e9_reruns_at_1s": 5545.415367455066
+ },
+ "chain_of_ten": {
+  "half": 0.0009765625,
+  "double": 1024
+ }
+}

@@ -1,0 +1,16 @@
+speed=0.97
+a1 | You'll often hear that backpropagation is how a network learns. But look.
+a2 | We have all nine answers, and it still says "frowned". Not one weight has moved.
+b1 | Blame only points the way. Now we have to take a step. Move every weight a little, against its blame.
+b2 | How far? Let's try a tenth of the blame.
+c1 | "Smiled", from twenty per cent to ninety-five. In one step.
+d1 | So we're done?
+e1 | Now it smiles at everything. "She was not happy, so she smiled."
+e2 | We only asked one sentence who was to blame, and we fixed that sentence at the expense of the others.
+f1 | So ask all four. Average their blame, take a small step, and ask again, because the slopes have changed.
+f2 | Two hundred times.
+g1 | And there it is. All four.
+g2 | The fold was in the right place from the start. Now it's strong enough.
+g3 | And we never had to choose which numbers to change. The blame did that.
+h1 | So there are two separate jobs. Backpropagation answers: which way, and how steeply, for every weight?
+h2 | How far to go is a different question. That belongs to the optimiser, and it gets its own video.

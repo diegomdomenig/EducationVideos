@@ -1,0 +1,18 @@
+speed=0.97
+a1 | A row of nodes like this is called a layer. And before we hand out blame, there's one small part I skipped.
+a2 | After adding up, each of these two nodes applies a rule. If the total is below zero, pass on zero. Otherwise, leave it alone.
+b1 | Its proper name is a rectified linear unit, or ReLU. I'll call it the bend.
+b2 | It looks like a detail. But without it, this network could never get all four sentences right. No choice of weights would do.
+c1 | Here's why. Put the four sentences at the corners of a square. Above it, a sheet, and its height is the score.
+c2 | High means "smiled". Low means "frowned".
+d1 | Without the bend, all the network can do is multiply and add. That can tilt the sheet, or raise it, but it always stays flat.
+d2 | That's a linear model. If you've ever used logistic regression, this is exactly that. The layer in the middle, with its bends, is what's new.
+e1 | We need these two opposite corners up, and the other two down. Can you tilt a flat sheet to do that?
+f1 | You can't. The middle of a flat sheet is halfway between both pairs of opposite corners.
+f2 | One pair says the middle is high. The other pair says it's low.
+g1 | The best it can do over all four is shrug. Fifty-fifty, every time. One full bit of surprise.
+h1 | And more layers don't help. Add flat sheets, stretch them, stack a hundred of them, and you still have one flat sheet.
+i1 | But put in one fold, and that corner can lift by itself. That's what the bend is for.
+i2 | Every node in the middle can add a crease, and with enough creases you can fold very complicated shapes.
+j1 | Our network already has its crease. It's in the right place, and it isn't strong enough yet.
+j2 | Nine weights. Which ones do we change?
