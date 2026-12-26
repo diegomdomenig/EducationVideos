@@ -52,7 +52,7 @@ The centrepiece of the series. We build the architecture one component at a time
 
 **Try it.** Compute the five-token example by hand, then check it in ten lines of code.
 
-**Before scripting.** Tested on GPT-2 small: *empty* 15.5% vs *full* 9.5% after "bottle", and 8.5% vs 11.8% after "cup". The shift goes the right way in 49 of 60 variations of the sentence, so show the noise too. The classic "trophy didn't fit in the suitcase" example fails on this model, even with a noun in place of "it". See [`research/toys/gpt2_numpy.py`](../research/toys/gpt2_numpy.py).
+**Before scripting.** Tested on GPT-2 small: *empty* 15.5% vs *full* 9.5% after "bottle", and 8.5% vs 11.8% after "cup". The shift goes the right way in 49 of 60 variations of the sentence, so show the noise too. **Checked again in December 2026, and it changes the story:** with the pouring reversed ("from the cup into the bottle until the bottle was"), GPT-2 still prefers *empty*, 18.0% to 9.2%. With the noun kept and only the direction changed, the shift goes the right way in 73 of 120 cases, decided almost entirely by which containers are used. So the flip is mostly about the noun, not the pouring. It shows information reaching "was", not that the model followed the water. Any later video that reuses this sentence (2.9) should say so. The classic "trophy didn't fit in the suitcase" example fails on this model, even with a noun in place of "it". See [`research/toys/gpt2_numpy.py`](../research/toys/gpt2_numpy.py).
 
 **Sources.** Vaswani et al., [arXiv:1706.03762](https://arxiv.org/abs/1706.03762); 3Blue1Brown, [*Attention in transformers*](https://www.3blue1brown.com/lessons/attention).
 
