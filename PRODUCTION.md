@@ -20,6 +20,7 @@ Stop and report twice: after the script, and when the finished video is checked.
 3. **Voice:** one narration file per scene, spoken once with `tools/speak.py`. Redo only paragraphs that are wrong.
 4. **Animation:** scenes timed to the real recording, checked on draft contact sheets. Before showing a sheet, go through "Mistakes already made" and look at the moments where things move, not only where they rest. After every three scenes or so, send the coordinator the sheet paths (`SendMessage` to `main`) and carry on with the next scenes. Don't save them all up for the end.
 5. **Render:** start a scene's full render as soon as the coordinator has approved it, while you animate the next ones. Small fixes don't need another look: fix, check the frame yourself, render. Everything is full quality, joined with `tools/build.sh`, checked, and saved as `media/finished/<video folder name>.mp4`. The owner watches them there; don't send copies.
+6. **Push:** as soon as a video's code is finished, the coordinator commits and pushes its folder, and again after any later change, so the video can be rendered again if files are lost (the owner's request, 2026-12-26).
 
 The owner doesn't need to approve scripts (decided on 2026-12-26) and watches the finished videos.
 
