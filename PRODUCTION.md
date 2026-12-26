@@ -16,7 +16,7 @@ How a video gets made, and what the pilot ([4.3 · The Mirage](videos/04-03-the-
 The coordinator starts each stage. Stop and report at the end of each one.
 
 1. **Script:** `SCRIPT.md` and `FACTS.md`.
-2. **Audit:** a fresh agent, who hasn't seen the work before, critiques the script. The writer weighs each point, revises, and says what they changed or declined and why.
+2. **Audit:** a fresh agent, who hasn't seen the work before, critiques the script, including its manner of speaking against `NARRATION.md`. The writer weighs each point, revises, and says what they changed or declined and why.
 3. **Voice:** one narration file per scene, spoken once with `tools/speak.py`. Redo only paragraphs that are wrong.
 4. **Animation:** scenes timed to the real recording, checked on draft contact sheets. The coordinator looks at the frames too.
 5. **Render:** full quality, joined with `tools/build.sh`, checked, and saved as `media/finished/<video folder name>.mp4`. The owner watches them there; don't send copies.
@@ -36,12 +36,12 @@ Work only inside your own folder. If a shared tool in `tools/` needs changing, s
 
 ## Writing the script
 
-- **Read the pilot's script first**, for voice, density and how pictures and words share the work.
-- **Open with something to see and a question**, never with a definition or a list of what's coming. The title comes after the hook.
+- **Read [`NARRATION.md`](NARRATION.md) first**, and the transcripts it points to. The owner wants our narration to explain and speak the way 3Blue1Brown and Welch Labs do. Read the pilot's script for how pictures and words share the work, but not for its clipped sentences.
+- **Open with something to see and a question**, never with a definition. The title comes after the hook, and one or two sentences may say where we're going.
 - **One idea at a time**, each with one picture. Concrete case first, then the pattern, then the formula, built out of the picture.
 - **Let the viewer guess** before a surprising result, then pause.
 - **Say what isn't an illusion or isn't settled.** Tackle the entry's "wrong idea" head on.
-- **Plain, warm, short sentences.** No hype, no "simply" or "obviously", no reading out what's on screen. Second person is good.
+- **Plain, warm, connected sentences**, typically 15 to 22 words, that carry the reasoning. Check them with `tools/prose.py`. No hype, no "simply" or "obviously", no reading out what's on screen. Second person is good.
 - **Write for the ear.** Spell numbers out as they're spoken ("thirty-five percent", "p to the power L"). Avoid symbols, brackets and abbreviations in narration. Flag names the voice may mispronounce, such as Tsinghua or Bahdanau.
 - **Use one term per thing**, and define it at first use. Assume only what the entry's "Needs" videos have taught. Check the neighbouring entries, so you don't steal the next video's reveal.
 - **Length:** at most 1,500 words for a Short, 2,500 for a Medium, 4,500 for a Long. The voice speaks about 170 words a minute. Shorter is welcome when nothing is lost. Split a Long into chapters of 4–7 minutes.

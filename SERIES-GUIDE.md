@@ -19,7 +19,7 @@ The decisions every video shares, so that later videos can lean on earlier ones.
 
 ## Voice
 
-Calm, warm and curious, like a friend who has thought about this for a long time and isn't in a hurry. Around 150 words per minute, with real silence after a reveal. Short sentences. No hype, no "simply" or "obviously", and no reading out text that's on screen. When something is uncertain or disputed, say so in the same steady tone.
+Calm, warm and curious, like a friend who has thought about this for a long time and isn't in a hurry. Around 170 words per minute, with real silence after a reveal. Connected sentences that carry the reasoning, in the manner of 3Blue1Brown and Welch Labs (see [`NARRATION.md`](NARRATION.md)). No hype, no "simply" or "obviously", and no reading out text that's on screen. When something is uncertain or disputed, say so in the same steady tone.
 
 ## Recurring examples
 

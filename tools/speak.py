@@ -43,12 +43,12 @@ def say(text, wav):
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", "-", "-af", f"volume={gain}dB", "-ac", "1", "-ar", str(SR), "-c:a", "pcm_f32le", str(wav)], input=data, check=True)
 
 
-def pause(a, end, start):
-    """Middle of the longest silence around the gap between two words. (The quietest instant can lie inside a word, as in "bookkeeping".) Looks further out if the gap holds no real pause."""
+def pause(a, end, start, after, before):
+    """Middle of the longest silence around the gap between two words. (The quietest instant can lie inside a word, as in "bookkeeping".) Looks further out if the gap holds no real pause, but never past the two lines themselves (after, before)."""
     quiet = np.sqrt(np.convolve(a ** 2, np.ones(240) / 240, "same")) < .006; best = (0, int((end + start) / 2 * SR))
-    for more in (.15, .3, .5):
-        lo, hi = max(0, int((min(end, start) - more) * SR)), min(len(a), int((max(end, start) + more) * SR))
-        flips = np.flatnonzero(np.diff(np.r_[0, quiet[lo:hi].astype(int), 0])); runs = [(j - i, lo + (i + j) // 2) for i, j in zip(flips[::2], flips[1::2])]; best = max([best, *runs])
+    flips = np.flatnonzero(np.diff(np.r_[0, quiet.astype(int), 0])); runs = [(j - i, (i + j) // 2, i, j) for i, j in zip(flips[::2], flips[1::2])]
+    for more in (.15, .3, .5, .8):
+        lo, hi = (min(end, start) - more) * SR, (max(end, start) + more) * SR; best = max([best[:2], *(r[:2] for r in runs if r[3] > lo and r[2] < hi and r[2] > after * SR and r[3] < before * SR)])
         if best[0] > .12 * SR: break
     return best[1], best[0] / SR
 
@@ -70,8 +70,8 @@ def cut(lines, wav, heard):
         for k in range(n): i = script[x + k][1]; first.setdefault(i, words[y + k][1]); last[i] = words[y + k][2]
     edges = [0]
     for i in range(len(lines) - 1):
-        at, quiet = pause(a, last[i], first[i + 1]); edges.append(at)
-        if quiet < .12: print(f"  CHECK THE CUT between {lines[i][0]} and {lines[i + 1][0]}: only {quiet * 1000:.0f} ms of silence")
+        at, quiet = pause(a, last[i], first[i + 1], max(first[i], edges[-1] / SR), last[i + 1]); edges.append(at)
+        if quiet < .12: print(f"  CHECK THE CUT in {pathlib.Path(wav).parts[-3]} between {lines[i][0]} and {lines[i + 1][0]}: only {quiet * 1000:.0f} ms of silence")
     out, times = {}, {}
     for (k, t), i, j in zip(lines, edges, edges[1:] + [len(a)]):
         c = a[i:j]; loud = np.flatnonzero(abs(c) > .004); t0 = (i + max(0, loud[0] - 480)) / SR; times[k] = [[w, round(max(0, s - t0), 2)] for w, s, e in heard if i / SR < e - .05 <= j / SR]; c = c[max(0, loud[0] - 480): loud[-1] + 2400].copy(); c[-960:] *= np.linspace(1, 0, 960); out[k] = c
