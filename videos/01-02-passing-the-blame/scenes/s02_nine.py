@@ -57,7 +57,7 @@ class Nine(VoiceScene):
         self.on("g1", "nine"); self.focus(n, t=.3, also=[FadeOut(lo, ln)]); k_ = ValueTracker(0); cnt = always_redraw(lambda: words(str(int(k_.get_value() + .01)), 120, INK, "SEMIBOLD").move_to([4.7, -.35, 0])); self.add(cnt)
         def count(keys, line, word, i):
             self.on(line, word, i)
-            for q in keys: n.pills[q].save_state(); self.play(n.pills[q].animate.scale(1.18).set_stroke(GOLD), k_.animate.increment_value(1), run_time=.17)
+            for q in keys: n.pills[q].save_state(); self.play(n.pills[q].animate.scale(1.18).set_stroke(GOLD), k_.animate.increment_value(1), run_time=.1)
         count(["ah", "bh", "ak", "bk", "hs", "ks"], "g1", "six", 0); count(["hc", "kc", "sc"], "g1", "three", 0); w = words("weights", 40, GOLD, "SEMIBOLD").move_to([4.7, -1.5, 0]); self.on("g2", "weights"); self.play(FadeIn(w, shift=UP * .1), run_time=.35); self.until(T["h1"] - .5); self.play(FadeOut(w), FadeOut(cnt), *[Restore(n.pills[q]) for q in ORDER], run_time=.4)
 
         # ---- four sentences
