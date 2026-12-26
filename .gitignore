@@ -9,3 +9,4 @@ gpt2_weights/
 .env.*
 .venv-asr/
 research/style/transcripts/
+.venv-mlx/

@@ -10,6 +10,8 @@ ease = lambda a, b, t: (lambda x: x * x * (3 - 2 * x))(np.clip((t - a) / (b - a)
 EN, FR = "the ferret chases the dog".split(), "le furet chasse le chien".split()
 LONG = "And there are thorny mechanical questions that must be resolved during that time, like how to balance the state's mandate of “adequate access” to licensed marijuana with its prohibitions on cannabis businesses within 1,000 feet of a school, park, playground or child care center.".split()
 
+SPELL = {"nought": "0", "one": "1", "three": "3", "four": "4", "thirteen": "13", "fifteen": "15", "thirty": "30", "ninety": "90%", "fifty": "50", "hundred": "100", "0.9": "0.9"}
+
 
 class VoiceScene(TimedScene):
     """self.on("c1", "minus", 2) waits until the third "minus" of line c1 is spoken."""
@@ -17,7 +19,7 @@ class VoiceScene(TimedScene):
 
     def t(self, line, word=None, n=0, d=0.0):
         if word is None: return self.T[line] + d
-        hits = [s for w, s in WORDS[self.sid][line] if w == word]
+        hits = [s for w, s in WORDS[self.sid][line] if w == word or w == SPELL.get(word)]
         if len(hits) <= n: raise ValueError(f"{line}: no '{word}' number {n} in {[w for w, _ in WORDS[self.sid][line]]}")
         return self.T[line] + hits[n] + d
 
@@ -81,10 +83,10 @@ def beam(*lines, t=.6, lag=0, color=INK):
     return LaggedStart(*[one(l) for l in lines], lag_ratio=lag, run_time=t)
 
 
-def lamp(v, x, y, r=.2, rim=True):
-    """A number as light: dark at 0, bright at 1."""
-    v = float(np.clip(v, 0, 1)); g = VGroup(*[Circle(r * k, stroke_width=0, fill_color=INK, fill_opacity=o * v).move_to([x, y, 0]) for k, o in ((2.3, .05), (1.8, .08), (1.4, .13))]) if v > .02 else VGroup()
-    return g.add(Circle(r, stroke_color=mix(WIRE, INK, .25 + .75 * v), stroke_width=2 if rim else 0, fill_color=mix("#1D212D", INK, v), fill_opacity=1).move_to([x, y, 0]))
+def lamp(v, x, y, r=.2, rim=True, show=1.):
+    """A number as light: dark at 0, bright at 1. Always the same four parts, so that a live one can be redrawn in place."""
+    v = float(np.clip(v, 0, 1)); g = VGroup(*[Circle(r * k, stroke_width=0, fill_color=INK, fill_opacity=o * v * show).move_to([x, y, 0]) for k, o in ((2.3, .05), (1.8, .08), (1.4, .13))])
+    return g.add(Circle(r, stroke_color=mix(WIRE, INK, .25 + .75 * v), stroke_width=2 if rim else 0, stroke_opacity=show, fill_color=mix("#1D212D", INK, v), fill_opacity=show).move_to([x, y, 0]))
 
 
 def packer(x, y, r=.42):
@@ -99,14 +101,16 @@ def case(x, y, vals, lid=1., w=3.0, h=1.05, r=None, edge=INK, dark=.0):
     shell = lambda y0, y1, fill, sw=2.6: RoundedRectangle(width=w, height=max(.03, abs(y1 - y0)), corner_radius=min(cr, abs(y1 - y0) / 2.05 + .001), stroke_color=edge, stroke_width=sw, fill_color=fill, fill_opacity=1).move_to([x, (y0 + y1) / 2, 0])
     g.add(RoundedRectangle(width=w * .24, height=h * .30, corner_radius=h * .1, stroke_color=edge, stroke_width=4.5, fill_opacity=0).move_to([x, bot - h * .07, 0]))        # handle, half hidden by the tray
     g.add(shell(bot, top, SHELL)); inner = RoundedRectangle(width=w - .2 * min(1, h), height=h * .74, corner_radius=cr * .7, stroke_color=rib, stroke_width=1.6, fill_color="#0D0F15", fill_opacity=1).move_to([x, y + h * .03, 0]); g.add(inner)
-    if lid > -.98:
-        r = r or min(.36 * h * .74, (w - .5) / n * .38); xs = np.linspace(-1, 1, n) * ((w - .34) / 2 - r * 1.15) if n > 1 else [0]
-        for q, v in zip(xs, vals): g.add(lamp(v, x + q, y + h * .03, r))
-    if lid > .02: H = h * .82 * lid; g.add(shell(top + .02, top + H, "#1D2230"), RoundedRectangle(width=w * .92, height=max(.02, H * .72), corner_radius=min(cr * .7, H * .3), stroke_color=rib, stroke_width=1.4, fill_opacity=0).move_to([x, top + H / 2, 0]))
-    elif lid < -.02:
-        H = h * -lid; g.add(shell(top - H, top, SHELL)); [g.add(Line([x + w * q, top - H * .12, 0], [x + w * q, top - H * .88, 0], stroke_width=3, color=rib)) for q in (-.36, -.22, 0, .22, .36)]
-        if lid < -.9: [g.add(RoundedRectangle(width=.05 * w, height=.13 * h, corner_radius=.02, stroke_width=0, fill_color=edge, fill_opacity=1).move_to([x + q * w, bot + .05 * h, 0])) for q in (-.29, .29)]
-    return g
+    # every part is always there, hidden when not needed, because Manim keeps drawing parts that are swapped for new ones during an animation
+    if n:
+        r = r or min(.36 * h * .74, (w - .5) / n * .38); xs = np.linspace(-1, 1, n) * ((w - .34) / 2 - r * 1.15) if n > 1 else [0]; seen = 1. if lid > -.98 else 0.
+        for q, v in zip(xs, vals): g.add(lamp(v, x + q, y + h * .03, r, show=seen))
+    H = h * .82 * max(lid, .03); back = VGroup(shell(top + .02, top + H, "#1D2230"), RoundedRectangle(width=w * .92, height=max(.02, H * .72), corner_radius=min(cr * .7, H * .3), stroke_color=rib, stroke_width=1.4, fill_opacity=0).move_to([x, top + H / 2, 0]))
+    F = h * max(-lid, .03); front = VGroup(shell(top - F, top, SHELL), *[Line([x + w * q, top - F * .12, 0], [x + w * q, top - F * .88, 0], stroke_width=3, color=rib) for q in (-.36, -.22, 0, .22, .36)]); latch = VGroup(*[RoundedRectangle(width=.05 * w, height=.13 * h, corner_radius=.02, stroke_width=0, fill_color=edge, fill_opacity=1).move_to([x + q * w, bot + .05 * h, 0]) for q in (-.29, .29)])
+    if lid <= .02: back.set_opacity(0)
+    if lid >= -.02: front.set_opacity(0)
+    if lid >= -.9: latch.set_opacity(0)
+    return g.add(back, front, latch)
 
 
 class Case(VGroup):
@@ -119,8 +123,14 @@ class Case(VGroup):
 
     def fresh(self):
         z = self.now(); s = (*[round(self[k], 4) for k in ("x", "y", "lid", "w", "h")], tuple(np.round(z, 3)))
-        if s != self.last: self.last = s; self.submobjects = case(self["x"], self["y"], z, self["lid"], self["w"], self["h"], **self.k).submobjects; [m.set_z_index(self.z_index) for m in self.get_family()]
+        if s != self.last: self.last = s; self.put(case(self["x"], self["y"], z, self["lid"], self["w"], self["h"], **self.k))
         return self
+
+    def put(self, new):
+        if not self.submobjects: self.add(*new); return
+        for m, q in zip(self.get_family()[1:], new.get_family()[1:]):
+            m.points = q.points
+            for a in ("fill_rgbas", "stroke_rgbas", "background_stroke_rgbas", "stroke_width"): setattr(m, a, getattr(q, a)) if hasattr(q, a) else None
 
     def to(self, **k): return AnimationGroup(*[self.v[a].animate.set_value(b) for a, b in k.items()])
     def glow(self, new): self.a = self.now().copy(); self.b = np.array(new, float); self.v["mix"].set_value(0); return self.v["mix"].animate.set_value(1)

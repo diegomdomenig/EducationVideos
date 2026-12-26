@@ -1,0 +1,12 @@
+a1 | Let's train the machine, built from last video's formula exactly as we wrote it down, with nothing added.
+a2 | When we flew over it, we threw away every guess except the last one, which seemed like a waste.
+a3 | This time the sentence is already finished, so we know what comes after every word, and we can score all thirteen guesses at once and pass the blame down from each of them.
+b1 | I've sketched this run rather than trained it, but the trouble it's heading for is real.
+b2 | Training time runs across, and going up is the average surprise per word, with one gold brick for each bit.
+b3 | At first the machine knows nothing and pays almost sixteen bricks a word.
+b4 | Then it learns which words are common, and the curve comes down the way we'd hope.
+c1 | And then it falls off a cliff, and settles at a tenth of a brick.
+d1 | On paper that's a miracle, because a tenth of a bit is what you'd pay for giving the right word about ninety-three percent, again and again.
+d2 | GPT-2 gave "full" only twelve percent, which costs three bricks, and that was an easy one.
+e1 | So before we celebrate, what would you check?
+e2 | You may have a suspicion already, but let's see if we can prove it.

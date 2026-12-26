@@ -1,0 +1,7 @@
+a1 | So that's how the end of a sentence can find out what happened at the beginning.
+a2 | "Was" goes in knowing nothing about it, but it can ask, and the words it asks may have done some asking of their own.
+b1 | There's one row of our grid that I'd like you to look at before next time.
+b2 | When we flew over the machine, I said that words only look to the left.
+b3 | But the very first word asks its question too, and nothing in our formula stops it from finding its answer further on.
+b4 | With a finished sentence in front of us, that seems harmless.
+b5 | So what would go wrong if we trained a model like that to guess the next word?

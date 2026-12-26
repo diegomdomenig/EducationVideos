@@ -1,0 +1,11 @@
+a1 | Mikolov put three sets of these word vectors online, and they're still there.
+a2 | I'll use the largest, where each word is a row of sixteen hundred numbers.
+a3 | So we can take the row for "king", subtract the one for "man", add the one for "woman", and ask which word is nearest to where we land.
+b1 | Nearest here means pointing most nearly the same way, so it's the shadow again, with every arrow trimmed to the same length.
+b2 | Which word do you think it will be?
+c1 | It's "king".
+c2 | We took away "man" and added "woman", and we ended up closest to the word we started from, with "woman" in second place and "queen" in third.
+d1 | So where does the famous answer come from?
+d2 | The clue is in brackets, on page five of another paper from that year, which Mikolov wrote with new colleagues at Google.
+d3 | When they look for the nearest word, they leave out the words that were in the question.
+e1 | With "king", "man" and "woman" crossed off, "queen" moves up to first place, out of more than eighty-two thousand words.

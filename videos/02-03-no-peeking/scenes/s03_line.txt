@@ -1,0 +1,12 @@
+a1 | So let's see where its words are looking.
+a2 | This is the grid from last time, grown to thirteen words, with a row for every word that asks and a column for every word it can look at.
+a3 | In the row of "poured", nearly all the attention goes to "water".
+b1 | The other rows do the same. "Bottle" looks at "into", "until" looks at "the", and together they draw a bright line, one step to the right of the diagonal.
+b2 | Each word is looking at the very word that we've asked it to guess.
+c1 | That isn't even hard to do, because each word was told its place at the bottom of the machine.
+c2 | So its query can ask for whoever stands one place further on, and the value hands over which word that is.
+d1 | I set those tables by hand, and more than ninety-nine percent of the attention landed on the next word.
+d2 | In training nobody has to think of it, because the blame only ever asks for a lower loss, and this is a very short way there.
+e1 | The grid also explains the stutter, if you look at the last row.
+e2 | "Was" asks for the word one place further on, but nobody's there, so the best match it can find is itself.
+f1 | It's the one word that can't cheat, and when a machine writes, the last river is the only one we use.

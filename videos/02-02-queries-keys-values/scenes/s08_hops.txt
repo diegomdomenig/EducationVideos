@@ -1,0 +1,15 @@
+a1 | But the word at the end still doesn't know.
+a2 | And I owe you an explanation, because I simply told you that the first "cup" was getting fuller.
+a3 | Both can be settled with the move we already have.
+a4 | The machine is a stack of blocks, and each has tables of its own, so each can ask a different question.
+b1 | Suppose that in one block, the first "cup" looks back past "the" for a word that says which way things are going, and finds "into".
+b2 | So something is going into this cup.
+b3 | At the same moment, "bottle" finds "from".
+c1 | In a later block, the second "cup" looks for an earlier "cup", which is the lookup that we've just done by hand.
+c2 | It has to be a later block, because inside one block everybody looks at the same moment, so there's no time for news to be passed on.
+d1 | And in a block above that, "was" looks for the thing just before it, and finds a cup that already knows what happened to it.
+e1 | Notice what didn't change.
+e2 | In both sentences the bottle has heard that it's being emptied, and the cup that it's being filled, and both pieces of news are lying there, waiting.
+e3 | The last noun decides which one gets picked up, and "was" passes it on.
+f1 | I should say that this route is my invention.
+f2 | It shows that three lookups are enough, but a trained network finds its own way, and it may well be a messier one.

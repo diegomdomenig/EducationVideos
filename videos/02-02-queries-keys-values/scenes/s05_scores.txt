@@ -1,0 +1,14 @@
+a1 | Now we have everything we need to work out who gets looked at.
+a2 | We take the query of the second "cup" and compare it with each of the five keys, and the longer the shadow a key casts along it, the higher the score.
+b1 | For "bottle", it's one times two, plus two times nought, which makes two.
+b2 | Try the next one yourself.
+b3 | The query is one, two, and the key of the first "cup" is nought, two.
+c1 | It comes out at four, the highest of them all.
+c2 | The word itself gets only one this time, and the small words end up below zero.
+d1 | Then comes the softmax, as before.
+d2 | We raise e to the power of each score, so that four becomes about fifty-five, two becomes a little over seven, one becomes nearly three, and the other two hardly count.
+d3 | Together that's sixty-five.
+d4 | So the first "cup" gets roughly fifty-five parts out of sixty-five, and with the unrounded numbers that's eighty-four percent.
+e1 | "Bottle" gets eleven percent, because my question also asked a little for things like a cup, and four percent stays at home.
+e2 | So nothing here picks a winner.
+e3 | Everybody gets a share, which is what lets the blame flow back and tune the tables, as we saw with the suitcases.

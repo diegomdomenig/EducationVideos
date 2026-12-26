@@ -196,7 +196,7 @@ We'll start with the one our sentence depends on. When "was" looks back, there a
 
 ## Notes for later videos: the design of the machine
 
-Build it once, as one function that later videos import, with every part a named group that can be opened or dimmed.
+The code is [`scenes/machine.py`](scenes/machine.py): one picture painted afresh for every frame, in which every part has a number that lights, dims or opens it. Its opening comment lists them. `SEAMS` holds the frames where scenes meet.
 
 **Layout** (Manim units; the normal frame is 14.2 × 8). Words run left to right, depth runs upwards, and the camera is flat and never tilts.
 
@@ -207,16 +207,16 @@ Build it once, as one function that later videos import, with every part a named
 | Rivers | y = 2.4 to 47 | `#3B82F6`, 0.26 wide, soft moving light inside. Never broken: they run through every block, in front of it |
 | Block n | starts at y = 3.4 + 3.6 (n − 1), 3.0 high, gap of 0.6 | Thin light outline, rounded corners, number at the left edge |
 | Attention storey | lower 1.5 of a block | One long open room across all rivers. Arcs go left only, higher the further they reach, at most three per river, white while closed, thickness for weight |
-| MLP storey | upper 1.0 of a block | Thirteen separate slate rooms `#5A6273`, bend symbol on the door, light outline |
+| MLP storey | upper 1.2 of a block | Thirteen separate slate rooms `#5A6273`, each standing just right of its river, with 1.2's bend symbol on the door |
 | Normalisation | a small bead on every reading line | Pale grey. It changes only the copy a storey reads, never the river. One more above block 12, on the way to the scoring |
 | Unembedding | y = 47 to 48.5 | The word table turned over, then the fan of grey answer arrows |
 | Bars | y = 49 and up | White, over each river. Only the last set stays lit |
 
 **Rules**
 
-- A part reads through a thin grey line on the river's left and pours back a short blue stream on its right, ending in a small "+". It never blocks the river.
+- A part reads through a thin grey line with a bead on it, and pours back a short blue stream that ends in a small "+" on the river. It never blocks the river.
 - Closed boxes are grey and white. Orange (query), teal (key) and violet (value) appear only once attention is opened, from 2.2 on.
 - The last river has a thin gold edge. The water itself stays blue.
-- **Two views of the whole:** the far view, a separate drawing (a tower with thick outlines, one broad ribbon of water with a gold right edge, flat storeys, plates beside it), because lines get thinner as a camera pulls back; and the folded view, where blocks 2 to 12 close like a telescope behind block 1, with "× 12" at the side. Use the folded view for any close work.
+- **Two views of the whole:** the far view (a tower with flat storeys and one broad ribbon of water with a gold right edge, plates beside it), in which lines keep a minimum thickness; and the folded view, where blocks 2 to 12 close like a telescope behind block 1, with "× 12" at the side. Use the folded view for any close work.
 - **For 2.9:** same path, same speeds, same seams. The code is `scenes/machine.py`. The names on the plates are the video numbers above.
 - **Words fixed here:** token, river or residual stream, block, attention, MLP, normalisation, unembedding.

@@ -1,0 +1,8 @@
+a1 | This matters well beyond grammar, because people have used the same sum to show that word vectors absorb our prejudices.
+a2 | If "man" goes with "doctor", what goes with "woman"?
+a3 | With one popular set of vectors, the answer is "gynecologist", and if you ask with "he" and "she", it's "nurse".
+b1 | But in 2020, Malvina Nissim and her colleagues turned the rule off, and both times the answer was "doctor".
+c1 | That doesn't show that the vectors are fair, because we've just seen that without the rule you mostly get your own words back.
+c2 | And "nurse" doesn't show that they're prejudiced, because the code wasn't allowed to say "doctor".
+c3 | The prejudice in these vectors is real, as Nissim's team says very clearly, and other studies have measured it.
+c4 | This sum just can't tell us about it, one way or the other.

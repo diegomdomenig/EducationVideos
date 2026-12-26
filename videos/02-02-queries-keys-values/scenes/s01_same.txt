@@ -1,0 +1,12 @@
+a1 | "She poured water from the bottle into the cup until the cup was", and you've probably finished that sentence before I could.
+a2 | The cup was full.
+b1 | Now let me change a single word near the end, so that it says "until the bottle was".
+b2 | This time you'd say "empty".
+c1 | For the machine from the last video, that's a harder trick than it looks.
+c2 | It reads its guess off the river above the last word, and the last word is "was" in both sentences, in thirteenth place both times.
+c3 | So the same seven hundred and sixty-eight numbers go in at the bottom, down to the last digit, and yet the answers at the top should be opposites.
+d1 | Somewhere on the way up, something has to reach "was" from the rest of the sentence.
+d2 | We know roughly how, because a word can look back at the others and take a weighted average of them.
+d3 | But who decides the weights?
+e1 | The answer is the heart of the transformer, and I'd like to get there by trying the obvious thing first and repairing it each time it breaks, until there's nothing left to repair.
+e2 | By then you'll be able to work it out by hand, and we'll put both sentences to a real model.

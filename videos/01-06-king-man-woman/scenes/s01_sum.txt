@@ -1,0 +1,5 @@
+a1 | This may be the most famous sum in language AI.
+a2 | Take the arrow that leads from "man" to "woman", carry it over to "king", and follow it from there.
+a3 | You arrive at "queen", as if a machine that had only ever read text had worked out what a queen is.
+b1 | It comes from a paper published in 2013 by Tomas Mikolov and two colleagues, who did the work at Microsoft, and here it is on the first page.
+b2 | So is it true? Let's check it together, and pick up three questions on the way that you can ask of any paper.

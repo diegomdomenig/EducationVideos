@@ -1,0 +1,11 @@
+a1 | A little further down, the abstract says that the method answers almost forty percent of the questions on a test.
+a2 | Before we look, what would you guess those questions were about?
+b1 | They're about grammar.
+b2 | If "good" goes with "better", what goes with "rough"? And if "year" goes with "years", what goes with "law"?
+b3 | There are eight thousand of these, and when I searched them all for a king or a queen, I found none.
+c1 | The royal family does appear in a figure, with three neat parallel arrows, but that figure has no scale and no numbers.
+c2 | There's also a second test, on how alike the relations between words are, and there the vectors beat the best earlier system.
+c3 | But for the sum itself, all we get is that one sentence.
+d1 | That doesn't make it wrong, but it does mean that the famous part and the measured part are two different things.
+d2 | So the first question to ask of any paper is what was actually measured.
+d3 | And since this one doesn't give us a number for the king, let's go and get one.

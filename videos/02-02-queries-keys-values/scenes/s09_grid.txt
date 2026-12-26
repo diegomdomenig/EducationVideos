@@ -1,0 +1,16 @@
+a1 | So far we've followed one word at a time, but in the machine every word asks its question at the same moment.
+a2 | We can write that down by stacking things up.
+a3 | Put all the queries in one grid with a row for each word and call it Q, and do the same with the keys and the values.
+b1 | If we multiply Q by K turned on its side, we get every query against every key, which makes twenty-five scores in a single step.
+b2 | In the bottom row are the five that we worked out by hand.
+c1 | Then the softmax turns each row into shares, and multiplying by V does all the weighted sums.
+c2 | This is the famous line from the 2017 paper, and it says exactly what we did by hand.
+c3 | Theirs has one more small thing in it, a division, which starts to matter when the arrows get long.
+c4 | We'll get to it in two videos.
+d1 | It's easy to look at that formula and think that three different things go in.
+d2 | But only the rivers go in, and Q, K and V are three views of the same river.
+d3 | In the small GPT-2, each of these lists has sixty-four numbers.
+d4 | So there's a fourth table at the end, which turns the result back into something as wide as the river.
+d5 | That's the one I passed over when I dropped our two numbers into their cells.
+e1 | And I chose the tables here, but in a real model nobody does.
+e2 | They start out random, and they're tuned by the blame from guessing the next word, over and over again.

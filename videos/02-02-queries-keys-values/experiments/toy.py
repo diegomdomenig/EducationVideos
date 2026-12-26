@@ -59,9 +59,10 @@ for name in ("cup*", "bottle*"):
     print("  grid"); [print("   ", w.ljust(8), s, pct(p)) for w, s, p in zip(words, r["scores"], r["weights"])]
     assert all(abs(sum(row) - 1) < 1e-12 for row in r["weights"])
 
-# "What if" cases mentioned in the script or description
-same = [times(RIVER[w], W_K) for w in result["cup*"]["words"]]
-print("\none arrow for both jobs (keys as queries), last word:", [dot(same[-1], k) for k in same])
-print("  and it's symmetric:", all(dot(a, b) == dot(b, a) for a in same for b in same))
+# One arrow for both jobs: the query serves as the key as well
+x = [RIVER[w] for w in result["cup*"]["words"]]; q = [times(r, W_Q) for r in x]
+s = [dot(q[-1], k) for k in q]; result["one_arrow"] = dict(arrows=q, scores=s, weights=softmax(s))
+print("\none arrow for both jobs:", q, s, [f"{100 * w:.1f}" for w in softmax(s)])
+assert s[2] == s[4] == max(s)
 path = pathlib.Path(__file__).resolve().parent.parent / "data" / "toy.json"
 path.write_text(json.dumps(result, indent=1))

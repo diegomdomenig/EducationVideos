@@ -465,7 +465,7 @@ And my machine can follow your number back down, slice by slice, to the sentence
 
 We tried it on the hidden part of the novel. A hundred and three kilobytes went in, and twenty-three came out.
 
-*A hundred squares of Wikipedia become 8.3. Citation: Delétang et al. 2023. Caption: "Wikipedia was part of the model's training text".*
+*The paper's first page, then a machine labelled "a large language model". A hundred squares of Wikipedia become 8.3. Citation: Delétang et al. 2023. Caption: "Wikipedia was part of the model's training text".*
 
 In 2023, researchers at Google DeepMind and their colleagues did the same with a large language model. A gigabyte of Wikipedia shrank to about eight percent.
 

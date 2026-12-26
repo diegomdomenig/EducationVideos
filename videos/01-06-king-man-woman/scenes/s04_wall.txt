@@ -1,0 +1,9 @@
+a1 | The first paper never mentions this rule, but we have its vectors and its test, so we can find out whether it was used there.
+b1 | These are the eight thousand grammar questions, run with the largest set and the rule switched on.
+b2 | We get thirty-nine point six percent right, and the paper's own table says thirty-nine point six.
+b3 | Now I'll switch the rule off, and you can guess how many lamps stay lit.
+c1 | None. Not one, out of eight thousand.
+d1 | Every single time, what comes back is a word from the question itself.
+d2 | So on this test they must have used the rule, because without it you can't get their score.
+d3 | Tal Linzen had already reported the same effect in 2016, with other vectors and another test, where it happened ninety-eight percent of the time.
+d4 | So the second question is what wasn't allowed, because a rule like that can sit in a pair of brackets, or not be mentioned at all.

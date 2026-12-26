@@ -1,0 +1,19 @@
+a1 | So the beams are in place, but what should travel along them?
+a2 | The obvious thing is to send the whole river, so let's try it.
+a3 | The news does arrive, but so does everything else.
+a4 | Our "cup" is told all over again that it's a cup, and now it's also a little bit of a bottle.
+a5 | And since whatever arrives is added to the river, that clutter stays there.
+a6 | We'd like to choose what gets sent.
+b1 | We can't send the key, because the key says nothing except "cup", and that's what we were searching by.
+b2 | When you look for somebody in the contacts on your phone, you search by the name, but you didn't come for the name.
+b3 | You came for the number.
+c1 | So every word gets a third list with what it has to say, and a third table to make it.
+c2 | That's the value.
+c3 | My table reads the last two cells and ignores the others, so the first "cup" hands over a one for "fuller", and "bottle" hands over a one for "emptier".
+c4 | The other three have nothing to say on the subject.
+d1 | Now each value is multiplied by its share, and we add them up.
+d2 | We get nought point eight four for "fuller" and nought point one one for "emptier".
+d3 | I'll drop those into the two cells they belong to, which takes one more small table that I'll come back to.
+e1 | It went in knowing only that it was a cup, and it comes out as a cup that's getting fuller, with a trace of the wrong news, which is the price of never picking a winner.
+f1 | And that's attention.
+f2 | The query is what a word is looking for, the key is how it can be found, and the value is what it says once it has been found.

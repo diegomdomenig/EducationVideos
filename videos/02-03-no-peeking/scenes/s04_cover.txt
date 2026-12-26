@@ -1,0 +1,13 @@
+a1 | So let's cover the answers. Each word may look at itself and at everything before it, and never at anything that comes after.
+b1 | This is called a causal mask, since what comes later isn't allowed to act on what came before.
+c1 | But how do you stop a word from looking? Take "into", from the five words we worked out by hand.
+c2 | It scores two with "bottle", and also two with "cup", which happens to be the next word.
+c3 | So after the softmax, they get forty-six percent each.
+d1 | We could cut away everything to the right now, but then we'd be left with less than half of the attention, and the shares are supposed to add up to one.
+d2 | We could stretch what's left until it does. But the softmax does that kind of sharing out anyway.
+e1 | So it's neater to step in a moment earlier, while they're still scores, and write minus infinity over the forbidden ones.
+e2 | When e is raised to that, nothing is left, and the whole hundred percent is shared among the words that remain.
+e3 | "Bottle" gets ninety-five, and "into" keeps five.
+f1 | The 2017 paper does exactly this in the half of its machine that writes, and it has a lovely name for the squares in the dark, which it calls "illegal connections".
+g1 | You might worry that we've made the machine weaker. For the river that does the writing we haven't, because the words to its right don't exist yet.
+g2 | The earlier rivers do give something up, and in a moment we'll see what.

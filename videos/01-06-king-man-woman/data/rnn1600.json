@@ -152,10 +152,12 @@
   "right with the rule": 3165,
   "right without it": 0,
   "right with the lazy method (nearest to the starting word, with the rule)": 1015,
+  "right when adding without subtracting (with the rule)": 1611,
   "percent": {
    "no rule": 0.0,
    "rule": 39.56,
-   "lazy": 12.69
+   "lazy": 12.69,
+   "add only": 20.14
   },
   "without the rule, a word from the question comes back": 8000
  }

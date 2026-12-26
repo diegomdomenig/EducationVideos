@@ -1,0 +1,12 @@
+a1 | So is king minus man plus woman really queen?
+a2 | Not as an equation, because the sum lands nearest to "king", and you only get "queen" once three words are crossed off.
+a3 | To be fair, the authors never wrote "equals". They wrote "very close to", and what they measured holds up, since we got their number to the decimal.
+b1 | But the pattern is much fainter than their figure suggests, because the figure is flat, and we saw with Thursday and the cheese what a flat picture can do.
+b2 | With all sixteen hundred numbers, the step from "king" to "queen" is almost at a right angle to the step from "man" to "woman".
+b3 | On its own, a lean that small could be chance.
+b4 | But I looked at eight other pairs, such as "he" and "she", and every one of them leans the same way, so there is a direction here, and it means something.
+c1 | And we found that out by asking what was measured, what wasn't allowed, and compared with what.
+c2 | We'll take those three into every paper from here on.
+d1 | There's one thing we walked straight past, though.
+d2 | These vectors came out of a network that reads one word at a time and carries a memory along with it, and that memory never grows, however long the sentence gets.
+d3 | So what happens when it's full?

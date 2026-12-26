@@ -1,0 +1,12 @@
+a1 | So let's allow every word to say what it's looking for, in a list of its own.
+a2 | It makes that list out of its river, with a table of weights, and each number that comes out is a weighted sum of the numbers in the river, just like the nodes in our second video.
+a3 | The result is called the word's query.
+b1 | With rivers as plain as ours, you can do this in your head.
+b2 | Every cell that's nought wipes out its row of the table, and every cell that's one keeps it, so all we have to do is add up the rows that are switched on.
+b3 | Here that's "cup" and "late".
+b4 | The row for "cup" says one, two, and the row for "late" says nought, nought, because I don't want the place to change the question.
+c1 | My queries have two numbers, so that we can draw them as arrows.
+c2 | In this plane, I've chosen right to mean "bottle" and up to mean "cup".
+c3 | So our query goes one to the right and two up, which you could read as "I'm mostly looking for a cup, but a bottle would interest me too".
+d1 | There's only one such table, and every word goes through it.
+d2 | But since a different river goes in, a different question comes out, and if the last word had been "bottle", its arrow would have leaned over to the right.

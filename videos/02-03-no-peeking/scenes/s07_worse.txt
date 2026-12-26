@@ -1,0 +1,8 @@
+a1 | Let's train the machine once more, with the mask on.
+a2 | The curve comes down, slows, and stays several bricks above the first one, so going by the chart alone, we've built a much worse machine.
+b1 | But on random words it pays the full price, as an honest guesser should.
+c1 | And at the end of our sentence, a machine trained like this does have something to say. GPT-2 was trained with a mask, and its favourite is "full".
+d1 | The first machine only had a better score because it was playing a different game.
+d2 | So when a result looks too good, it's worth asking what the machine could see.
+e1 | There's still a hole in our formula, where the paper divides by something and we didn't.
+e2 | It looks like a detail, but as the lists of numbers get longer, that softmax gets more and more sure of itself, and sometimes it has no reason to be.

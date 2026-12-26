@@ -43,7 +43,7 @@ class Surprise(TimedScene):
         boxes = VGroup(*[SurroundingRectangle(VGroup(p, n), color=GOLD, buff=.14, corner_radius=.1, stroke_width=2.2) for p, n in zip(L, nums)]); self.until(T["b1"] + 1.4); self.play(Create(boxes), run_time=.7)
 
         # ---- the ruler: coins, light, bricks
-        self.until(T["c1"] - .5); self.play(*[FadeOut(m) for m in self.mobjects], run_time=.45); XS = (-4.4, 0, 4.4); H = .42; BY = -2.75; W = 3.2; built = []
+        self.until(T["c1"] + .3); self.play(*[FadeOut(m) for m in self.mobjects], run_time=.45); XS = (-4.4, 0, 4.4); H = .42; BY = -2.75; W = 3.2; built = []
         def column(k):
             x = XS[k]; n = k + 1; cs = VGroup(*[coin([x + (i - k / 2) * 1.12, 2.35, 0], .5) for i in range(n)])
             bar = Rectangle(width=W, height=.34, stroke_color=SLATE, stroke_width=1.5, fill_color=NIGHT, fill_opacity=1).move_to([x, .75, 0]); lit = Rectangle(width=W / 2 ** n, height=.34, stroke_width=0, fill_color=INK, fill_opacity=.95).move_to([x - W / 2, .75, 0], aligned_edge=LEFT)
@@ -54,7 +54,7 @@ class Surprise(TimedScene):
             cs, bar, lit, cuts, lab, br = column(k); self.until(t0); f = full(bar); f0 = lit.copy()
             self.play(LaggedStart(*[Toss(c) for c in cs], lag_ratio=.18), *([FadeIn(base)] if k == 0 else []), FadeIn(bar), FadeIn(f), run_time=1.0 + .15 * k)
             self.until(tb); self.play(Transform(f, lit), FadeIn(cuts), FadeIn(lab), run_time=.5); self.play(drop(br, .3 + .12 * k), run_time=.3 + .15 * k); built.append((cs, bar, f, cuts, lab, br))
-        show(0, T["c1"] + 1.3, T["c1"] + 3.2)
+        show(0, T["c1"] + .85, T["c1"] + 3.2)
         self.until(T["c2"] + 2.5); one = words("one unit of surprise", 24, GOLD, "SEMIBOLD").move_to([XS[0], BY - .38, 0]); self.play(FadeIn(one, shift=UP * .1), Indicate(built[0][5], 1.12, GOLD), run_time=.8)
         show(1, T["d1"], T["d1"] + 2.3); show(2, T["d2"], T["d2"] + 1.4)
         self.until(T["d3"] + .2); hop = lambda a, b, y, s, c: VGroup(ArcBetweenPoints([a, y, 0], [b, y, 0], angle=-.9, color=c, stroke_width=3).add_tip(tip_length=.15, tip_width=.13), words(s, 26, c, "SEMIBOLD").move_to([(a + b) / 2, y + .68, 0]))

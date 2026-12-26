@@ -1,0 +1,21 @@
+a1 | Let's start one step before "was", with the second "cup".
+a2 | If that word knew what had happened to its cup, "was" could learn it from there.
+a3 | And the sentence does say what happened, but further back, where the water goes into the cup for the first time.
+a4 | So the second "cup" has to find the first one.
+b1 | To keep it small enough for paper, I'll drop all but five of the words, and give each of them a river of just six numbers.
+b2 | I've also given those numbers names, which nobody can do for a real model.
+b3 | They say whether the word is a bottle, a cup or one of the small words, whether it comes late in the sentence, and whether the thing is getting fuller or emptier.
+c1 | Let's say that an earlier block has already told the first "cup" that it's getting fuller, and "bottle" that it's getting emptier.
+c2 | The second "cup" only knows that it's a cup and that it comes late.
+c3 | We want to fill in one of those two empty cells.
+d1 | We need a score for each word.
+d2 | The translators had a small helper network for that, but we already know something simpler that tells us how well two lists of numbers agree.
+d3 | That's the dot product, where you multiply the matching numbers and add them up.
+d4 | So let's compare the second "cup" with every word just as it is.
+e1 | "Bottle" gets zero, and so does "into".
+e2 | The first "cup" gets one, because they're both cups, but "until" gets one as well, because they both come late.
+e3 | Which leaves one word that we haven't scored yet.
+f1 | The best match for this word is the word itself, with a score of two.
+f2 | After a softmax, half of its attention goes to itself, and the "cup" we wanted gets no more than "until".
+g1 | The trouble is that we've been asking which words look like me.
+g2 | That's hardly ever what a word needs, because what you are and what you're looking for are two different things.

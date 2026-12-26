@@ -1,0 +1,9 @@
+a1 | Now let's change the last word to "bottle", and leave the first four words and all three tables exactly as they are.
+a2 | Before we run it, what do you think will move?
+b1 | The new word brings its own key, but the four words before it keep theirs, and so the real change is the question.
+b2 | The arrow swings to the right, away from "cup" and towards "bottle".
+c1 | "Bottle" now gets the score of four and eighty-four percent of the attention, and "cup" drops to eleven.
+c2 | The same values are waiting at the other ends of the beams, but they're mixed the other way round, and out comes a bottle that's getting emptier.
+d1 | I did plant the news myself, in the first "bottle" and the first "cup".
+d2 | But the news never changed, and nor did the tables.
+d3 | We changed one word, the question turned, and it came back with a different answer.

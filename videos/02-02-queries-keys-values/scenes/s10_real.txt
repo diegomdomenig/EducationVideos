@@ -1,0 +1,17 @@
+a1 | So let's go and ask a real one.
+a2 | Here's GPT-2 with our first sentence, the one that ends with "until the cup was".
+b1 | It gives nearly twelve percent to "full", and eight and a half to "empty".
+b2 | Now we change that one word to "bottle".
+c1 | "Empty" goes up to fifteen and a half, "full" drops to nine and a half, and the answer flips.
+d1 | Think about what that tells us.
+d2 | The river of "was" goes in exactly the same both times, and the two sentences differ in a single word.
+d3 | Attention is the only place where anything can cross from one word to another.
+d4 | So something travelled from that word to "was", and it changed the answer.
+e1 | We can even watch some of the lookups.
+e2 | In the first block there's one where the second "cup" gives fifty-two percent to the first "cup", and nearly all the rest to itself.
+e3 | If I change that word to "bottle", the beam swings over to the bottle.
+f1 | And in block five there's one where "was" looks at the word right before it, and at practically nothing else.
+f2 | So two of the hops that I made up do have relatives in a real model.
+g1 | What gets handed over is much harder to read.
+g2 | I've been telling this as if words ask questions and pass each other notes, and that's a good way to remember the sums.
+g3 | But in a real model nobody labels the cells, and one lookup may be doing several things at once.

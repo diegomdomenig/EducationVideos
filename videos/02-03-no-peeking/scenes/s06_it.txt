@@ -1,0 +1,13 @@
+a1 | I said that the earlier rivers give something up, and I think you can work out what it is.
+a2 | Here's a well-known test of common sense, with a real suitcase this time, and not our memory.
+b1 | "The trophy didn't fit in the suitcase because it was too big." So what was too big?
+c1 | It was the trophy. But if you change the last word to "small", it's the suitcase.
+d1 | Now our machine takes in this sentence, with its mask on.
+d2 | In the river above the word "it", can it have worked out which one is meant?
+e1 | It can't, because the answer hangs on the last word, and that's in the dark.
+e2 | Up to "it", the two sentences are the same, so the two rivers are the same as well, digit for digit, in every block.
+e3 | The machine may lean towards one of the two, but it has to lean the same way both times.
+f1 | You and I would go back and correct our idea of "it", but the machine never goes back.
+f2 | If it works out the puzzle at all, it does so further on, in the river over "big" or in one after it, which can see the trophy, the suitcase and "it".
+g1 | So with the mask on, a word's river never depends on what comes after it, and when the text grows, nothing that's already there has to change.
+g2 | Keep that in mind, because later on it will save us a great deal of work.

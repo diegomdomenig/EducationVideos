@@ -1,0 +1,15 @@
+a1 | Now, what do we compare the question with?
+a2 | The query has two numbers and a river has six, so they don't even fit together.
+b1 | We could make the query as long as the river, and that would work.
+b2 | But a real river has seven hundred and sixty-eight numbers, and we'd be comparing all of them for every pair of words.
+b3 | It's much cheaper if each word also wears a short label, written for whoever is searching.
+c1 | That label is the second list, and it's called the key.
+c2 | It comes from the same river through a second table, and it lands in the same plane as the queries.
+c3 | So the key of "bottle" points right, and the key of the first "cup" points straight up.
+c4 | The small words point away to the left, where nobody's question is going.
+d1 | The second "cup" has a key too, but here the row for "late" isn't empty.
+d2 | It says minus one, minus one, so the arrow gets pulled back and ends up at minus one, one, and that makes earlier words easier to find than late ones.
+e1 | You might wonder why we don't use one arrow for both jobs.
+e2 | Try it.
+e3 | Both cups would then have the same arrow, so ours would match itself exactly as well as the one it's looking for, and we'd be back where we started.
+e4 | With one arrow for asking and another for being found, a word can look for something that it isn't.

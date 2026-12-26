@@ -1,0 +1,11 @@
+a1 | You could call that cheating, but I don't think it is, because if I asked you the same riddle, you wouldn't answer "king" either.
+a2 | And there's a good reason why the rule is needed.
+a3 | The step from "man" to "woman" is fairly short, and it hardly points towards "queen" at all, so after taking it you're still closer to "king" than to any other word.
+b1 | But that raises an awkward possibility.
+b2 | If we never get far from the starting word, perhaps the arrow does nothing, and we could throw away the sum and take the starting word's closest neighbour.
+c1 | On the eight thousand questions, that lazy method gets about thirteen percent right, while the full sum gets nearly forty.
+c2 | Even if you add the second word and forget to subtract the first, you only get to twenty, so the arrow does carry something real.
+d1 | That's the third question, compared with what, because a score only means something next to the laziest method that could have earned it.
+d2 | The authors did compare theirs with an older kind of word vector, and beat it easily, but not with this.
+e1 | How well it works does depend on the vectors, though.
+e2 | In the second-largest set, even with the rule on, king minus man plus woman gives you "Simpson".
