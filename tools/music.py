@@ -2,7 +2,7 @@
 
     python tools/music.py <pad|piano|pulse> <out.mp4> <scene.py> <narration.wav> <video.mp4> [next scene's three files ...]
 
-Several scenes are joined, with one continuous piece of music. A scene may define MUSIC = [(seconds, energy 0-1), ...] so the music follows the story.
+Several scenes are joined, with one continuous piece of music. A scene may define MUSIC = [(seconds, energy 0-1), ...] so the music follows the story. Energy 0 is real silence.
 The music dips under the voice by itself.
 """
 import ast, pathlib, re, subprocess, sys, tempfile
@@ -60,14 +60,14 @@ def compose(style, dur, energy):
             for k in range(16):
                 m = notes[(k * 3) % 4] + (12 if k % 8 == 6 else 0); acc = 1 if k % 4 == 0 else .62
                 add(bed if k % 4 == 0 else det, t0 + k * bar / 16, pluck_note(m), .45 * np.sin(k * 1.3), .34 * acc)
-    t = np.arange(n) / SR; e = np.interp(t, *zip(*energy))
+    t = np.arange(n) / SR; e = np.interp(t, *zip(*energy)); hush = np.clip(e / .05, 0, 1).astype(np.float32)   # energy 0 is real silence
     e = sosfiltfilt(butter(1, .5, fs=SR, output="sos"), e).astype(np.float32); del t
     det *= e; e *= .4; e += .6; bed *= e; bed += det; del det, e; x = bed
     r = np.arange(int(3.6 * SR)) / SR; ir = rng.normal(size=(2, len(r))) * np.exp(-r * 1.9) * np.clip(r / .02, 0, 1)
     ir = sosfilt(butter(2, [180, 3200], "band", fs=SR, output="sos"), ir); ir /= np.sqrt((ir ** 2).sum(1, keepdims=True))
     for i in (0, 1):
         x[i] = sosfilt(butter(2, [55, 5200], "band", fs=SR, output="sos"), x[i] * .75 + .38 * oaconvolve(x[i], ir[i].astype(np.float32))[:n])
-    x = x[:, :round(dur * SR)]; k = np.arange(x.shape[1], dtype=np.float32) / SR; x *= np.clip(k / 1.5, 0, 1) * np.clip((dur - k) / 2.0, 0, 1); return x
+    x = x[:, :round(dur * SR)]; x *= hush[:x.shape[1]]; k = np.arange(x.shape[1], dtype=np.float32) / SR; x *= np.clip(k / 1.5, 0, 1) * np.clip((dur - k) / 2.0, 0, 1); return x
 
 
 def cues(scene):
