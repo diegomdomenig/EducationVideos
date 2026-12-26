@@ -13,7 +13,7 @@ How a video gets made, and what the pilot ([4.3 · The Mirage](videos/04-03-the-
 
 ## Stages
 
-Scripts are written ahead: up to three at a time, while up to three other videos are being animated. Stop and report twice: after the script, and when the finished video is checked. From voice to render, keep going without waiting. The owner wants this to be fast (2026-12-26): the first three videos took over two hours, mostly from rendering, waiting between stages, and second rounds for labels that collided.
+**Rendering is the bottleneck, so it should never wait for us** (the owner, 2026-12-26). The coordinator keeps a reserve ahead of it: at least one whole video coded, approved and queued behind the one being drawn, up to three more being animated, and three audited scripts, or scripts in the making, behind those. When a stage's reserve runs low, start the next video straight away. GitHub queues a second batch behind the first, so send a video's scenes as soon as they're approved. Stop and report twice: after the script, and when the finished video is checked. From voice to render, keep going without waiting. The owner wants this to be fast (2026-12-26): the first three videos took over two hours, mostly from rendering, waiting between stages, and second rounds for labels that collided.
 
 1. **Script:** `SCRIPT.md` and `FACTS.md`.
 2. **Audit:** a fresh agent, who hasn't seen the work before, critiques the script, including its manner of speaking against `NARRATION.md`. The writer weighs each point, revises, and says what they changed or declined and why.
