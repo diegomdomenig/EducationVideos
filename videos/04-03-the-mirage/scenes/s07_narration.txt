@@ -1,0 +1,12 @@
+speed=0.97
+a1 | There's one more thing to check. If a ruler can invent a cliff, can it also hide one?
+a2 | We trained a tiny model to add four-digit numbers, and kept testing it as it learned. This is the average chance it gives to the correct digit.
+a3 | It rises, reaches about eighty percent, and settles. But its share of completely correct answers is stuck at around ten percent. What is it waiting for?
+b1 | Let's split the average into its five digits. The first one is solved. So is the last. And this one, the tens digit, sits at ten percent.
+b2 | There are ten possible digits. It's guessing. And a guess that's right one time in ten gives you a complete answer about one time in ten.
+b3 | This isn't an all-or-nothing score. It's the probability the model gives to the right digit, about as smooth as a ruler can be. And for fifteen hundred steps, more than half of its training, it stays flat.
+b4 | Then it starts to learn. And the complete answers rise with it.
+b5 | We trained six more. Every time, the tens digit was the one left behind.
+c1 | So a harsh ruler can create a jump that isn't there. And an average can hide one that is.
+c2 | This is a toy, and it can't tell us what happened inside GPT-3. But in 2024, a team at Tsinghua University and Zhipu AI trained more than thirty language models, and saw something similar.
+c3 | On hard exam questions, scores sat at chance until the training loss dropped below a certain level, and then climbed. They switched to smooth rulers. The flat stretch was still there.

@@ -12,7 +12,8 @@ config.background_color = BG
 
 def words(s, size=26, color=INK, weight="MEDIUM", **k):
     """Text rendered large and scaled down, which keeps Pango's letter spacing even."""
-    return Text(s, font=FONT, font_size=size * 4, color=color, weight=weight, **k).scale(0.25)
+    z = 4 if len(s) * size < 1100 else 2 if len(s) * size < 2200 else 1  # Pango wraps lines that get too wide
+    return Text(s, font=FONT, font_size=size * z, color=color, weight=weight, **k).scale(1 / z)
 
 
 def glow_dot(point, r=0.075, color=INK):
@@ -42,15 +43,16 @@ def ink_shape(img, height, color=INK):
     return m
 
 
-def ruler(color, label, x, y0, y1, width=.70):
-    """A percentage axis drawn as a real ruler, with its right edge at x."""
+def ruler(color, label, x, y0, y1, width=.70, marks=("0", "20", "40", "60", "80", "100")):
+    """An axis drawn as a real ruler, with its right edge at x. Marks are spaced evenly, bottom to top."""
     yv = lambda v: y0 + v * (y1 - y0)
     g = VGroup(RoundedRectangle(width=width, height=y1 - y0 + .34, corner_radius=.07, stroke_color=color, stroke_width=1.8,
                                 fill_color=interpolate_color(ManimColor(BG), ManimColor(color), .10), fill_opacity=1).move_to([x - width / 2, (y0 + y1) / 2, 0]))
-    for k in range(51):
+    n = 10 * (len(marks) - 1)
+    for k in range(n + 1):
         l = .22 if k % 10 == 0 else .14 if k % 5 == 0 else .08
-        g.add(Line([x - l, yv(k / 50), 0], [x, yv(k / 50), 0], stroke_width=1.8 if k % 10 == 0 else 1, color=color))
-    for k in range(6): g.add(words(f"{k * 20}", 16, color).move_to([x - .46, yv(k / 5), 0]))
+        g.add(Line([x - l, yv(k / n), 0], [x, yv(k / n), 0], stroke_width=1.8 if k % 10 == 0 else 1, color=color))
+    for k, w in enumerate(marks): g.add(words(w, 16, color).move_to([x - .46, yv(10 * k / n), 0]))
     t = words(label, 25, color, "SEMIBOLD"); t.move_to([x - width + t.width / 2, y1 + .52, 0])
     return g.add(t)
 
@@ -61,3 +63,72 @@ class TimedScene(Scene):
         d = t - self.renderer.time
         if d > 1 / config.frame_rate: self.wait(d)
         elif d < -.35: print(f"  running {-d:.1f}s late at {t:.1f}s")
+
+
+PAPER, PENCIL = "#D8D1C0", "#22242C"
+
+
+def cite(s):
+    return words(s, 18, DIM).move_to([6.75, -3.72, 0], aligned_edge=RIGHT)
+
+
+def illustration():
+    return words("illustration", 18, DIM).move_to([-6.75, -3.72, 0], aligned_edge=LEFT)
+
+
+def polyline(pts, color=INK, width=4, **k):
+    pts = [np.array([*p[:2], 0.0]) for p in pts]
+    return VMobject(stroke_color=color, stroke_width=width, **k).set_points_as_corners(pts if len(pts) > 1 else pts * 2)
+
+
+def through(xs, ys, color=INK, width=4, n=160, **k):
+    """A smooth line through every point that never overshoots."""
+    from scipy.interpolate import PchipInterpolator
+    u = np.linspace(xs[0], xs[-1], n); return polyline(np.column_stack([u, PchipInterpolator(xs, ys)(u)]), color, width, **k)
+
+
+def pen(pts, width=5):
+    """A red pen stroke, very slightly unsteady."""
+    rng = np.random.default_rng(len(pts)); m = VMobject(stroke_color=WRONG, stroke_width=width)
+    return m.set_points_smoothly([np.array([p[0] + rng.normal(0, .012), p[1] + rng.normal(0, .012), 0]) for p in pts])
+
+
+def pen_circle(center, rx=.3, ry=.3):
+    a = np.linspace(2.2, 2.2 + TAU * 1.08, 16); g = np.linspace(1, 1.1, 16)
+    return pen(np.column_stack([center[0] + rx * g * np.cos(a), center[1] + ry * g * np.sin(a)]))
+
+
+def sheet(w, h):
+    """A lit page of paper."""
+    return VGroup(Rectangle(width=w + .12, height=h + .12, stroke_width=0, fill_color="#000000", fill_opacity=.35).shift([.08, -.08, 0]),
+                  Rectangle(width=w, height=h, stroke_width=0, fill_color=PAPER, fill_opacity=1))
+
+
+def ink_lines(w, n, gap=.17, last=.6):
+    """Grey bars that stand in for body text."""
+    rng = np.random.default_rng(n)
+    return VGroup(*[Line([0, -k * gap, 0], [w * (last if k == n - 1 else rng.uniform(.97, 1)), -k * gap, 0], stroke_width=3.2, color="#9A9484") for k in range(n)])
+
+
+def highlight(m, color=GOLD, opacity=.75):
+    """A marker stroke behind a line of text. Add it before the text, and grow it from the left."""
+    return Rectangle(width=m.width + .14, height=m.height + .14, stroke_width=0, fill_color=color, fill_opacity=opacity).move_to(m)
+
+
+def typed(lines, x, y, size=30, gap=.55, color=INK, weight="MEDIUM"):
+    """Lines of text sharing a left edge, with evenly spaced baselines whatever letters they contain."""
+    g = VGroup()
+    for k, s in enumerate(lines):
+        t = words("x" + s, size, color, weight); foot = t[0].get_bottom()[1]; t.remove(t[0])
+        g.add(t.shift([x - t.get_left()[0], y - k * gap - foot, 0]))
+    return g
+
+
+def label(s, x, y, size=26, color=INK, weight="SEMIBOLD"):
+    """One centred line whose baseline sits at y, so that neighbouring labels line up."""
+    t = typed([s], 0, y, size, 0, color, weight)[0]; return t.shift(RIGHT * (x - t.get_center()[0]))
+
+
+def swipe(m, **k):
+    """Draw a marker stroke from left to right at full height."""
+    full = m.copy(); m.stretch(.001, 0, about_edge=LEFT); return Transform(m, full, **k)

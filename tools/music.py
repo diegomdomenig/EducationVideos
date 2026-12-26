@@ -85,7 +85,7 @@ if __name__ == "__main__":
     x = compose(style, dur, energy)
     env = np.sqrt(np.clip(sosfiltfilt(butter(1, 1.6, fs=SR, output="sos"), v ** 2), 0, None)); talk = np.clip(env / .05, 0, 1)
     rms = lambda a: np.sqrt((a ** 2).mean()); speech = rms(v[talk > .8])
-    x *= speech * 10 ** (-17 / 20) / rms(x)           # music sits 17 dB under the speech on average
+    x *= speech * 10 ** (-13.5 / 20) / rms(x)         # music sits 13.5 dB under the speech on average
     x *= 10 ** (-5 * talk / 20)                       # and drops 5 dB more while someone talks
     mix = v[None] + x; mix *= min(1, .89 / abs(mix).max())
     db = lambda a: 20 * np.log10(a + 1e-9); quiet = talk < .1

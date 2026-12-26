@@ -1,6 +1,6 @@
 # 4.3 · The Mirage: Do Abilities Suddenly Emerge?
 
-**Draft 1 for review.** Narration is plain text. *Italics* describe the picture. **[pause]** means real silence.
+**Draft 1, as voiced and animated.** Narration is plain text. *Italics* describe the picture. **[pause]** means real silence.
 Numbers marked "ours" come from [`data/`](data), made by the scripts in [`experiments/`](experiments). Everything else is sourced in [`FACTS.md`](FACTS.md).
 
 ---
@@ -39,11 +39,13 @@ In 2022, this question mattered a great deal. One thing about language models ha
 
 But nobody uses a model for its average error. We want to know whether it can add, or pass an exam. And there, the plots looked like this.
 
-*The page from Wei et al. as a lit sheet. Panels lift off the paper and redraw themselves in our style: flat, flat, flat, up.*
+*Two cards ask the questions. Then GPT-3's arithmetic scores, point by point: flat, flat, flat, up. The plot shrinks into a wall of eight, and gets its name.*
 
 On simple arithmetic, the smaller versions of GPT-3 score close to zero. Then, at thirteen billion parameters, the score lifts off the floor.
 
 Sixteen researchers collected examples like this one, and gave them a name. Emergent abilities: not present in smaller models, but present in larger ones. They compared the pattern to a phase transition, like water turning to ice.
+
+*Jostling dots freeze outwards from the centre into a crystal. Then a row of growing models, each with the abilities it has. The next one is a question mark.*
 
 Think about what that would mean. If abilities switch on without warning, then nobody can tell you what the next, larger model will be able to do. That's exciting if the ability is translation. It's less comfortable if it's something dangerous.
 
@@ -91,11 +93,11 @@ There's something important here that isn't an illusion. If you really need all 
 
 ## 5 · The best move in the paper
 
-*The GPT-3 plot from the paper, redrawn: accuracy above, edit distance below.*
+*The GPT-3 plot from the paper, redrawn. The ruler is swapped, and the same four points glide to their new places.*
 
-The Stanford team did this with GPT-3. Same answers to the same sums. Instead of asking whether the whole answer was right, they counted how many tokens were wrong. Most of the cliff turned into a slope.
+The Stanford team tried this with GPT-3. Same answers to the same sums. Instead of asking whether the whole answer was right, they counted how many tokens were wrong. Most of the cliff turned into a slope.
 
-*A wall of small plots. Most dim, leaving two groups lit.*
+*A hundred tiles. More than ninety-two light up.*
 
 Then they looked at a large public benchmark, at the abilities people had labelled as emergent. More than ninety-two per cent had been marked with one of two all-or-nothing scores.
 
@@ -105,11 +107,11 @@ That's the trick I opened with.
 
 ## 6 · Red pen
 
-*The paper again, flat on the desk. A red pen enters.*
+*"Emergent abilities", stamped DEBUNKED. A red pen strikes out the stamp.*
 
 It's tempting to stop here, and say that emergence was debunked. But let's read this paper as carefully as it read the others.
 
-*Red circles around the four points on the GPT-3 plot.*
+*Red circles around the four points on the GPT-3 plot. Six very different curves all pass through them.*
 
 First, count the points. The GPT-3 plots have four models. Between the third and the fourth there's nothing at all, and a jump in size of twenty-six times. With a gap like that, almost any improvement looks sudden.
 
@@ -119,7 +121,7 @@ Second, the original authors had seen this coming. Their own paper warns that ex
 
 *Back to the Stanford paper, last page. Highlight.*
 
-And third, here is a sentence that rarely gets quoted. "Nothing in this paper should be interpreted as claiming that large language models cannot display emergent abilities."
+And third, here is a sentence worth remembering. "Nothing in this paper should be interpreted as claiming that large language models cannot display emergent abilities."
 
 ## 7 · What a smooth curve can hide
 
@@ -135,7 +137,7 @@ It rises, reaches about eighty per cent, and settles. But its share of completel
 
 *The white curve splits, like light through a prism, into five coloured curves, one per digit.*
 
-Let's split the average into its five digits. The first one is solved. So is the last. And this one, the tens digit, sits at ten per cent. There are ten possible digits. It's guessing. And a guess that's right one time in ten gives you a complete answer about one time in ten.
+Let's split the average into its five digits. The first one is solved. So is the last. And this one, the tens digit, sits at ten per cent. There are ten possible digits. It's guessing. *(Ten cards, one for each possible tens digit. One lights up.)* And a guess that's right one time in ten gives you a complete answer about one time in ten.
 
 *Four curves near the top. One flat line at the bottom, for a long, quiet stretch.* **[pause]**
 
@@ -169,7 +171,7 @@ So here is our verdict.
 
 **Still in use:** the habit. Before you believe a jump, or a smooth line, ask what the ruler rewards.
 
-*The opening plot returns. The knob turns slowly by itself, from one curve to the other and back.*
+*Left, the average error, with its forecast. Right, a grid of skills, most of them question marks.*
 
 And the harder question is still open. We can predict a model's average error remarkably well. Predicting which skill arrives next is still hard.
 

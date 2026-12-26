@@ -34,4 +34,6 @@ Read on 26 December 2026 from the arXiv PDFs. Page numbers refer to those versio
 - **Six more adders** (`train_adders.py`, `data/trace_seeds.json`): the tens digit is always the last one. In one run it was never learned.
 - **Pythia, 14M to 1B** (`eval_pretrained.py`, 200 problems per size): near chance on additions beyond one digit. Too weak for this video. The entry's *Try it* exercise needs stronger models.
 - **The hundred threads in scene 4** (`pick_hundred.py`): the same 100 numbers read by three networks scoring 90.0%, 94.6% and 99.0% per digit. 34, 57 and 90 come through without a mistake. The hundred was picked to be typical, meaning close to p^k after every digit.
+- **Redrawn paper figures** (`data/paper_figures.json`): read from the vector graphics in the papers' own PDFs, so values are close but not official. Wei et al. Figs. 2 and 5, Schaeffer et al. Fig. 3 (four-digit addition, GPT-3), Du et al. Fig. 4 (MMLU).
+- Scenes marked "illustration" use made-up curves: the falling error line, the row of growing models, and the paired curves in scene 7.
 - The curves behind the knob in scene 4 are a smooth trend through our averages, raised to the power L.

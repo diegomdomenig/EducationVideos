@@ -1,0 +1,8 @@
+speed=0.97
+a1 | It's tempting to stop here, and say that emergence was debunked. But let's read this paper as carefully as it read the others.
+b1 | First, count the points. The GPT-3 plots have four models. Between the third and the fourth there's nothing at all, and a jump in size of twenty-six times.
+b2 | With a gap like that, almost any improvement looks sudden.
+c1 | Second, the original authors had seen this coming. Their own paper warns that exact match may "disguise compounding incremental improvements as emergence."
+c2 | They tried a smoother measure too. The small models had indeed been improving quietly. But there was still a bend in the curve, where the ability appeared.
+d1 | And third, here is a sentence worth remembering.
+d2 | "Nothing in this paper should be interpreted as claiming that large language models cannot display emergent abilities."

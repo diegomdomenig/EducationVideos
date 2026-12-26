@@ -7,10 +7,10 @@ from style import *
 from scipy.interpolate import PchipInterpolator
 import read_digits as R
 
-T = dict(a1=1.0, a2=5.3, b1=11.2, b2=13.6, b3=16.4, c1=19.4, c2=23.6, d1=27.0, d2=31.6,
-         e1=37.6, e2=40.3, e3=42.6)          # when each line of narration starts, in seconds
-END = 48.5
-MUSIC = [(0, .35), (10, .35), (11, .1), (19, .1), (23, .8), (27, .3), (32, .3), (36, 1), (40, .6), (42, .05), (44, .1), (45.5, .9), (48.5, .9)]   # sparse, takes off, waits, lifts with the new ruler
+T = dict(a1=0.8, a2=5.2, b1=11.3, b2=13.0, b3=15.4, c1=17.7, c2=21.7, d1=24.5, d2=28.8,
+         e1=33.9, e2=35.8, e3=37.7)          # when each line of narration starts, in seconds
+END = 44.6
+MUSIC = [(0, .35), (10, .35), (11, .1), (17.5, .1), (21, .8), (24.5, .3), (29, .3), (33, 1), (35.5, .6), (37, .05), (39, .1), (40.5, .9), (44.6, .9)]   # sparse, takes off, waits, lifts with the new ruler
 
 by = collections.defaultdict(list)
 for r in json.loads((HERE.parent / "data/read_digits.json").read_text())["models"]: by[r["params"]].append(r)
@@ -39,11 +39,7 @@ def ruler(color, label):
     return g
 
 
-class Opening(Scene):
-    def until(self, t):
-        d = t - self.renderer.time
-        if d > 1 / config.frame_rate: self.wait(d)
-
+class Opening(TimedScene):
     def construct(self):
         # ---- the family: one dot of light per 100 parameters
         fam = VGroup(*[sunflower(max(1, round(p / 100))) for p in PARAMS])
@@ -166,9 +162,9 @@ class Opening(Scene):
                   FadeOut(boxes), FadeIn(frame), FadeOut(right, run_time=.5), Succession(Wait(.6), FadeIn(cur[1], run_time=.6)), run_time=1.5)
         title = words("The Mirage", 74, INK, "SEMIBOLD").move_to([0, -2.05, 0]); sub = words("Do abilities suddenly emerge?", 27, GOLD).next_to(title, DOWN, buff=.3)
         for d in dots: d.clear_updaters()
-        line.clear_updaters(); area.clear_updaters(); self.until(44.9)
+        line.clear_updaters(); area.clear_updaters(); self.until(39.5)
         gold = curve(); m.set_value(1); white = curve().set_stroke(opacity=.75); m.set_value(0)
         self.add(gold); self.play(*[FadeOut(x) for x in self.mobjects if x is not gold], gold.animate.set_stroke(opacity=.9), run_time=.9)
-        self.play(FadeIn(white), FadeIn(title, shift=UP * .15), run_time=.9); self.play(FadeIn(sub), run_time=.6)
+        self.play(FadeIn(white), FadeIn(title, shift=UP * .15), run_time=.9); self.play(FadeIn(sub), run_time=.5)
         self.until(END - .5); self.play(*[FadeOut(x) for x in self.mobjects], run_time=.5)
         print("animations:", self.renderer.num_plays)

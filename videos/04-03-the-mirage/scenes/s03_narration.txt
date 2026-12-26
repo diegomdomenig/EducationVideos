@@ -1,0 +1,4 @@
+speed=0.97
+a1 | A year later, three researchers at Stanford offered another explanation.
+a2 | Emergent abilities, they wrote, appear because of "the researcher's choice of metric, rather than due to fundamental changes in model behavior with scale."
+a3 | In other words: look at the ruler.
