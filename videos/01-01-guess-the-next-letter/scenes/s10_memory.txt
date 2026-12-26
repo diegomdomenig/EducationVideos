@@ -1,0 +1,7 @@
+a1 | Let's go back to our machine. More memory helped every time. So let's give it ten letters.
+a2 | Does it get better, or worse?
+b1 | Worse. With one book to learn from, five was the best it ever got. By ten letters, it's back above two bits.
+c1 | And look at the same machine on the pages it has read. There, it only gets better.
+c2 | Less than half a bit per letter. That's below anything Shannon found for people.
+d1 | And its writing looks better than ever.
+d2 | So on one side it's a genius, and on the other it's falling apart. What's happening?

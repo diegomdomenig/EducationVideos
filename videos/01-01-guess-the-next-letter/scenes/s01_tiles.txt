@@ -1,0 +1,22 @@
+a1 | There's a sentence behind these tiles.
+a2 | You uncover it one letter at a time, and before each one, you guess.
+a3 | What's the first letter?
+b1 | It's a T.
+b2 | And the next?
+c1 | An H. Then an E. You probably had those.
+c2 | Then a space, because spaces count too.
+d1 | Now it gets harder. A new word.
+d2 | Any idea?
+e1 | It's a B.
+e2 | The gold bar shows how surprised you might have been. For this one, quite a lot.
+f1 | Then a U, and a T.
+f2 | So: butter? Button? Butcher?
+f3 | Make your guess now.
+g1 | An L.
+h1 | Did you feel that? The rest of the word fell into place.
+h2 | And perhaps the rest of the sentence did too.
+i1 | The butler did it.
+i2 | Nine more tiles, and almost no surprise. If you've never met that old joke about murder mysteries, it took you a little longer.
+j1 | Nobody showed you what was behind those tiles. And yet, most of the time, you had a good idea.
+k1 | The machines that write essays and computer programs today started out by playing this game.
+k2 | They played it over and over, on more text than anyone could read in a lifetime.

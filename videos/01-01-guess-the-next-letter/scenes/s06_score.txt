@@ -1,0 +1,8 @@
+a1 | Now for the test. They all play the guessing game on the last tenth of the novel, the pages no machine has seen.
+b1 | With no knowledge, four and three quarter bits per letter. That's the price of spreading your beads evenly.
+b2 | Every letter of memory brings it down.
+b3 | With five, one point eight.
+c1 | We never scored the writing, only the guessing.
+c2 | And so far, the better guesser is also the better writer.
+d1 | You can turn bits back into choices. One point eight bits is like picking between three or four equally likely letters, instead of twenty-seven.
+d2 | That number of choices is called the perplexity.

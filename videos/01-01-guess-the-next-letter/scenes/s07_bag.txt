@@ -1,0 +1,15 @@
+a1 | How far down can this go? Could a perfect player reach zero?
+b1 | Let's look at a tiny world where we know the whole truth. A bag with eight letters in it.
+b2 | Four T's, two S's, one L and one N. One of them, drawn at random, comes next.
+c1 | You've counted what's in the bag, so your beads match it perfectly. No one can play this better.
+d1 | And still, every draw surprises you a bit.
+d2 | One bit for a T, two for an S, three for an L. On average, one and three quarters.
+d3 | You did nothing wrong. The surprise is in the bag.
+e1 | Now suppose you've got the bag backwards, and expect mostly N's. Same bag, same draws.
+e2 | Your average climbs to more than two and a half.
+f1 | So the average surprise has two parts. There's a floor, which comes from the bag. That's its entropy.
+f2 | And on top there's an extra, because your beads don't match it. That's called the KL divergence.
+g1 | Learning can melt the red part. Nothing you do to your beads will move the stone.
+h1 | But one thing does change the floor, and that's seeing more.
+h2 | If you know there's been a murder, this is a different bag.
+h3 | That's why memory helped our machines. On average, looking further back can only lower the floor. It never raises it.

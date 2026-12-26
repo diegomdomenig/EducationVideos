@@ -1,0 +1,20 @@
+a1 | Now we need a way to keep score. These two players both bet mainly on T.
+a2 | But look at the L. One of them had a single bead there. The other had twenty-five.
+b1 | So all that counts is how many beads were on the letter that turned up.
+c1 | Here's a ruler for that. I flip a coin, and you call it. You're right.
+c2 | How surprised should you be? A little. Let's call that one unit of surprise.
+d1 | Call two coins in a row, and the chance was one in four. Two units.
+d2 | Three coins, one in eight. Three units.
+d3 | Each time the chance halves, the surprise goes up by one.
+d4 | That unit is called a bit.
+e1 | Half your beads on the right letter costs you one bit. A single bead, almost seven.
+e2 | All hundred, nothing. You were certain, and you were right.
+f1 | In symbols, surprise is the logarithm of one over p.
+f2 | Read it as a question: how many times do you have to cut one in half to get down to p?
+g1 | And counting in halvings has a lovely side effect.
+g2 | To get a whole sentence right, you multiply the chances of all its letters, and the result is hopelessly small.
+g3 | But surprises just add up. Lay them end to end, and you have the surprise of the whole sentence.
+h1 | So making the ribbon shorter, and making the text more probable, are the same thing.
+i1 | Divide by the number of letters, and you get the average surprise.
+i2 | One number that says how good a player is. Lower is better.
+j1 | It has another name, and you'll hear it in almost every video of this series: the loss.

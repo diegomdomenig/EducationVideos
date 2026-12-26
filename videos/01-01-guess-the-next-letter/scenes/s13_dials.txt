@@ -1,0 +1,11 @@
+a1 | Here's our sentence one last time. Your surprise is above, and the machine's below.
+a2 | That tower is the L.
+b1 | But look at the word "did". You were hardly surprised, because you knew the joke. The machine jumps.
+b2 | Would a longer memory help? No. With ten letters it does even worse.
+b3 | In everything it has read, the word "butler" comes up exactly once.
+c1 | To do better, we need a machine that can say something sensible about a sentence it has never seen.
+c2 | Not a list of everything it read, but a box full of dials, millions of them, that turns any text into a spread of beads.
+c3 | It's called a neural network.
+d1 | At first the dials are set at random, and its guesses are terrible. It plays one letter, and it's very surprised.
+d2 | So some of those dials should turn.
+d3 | But which ones? And which way?

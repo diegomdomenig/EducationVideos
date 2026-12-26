@@ -1,0 +1,14 @@
+a1 | Let's go back to the moment before the L.
+a2 | You didn't have one answer in mind. You had several, some stronger than others.
+b1 | So here are a hundred beads. Share them out over everything that could come next.
+b2 | The more you believe in a letter, the more beads it gets.
+c1 | A big pile on T, for butter and button. Some on L. Some on C, for butcher.
+c2 | A few on the space, because the word could be "but".
+c3 | And on Q? None at all.
+c4 | Remember that "none". It will cost us something later.
+d1 | This spread of belief is called a probability distribution.
+d2 | And a language model is a machine that makes one. Text goes in. Out comes a spread over what could come next.
+e1 | Change the text, and the beads move.
+f1 | That's the whole job. Answering, translating, writing a poem: it all comes out of this one move, repeated.
+g1 | Today's models share their beads over larger pieces of text, often whole words.
+g2 | We'll stay with twenty-six letters and a space, so that you can see them all.
