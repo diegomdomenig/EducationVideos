@@ -71,7 +71,7 @@ if __name__ == "__main__":
         print(f"{len(extra)} text shapes after {time.time() - t0:.0f} s", flush=True)
     workers = [[] for _ in range(min(WORKERS, len(jobs)))]
     for j in sorted(jobs, key=lambda j: -j["seconds"]): min(workers, key=lambda w: sum(x["seconds"] for x in w)).append(j)
-    sha = snapshot(video, {"workers": workers}); run("git", "push", "--quiet", "--force", "origin", f"{sha}:refs/heads/{BRANCH}"); print(f"sent {len(jobs)} scenes to {len(workers)} machines", flush=True)
+    sha = snapshot(video, {"workers": workers}); run("git", "-c", "http.postBuffer=157286400", "push", "--quiet", "--force", "origin", f"{sha}:refs/heads/{BRANCH}"); print(f"sent {len(jobs)} scenes to {len(workers)} machines", flush=True)
     rid, bad = None, []
     while not rid: time.sleep(5); rid = run("gh", "run", "list", "--workflow", f"{BRANCH}.yml", "--commit", sha, "--json", "databaseId", "-q", ".[0].databaseId", check=False); time.time() - t0 < 300 or sys.exit("the run never started")
     while True:

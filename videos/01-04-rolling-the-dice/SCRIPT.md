@@ -240,7 +240,7 @@ Nobody will mistake that for Wilkie Collins. But it isn't going round in circles
 
 All of the chance in this story is something we added, which means we should be able to take it out again. Set the temperature to zero, meaning always take the top word, and the same question should give the same answer every time.
 
-*A thousand thin threads start together at the left, bundled into one bright cord: "Tell me about Richard Feynman", "temperature 0", "1,000 runs". Citation: Thinking Machines, 2025.*
+*The question arrives first: "Tell me about Richard Feynman". Then a thousand thin threads start together at the left, bundled into one bright cord: "temperature 0", "1,000 runs". Citation: Thinking Machines, 2025.*
 
 In 2025, a team at a company called Thinking Machines tried it, and gave a large open model the same question a thousand times at temperature zero. How many different answers would you expect?
 
@@ -254,7 +254,7 @@ They got eighty different ones.
 
 For the first hundred and two tokens, all thousand agree. Then most of them say he was born in Queens, New York, eight say New York City, and from there they drift apart.
 
-*A small calculator with room for only three digits.*
+*A plus sign on the case of a small calculator, which then shows room for only three digits.*
 
 There are no dice here, so where does the difference come from? It comes from adding. A computer keeps only so many digits, so let's imagine one that keeps three. If you take a hundred and add nought point four, it has to round back to a hundred, and if you add another nought point four, it's still a hundred.
 
