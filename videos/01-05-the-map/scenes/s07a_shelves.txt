@@ -1,0 +1,5 @@
+a1 | I should also tell you what we can't see.
+a2 | For Claude, Gemini and GPT, the companies describe the training in outline, but not how many weights there are, or exactly what they read.
+b1 | Others, such as DeepSeek, Kimi and Qwen, let you download the weights,
+b2 | and a few, like Olmo, publish the training text as well.
+b3 | Most of what we can explain in detail comes from those open ones.

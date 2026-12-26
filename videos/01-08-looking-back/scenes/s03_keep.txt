@@ -1,0 +1,11 @@
+a1 | But what is there to look at?
+a2 | Well, the first network repacks its suitcase after every single word, so on the way through a sentence it makes a whole row of them.
+a3 | Until now we've handed over the last one and thrown the rest away.
+b1 | So let's keep them all.
+b2 | The suitcase under "Area" was packed the moment that word came in, so "Area" should still be close to the top.
+c1 | The one trouble is that it knows nothing about the words that come later.
+c2 | So they added another packer that reads from right to left, and put the two results side by side.
+c3 | Now every word has a suitcase that has heard from both directions, and is packed most neatly around the word itself.
+d1 | You may object that each of these is still a suitcase of fixed size.
+d2 | That's true, but none of them has to hold the whole sentence any more.
+d3 | And when the text gets longer, we get more suitcases.

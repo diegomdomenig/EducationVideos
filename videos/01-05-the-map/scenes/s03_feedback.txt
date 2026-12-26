@@ -1,0 +1,10 @@
+a1 | So the second stage teaches it which continuation we want.
+a2 | People write good answers for it to imitate, then the model writes several of its own, people rank them, and the weights are nudged towards the kind of answer that wins.
+a3 | That last step is called RLHF, reinforcement learning from human feedback.
+b1 | You might wonder how much that can matter, next to all that reading.
+b2 | In 2022, a team at OpenAI showed people answers from two models, one trained with feedback and one without.
+b3 | The one without was more than a hundred times bigger,
+b4 | and people preferred the small one.
+c1 | Now our question gets a reply instead of another question.
+c2 | But look at what we're asking for.
+c3 | If the reply starts with the number, the model has to come up with it straight away, the way you'd have to if someone shouted the question at you and wanted a number back.

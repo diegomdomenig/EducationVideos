@@ -1,0 +1,13 @@
+a1 | The first thing the rivers reach is called a block, and only two things happen in there.
+b1 | On the first floor, the words look back at the ones before them.
+b2 | It's the looking back from the last video, except that there's no second sentence now, and the text is looking at itself.
+b3 | Every river gathers a mix from itself and the rivers to its left, never from the right, and adds that mix to what it was carrying.
+b4 | Why only the left is a story for two videos from now.
+c1 | This is called attention, and it's the only place in the whole machine where anything can pass from one word to another.
+d1 | On the second floor, nobody looks at anybody.
+d2 | Gathering only mixes what's already there, and this is where something gets done with it.
+d3 | Each river goes alone through a small network like the ones in our second video.
+d4 | All thirteen rooms hold the same network, but the rivers bring different things to it, so they get different answers back, and those are added as well.
+d5 | It's known as the MLP, short for multi-layer perceptron.
+e1 | So the words first gather from the ones before them, and then each one goes off to work on what it's gathered.
+e2 | Before each floor reads the numbers, a small step brings its copy to a sensible size, and that's the entire block.

@@ -1,0 +1,13 @@
+a1 | Here are two machines that go round the same wheel.
+a2 | They predict the next token, choose one, add it to the text, and start again.
+a3 | The one on the left is our GPT-2 from 2019, and the one on the right came out this December, from the same company, seven years later.
+a4 | Let's ask them both the same question: how many days ago did people first land on the Moon?
+b1 | GPT-2 goes first.
+b2 | "The Moon is a very small planet, about the size of Earth. It is about the size of a small island. It is about the size of a small island."
+c1 | I've set it to always take the top word, and you know from last time that this makes it go round in circles.
+c2 | But I also let it roll the dice six times, and it never once gave me a number of days.
+d1 | And here is the one from this December.
+d2 | "As of December 26th, 2026, humans first landed on the Moon twenty thousand, nine hundred and seventy-eight days ago, on July 20th, 1969, during NASA's Apollo 11 mission."
+e1 | It's the same wheel on both sides, so where does the difference come from?
+e2 | Most of it comes in four stages, and nearly everything in this series is about one of them.
+e3 | Let's build them up around the wheel, and see what each one does to our question.

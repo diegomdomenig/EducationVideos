@@ -1,0 +1,6 @@
+a1 | How far does all that get you?
+a2 | In 1946 the mathematician Paul Erdős asked a question you could give to a child.
+a3 | Put some dots on a sheet of paper, wherever you like: how many pairs can you get that are exactly one step apart?
+b1 | For nearly eighty years, most experts believed that as you add more and more dots, you can't do much better than a kind of square grid.
+b2 | This May, a model inside OpenAI proved that you can,
+b3 | and outside mathematicians checked the proof and wrote their own version of it.

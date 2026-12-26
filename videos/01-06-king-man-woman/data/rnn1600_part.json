@@ -1,0 +1,171 @@
+{
+ "words searched": 12109,
+ "words in the full file": 82390,
+ "place in the word list": {
+  "man": 237,
+  "simpson": 523,
+  "woman": 533,
+  "king": 831,
+  "queen": 3842
+ },
+ "neighbours of king": {
+  "top": [
+   [
+    "king",
+    1.0
+   ],
+   [
+    "prince",
+    0.405
+   ],
+   [
+    "adams",
+    0.391
+   ],
+   [
+    "smith",
+    0.364
+   ],
+   [
+    "jackson",
+    0.359
+   ],
+   [
+    "wilson",
+    0.356
+   ],
+   [
+    "queen",
+    0.355
+   ],
+   [
+    "powell",
+    0.353
+   ],
+   [
+    "moore",
+    0.348
+   ],
+   [
+    "williams",
+    0.347
+   ]
+  ],
+  "rank of queen": 7,
+  "score of queen": 0.355
+ },
+ "king - man + woman": {
+  "top": [
+   [
+    "king",
+    0.785
+   ],
+   [
+    "woman",
+    0.43
+   ],
+   [
+    "queen",
+    0.361
+   ],
+   [
+    "peterson",
+    0.352
+   ],
+   [
+    "simpson",
+    0.349
+   ],
+   [
+    "o'donnell",
+    0.344
+   ],
+   [
+    "madonna",
+    0.332
+   ],
+   [
+    "moussaoui",
+    0.329
+   ],
+   [
+    "packwood",
+    0.328
+   ],
+   [
+    "daughter",
+    0.326
+   ]
+  ],
+  "rank of queen": 3,
+  "score of queen": 0.361
+ },
+ "straight-line distance": {
+  "king to queen": 1.136,
+  "landing point to king": 0.793,
+  "landing point to queen": 1.308
+ },
+ "agreement of the two arrows": 0.115,
+ "closeness before and after the sum": {
+  "queen": [
+   0.355,
+   0.361
+  ],
+  "prince": [
+   0.405,
+   0.323
+  ],
+  "adams": [
+   0.391,
+   0.322
+  ],
+  "smith": [
+   0.364,
+   0.313
+  ],
+  "jackson": [
+   0.359,
+   0.308
+  ],
+  "wilson": [
+   0.356,
+   0.296
+  ],
+  "powell": [
+   0.353,
+   0.305
+  ],
+  "moore": [
+   0.348,
+   0.302
+  ],
+  "williams": [
+   0.347,
+   0.316
+  ],
+  "peterson": [
+   0.346,
+   0.352
+  ],
+  "simpson": [
+   0.339,
+   0.349
+  ]
+ },
+ "agreement of arrows between random words": {
+  "average": -0.001,
+  "spread (standard deviation)": 0.095,
+  "share above king-queen": 0.1
+ },
+ "agreement of man-woman with other pairs": {
+  "boy girl": 0.286,
+  "brother sister": 0.162,
+  "father mother": 0.218,
+  "son daughter": 0.282,
+  "husband wife": 0.141,
+  "uncle aunt": 0.161,
+  "prince princess": 0.128,
+  "he she": 0.313,
+  "king queen": 0.115
+ }
+}

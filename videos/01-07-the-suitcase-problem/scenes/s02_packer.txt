@@ -1,0 +1,12 @@
+a1 | The word model from the third video looked at the text through a window five words wide, and anything further back was gone. A wider window only puts that off.
+b1 | You don't read like that yourself. You go one word at a time, and carry along some sense of what has happened so far.
+b2 | So let's give the network something to carry, and picture it as a suitcase.
+c1 | A small network takes the suitcase as it stands, together with the next word, and hands back a repacked suitcase.
+c2 | Then the same network, with exactly the same weights, does it again for the word after that, and so on, however long the text turns out to be.
+d1 | This is a recurrent neural network, and what I'm calling the suitcase is known as its state.
+d2 | It's a row of numbers, and there are always equally many of them, whether it has read three words or three thousand.
+e1 | To see it work, let's shrink the suitcase to one number, and use it to remember whether we've seen a "not", as we did in "she was not unhappy".
+e2 | My rule is to take the old memory, multiply it by nought point nine, and add one if the new word is "not".
+f1 | The memory is zero until "not" arrives, and then it jumps to one.
+f2 | After that it fades a little with every word, but by the time we need to guess what she did next, two thirds of it is still there.
+f3 | We've carried a word forward, and nobody had to decide in advance how long the sentence would be.

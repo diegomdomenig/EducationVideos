@@ -1,0 +1,9 @@
+a1 | In 2014, three researchers at Google were teaching a neural network to translate English into French, and they tried something that sounds like a mistake.
+a2 | They fed it every English sentence backwards.
+b1 | The French still had to come out the right way round.
+b2 | Only the English was reversed, both while the network was learning and when it was tested, so it never once saw an English sentence in the order a person would write it.
+c1 | You'd expect that to make things worse, because in English the order of the words tells you who chased whom.
+c2 | But on the usual score for translations, which checks how many short runs of words match a human version, it went from about twenty-six to almost thirty-one.
+d1 | The authors were careful to say that they didn't have a complete explanation.
+d2 | They did have a good idea of the cause, though.
+d3 | To understand it, we have to look at how a network reads a text of any length with a memory that never grows, and at what goes wrong as that memory fills up.

@@ -1,0 +1,7 @@
+a1 | So what did the famous paper of 2017 add?
+a2 | By then, almost everyone who used attention still had a recurrent network doing the packing.
+a3 | The authors bet that you don't need the packer at all, and they called their paper "Attention Is All You Need".
+b1 | So far, a French word has looked at an English sentence.
+b2 | But a model like GPT-2 has only one text, so there the words have to look at each other.
+c1 | And if you take away the packers, there's nothing else left to carry the text along.
+c2 | Can you really build a whole language machine out of that?

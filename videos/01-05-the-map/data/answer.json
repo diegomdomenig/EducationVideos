@@ -1,0 +1,82 @@
+{
+ "asked": "2026-12-26T17:36-05:00",
+ "model": "openai/gpt-6.3-astra",
+ "question": "How many days ago did people first land on the Moon?",
+ "settings": "new conversation, no system prompt, thinking on at its default, one tool (a clock), first answer",
+ "replies": [
+  {
+   "model": "openai/gpt-6.3-astra",
+   "provider": "OpenAI",
+   "usage": {
+    "prompt_tokens": 51,
+    "completion_tokens": 15,
+    "total_tokens": 66,
+    "cost": 0.001008,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.001008,
+     "upstream_inference_prompt_cost": 0.000408,
+     "upstream_inference_completions_cost": 0.0006
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "message": {
+    "content": null,
+    "reasoning": null,
+    "tool_calls": [
+     {
+      "type": "function",
+      "index": 0,
+      "id": "call_3b3236eb95084d86b2320278fdada57e",
+      "function": {
+       "name": "get_current_date",
+       "arguments": "{}"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "model": "openai/gpt-6.3-astra",
+   "provider": "OpenAI",
+   "usage": {
+    "prompt_tokens": 88,
+    "completion_tokens": 82,
+    "total_tokens": 170,
+    "cost": 0.003984,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.003984,
+     "upstream_inference_prompt_cost": 0.000704,
+     "upstream_inference_completions_cost": 0.00328
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 36,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "message": {
+    "content": "As of December 26, 2026, humans first landed on the Moon **20,978 days ago**, on July 20, 1969, during NASA’s Apollo 11 mission.",
+    "reasoning": null,
+    "tool_calls": null
+   }
+  }
+ ]
+}

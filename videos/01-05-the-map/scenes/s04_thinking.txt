@@ -1,0 +1,14 @@
+a1 | You wouldn't do it like that if you could help it.
+a2 | You'd reach for a piece of paper, and the third stage gives the model some.
+a3 | It may write a lot before it answers, so let's do the sum the way it might.
+b1 | I'll give it one thing for free, which is that the last anniversary was in July 2026.
+b2 | From July 1969 that's fifty-seven years, and at three hundred and sixty-five days each, it makes twenty thousand, eight hundred and five.
+b3 | There were fourteen leap days in between, so we add those.
+c1 | Each line is easy once the one above it has been written down, and that's why this helps.
+c2 | The wheel hasn't changed, but the text it reads now has the working in it.
+d1 | Models can learn to use that paper.
+d2 | In 2025, a company called DeepSeek took a base model and gave it problems, many of them in maths, with answers a program could check.
+d3 | It was told to write its reasoning before its answer, but nobody showed it what good reasoning looks like.
+d4 | On a hard school competition it went from solving about sixteen percent to seventy-eight, and its working grew longer along the way.
+e1 | That is feedback again, but from a checker instead of a person.
+e2 | You'll hear it called RLVR, reinforcement learning with verifiable rewards.

@@ -1,0 +1,9 @@
+a1 | The first stage is reading.
+a2 | You take a network that knows nothing, show it an enormous amount of text, and have it guess the next token again and again, nudging its weights after every mistake.
+a3 | This is called pretraining, and what comes out is a base model.
+b1 | GPT-2 is a base model too, but a tiny one.
+b2 | One of the largest models you can download today has about thirteen thousand times as many weights, and I'd be amazed if it didn't know how big the Moon is.
+c1 | But knowing isn't the same as answering, because what a base model has learned is to continue pages.
+c2 | So think about the pages where our question might appear.
+c3 | On a quiz sheet, what comes next is question two, and on a worksheet it's a dotted line.
+c4 | Those are good predictions, and they're no use to you at all.

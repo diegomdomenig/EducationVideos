@@ -1,0 +1,296 @@
+{
+ "vectors": "rnn80",
+ "words": 82390,
+ "size": 80,
+ "neighbours of king": {
+  "top": [
+   [
+    "king",
+    1.0
+   ],
+   [
+    "freeman",
+    0.666
+   ],
+   [
+    "holt",
+    0.663
+   ],
+   [
+    "shepherd",
+    0.652
+   ],
+   [
+    "brewer",
+    0.632
+   ],
+   [
+    "against",
+    0.623
+   ],
+   [
+    "mitchell",
+    0.616
+   ],
+   [
+    "dudley",
+    0.614
+   ]
+  ],
+  "rank of queen": 8581,
+  "score of queen": 0.407
+ },
+ "king - man + woman": {
+  "top": [
+   [
+    "king",
+    0.861
+   ],
+   [
+    "freeman",
+    0.658
+   ],
+   [
+    "presley",
+    0.647
+   ],
+   [
+    "brady",
+    0.613
+   ],
+   [
+    "brewer",
+    0.611
+   ],
+   [
+    "jew",
+    0.609
+   ],
+   [
+    "shepherd",
+    0.607
+   ],
+   [
+    "burton",
+    0.606
+   ]
+  ],
+  "rank of queen": 2029,
+  "score of queen": 0.462
+ },
+ "cosines": {
+  "king/queen": 0.407,
+  "man/woman": 0.855,
+  "king/man": 0.429,
+  "king/woman": 0.325
+ },
+ "arrow agreement: (woman-man) with (queen-king)": 0.303,
+ "lengths": {
+  "woman-man": 0.539,
+  "queen-king": 1.089
+ },
+ "the paper's grammar questions": {
+  "all": {
+   "questions": 8000,
+   "counts": {
+    "rule": 1294,
+    "no_rule": 150,
+    "gives_c": 5278,
+    "gives_b": 2075,
+    "gives_a": 0,
+    "only_c": 694
+   },
+   "percent": {
+    "rule": 16.2,
+    "no_rule": 1.9,
+    "gives_c": 66.0,
+    "gives_b": 25.9,
+    "gives_a": 0.0,
+    "only_c": 8.7
+   }
+  },
+  "adjectives": {
+   "questions": 3000,
+   "counts": {
+    "rule": 278,
+    "no_rule": 31,
+    "gives_c": 1870,
+    "gives_b": 938,
+    "gives_a": 0,
+    "only_c": 63
+   },
+   "percent": {
+    "rule": 9.3,
+    "no_rule": 1.0,
+    "gives_c": 62.3,
+    "gives_b": 31.3,
+    "gives_a": 0.0,
+    "only_c": 2.1
+   }
+  },
+  "nouns": {
+   "questions": 2000,
+   "counts": {
+    "rule": 105,
+    "no_rule": 25,
+    "gives_c": 763,
+    "gives_b": 956,
+    "gives_a": 0,
+    "only_c": 6
+   },
+   "percent": {
+    "rule": 5.2,
+    "no_rule": 1.2,
+    "gives_c": 38.1,
+    "gives_b": 47.8,
+    "gives_a": 0.0,
+    "only_c": 0.3
+   }
+  },
+  "verbs": {
+   "questions": 3000,
+   "counts": {
+    "rule": 911,
+    "no_rule": 94,
+    "gives_c": 2645,
+    "gives_b": 181,
+    "gives_a": 0,
+    "only_c": 625
+   },
+   "percent": {
+    "rule": 30.4,
+    "no_rule": 3.1,
+    "gives_c": 88.2,
+    "gives_b": 6.0,
+    "gives_a": 0.0,
+    "only_c": 20.8
+   }
+  }
+ },
+ "man-woman questions (questions-words.txt, family)": {
+  "questions": 462,
+  "counts": {
+   "rule": 156,
+   "no_rule": 16,
+   "gives_c": 371,
+   "gives_b": 66,
+   "gives_a": 0,
+   "only_c": 147
+  },
+  "percent": {
+   "rule": 33.8,
+   "no_rule": 3.5,
+   "gives_c": 80.3,
+   "gives_b": 14.3,
+   "gives_a": 0.0,
+   "only_c": 31.8
+  }
+ },
+ "man is to woman as ... (one by one)": {
+  "boy": {
+   "expected": "girl",
+   "without the rule": "boy",
+   "with the rule": "girl"
+  },
+  "brother": {
+   "expected": "sister",
+   "without the rule": "brother",
+   "with the rule": "daughter"
+  },
+  "brothers": {
+   "expected": "sisters",
+   "without the rule": "brothers",
+   "with the rule": "sisters"
+  },
+  "dad": {
+   "expected": "mom",
+   "without the rule": "dad",
+   "with the rule": "grandmother"
+  },
+  "father": {
+   "expected": "mother",
+   "without the rule": "father",
+   "with the rule": "mother"
+  },
+  "grandfather": {
+   "expected": "grandmother",
+   "without the rule": "grandfather",
+   "with the rule": "grandmother"
+  },
+  "grandpa": {
+   "expected": "grandma",
+   "without the rule": "grandpa",
+   "with the rule": "mama"
+  },
+  "grandson": {
+   "expected": "granddaughter",
+   "without the rule": "grandson",
+   "with the rule": "widow"
+  },
+  "groom": {
+   "expected": "bride",
+   "without the rule": "groom",
+   "with the rule": "bride"
+  },
+  "he": {
+   "expected": "she",
+   "without the rule": "he",
+   "with the rule": "she"
+  },
+  "his": {
+   "expected": "her",
+   "without the rule": "his",
+   "with the rule": "miller's"
+  },
+  "husband": {
+   "expected": "wife",
+   "without the rule": "husband",
+   "with the rule": "mother"
+  },
+  "king": {
+   "expected": "queen",
+   "without the rule": "king",
+   "with the rule": "freeman"
+  },
+  "nephew": {
+   "expected": "niece",
+   "without the rule": "nephew",
+   "with the rule": "widow"
+  },
+  "policeman": {
+   "expected": "policewoman",
+   "without the rule": "policeman",
+   "with the rule": "grandmother"
+  },
+  "prince": {
+   "expected": "princess",
+   "without the rule": "prince",
+   "with the rule": "widow"
+  },
+  "son": {
+   "expected": "daughter",
+   "without the rule": "son",
+   "with the rule": "daughter"
+  },
+  "sons": {
+   "expected": "daughters",
+   "without the rule": "sons",
+   "with the rule": "daughters"
+  },
+  "stepfather": {
+   "expected": "stepmother",
+   "without the rule": "stepfather",
+   "with the rule": "niece"
+  },
+  "stepson": {
+   "expected": "stepdaughter",
+   "without the rule": "stepson",
+   "with the rule": "stepmother"
+  },
+  "uncle": {
+   "expected": "aunt",
+   "without the rule": "uncle",
+   "with the rule": "widow"
+  }
+ }
+}

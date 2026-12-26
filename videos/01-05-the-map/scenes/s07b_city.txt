@@ -1,0 +1,12 @@
+a1 | Now let's step back and look at what we've built.
+b1 | It's a city, with the wheel in the middle and a ring for every stage, and almost all of it is still in fog.
+c1 | Each part of this series clears one district.
+c2 | We start in the middle, with the base model, and work outwards through feedback, thinking and tools.
+c3 | These long avenues cross every ring, because at each stage you have to ask what's going on inside, how you'd measure it, and what could go wrong.
+d1 | And out at the edge there are hills that nobody has mapped yet.
+d2 | At the end of every part we'll come back up here and see how much has cleared.
+e1 | So that's what lies between those two answers.
+e2 | The wheel stayed as it was.
+e3 | What changed is how big the network is and how much it has read, what it was rewarded for, how long it could write, and what it could reach.
+f1 | You'll meet a lot of claims in this city, and you'll need a way to check them.
+f2 | Let's practise on a famous one: that king minus man plus woman makes queen.

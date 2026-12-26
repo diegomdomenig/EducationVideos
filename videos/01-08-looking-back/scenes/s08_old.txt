@@ -1,0 +1,7 @@
+a1 | People often date attention to 2017, but the pieces are much older.
+a2 | If you've studied statistics, you may have recognised that weighted average.
+a3 | In 1964, two statisticians each used one to draw a smooth curve through scattered points: to guess the value at some spot, average all the points, and give the nearest ones the most weight.
+a4 | What's different here is that nobody has to define "near", because the network learns that for itself.
+b1 | And in 2013, Alex Graves had a network write by hand with a window that slid along the text, though only ever forwards, and our "zone" needs you to go back.
+c1 | Looking back does cost something, because the memory now grows with the text, and every new word has to look through all of it.
+c2 | We'll be paying that bill for a good part of this series.

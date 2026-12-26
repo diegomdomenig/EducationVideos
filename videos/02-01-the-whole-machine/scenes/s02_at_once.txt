@@ -1,0 +1,14 @@
+a1 | First the sentence is cut into tokens, which are words or pieces of words.
+a2 | We're lucky with this one, because every word happens to be a single token, and that makes thirteen.
+b1 | Each token looks up its row in a big table, as in our third video, and what it gets is a list of seven hundred and sixty-eight numbers.
+b2 | The word "cup" appears twice, so it finds the same row twice, and nothing in that row can tell you that somebody is pouring water into it.
+c1 | How do you think the machine will go through them?
+c2 | When you read a sentence you start at the first word and work your way along, and so did the suitcase networks, so it's natural to picture this machine reading from left to right as well.
+d1 | It doesn't.
+d2 | All thirteen go in at the same moment, side by side, and "was" never has to wait for "she" to be finished.
+e1 | That was the point of the 2017 design.
+e2 | With a suitcase, every word has to wait for the one before it, which wastes a computer that could be doing thousands of sums at once.
+e3 | Without it nobody waits, and this is the machine they called the transformer.
+f1 | But if the words all arrive together, how can the machine tell that she poured from the bottle into the cup, and not from the cup into the bottle?
+g1 | GPT-2 tells it directly, with a second table that has one row for first place, one for second place, and so on.
+g2 | Each word adds the row for its place to its own, and so the two cups start out slightly different after all.

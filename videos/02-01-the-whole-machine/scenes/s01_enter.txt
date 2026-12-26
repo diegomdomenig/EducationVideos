@@ -1,0 +1,9 @@
+a1 | "She poured water from the bottle into the cup until the cup was."
+a2 | I type this, stop, and press enter.
+a3 | GPT-2's favourite is "full", with almost twelve percent, but "empty" is close behind with eight and a half, and the rest is spread over the other fifty thousand entries in its vocabulary.
+b1 | What happened between pressing enter and seeing those bars?
+b2 | The odd thing is where they come out.
+b3 | They'll always appear right above the last word we typed, which is "was", and that word on its own says nothing about water or cups.
+b4 | So whatever matters in this sentence has to find its way into that one column.
+c1 | We know how to pick a word from bars like these, and how a network can look back at earlier words, but we haven't seen the machine in between.
+c2 | So let's fly through it once, from bottom to top, without landing anywhere, and you'll have a map before we start walking the streets.

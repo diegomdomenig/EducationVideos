@@ -1,0 +1,9 @@
+a1 | And this December, researchers published a test in which GPT-6 Astra, a model from September, steered a simulated robot.
+a2 | It had some written lessons to go on, but no training for that body.
+a3 | The job was to pick up a shopping basket and put it on the counter, and in twenty tries it didn't manage it once.
+a4 | The best model built for robots managed fourteen.
+b1 | So which model is the best?
+b2 | I don't think that question has an answer, because even a single model doesn't have a single score.
+c1 | On a set of puzzle games, Claude Sonnet 5.5 got twenty-four percent with bare software that is the same for every model,
+c2 | and seventy-two when it could use its maker's own ways of keeping track of a long game.
+d1 | Tests like these are called evals, and whenever you see one, ask what was tested, and what was wrapped around the model.

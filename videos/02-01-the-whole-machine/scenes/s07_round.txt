@@ -1,0 +1,12 @@
+a1 | Now we roll the dice, and let's say the ball lands on "full".
+a2 | The word joins the text, and the machine runs again, up through all twelve blocks, for the word after that, where its favourite is now a full stop.
+b1 | So that's what happens between pressing enter and seeing the next word.
+b2 | The machine reads all of your text at once, but it writes only one word at a time, and every new word takes another trip to the top.
+b3 | If that sounds wasteful, when only one word has changed, there's a neat way around it later in this part.
+c1 | Here's the whole of it.
+c2 | The words become rivers, and in every block they gather, then work alone, and add what they found.
+c3 | At the top, the last river is compared with every word there is.
+c4 | Over the next videos we'll open these boxes one at a time, and then we'll fly this same route again, with almost every one of them open.
+d1 | We'll start with the one our sentence depends on.
+d2 | When "was" looks back, there are twelve earlier words, and some of them matter far more than others.
+d3 | But nobody tells it which ones, so how does it know where to look?

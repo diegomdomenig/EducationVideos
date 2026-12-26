@@ -1,0 +1,12 @@
+a1 | Thirteen rivers come out, exactly as wide as they went in, so we can put another block on top.
+b1 | It has the same two floors, with weights of its own, and something new becomes possible.
+b2 | When a word looks back here, the words it finds have already done some looking back themselves, so it can pick up what they found.
+c1 | GPT-2 small has twelve of these.
+c2 | The largest GPT-3, a year later, had ninety-six, with wider rivers.
+c3 | Most of today's language models still follow this plan, although engineers have rebuilt the inside of nearly every box.
+d1 | I'd love to tell you that block four finds the cup, and block nine works out that it's filling up.
+d2 | But nobody handed out those jobs.
+d3 | The weights in every block were tuned for guessing the next word, and working out what each block ended up doing is a research field of its own.
+e1 | Notice also who has to wait here.
+e2 | The second block needs the results of the first, so the blocks do take turns, but the words don't.
+e3 | If you give it a thousand words instead of thirteen, there's more to do on every floor, but still the same twelve blocks to climb.

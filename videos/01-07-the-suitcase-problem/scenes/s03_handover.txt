@@ -1,0 +1,17 @@
+a1 | For translation you use two of these networks.
+a2 | The first one reads the English sentence and packs.
+a3 | When it reaches the end, it hands over the suitcase, and the second one unpacks it by writing French, one word at a time, much as GPT-2 wrote its stories.
+b1 | The second network never gets to see the English sentence.
+b2 | Everything it knows about it has to come out of that suitcase.
+c1 | A week before the Google paper came out, a group in Montreal had published a close look at a system like this, with a suitcase of a thousand numbers.
+c2 | On short sentences it could be impressively good.
+c3 | A sentence about election rules came out as perfectly sensible French.
+d1 | Then they gave it a long one, about a state that has to balance access to licensed marijuana with a ban on cannabis businesses near any school, park, playground or child care center.
+e1 | And this is what came out, in our English version.
+e2 | "There are preventive questions about the balance of the rights of the child, within the limits of a blood collection company."
+f1 | You can see a few things that survived the trip.
+f2 | There's still a question, something is still being balanced, and there's still a child.
+f3 | But the marijuana is gone, and nobody knows where the blood came from.
+g1 | It wasn't one unlucky sentence. Here's the length of the sentence along the bottom, and the translation score going up.
+g2 | The score is best at around fifteen words, and by fifty most of it has disappeared.
+g3 | This network had only trained on sentences of up to thirty words, which can't have helped, but the authors saw a similar decline when they trained with sentences of up to fifty.

@@ -1,0 +1,11 @@
+a1 | There's one line missing from our sum, because we still have to add the days since July.
+a2 | How many is that?
+b1 | No amount of thinking will tell you, because it depends on what day it is.
+b2 | Even the year was something I slipped in for free.
+b3 | The model's reading stopped months ago, and today's date isn't in it.
+c1 | So the fourth stage gives it tools.
+c2 | The model writes a request, an ordinary program outside carries it out, and the result is pasted into the text, where the wheel picks it up like any other words.
+c3 | That's what our December model did: before it answered, it asked for the date.
+d1 | From the twentieth of July to today is a hundred and fifty-nine days, and adding those gives us twenty thousand, nine hundred and seventy-eight.
+d2 | And that's the number we saw at the start.
+e1 | Swap the clock for a search engine, or for a computer that runs code, let it keep going until the job is done, and you have what people call an agent.

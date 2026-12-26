@@ -1,0 +1,10 @@
+a1 | So these really are two different troubles.
+a2 | One is about how much the suitcase can hold, even with a perfect packer.
+a3 | The other is about whether the packer ever finds out what it did wrong.
+b1 | In the translator, the two networks are trained as one long chain.
+b2 | When a French word comes out wrong, the blame goes back through the second network, through the suitcase, and into the first.
+c1 | Now look at the backwards trick again.
+c2 | Read forwards, a thirty-word sentence puts thirty steps between the first English word and the first French one, and with our nought point nine, only four percent of the blame gets back that far.
+c3 | Read backwards, that first word is the very last thing to go into the suitcase, right before the French begins, and it gets ninety percent.
+d1 | The last words end up even further away than before, but they had very little to lose.
+d2 | A few pairs now sit close together, where the blame is still loud, and the authors believed that this gave the learning a place to start.

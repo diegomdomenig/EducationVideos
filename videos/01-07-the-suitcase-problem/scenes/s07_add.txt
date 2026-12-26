@@ -1,0 +1,14 @@
+a1 | If nought point nine fades and one point one explodes, you may be wondering why we don't use exactly one.
+a2 | Then the blame would arrive at the first word just as loud as it left.
+b1 | That's the idea at the heart of a design published in 1997 by Sepp Hochreiter, who had analysed the fading blame in 1991, and Jürgen Schmidhuber.
+b2 | It's called long short-term memory, or LSTM.
+b3 | Instead of multiplying the old memory by some weight and hoping for the best, you keep it as it is, and add to it.
+c1 | But if you keep everything and add every word that comes along, the memory soon turns into a heap.
+c2 | So the network gets small valves, called gates, which are numbers between zero and one that it works out for itself at every step.
+c3 | One decides how much of the new word gets in, so it can let "not" in and keep "party" out.
+c4 | Another decides how much of the memory is shown to the rest of the network.
+d1 | A third was added in 2000, and it lets the network forget on purpose.
+d2 | Strictly speaking, that puts a multiplication back in, but now the network can hold it close to one for as long as something is worth remembering.
+e1 | On artificial test problems, their network learned to connect things more than a thousand steps apart.
+e2 | It's a real improvement, but it isn't a complete cure.
+e3 | Google's translator was built from LSTMs, and it still learned better when you handed it the sentence backwards.

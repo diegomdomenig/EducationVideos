@@ -1,0 +1,16 @@
+a1 | The authors thought the most obvious explanation was that a memory of fixed size doesn't have the room.
+a2 | That's the first weakness, and we can make it exact with a suitcase so small that we can draw every possible way of packing it.
+b1 | Give it three slots, and let each slot be on or off.
+b2 | That makes eight different ways to pack it.
+b3 | If I ask you three yes-or-no questions, there are eight possible sets of answers, so each one can have a suitcase to itself, and I can read your answers back without a mistake.
+c1 | Now I add a fourth question. What happens?
+d1 | There are sixteen sets of answers and still only eight suitcases, so some of them have to share.
+d2 | Once two different notes have ended up in the same suitcase, whoever opens it can't tell which one went in.
+d3 | No clever way of packing gets you round that, and no amount of training either.
+e1 | You might say that a real suitcase holds a thousand numbers, not three lamps, and that ought to be plenty for one sentence.
+e2 | You'd have a point, because counting alone doesn't explain what happened to the marijuana.
+e3 | The network also has to learn a way of packing that the other one can read, and this one hadn't learned it for sentences that long.
+e4 | But the suitcase has a fixed size and the text doesn't, so whatever size you choose, there's a text that's too long for it.
+f1 | Here the picture of a suitcase starts to mislead us.
+f2 | An overfull suitcase refuses to close, and you know you have a problem. This one always closes.
+f3 | The new words blend into the old ones, and nothing tells you what was lost.

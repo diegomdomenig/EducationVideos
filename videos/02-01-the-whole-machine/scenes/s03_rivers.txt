@@ -1,0 +1,9 @@
+a1 | From here on, I'm going to draw every word's column as a river that flows upwards.
+a2 | What it carries is that list of seven hundred and sixty-eight numbers, and the list keeps the same length all the way to the top.
+a3 | The proper name is the residual stream, and from now on, blue will always mean this.
+b1 | The parts of the machine never swap a river's contents for something new.
+b2 | Each of them reads the numbers, works something out, and adds its result.
+b3 | So if one of the numbers is nought point four, and a part contributes nought point two, then nought point six flows on.
+b4 | Why add, when it could write something better in its place?
+b5 | That turns out to matter a great deal, and it gets a video of its own.
+c1 | It does mean that the river over "cup" can start out as nothing more than the word, and still carry a good deal about this particular cup by the time it reaches the top.

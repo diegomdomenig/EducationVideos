@@ -1,0 +1,162 @@
+{
+ "words searched": 82390,
+ "size": 1600,
+ "king - man + woman": {
+  "without the rule": [
+   [
+    "king",
+    0.7847
+   ],
+   [
+    "woman",
+    0.4299
+   ],
+   [
+    "queen",
+    0.3612
+   ],
+   [
+    "peterson",
+    0.3521
+   ],
+   [
+    "simpson",
+    0.3492
+   ],
+   [
+    "o'donnell",
+    0.3439
+   ],
+   [
+    "madonna",
+    0.3322
+   ],
+   [
+    "moussaoui",
+    0.3288
+   ],
+   [
+    "packwood",
+    0.3277
+   ],
+   [
+    "daughter",
+    0.3256
+   ],
+   [
+    "parents",
+    0.3253
+   ],
+   [
+    "roberts",
+    0.3244
+   ]
+  ],
+  "with the rule": [
+   [
+    "queen",
+    0.3612
+   ],
+   [
+    "peterson",
+    0.3521
+   ],
+   [
+    "simpson",
+    0.3492
+   ],
+   [
+    "o'donnell",
+    0.3439
+   ],
+   [
+    "madonna",
+    0.3322
+   ],
+   [
+    "moussaoui",
+    0.3288
+   ],
+   [
+    "packwood",
+    0.3277
+   ],
+   [
+    "daughter",
+    0.3256
+   ],
+   [
+    "parents",
+    0.3253
+   ],
+   [
+    "roberts",
+    0.3244
+   ]
+  ],
+  "rank of queen without the rule": 3
+ },
+ "neighbours of king": [
+  [
+   "king",
+   1.0
+  ],
+  [
+   "prince",
+   0.4048
+  ],
+  [
+   "adams",
+   0.3905
+  ],
+  [
+   "smith",
+   0.3639
+  ],
+  [
+   "jackson",
+   0.3588
+  ],
+  [
+   "wilson",
+   0.3562
+  ],
+  [
+   "queen",
+   0.3547
+  ],
+  [
+   "powell",
+   0.3534
+  ],
+  [
+   "moore",
+   0.3477
+  ],
+  [
+   "williams",
+   0.3466
+  ],
+  [
+   "peterson",
+   0.3463
+  ],
+  [
+   "rabin",
+   0.3459
+  ]
+ ],
+ "rank of queen among king's neighbours (king itself is 1)": 7,
+ "the paper's grammar questions": {
+  "questions": 8000,
+  "right with the rule": 3165,
+  "right without it": 0,
+  "right with the lazy method (nearest to the starting word, with the rule)": 1015,
+  "percent": {
+   "no rule": 0.0,
+   "rule": 39.56,
+   "lazy": 12.69
+  },
+  "without the rule, a word from the question comes back": 8000
+ }
+}

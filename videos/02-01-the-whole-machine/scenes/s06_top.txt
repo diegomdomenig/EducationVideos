@@ -1,0 +1,16 @@
+a1 | Now for the river that started out as "was".
+a2 | It has had twelve chances to look back, and it's time to name the next word.
+b1 | You've seen this step before.
+b2 | We treat its final list of numbers as an arrow, and score it with a dot product against the arrow of every entry in the vocabulary.
+b3 | The softmax turns the scores into probabilities, and there are the bars we began with.
+c1 | And in GPT-2 there's a nice twist, because those arrows come from the very same table we used on the way in.
+c2 | At the bottom it turned words into numbers, and up here it turns numbers back into words, which is why this step is called unembedding.
+d1 | But what about the other twelve rivers?
+d2 | They made the same journey, and each one ends in a guess about its own next word.
+d3 | Look at the two cups.
+d4 | They came out of the same row of the table, and by now the first one expects something like "and", while the second gives almost fifty-eight percent to "was".
+e1 | And "was" is indeed what came next.
+e2 | But we already have those words, so all twelve guesses get thrown away.
+e3 | That sounds like a lot of work for nothing, but think about where the last river got its information.
+e4 | Block after block it has been looking back at the others, and without them it would still know little more than "was".
+e5 | During training even the guesses turn out to be useful, as we'll see two videos from now.

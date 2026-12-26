@@ -1,0 +1,18 @@
+a1 | So is that why it helped to read backwards?
+a2 | The suitcase was exactly the same size, and the same words had to go into it, so reversing them didn't make any more room.
+a3 | It may have changed how well the room was used.
+a4 | But the authors pointed to something else, a second weakness, which isn't about how much fits.
+a5 | It's about how the packer learns to pack.
+b1 | Let's go back to our single number, with a longer sentence.
+b2 | "She was not, as far as anyone at the party could tell, unhappy."
+b3 | If the network now guesses that she frowned, part of the blame belongs to how it handled the word "not", and that was thirteen steps ago.
+c1 | If you draw one copy of the packer for every word, you get a very long network, and we know how blame travels through one of those.
+c2 | At every step, it gets multiplied by the local slope.
+c3 | Here that's the weight on the old memory, which is nought point nine each time, because it's the same packer each time.
+c4 | It's the same nought point nine that dimmed the lamp on the way in, now dimming the blame on the way back.
+d1 | After thirteen steps, a quarter of the blame is left, and you can learn from that.
+d2 | But what if the word was a hundred steps back?
+e1 | About one part in thirty-eight thousand.
+e2 | This is the whisper from the second video, and it means that the packer hears plenty about how it handled the last few words, and almost nothing about the first ones.
+f1 | If the weight is slightly more than one instead, say one point one, then the blame grows fourteen thousand times too loud.
+f2 | You can put a cap on that, but a cap is no use against a whisper that never arrives.

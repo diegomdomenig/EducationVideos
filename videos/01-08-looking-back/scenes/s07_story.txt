@@ -1,0 +1,14 @@
+a1 | Now back to "la".
+a2 | I looked at two bright squares and told you why the network did what it did.
+a3 | A picture like this invites that, and for years people used such maps to explain what a model was thinking.
+b1 | In 2019, two researchers put that to a test.
+b2 | One of their networks had judged a film review to be negative, with its attention on the word "waste".
+b3 | That sounds like a reason.
+b4 | But then they left the rest of the network alone and searched for a different way to spread the attention.
+b5 | They found one that rests on other words, such as "was", and gives practically the same verdict.
+c1 | Their networks worked on other tasks than translation, and another team soon answered with a paper called "Attention is not not Explanation".
+c2 | Their point was that it depends on what you mean by an explanation.
+c3 | But I think our suitcases show why you should be careful.
+d1 | The suitcase under "Area" isn't the word "Area".
+d2 | It was packed by two networks that had read the whole sentence between them.
+d3 | The map shows you which suitcase was opened, and it doesn't show what was taken out, or what it was used for.
