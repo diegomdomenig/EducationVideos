@@ -14,6 +14,8 @@ if __name__ == "__main__":
     if sys.argv[1] == "collect":
         from manim.camera.camera import Camera
         Camera.capture_mobjects = lambda *a, **k: None        # updaters still run, so counters pass through every value they show
+        from manim.mobject.types.image_mobject import AbstractImageMobject
+        AbstractImageMobject.update = lambda self, *a, **k: self        # painted pictures hold no text, and painting them takes most of the time
         folder, scene, cls = sys.argv[2:5]; fps = sys.argv[5] if len(sys.argv) > 5 else "30"
         sys.argv = ["manim", "render", "--dry_run", "-r", "1920,1080", "--fps", fps, "--disable_caching", "-v", "ERROR", "--progress_bar", "none", "--media_dir", folder, scene, cls]
     else:

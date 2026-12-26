@@ -9,4 +9,4 @@ C=$HOME/Library/Caches/EducationVideos/$(basename "$P"); M=$P/draft_$2; mkdir -p
 grep -E "late|animations" "$P/$2.log"
 V=$(find "$M/videos/" -name "$2.mp4" -path "*480p10*" | head -1); D=$(mktemp -d); i=100
 for t in $3; do i=$((i+1)); ffmpeg -v error -y -ss "$t" -i "$V" -frames:v 1 "$D/$i.png" & done; wait
-ffmpeg -v error -y -pattern_type glob -i "$D/*.png" -vf "tile=3x5:padding=6:color=gray" -frames:v 1 "$P/look_$2.png"; ffprobe -v error -show_entries format=duration -of csv=p=0 "$V"
+ffmpeg -v error -y -pattern_type glob -i "$D/*.png" -vf "tile=3x5:padding=6:color=gray" -frames:v 1 "$P/look_$2.png"; ffprobe -v error -show_entries format=duration -of csv=p=0 "$V"; tools/empty.sh "$V"

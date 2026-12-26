@@ -85,7 +85,7 @@ The code lives in `tools/style.py`. Background `#12141C`, ink `#F5F5F5`, gold fo
 - Text ran off the edge, overlapped curves, or wrapped by itself. Keep everything within x ±6.7 and y ±3.8.
 - Neighbouring labels sat at different heights because of letters like "g". Use `label` and `typed`, which align baselines.
 - Small things were too faint. Look at the frame at phone size.
-- The screen stayed empty while the voice was talking. Something should be on screen within half a second.
+- The screen stayed empty while the voice was talking. It happened in 1.1 and 1.4, mostly at the start of a new section, so `draft.sh` and `build.sh` now print EMPTY SCREEN lines. Fix each one that isn't planned. Something should be on screen within half a second.
 - Morphing one complex shape into another made a tangle. Shrink and cross-fade instead.
 - Legend markers were read as data points when copying a paper's figure.
 - Glow washed out dark text on light paper. That's fixed in `finish.sh`, but check finished frames, not only drafts.
