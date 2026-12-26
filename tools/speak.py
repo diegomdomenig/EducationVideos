@@ -2,7 +2,7 @@
 
 Reads the same files as narrate.py ("id | text"). Lines sharing a letter are spoken as one paragraph, which sounds more natural than single
 short lines, then cut back into one clip per line. Saved paragraphs are reused, so a changed or disliked one is all you pay for.
-Clips and timings.json land in media/voice/<video>/<file>-voxtral/. The free backup voice is tools/narrate.py (Kokoro).
+Clips and timings.json (length of each line, and when each word is heard) land in media/voice/<video>/<file>-voxtral/. The free backup voice is tools/narrate.py (Kokoro).
 """
 import concurrent.futures as cf, difflib, hashlib, json, pathlib, re, subprocess, sys, time, urllib.error, urllib.request
 import numpy as np, soundfile as sf
@@ -53,10 +53,10 @@ def cut(lines, wav, heard):
     edges = [0]
     for i in range(len(lines) - 1):
         lo, hi = int((last[i] - .15) * SR), int((first[i + 1] + .15) * SR); p = np.convolve(a[lo:hi] ** 2, np.ones(1200) / 1200, "same"); edges.append(lo + int(p.argmin()))
-    out = {}
+    out, times = {}, {}
     for (k, t), i, j in zip(lines, edges, edges[1:] + [len(a)]):
-        c = a[i:j]; loud = np.flatnonzero(abs(c) > .004); c = c[max(0, loud[0] - 480): loud[-1] + 2400].copy(); c[-960:] *= np.linspace(1, 0, 960); out[k] = c
-    return out, difflib.SequenceMatcher(None, [w for w, _ in script], [w for w, *_ in words], autojunk=False)
+        c = a[i:j]; loud = np.flatnonzero(abs(c) > .004); t0 = (i + max(0, loud[0] - 480)) / SR; times[k] = [[w, round(max(0, s - t0), 2)] for w, s, _ in heard if i / SR <= s < j / SR]; c = c[max(0, loud[0] - 480): loud[-1] + 2400].copy(); c[-960:] *= np.linspace(1, 0, 960); out[k] = c
+    return out, times, difflib.SequenceMatcher(None, [w for w, _ in script], [w for w, *_ in words], autojunk=False)
 
 
 if __name__ == "__main__":
@@ -71,8 +71,8 @@ if __name__ == "__main__":
     with cf.ThreadPoolExecutor(4) as p: list(p.map(lambda x: say(*x), todo))
     heard = json.loads(subprocess.run([str(ROOT / ".venv-asr/bin/python"), str(ROOT / "tools/words.py"), *map(str, wavs)], capture_output=True, text=True, check=True).stdout); index = {}
     for g, w in zip(groups, wavs):
-        clips, m = cut(g, w, heard[str(w)])
-        for k, t in g: sf.write(out / f"{k}.wav", clips[k], SR); index[k] = dict(text=t, seconds=round(len(clips[k]) / SR, 3))
+        clips, times, m = cut(g, w, heard[str(w)])
+        for k, t in g: sf.write(out / f"{k}.wav", clips[k], SR); index[k] = dict(text=t, seconds=round(len(clips[k]) / SR, 3), words=times[k])
         for op, a, b, c, d in m.get_opcodes():
             if op != "equal": print(f"  {g[0][0]}: wrote '{' '.join(m.a[a:b])}', heard '{' '.join(m.b[c:d])}'")
     (out / "timings.json").write_text(json.dumps(index, indent=1)); print(f"{src.stem}: {len(todo)} of {len(groups)} paragraphs newly spoken ({sum(len(t) for t, _ in todo)} characters), {sum(v['seconds'] for v in index.values()):.1f}s")

@@ -7,9 +7,9 @@ The music dips under the voice by itself.
 """
 import ast, pathlib, re, subprocess, sys, tempfile
 import numpy as np, soundfile as sf
-from scipy.signal import butter, fftconvolve, resample_poly, sosfilt, sosfiltfilt
+from scipy.signal import butter, oaconvolve, sosfilt, sosfiltfilt
 
-SR = 48000
+SR = 24000      # like the voice; the music has nothing above 5 kHz
 CHORDS = [[38, 45, 54, 61, 64], [35, 42, 50, 57, 61], [43, 50, 59, 62, 66], [45, 52, 57, 62, 64]]   # Dmaj9 Bm9 Gmaj7 Asus4
 hz = lambda m: 440 * 2 ** ((m - 69) / 12)
 rng = np.random.default_rng(7)
@@ -42,7 +42,8 @@ def pluck_note(m):
 
 def compose(style, dur, energy):
     """Returns (bed, detail): detail fades in and out with the scene's energy."""
-    n = int((dur + 6) * SR); bed, det = np.zeros((2, n)), np.zeros((2, n)); bar = 6.0 if style != "pulse" else 4.8
+    # 32-bit and one channel at a time, so half an hour fits in memory
+    n = int((dur + 6) * SR); bed, det = np.zeros((2, n), np.float32), np.zeros((2, n), np.float32); bar = 6.0 if style != "pulse" else 4.8
     for b in range(int(np.ceil(dur / bar))):
         c, t0 = CHORDS[b % 4], b * bar
         for j, m in enumerate(c):
@@ -60,13 +61,13 @@ def compose(style, dur, energy):
                 m = notes[(k * 3) % 4] + (12 if k % 8 == 6 else 0); acc = 1 if k % 4 == 0 else .62
                 add(bed if k % 4 == 0 else det, t0 + k * bar / 16, pluck_note(m), .45 * np.sin(k * 1.3), .34 * acc)
     t = np.arange(n) / SR; e = np.interp(t, *zip(*energy))
-    e = sosfiltfilt(butter(1, .5, fs=SR, output="sos"), e)
-    x = bed * (.6 + .4 * e) + det * e
+    e = sosfiltfilt(butter(1, .5, fs=SR, output="sos"), e).astype(np.float32); del t
+    det *= e; e *= .4; e += .6; bed *= e; bed += det; del det, e; x = bed
     r = np.arange(int(3.6 * SR)) / SR; ir = rng.normal(size=(2, len(r))) * np.exp(-r * 1.9) * np.clip(r / .02, 0, 1)
     ir = sosfilt(butter(2, [180, 3200], "band", fs=SR, output="sos"), ir); ir /= np.sqrt((ir ** 2).sum(1, keepdims=True))
-    x = x * .75 + .38 * np.stack([fftconvolve(x[i], ir[i])[:n] for i in (0, 1)])
-    x = sosfilt(butter(2, [55, 5200], "band", fs=SR, output="sos"), x)[:, :int(dur * SR)]
-    k = np.arange(x.shape[1]) / SR; return x * np.clip(k / 1.5, 0, 1) * np.clip((dur - k) / 2.0, 0, 1)
+    for i in (0, 1):
+        x[i] = sosfilt(butter(2, [55, 5200], "band", fs=SR, output="sos"), x[i] * .75 + .38 * oaconvolve(x[i], ir[i].astype(np.float32))[:n])
+    x = x[:, :round(dur * SR)]; k = np.arange(x.shape[1], dtype=np.float32) / SR; x *= np.clip(k / 1.5, 0, 1) * np.clip((dur - k) / 2.0, 0, 1); return x
 
 
 def cues(scene):
@@ -77,14 +78,14 @@ def cues(scene):
 
 if __name__ == "__main__":
     style, out, *rest = sys.argv[1:]; scenes = [rest[i:i + 3] for i in range(0, len(rest), 3)]
-    voices, energy, t0, clips = [], [], 0.0, []
+    import slot; turn = slot.enter("full"); voices, energy, t0, clips = [], [], 0.0, []
     for scene, voice, video in scenes:           # line everything up on the real length of each clip
         n = float(subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v", "-show_entries", "stream=duration", "-of", "csv=p=0", video], capture_output=True, text=True).stdout)
-        v, sr = sf.read(voice); v = resample_poly(v, SR // sr, 1); m = round((t0 + n) * SR) - round(t0 * SR)
-        voices.append(np.pad(v, (0, max(0, m - len(v))))[:m]); energy += [(t0 + t, e) for t, e in cues(scene) if t < n]; t0 += n; clips.append(pathlib.Path(video).resolve())
+        v, sr = sf.read(voice, dtype="float32"); assert sr == SR; m = round((t0 + n) * SR) - round(t0 * SR)
+        voices.append(np.pad(v, (0, max(0, m - len(v))))[:m]); energy += [(t0 + t, e) for t, e in cues(scene) if t < n]; t0 += n; clips.append((pathlib.Path(video).resolve(), n))
     v = np.concatenate(voices); dur = len(v) / SR
     x = compose(style, dur, energy)
-    env = np.sqrt(np.clip(sosfiltfilt(butter(1, 1.6, fs=SR, output="sos"), v ** 2), 0, None)); talk = np.clip(env / .05, 0, 1)
+    env = np.sqrt(np.clip(sosfiltfilt(butter(1, 1.6, fs=SR, output="sos"), v ** 2), 0, None)); talk = np.clip(env / .05, 0, 1).astype(np.float32); del env
     rms = lambda a: np.sqrt((a ** 2).mean()); speech = rms(v[talk > .8])
     x *= speech * 10 ** (-13.5 / 20) / rms(x)         # music sits 13.5 dB under the speech on average
     x *= 10 ** (-5 * talk / 20)                       # and drops 5 dB more while someone talks
@@ -93,5 +94,5 @@ if __name__ == "__main__":
     print(f"{style}: speech {db(speech):.1f} dB, music under speech {db(rms(x[:, talk > .8])):.1f}, in pauses {db(rms(x[:, quiet])):.1f}, "
           f"peak {abs(mix).max():.2f}, biggest sample jump in music {abs(np.diff(x)).max():.4f}")
     with tempfile.TemporaryDirectory() as d:
-        sf.write(f"{d}/m.wav", mix.T, SR); pathlib.Path(f"{d}/l.txt").write_text("".join(f"file '{c}'\n" for c in clips))
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", f"{d}/l.txt", "-i", f"{d}/m.wav", "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", out], check=True)
+        sf.write(f"{d}/m.wav", mix.T, SR); pathlib.Path(f"{d}/l.txt").write_text("".join(f"file '{c}'\nduration {n:.6f}\n" for c, n in clips))
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", f"{d}/l.txt", "-i", f"{d}/m.wav", "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-ar", "48000", "-b:a", "192k", "-movflags", "+faststart", out], check=True)
