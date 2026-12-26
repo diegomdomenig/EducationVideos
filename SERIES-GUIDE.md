@@ -111,7 +111,7 @@ Refresh early if a benchmark shown on screen is retired, a headline claim is con
 
 **Decide during the first pilot**
 - **Animation tool.** Manim Community is the natural first candidate for programmatic maths animation.
-- **Voice.** Try your own recorded voice and a synthetic one on the same two minutes before choosing. Keep a pronunciation list (Bahdanau, softmax, GRPO…).
+- **Voice.** Kokoro for rough drafts, and a better model for final narration. Compare candidates on the same two minutes before choosing ([`HANDOFF.md`](HANDOFF.md) has the options and costs). Keep a pronunciation list (Bahdanau, softmax, GRPO…).
 
 **For every video**
 - **Word budget:** about 1,500 words for a Short, 2,500 for a Medium and 4,500 at most for a Long.

@@ -223,6 +223,7 @@ Each plan lists what a video **needs** (watch these first) and what's merely **h
 
 ## What's in this repository
 
+- [`HANDOFF.md`](HANDOFF.md) gives whoever produces the videos the background: what was decided, what's still open, and voice options.
 - [`curriculum/`](curriculum) has the full plan for each video: the opening, what it teaches, the key visual, a worked example, the misconception it tackles, an exercise and its sources.
 - [`curriculum/papers.md`](curriculum/papers.md) shows which papers matter, how they connect, and where each one is covered.
 - [`SERIES-GUIDE.md`](SERIES-GUIDE.md) covers the shared visual language, recurring examples, narration style, and templates for each kind of video.
