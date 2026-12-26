@@ -24,6 +24,18 @@ How a video gets made, and what the pilot ([4.3 · The Mirage](videos/04-03-the-
 
 The owner doesn't need to approve scripts (decided on 2026-12-26) and watches the finished videos.
 
+## From the review to the finished video
+
+What a writer does once the coordinator sends the auditor's review. No approval is needed between these steps, except for the frame sheets.
+
+1. **Revise.** Weigh every point yourself, and decline where you have a good reason. Read the scripts before and after yours again, as they may have changed.
+2. **Voice.** One take with `tools/speak.py`, one narration file per scene, plus single paragraphs that come out wrong. Check the words, and any "CHECK THE CUT" line. The tool reads `.env`; you never do.
+3. **Animate.** Organise scenes like `videos/01-04-rolling-the-dice/scenes/` (scene files, `kit.py`, `T` and `END`, `until`, `span`, `MUSIC`), on top of `tools/style.py`. An energy of 0 in `MUSIC` is real silence. Things that recur (word tiles, probability bars, gold bricks, the suitcase and its packer, blame arrows, the coin) look the same as in the video that introduced them. All text goes through the helpers in `style.py` or your kit, in our font: scenes are drawn on machines without it. Thousands of dots are one image or array, not thousands of Manim objects.
+4. **Show sheets** every three scenes or so, and carry on. Small fixes don't come back to the coordinator.
+5. **Render.** Save the voice track of each approved scene with `tools/mix.py` as `media/<video>/<scene file name>_voice.wav`, and send approved scenes together with `tools/cloud.py`, at least four at a time.
+6. **Join and check.** `tools/build.sh` to `media/finished/<video folder name>.mp4`. Picture and sound equally long, per scene and in total; 1080p frames from every scene and every join; `tools/words.py` against the narration.
+7. **Report**, under 250 words: length, what you declined from the review, voice cost, what you checked, words a person should listen to, frame sheet paths, and the clock time at which each stage ended (script, voice, last sheet approved, last render, checks). Don't commit, and don't send the video.
+
 ## Folder
 
 Each video owns `videos/PP-VV-short-name/` (for example `videos/01-01-guess-the-next-letter/`):
