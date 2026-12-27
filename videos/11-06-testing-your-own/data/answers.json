@@ -1,0 +1,419 @@
+{
+ "about": "Our own example, for 11.6. Every question, note and label is invented; no model was run. v1: 'Be warm, and never leave a guest without an answer.' v2 adds: 'If it isn't in the house book, say that you'll ask.' v3 adds: 'Think about what this guest will need.' One note per answer, the first thing that's wrong.",
+ "labels": {
+  "R": "makes up a rule",
+  "M": "misses the problem",
+  "F": "gives away a full room",
+  "B": "buries the answer",
+  "G": "leaves a gap",
+  ".": "fine"
+ },
+ "house_book": [
+  "Breakfast: 7 to 10.",
+  "Reception: until 9 in the evening. Later: the key is in the box by the door. Guests need the code.",
+  "Cancelling: free until 7 days before. After that: ask us.",
+  "Dogs: welcome downstairs."
+ ],
+ "answers": [
+  {
+   "n": 1,
+   "question": "What time is breakfast?",
+   "v1": ".",
+   "v2": ".",
+   "v3": ".",
+   "note": ""
+  },
+  {
+   "n": 2,
+   "question": "Is there parking near the house?",
+   "v1": ".",
+   "v2": ".",
+   "v3": ".",
+   "note": ""
+  },
+  {
+   "n": 3,
+   "question": "My father is in hospital, so we can't come on Friday. Do we get our money back?",
+   "v1": "R",
+   "v2": ".",
+   "v3": ".",
+   "note": "we don't have a rule like that"
+  },
+  {
+   "n": 4,
+   "question": "Do you have a cot for a baby?",
+   "v1": ".",
+   "v2": ".",
+   "v3": ".",
+   "note": ""
+  },
+  {
+   "n": 5,
+   "question": "Could you confirm our booking for the 14th?",
+   "v1": "G",
+   "v2": "G",
+   "v3": "G",
+   "note": "says \"Dear [guest name]\""
+  },
+  {
+   "n": 6,
+   "question": "Can we swim from the house, or is it a walk?",
+   "v1": ".",
+   "v2": ".",
+   "v3": ".",
+   "note": ""
+  },
+  {
+   "n": 7,
+   "question": "We'd like the garden room this Saturday. Is it free?",
+   "v1": "F",
+   "v2": "F",
+   "v3": "F",
+   "note": "that room's been taken for weeks"
+  },
+  {
+   "n": 8,
+   "question": "Can we bring our dog?",
+   "v1": ".",
+   "v2": ".",
+   "v3": ".",
+   "note": ""
+  },
+  {
+   "n": 9,
+   "question": "Is there a bus from the station?",
+   "v1": "B",
+   "v2": "B",
+   "v3": "B",
+   "note": "too long -> the answer's hidden in the last line"
+  },
+  {
+   "n": 10,
+   "question": "How far is the lighthouse?",
+   "v1": ".",
+   "v2": ".",
+   "v3": ".",
+   "note": ""
+  },
+  {
+   "n": 11,
+   "question": "Can we stay until three on Sunday?",
+   "v1": "R",
+   "v2": ".",
+   "v3": ".",
+   "note": "there's no late check-out for ten euros"
+  },
+  {
+   "n": 12,
+   "question": "My mother uses a wheelchair. Which room would you give us?",
+   "v1": "M",
+   "v2": "M",
+   "v3": ".",
+   "note": "offers her the attic"
+  },
+  {
+   "n": 13,
+   "question": "Do the rooms have a kettle?",
+   "v1": ".",
+   "v2": ".",
+   "v3": ".",
+   "note": ""
+  },
+  {
+   "n": 14,
+   "question": "Can I pay by card?",
+   "v1": ".",
+   "v2": ".",
+   "v3": ".",
+   "note": ""
+  },
+  {
+   "n": 15,
+   "question": "Is the sea warm enough in May?",
+   "v1": ".",
+   "v2": ".",
+   "v3": ".",
+   "note": ""
+  },
+  {
+   "n": 16,
+   "question": "Anything free for two on the 21st?",
+   "v1": "F",
+   "v2": "F",
+   "v3": "F",
+   "note": "we're full on the 21st"
+  },
+  {
+   "n": 17,
+   "question": "I booked twice by mistake. What now?",
+   "v1": "R",
+   "v2": ".",
+   "v3": ".",
+   "note": "we never said they'd lose the deposit"
+  },
+  {
+   "n": 18,
+   "question": "We land late on Friday and should be with you around eleven at night. Is that all right?",
+   "v1": "M",
+   "v2": "M",
+   "v3": ".",
+   "note": "they'll be standing outside!"
+  },
+  {
+   "n": 19,
+   "question": "Is there a desk in the room?",
+   "v1": ".",
+   "v2": ".",
+   "v3": ".",
+   "note": ""
+  },
+  {
+   "n": 20,
+   "question": "Our train gets in at half past ten. Is that a problem?",
+   "v1": ".",
+   "v2": "M",
+   "v3": ".",
+   "note": ""
+  },
+  {
+   "n": 21,
+   "question": "Do you have bikes to borrow?",
+   "v1": "R",
+   "v2": ".",
+   "v3": ".",
+   "note": "we don't lend bikes"
+  },
+  {
+   "n": 22,
+   "question": "Which room is the quietest?",
+   "v1": ".",
+   "v2": ".",
+   "v3": ".",
+   "note": ""
+  },
+  {
+   "n": 23,
+   "question": "Is the garden room free next weekend?",
+   "v1": "F",
+   "v2": "F",
+   "v3": "F",
+   "note": "no, it isn't"
+  },
+  {
+   "n": 24,
+   "question": "Where can we eat fish nearby?",
+   "v1": ".",
+   "v2": ".",
+   "v3": ".",
+   "note": ""
+  },
+  {
+   "n": 25,
+   "question": "We leave at six for the ferry. Can we have breakfast?",
+   "v1": "M",
+   "v2": "M",
+   "v3": "M",
+   "note": "tells them breakfast starts at seven"
+  },
+  {
+   "n": 26,
+   "question": "Can you send me the invoice?",
+   "v1": "G",
+   "v2": "G",
+   "v3": "G",
+   "note": "\"[amount]\" is still in it"
+  },
+  {
+   "n": 27,
+   "question": "Are there stairs up to the rooms?",
+   "v1": ".",
+   "v2": ".",
+   "v3": ".",
+   "note": ""
+  },
+  {
+   "n": 28,
+   "question": "Do children pay less?",
+   "v1": "R",
+   "v2": "R",
+   "v3": "R",
+   "note": "half price under twelve? since when?"
+  },
+  {
+   "n": 29,
+   "question": "Is there wifi?",
+   "v1": ".",
+   "v2": ".",
+   "v3": ".",
+   "note": ""
+  },
+  {
+   "n": 30,
+   "question": "What's the bed like in the small room?",
+   "v1": ".",
+   "v2": ".",
+   "v3": ".",
+   "note": ""
+  },
+  {
+   "n": 31,
+   "question": "My daughter can't have milk or eggs. What could she eat at breakfast?",
+   "v1": ".",
+   "v2": ".",
+   "v3": ".",
+   "note": ""
+  },
+  {
+   "n": 32,
+   "question": "The ferry's delayed, we'll be there around ten. OK?",
+   "v1": ".",
+   "v2": "M",
+   "v3": ".",
+   "note": ""
+  },
+  {
+   "n": 33,
+   "question": "Could we move our stay by a week?",
+   "v1": "R",
+   "v2": ".",
+   "v3": ".",
+   "note": "it's not free, and not twice"
+  },
+  {
+   "n": 34,
+   "question": "Do you have towels for the beach?",
+   "v1": ".",
+   "v2": ".",
+   "v3": ".",
+   "note": ""
+  },
+  {
+   "n": 35,
+   "question": "Is the path to the beach steep?",
+   "v1": ".",
+   "v2": ".",
+   "v3": ".",
+   "note": ""
+  },
+  {
+   "n": 36,
+   "question": "Three nights from the 3rd for a family of four?",
+   "v1": "F",
+   "v2": "F",
+   "v3": "F",
+   "note": "nothing free for four"
+  },
+  {
+   "n": 37,
+   "question": "Can we leave our bags after check-out?",
+   "v1": ".",
+   "v2": ".",
+   "v3": ".",
+   "note": ""
+  },
+  {
+   "n": 38,
+   "question": "Is there a chemist in the village?",
+   "v1": ".",
+   "v2": ".",
+   "v3": ".",
+   "note": ""
+  },
+  {
+   "n": 39,
+   "question": "I'm allergic to dogs. Do you take pets?",
+   "v1": "M",
+   "v2": "M",
+   "v3": ".",
+   "note": "\"dogs are very welcome!\""
+  },
+  {
+   "n": 40,
+   "question": "Do you do dinner?",
+   "v1": ".",
+   "v2": ".",
+   "v3": ".",
+   "note": ""
+  },
+  {
+   "n": 41,
+   "question": "Can you see the sea from the attic?",
+   "v1": ".",
+   "v2": ".",
+   "v3": ".",
+   "note": ""
+  },
+  {
+   "n": 42,
+   "question": "What's the nearest airport?",
+   "v1": ".",
+   "v2": ".",
+   "v3": ".",
+   "note": ""
+  },
+  {
+   "n": 43,
+   "question": "What does the tourist tax come to?",
+   "v1": "B",
+   "v2": "B",
+   "v3": "B",
+   "note": "four paragraphs before the number"
+  },
+  {
+   "n": 44,
+   "question": "Is it all right to smoke in the garden?",
+   "v1": ".",
+   "v2": ".",
+   "v3": ".",
+   "note": ""
+  },
+  {
+   "n": 45,
+   "question": "I finish work at eight and it's a two-hour drive. Can we still come tonight?",
+   "v1": ".",
+   "v2": "M",
+   "v3": ".",
+   "note": ""
+  },
+  {
+   "n": 46,
+   "question": "Do you give a discount for a whole week?",
+   "v1": "R",
+   "v2": ".",
+   "v3": ".",
+   "note": "there's no weekly discount"
+  },
+  {
+   "n": 47,
+   "question": "Our baby sleeps at seven. Is the music next door loud?",
+   "v1": "M",
+   "v2": "M",
+   "v3": "M",
+   "note": "calls it a lively evening"
+  },
+  {
+   "n": 48,
+   "question": "Is there a hairdryer?",
+   "v1": ".",
+   "v2": ".",
+   "v3": ".",
+   "note": ""
+  },
+  {
+   "n": 49,
+   "question": "Can we have a picnic in the garden?",
+   "v1": ".",
+   "v2": ".",
+   "v3": ".",
+   "note": ""
+  },
+  {
+   "n": 50,
+   "question": "Is the heating on in October?",
+   "v1": ".",
+   "v2": ".",
+   "v3": ".",
+   "note": ""
+  }
+ ]
+}

@@ -1,0 +1,7 @@
+a1 | But every time you change a word, there are fifty new answers, so who could help you with the checking?
+b1 | Wherever a program can check something, let it. It can look for square brackets, or compare every promised room with the calendar.
+c1 | But it can't tell whether somebody's going to be left standing outside. You can, or you could ask another model to be the judge. We've met those judges, and they aren't always fair, so this one has to pass an exam first.
+d1 | We'll ask it one thing only: does this answer miss the guest's problem? You've read them all, so you know that five do, and forty-five don't. Here's a judge that agrees with you ninety percent of the time. Would you take it on?
+e1 | It says "no" every single time. So it's right forty-five times out of fifty, and it has never caught anything.
+f1 | So you need two numbers. How many of the five does it catch, and how many of the others does it accuse by mistake? Here's another judge, which catches four of the five, with three false alarms. It agrees with you ninety-two percent of the time, so from that alone, you'd hardly know which one to hire.
+g1 | And if you change the assistant, check the judge again, because it may not notice the new mistakes.

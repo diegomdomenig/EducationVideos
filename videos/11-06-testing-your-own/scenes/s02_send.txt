@@ -1,0 +1,4 @@
+a1 | You could pick something to measure. There are ready-made scores for how friendly an answer is, or how well it keeps to the subject, so let's try them on another message.
+b1 | A guest writes, "We land late on Friday and should be with you around eleven at night. Is that all right?" And the assistant answers, "How lovely, we can't wait to meet you! Reception is open until nine in the evening, and breakfast starts at seven. Have a safe journey!" Would you have sent that?
+c1 | It's friendly, it keeps to the subject, and every fact in it is true, so I'd expect high scores all round. But at eleven on Friday night, two people will be standing in the rain, in front of a locked door.
+d1 | To notice that, somebody has to read the answer and think of the people it's meant for. So before we measure anything, we'd better read.

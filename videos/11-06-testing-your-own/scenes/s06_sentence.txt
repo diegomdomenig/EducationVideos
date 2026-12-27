@@ -1,0 +1,7 @@
+a1 | To stop the assistant from making up rules, we add a second sentence: if it isn't in the house book, say that you'll ask. Then we put the same fifty questions to it again.
+b1 | The made-up rules go down from seven to one, as we'd hoped. Altogether, there used to be twenty bad answers, and now there are seventeen, so it's better, isn't it?
+c1 | But look at the second stack, which has gone up from five to eight. If you'd only kept the total, you wouldn't have noticed.
+d1 | Could this be luck, though? As with the two models a few videos ago, we only count the letters that changed. Six got better and three got worse, and nine tossed coins come out at least that uneven about every other time, so the total tells us very little.
+e1 | But we were aiming at the made-up rules, and there, all six changes went the right way. Six coins only fall all alike one time in thirty-two, so I'd believe that one.
+f1 | And the three new ones? With only three, we can read them. They're all about arriving late, and they all say, "Reception is open until nine." That's just what our two travellers were told.
+g1 | So now it sticks to the house book, as we'd asked, but it stops halfway through the line, and forgets about the guest.

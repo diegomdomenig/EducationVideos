@@ -1,0 +1,6 @@
+a1 | Say you run a small guest house by the sea, and an AI assistant answers your guests' messages. It's a little stiff, so you add one sentence to its instructions: be warm, and never leave a guest without an answer.
+b1 | You try it with five questions, about breakfast, parking, dogs, towels and the beach, and all five answers are lovely. So you let it loose on your guests.
+c1 | Then somebody writes that their father is in hospital, so they can't come on Friday, and asks for their money back. "I'm so sorry," says the assistant. "When there's an illness in the family, we refund the full price within five days."
+d1 | That's very kind, but you have no such rule. The house book says nothing about illness, and the assistant had been told never to leave a guest without an answer, so it made something up.
+e1 | A wrong promise can cost you money. In 2022, Air Canada's chatbot told a passenger whose grandmother had died that part of the fare could be claimed back afterwards. The airline's own page said otherwise, and a tribunal made it pay.
+f1 | So with five good answers in front of you, how could you have known?
