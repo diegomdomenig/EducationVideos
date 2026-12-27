@@ -1,0 +1,4 @@
+a1 | But for any of this to work, a model needs some idea of when it's guessing. Does it have one?
+b1 | In 2022, researchers at Anthropic let a model answer trivia questions, and forty-five percent of its answers were right. Then they showed it its own answers, and asked how likely each was to be true. Of those it thought more likely true than not, about sixty-nine percent were right.
+c1 | So it had a rough sense of it, but that was before the later training, and OpenAI showed what can happen there, with GPT-4 on multiple-choice questions. Before, when it was eighty to ninety percent sure, it was right about that often. Afterwards, it was right only about half the time.
+d1 | Anthropic's team saw the same kind of damage in a model of their own, and could repair most of it by changing one setting, the temperature.

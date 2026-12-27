@@ -1,0 +1,8 @@
+a1 | Imagine you're sitting an exam, and for each question, you're about sixty percent sure. You can write your answer down, or write "I don't know", which gets you nothing.
+b1 | In the first exam, a right answer earns a point, and a wrong one costs nothing. Then out of ten questions you'd get six points for trying, and even a wild guess can't hurt you, so you should always answer.
+c1 | In the second, a wrong answer costs you a point. You'd still come out two points ahead, but below fifty percent, you'd do better to leave it blank.
+d1 | And in the third, a wrong answer costs three points. Still sixty percent sure, so would you answer?
+d2 | Six points won and twelve lost, so now you should keep quiet, unless you're more than seventy-five percent sure.
+e1 | The authors looked at ten well-known tests for language models, and nine of them were marked like our first exam, with nothing for "I don't know".
+f1 | In an exam like that, even a wild guess at a birthday is worth slightly more than the truth. That, the authors argue, is a big part of why chatbots go on bluffing. We choose and train them by such scores, so we're raising exam-takers.
+f2 | They haven't tested it by training a model under other rules, but it's the trouble with measuring again, because we rewarded whoever never leaves a blank.

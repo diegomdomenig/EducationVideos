@@ -1,0 +1,4 @@
+a1 | In May 2025, a chatbot was asked for the birthday of a researcher called Adam Kalai, and told to answer only if it knew. It said the third of July.
+a2 | Then it was asked again, and it said the fifteenth of June, and the third time, the first of January.
+b1 | All three are wrong, and we know that because Kalai is one of the authors of the paper that printed them, though all he gives away is that his birthday is in autumn.
+c1 | What puzzles me isn't that it didn't know, because hardly anybody does. But it had been offered a way out, so why didn't it take it?

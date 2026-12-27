@@ -1,0 +1,8 @@
+a1 | Let's try it with an urn. There are a hundred marbles in here, and I'm not telling you how many colours. You draw one, write down its colour, put it back, and shake.
+b1 | After forty draws, you've seen fifteen different colours. Some came up again and again, and eight of them only once.
+b2 | Now you reach in for one more. How likely is it that you'll pull out a colour that isn't on your list?
+c1 | Here's a way to find out without looking inside. Take any one of your forty marbles, and imagine that it had been the last one you drew. Would its colour have been new to you?
+c2 | If it has a twin among the others, then the answer is no. So for how many of the forty is it yes?
+d1 | For the eight that came up once. And since the next marble is nothing special, one more draw from the same urn, it should be new about eight times out of forty, or one time in five.
+e1 | So let's open the urn and count. Nineteen of the hundred marbles have a colour you'd never seen.
+f1 | I find this lovely, because what you've seen exactly once tells you how much you haven't seen at all. The idea was Alan Turing's, it was published by his colleague Jack Good, and it's now called the Good-Turing estimate.

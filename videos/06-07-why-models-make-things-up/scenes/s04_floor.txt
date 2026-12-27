@@ -1,0 +1,8 @@
+a1 | Now let every marble be a line of text that gives somebody's birthday. Some names come up again and again, and eight of our forty lines are the only one about their person.
+a2 | A model learns from these lines, and then you ask it for birthdays, picking people about as often as the text mentions them. How many of its answers will be wrong, even if it remembers every line perfectly?
+b1 | By our rule, about one question in five will be about somebody it has never read about. The lines it learned from always give a date, so it gives one, too. But its beads are flat, so it's nearly always wrong, and that's about one answer in five.
+c1 | Kalai, who works at OpenAI, and his colleagues turned this into a proof. You can't get below that, however the model is built, and even if every line it read was true.
+d1 | There are two conditions. The facts must have no pattern, and the beads have to match the text. If you collect all the answers that it gave seventy beads out of a hundred, the text should agree with about seventy percent of them.
+d2 | That's called being calibrated, and it's what the first long training pushes a model towards.
+e1 | So couldn't it say "I don't know" about everybody it hasn't read about? Then it would never be wrong. But it would be putting all its beads on something that the text hardly ever says, so the two no longer match.
+f1 | A finished chatbot, though, doesn't have to match the text, because it's had a lot more training since then. So why hasn't it learned to use that way out?

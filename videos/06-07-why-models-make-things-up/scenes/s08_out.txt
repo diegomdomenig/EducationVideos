@@ -1,0 +1,5 @@
+a1 | So this isn't a mysterious glitch, as the authors say themselves, because a wrong answer is made in just the same way as a right one. But it isn't inevitable either.
+b1 | A model could look things up, or say that it doesn't know, and if the authors are right, it should do so more often once guessing stops paying. To me, having "be honest" on the list doesn't help much if the exam pays for bluffing.
+c1 | And our chatbot, with its three birthdays, had given itself away. If you ask again and the date keeps changing, it probably never knew. The other way round doesn't work, because it can also be wrong in the same way every time.
+d1 | That clears the sixth district on our map. We've taught a model from people's choices and from written rules, seen it flatter us, and seen it bluff.
+e1 | But a birthday was the hopeless case, where there's nothing to work out. For a sum, there is, and yet a model that has to answer at once may still get it wrong. Let it write a few lines first, and often it gets it right, though nobody has told it anything new. So what did the writing change?

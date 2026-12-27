@@ -1,0 +1,3 @@
+a1 | Here are two models by OpenAI, on the same test of short factual questions. The older one, o4-mini, got twenty-four percent right, and the newer one twenty-two. So on a list of who gets the most right, the older one wins.
+b1 | But if you look at the rest, the older one was wrong seventy-five percent of the time, because it almost never passed. The newer one was wrong twenty-six percent of the time, and declined to answer the other fifty-two.
+c1 | If a wrong answer cost one point, the order would flip. Which of the two would you rather ask?
