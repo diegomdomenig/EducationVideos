@@ -1,0 +1,5 @@
+a1 | Now back to our lanterns, because two of the dark ones hold a surprise. Meter hired specialists for three of its new tasks, and these two were among them. The best model beat every person who tried.
+a2 | They're dark all the same, because their hours stand for what Meter thinks a top expert could do.
+b1 | But both have a score that an agent can watch while it works, and there it tends to be strong. It's weaker where there's nothing to measure, and somebody has to judge.
+b2 | Meter also asked the models to invent a useful new test task, and in November, none of them was good enough. When other models marked those tasks, they were too generous with anything made by a model as strong as themselves, so they probably couldn't see what was missing.
+b3 | In December, a newer one got close, so that may not last.

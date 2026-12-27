@@ -1,0 +1,6 @@
+a1 | Here's a week of work, forty hours of it, tied up with a string.
+a2 | Could I hand it to an AI, shut the laptop, and come back on Friday?
+b1 | There's a graph that seems to say so. It's probably the most-shared graph in AI, and it shows how long a task the best models can complete.
+b2 | That length has been doubling every few months, and in November 2026, the newest point came to forty hours.
+c1 | But every point has a range, and this one goes from thirteen hours to more than two thousand six hundred, which is over a year of work.
+c2 | So what kind of measurement can't tell a day and a half from a year?

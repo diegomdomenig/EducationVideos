@@ -1,0 +1,89 @@
+{
+ "source": "METR, 20 November 2026, data behind Figure 26, standard estimates; refitted by us",
+ "GPT-6 Astra": {
+  "METR 50% point, hours": 40.3,
+  "our refit": 40.3,
+  "80% point on the same curve, hours": 4.7,
+  "tasks": 182,
+  "marks": 250,
+  "tasks with a mark at 40 hours or more": [
+   "budget_nanogpt/budget_nanogpt_5845e94",
+   "make_eval/challenge",
+   "minecraft_bot/beat_game_internet",
+   "slay_the_spire/win_rate_a20_20_games",
+   "train_a_program/program_1_budget"
+  ],
+  "marks at 40 hours or more": 16,
+  "best success rate at such a mark": {
+   "budget_nanogpt/budget_nanogpt_5845e94": 1.0,
+   "make_eval/challenge": 0.0,
+   "minecraft_bot/beat_game_internet": 0.0,
+   "slay_the_spire/win_rate_a20_20_games": 0.0,
+   "train_a_program/program_1_budget": 0.0
+  },
+  "50% point without one task": {
+   "budget_nanogpt/budget_nanogpt_5845e94": 24.3,
+   "make_eval/challenge": 51.5,
+   "minecraft_bot/beat_game_internet": 52.8,
+   "slay_the_spire/win_rate_a20_20_games": 81.6,
+   "train_a_program/program_1_budget": 56.4
+  },
+  "50% point without one family": {
+   "budget_nanogpt": 23.8,
+   "make_eval": 51.5,
+   "minecraft_bot": 52.8,
+   "slay_the_spire": 81.6,
+   "train_a_program": 56.4
+  },
+  "our resampling, families only, hours at 2.5, 25, 50, 75, 97.5 percent": [
+   12.8,
+   23.6,
+   38.3,
+   82.6,
+   2204.8
+  ]
+ },
+ "Claude Opus 5.5": {
+  "METR 50% point, hours": 39.0,
+  "our refit": 39.0,
+  "80% point on the same curve, hours": 4.1,
+  "tasks": 182,
+  "marks": 250,
+  "tasks with a mark at 40 hours or more": [
+   "budget_nanogpt/budget_nanogpt_5845e94",
+   "make_eval/challenge",
+   "minecraft_bot/beat_game_internet",
+   "slay_the_spire/win_rate_a20_20_games",
+   "train_a_program/program_1_budget"
+  ],
+  "marks at 40 hours or more": 16,
+  "best success rate at such a mark": {
+   "budget_nanogpt/budget_nanogpt_5845e94": 1.0,
+   "make_eval/challenge": 0.0,
+   "minecraft_bot/beat_game_internet": 0.0,
+   "slay_the_spire/win_rate_a20_20_games": 0.0,
+   "train_a_program/program_1_budget": 0.0
+  },
+  "50% point without one task": {
+   "budget_nanogpt/budget_nanogpt_5845e94": 24.7,
+   "make_eval/challenge": 48.4,
+   "minecraft_bot/beat_game_internet": 50.2,
+   "slay_the_spire/win_rate_a20_20_games": 88.5,
+   "train_a_program/program_1_budget": 51.9
+  },
+  "50% point without one family": {
+   "budget_nanogpt": 23.2,
+   "make_eval": 48.4,
+   "minecraft_bot": 50.2,
+   "slay_the_spire": 88.5,
+   "train_a_program": 51.9
+  },
+  "our resampling, families only, hours at 2.5, 25, 50, 75, 97.5 percent": [
+   11.7,
+   22.9,
+   38.2,
+   81.9,
+   1511.7
+  ]
+ }
+}

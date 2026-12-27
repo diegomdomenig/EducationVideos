@@ -1,0 +1,6 @@
+a1 | But maybe you'd rather keep your week, and have the AI help you. In 2025, sixteen experienced programmers did two hundred and forty-six tasks in projects they knew well, and chance decided each time whether they could use AI.
+a2 | Afterwards, they thought that it had made them about twenty percent faster.
+b1 | They had been nineteen percent slower.
+c1 | That was with the tools of early 2025, so Meter tried it again. This time the numbers leaned towards faster, but Meter calls them unreliable, and I like the reason.
+c2 | Many programmers no longer wanted to do half of their tasks without AI, so some stayed away, and up to half of the others kept back the very tasks they wanted it for.
+c3 | Meter thinks that programmers probably are faster by now, but it can't say by how much.

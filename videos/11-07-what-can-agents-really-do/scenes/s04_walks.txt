@@ -1,0 +1,4 @@
+a1 | Now let's leave the lanterns alone, and change the model. With GPT-4, in 2023, the post stood at four minutes, about as long as it takes to boil an egg.
+a2 | At the end of 2024, it was at nearly forty. And in April 2026, a model by Anthropic got to more than sixteen hours.
+b1 | Meter first worked out that the time doubles about every seven months. By its newest count, it's closer to every four, and I don't think that's an illusion, because you can watch the lanterns light up.
+b2 | But look, by now the post has walked to the end of the lanterns.

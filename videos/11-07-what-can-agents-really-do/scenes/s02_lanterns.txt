@@ -1,0 +1,7 @@
+a1 | To find out, let's build one of these points ourselves. The graph is made by Meter, a research group in Berkeley, and it begins with a collection of tasks, mostly for programmers.
+b1 | Counting a word in a text takes a person two minutes. Breaking into a practice website takes about half an hour, and finishing a program that recovers lost files takes nearly six hours.
+b2 | Meter knows this because for most of the tasks, it paid skilled people to do them, and timed them. So the road shows how long a task takes a person.
+c1 | Now we send in a model, GPT-5, from August 2025, and a lantern lights up if it managed the task in at least half of its tries.
+c2 | The short ones are nearly all lit, and of the longest, none are. If you had to put up a post where it manages about half, where would you put it?
+d1 | It isn't easy, because there's no clean edge. Meter lets a smooth curve find the place, falling from nearly always to hardly ever, and it crosses one half at a little over three hours.
+d2 | That's all a point on the graph is, a post like this one, with all the lanterns taken away.

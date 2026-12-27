@@ -1,0 +1,7 @@
+a1 | So Meter put up new ones, many of them much harder. It's a harder set, so the same model gets a shorter time on it, and the post slips back a little.
+a2 | But by November, with a hundred and eighty-two tasks in all, it stood at forty hours, for GPT-6 Astra, by OpenAI. How many of those tasks do you think reach a week of work?
+b1 | It's five.
+b2 | For most of the new ones, nobody was timed, so the hours are estimates. And of these five, Astra has managed one, speeding up the training of a small language model.
+c1 | I repeated Meter's sum with the numbers behind its chart, and got the same forty hours. Now let's take down that one lantern, and do the sum again. Where does the post go?
+d1 | It goes back to about twenty-four. And if we put it up again, and take down one of the dark ones instead, a card game, the post jumps to about eighty.
+d2 | Three days of work or two weeks, and all that has changed is a single lantern.

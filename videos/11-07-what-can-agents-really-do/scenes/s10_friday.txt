@@ -1,0 +1,4 @@
+a1 | So could I hand an AI a week of work? I think it depends less on the forty hours than on what happens on Friday.
+a2 | If I can tell in an hour whether it's right, then I would try it, and look in on Tuesday. But if I need another week to find out, I haven't really handed it over.
+b1 | And if somebody says that AI can now work alone for forty hours, you know what the point really means. On tasks like these, which would take a person a week, it's expected to manage about half, and whether it's a week or a year, five lanterns can't tell us.
+b2 | If you'd like it to manage four out of five, the same curve puts you at less than five hours.
