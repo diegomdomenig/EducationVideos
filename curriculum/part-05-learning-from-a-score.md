@@ -4,7 +4,7 @@ A pretrained model continues documents. It doesn't answer questions. This part t
 
 **A deliberate ordering choice.** Historically, learning from human preferences came first. Here we start with rewards that can be *checked*, because that separates two hard questions: *how do you optimise a score?* (this part) and *where does the score come from?* (Part 6).
 
-**Recurring example: Countdown.** Make 22 from the numbers 3, 5 and 7. Each move combines two numbers with +, − or ×. There are 27 equally likely paths through the game and exactly one wins: 5 × 3 = 15, then 15 + 7 = 22. That's small enough to draw the whole tree, and everything in reinforcement learning becomes a rule for thickening its branches. **Pocket** then shows the same rule working on a real language model.
+**Recurring example: Countdown.** Make 22 from the numbers 3, 5 and 7. Each move combines two numbers with +, − or ×. There are 27 equally likely paths through the game and exactly one wins: 5 × 3 = 15, then 15 + 7 = 22. That's small enough to draw the whole tree, and everything in reinforcement learning becomes a rule for thickening its branches. **Pocket**, the small model we imagine, then shows what the same rule looks like in a language model. Its curves and answers are illustrations; every real result comes from a paper.
 
 ---
 
@@ -52,7 +52,7 @@ A pretrained model continues documents. It doesn't answer questions. This part t
 
 **Try it.** Fine-tune a small base model on 200 examples, then on 2,000. Compare its tone, then its arithmetic.
 
-**Pocket.** We fine-tune Pocket into a small assistant and show the same prompt before and after.
+**Pocket.** Illustration: Pocket as a small assistant, the same prompt before and after. We don't train it.
 
 **Sources.** Wei et al., *FLAN*, [arXiv:2109.01652](https://arxiv.org/abs/2109.01652); Zhou et al., *LIMA*, [arXiv:2305.11206](https://arxiv.org/abs/2305.11206); Gudibande et al., *The False Promise of Imitating Proprietary LLMs*, [arXiv:2305.15717](https://arxiv.org/abs/2305.15717).
 
@@ -100,7 +100,7 @@ A pretrained model continues documents. It doesn't answer questions. This part t
 
 **Try it.** Run this loop on Countdown, starting from the uniform policy.
 
-**Pocket.** The tree is one puzzle and a lookup table, so it can only memorise. We run the same loop on Pocket with many puzzles and test it on new ones.
+**Pocket.** The tree is one puzzle and a lookup table, so it can only memorise. Illustration: the same loop on Pocket with many puzzles, tested on new ones. We don't train it; for a real result, use a paper.
 
 **Sources.** Zelikman et al., *STaR*, [arXiv:2203.14465](https://arxiv.org/abs/2203.14465); Cobbe et al., [arXiv:2110.14168](https://arxiv.org/abs/2110.14168).
 
@@ -202,6 +202,6 @@ A pretrained model continues documents. It doesn't answer questions. This part t
 
 **Try it.** Take 1, 4 and 16 updates per batch on Countdown, with and without clipping.
 
-**Pocket.** One minute of Pocket trained with the full loop, before and after, on puzzles it has never seen.
+**Pocket.** Illustration: Pocket before and after the full loop, on puzzles it has never seen. We don't train it.
 
 **Sources.** Schulman et al., *TRPO*, [arXiv:1502.05477](https://arxiv.org/abs/1502.05477); Schulman et al., *PPO*, [arXiv:1707.06347](https://arxiv.org/abs/1707.06347).

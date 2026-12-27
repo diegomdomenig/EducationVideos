@@ -75,7 +75,7 @@ What happens when a model may write before it answers, and gets rewarded only fo
 
 **Try it.** Turn your REINFORCE code from 5.5 into GRPO and compare the learning curves.
 
-**Pocket.** Pocket learns Countdown with GRPO, tested on puzzles it has never seen.
+**Pocket.** Illustration: Pocket learns Countdown with GRPO, tested on puzzles it has never seen. We don't train it.
 
 **Sources.** Shao et al., *DeepSeekMath*, [arXiv:2402.03300](https://arxiv.org/abs/2402.03300); Lambert et al., *Tülu 3*, [arXiv:2411.15124](https://arxiv.org/abs/2411.15124).
 
