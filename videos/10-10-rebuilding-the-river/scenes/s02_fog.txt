@@ -1,0 +1,6 @@
+a1 | To see what that does, let's have every floor pour in a picture. The first one brings a cup, and right after that, the cup is all there is in the river.
+a2 | A few floors on, there's also a key in there, and a fish, and a house, and the cup is hard to make out. After sixty floors, it's fog.
+b1 | That's a little too gloomy, though. With a single number, the parts are gone for good, but a river has thousands of numbers, so a floor can often still pick out an old note, as we saw in Part Two. That's why this has worked for so long.
+b2 | But every new stream makes the old note a smaller part of the whole, and whoever wants to be heard has to pour harder.
+c1 | Moonshot, the company behind Kimi, measured that in one of its own models. Here are its twenty-seven floors from left to right, and upwards, how strongly they pour. The lowest ones only whisper, and the top one pours about eleven times as hard as the one in the middle.
+c2 | That's how the people who rebuilt the river explain it: by the time you get to the top, the early notes are too hard to get back.

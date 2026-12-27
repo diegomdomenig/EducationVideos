@@ -1,0 +1,6 @@
+a1 | Their cure is a rule for these tables, and you can check it by hand. Take two channels, with eight in one and four in the other. Each keeps three quarters of its water and sends a quarter across. The first one now has six of its own plus one from its neighbour, which makes seven, and the second has two plus three, so five.
+b1 | There were twelve before, and there are twelve now, because every column of the table adds up to one, so each channel gives away exactly what it has.
+b2 | The rows add up to one as well, and nothing is below zero. So each new channel is an average of the old ones, and an average is never larger than the largest thing in it.
+c1 | Here are sixty random tables that let through about five percent too much, and beside them the same sixty, corrected to follow the rule. On the left, it floods again. On the right, there's exactly as much water at the top as at the start.
+c2 | With that rule, training ran smoothly, and in April 2026, DeepSeek released a giant model with four of these channels.
+d1 | But look at what happens to the four of them on the way up. They started out different, and at the top, they're all the same. The rule keeps how much water there is, not who poured it. New streams can still choose their channel, so there's more room than before, but whatever went in early has been stirred together.

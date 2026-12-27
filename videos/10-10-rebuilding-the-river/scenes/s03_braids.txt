@@ -1,0 +1,5 @@
+a1 | What would you do with a crowded river? One idea is to make more room, and let it split into four channels. Each floor learns which of them to use, and between floors, the channels swap some of their water.
+b1 | A team at ByteDance published this in 2024, as hyper-connections, and it made their models better. But at each crossing there's now a small table, saying how much of every channel goes where.
+c1 | On the old river, the water went past every floor untouched, multiplied by exactly one. Suppose each of these tables lets through five percent too much. You'd hardly notice that on a single floor, but how much is it after sixty of them?
+c2 | It's almost nineteen times as much.
+d1 | DeepSeek saw this in a model with twenty-seven billion weights. All the tables together should multiply the water by about one, but at the worst point it was three thousand, and the training suddenly lurched.

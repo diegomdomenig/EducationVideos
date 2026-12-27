@@ -1,0 +1,4 @@
+a1 | So let's do the same thing here. Whatever a floor pours is kept on its own, and when a higher floor starts its work, it looks back down.
+b1 | Each floor has a question of its own, which it learned in training. It holds that against every stream that came before, a softmax turns the scores into shares, and it takes from each stream by its share, so our cup comes up clear. Moonshot published this in March 2026, as attention residuals.
+c1 | A book has more than a hundred thousand words to look back at, but even their giant, Kimi K3, has only ninety-three floors.
+c2 | To save memory, it still adds up the streams of twelve floors at a time, and looks back at those sums. So there's some fog again, but in eight small heaps instead of one big one.

@@ -1,0 +1,4 @@
+a1 | Does it make a better model? Moonshot trained one with forty-eight billion weights in both ways, and looking back did better on fourteen of fifteen tests, mostly by less than two points. DeepSeek's four channels won all eight of theirs, and so did the version without the rule.
+b1 | But in both cases, it was the inventors who did the measuring. The closest thing to an outside check I've found comes from another group in China, who trained models with twenty-eight billion weights in all three ways.
+b2 | On average over twelve tests, the plain sum got about forty-five, four channels forty-seven, and looking back forty-nine. They had a rival design of their own, though, and for the giants, I haven't found a twin with the old river to compare.
+c1 | Still, other labs have taken up both ideas, so the part of the transformer that seemed most settled is open again.

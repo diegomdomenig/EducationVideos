@@ -1,0 +1,6 @@
+a1 | So our floor near the top, which needs what the third one wrote, used to get one mixture, and now it gets four.
+a2 | Each of these channels is something of fixed size that gets handed on, and everyone who has it adds something and hands it on again. Where have you seen that before?
+b1 | It's the suitcase from Part One. There, it was carried from word to word, and here from floor to floor.
+b2 | We even stood it upright once, in Part Two, because its plus sign hands the blame down unchanged. But the suitcase had a second trouble, which was how much fits, and for that, all we've done is build a bigger case.
+c1 | So what did we do about it in Part One?
+c2 | We kept every suitcase, and let the network look back at all of them.

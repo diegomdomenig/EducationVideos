@@ -1,0 +1,4 @@
+a1 | I'm thinking of two numbers. I've added them up, and the result is seven. Can you tell me which two they were?
+b1 | You can't, because it could have been three and four, or five and two, or a hundred and minus ninety-three, and the seven would look the same every time.
+c1 | A language model adds things up as well. On every floor, two steps pour something into the river, so near the top of a model with ninety floors, close to a hundred and eighty streams have gone in. If a floor up there needs what the third one wrote, what it gets to see is the total.
+d1 | That plus sign goes back to 2015, and for ten years practically every large model kept it as it was. In 2026, several of the largest open models, Kimi K3 among them, rebuilt it. So what's wrong with adding things up?
