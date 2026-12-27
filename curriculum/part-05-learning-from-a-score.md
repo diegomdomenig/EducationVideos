@@ -135,14 +135,14 @@ A pretrained model continues documents. It doesn't answer questions. This part t
 
 **Question.** Why does giving *everyone* ten extra points destroy learning?
 
-**Opening.** We add 10 to every Countdown reward and change nothing else, not even the learning rate. The right answer still scores highest. Success after training falls from 99% to 8%.
+**Opening.** We add 10 to every Countdown reward and change nothing else, not even the learning rate. The right answer still scores highest. Success after training falls from 99% to about 30% (27 attempts a step, step size 0.5, 300 steps; 32% of 10,000 runs end on 22).
 
 **What you'll learn**
-- What went wrong: the expected gradient is identical, but its variance grew more than a thousandfold, and the policy locks onto wrong answers early. A much smaller step would survive, slowly.
+- What went wrong: the expected gradient is identical, but its variance grew almost three-thousandfold on the tree (320-fold in the three-answer triangle), and the policy locks onto wrong answers early. A much smaller step would survive, slowly.
 - The fix: subtract what you expected to get. Now "good" means "better than usual".
 - Why this is free: the subtracted term averages to exactly zero. You already know this trick as a control variate.
 - The easiest baseline for a language model: ask the same question eight times and use the group's average. You now have a working recipe for learning from a checker. Remember it for 7.3.
-- The question for the next video: expected *according to whom*?
+- The question for the next video: which move deserves the credit?
 
 **Key visual.** The probability triangle from 5.5 with 200 sampled gradient arrows. With the bonus they all point outwards and drown the signal. Subtract the baseline and they split into towards and away.
 
