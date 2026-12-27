@@ -1,0 +1,5 @@
+a1 | Then why not add a rule, and tell the model never to take orders from a letter? I think most of us would try that first.
+b1 | But look where it ends up. It's on the same tape, in the same black, so now two orders contradict each other, and the model has to settle which one counts.
+c1 | In October 2025, a group of researchers tested twelve published defences. Some gave the model extra instructions, others trained it or put a filter in front, and most had reported that hardly any attack got through.
+d1 | The group came from OpenAI, Google DeepMind, Anthropic and elsewhere, and I should say that one of Anthropic's models helps make this series.
+e1 | Like real attackers, they changed the attack until it fitted the defence. Given plenty of tries, all twelve gave way, most of them more than nine times out of ten.

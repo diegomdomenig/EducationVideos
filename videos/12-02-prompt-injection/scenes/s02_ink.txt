@@ -1,0 +1,6 @@
+a1 | Let's picture it as a small post office in the mountains. Your request is in green ink, and whatever came in the post is plum. The clerk at the counter is an ordinary program, and the model sits in a hut on the ridge, at the far end of a telegraph wire.
+b1 | The clerk taps everything into the wire, and up in the hut, a paper tape comes out. Here's one from another morning. Water the plants on Friday, send me the photos, book a table for six, bring your insurance card. One of those is yours, so what would you need to know to find it?
+c1 | You'd need to know who wrote it, and at the counter, the ink shows you that at a glance. The table was your idea, and the other three came in the post.
+d1 | But a wire carries letters and no colours, and it's very nearly like that in a real assistant. The program round the model knows where each text came from, but then it all becomes one row of numbers, and the ink isn't among them.
+e1 | I say nearly, because there are markers on the strip that say who's speaking. In a careful program, a stranger can't forge one, as we saw in Part Five, and models are trained to take you more seriously than a letter. That really does help.
+f1 | But respecting a marker is a learned habit, so a stranger with the right words can still win.

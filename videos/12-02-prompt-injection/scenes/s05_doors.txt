@@ -1,0 +1,4 @@
+a1 | You might say that it's good enough if an attack hardly ever works. So suppose one try in a hundred gets through, and the stranger tries a hundred times. How likely is it that at least one works?
+b1 | Each of these doors stays shut ninety-nine times in a hundred, and you've met this sum before. The agent that got ninety-nine steps in a hundred right finished only thirty-seven runs out of a hundred without a slip.
+c1 | There, a slip could be repaired. Here, one open door is enough, and that's what happens in the other sixty-three.
+d1 | That assumes independent tries, and somebody who learns from each failure would do better still.

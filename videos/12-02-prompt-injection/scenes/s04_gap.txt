@@ -1,0 +1,5 @@
+a1 | Databases once had a similar trouble. A website would ask for your name, and paste whatever you typed into an order to its database. So if somebody typed another order there, that could be carried out as well.
+b1 | The cure was to keep the two apart. The order goes ahead by itself, with a gap in it, and by the time the name follows, the order is settled. Whatever turns up for the gap is only a name, however odd it looks.
+c1 | So couldn't we give the letters a wire of their own?
+d1 | A database can file a name without understanding it, but nobody can sum up a letter without taking in what it says. So some model has to read it, and nothing in there guarantees that it's only read, and never obeyed.
+e1 | Britain's National Cyber Security Centre has warned that this may never be put right as it was for databases.

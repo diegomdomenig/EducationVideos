@@ -1,0 +1,8 @@
+a1 | But some jobs, like sending Anna her recipe, need the post, the drawer and the sack.
+b1 | In 2025, researchers at Google and ETH Zurich proposed a way of doing that, called CaMeL. It builds on an idea of Willison's, with two helpers. The first is given only your request, so it never hears a word from a stranger, and it writes the plan: find Anna's letter, see which recipe she wants, and send it to her.
+c1 | The second one reads the letters, but it can't give any orders, only fill in the gaps.
+d1 | Now suppose the stranger's letter fools that second helper, and the wrong address goes into the gap. But the clerk has tied a ribbon to everything that came out of a letter, so before anything of yours leaves for that address, you're asked.
+e1 | You'd be asked about Anna's real address as well, because that came out of a letter too, so you still have to look.
+f1 | The model still can't see any colours, but they were never lost down here at the counter, where the sending is done. What I like is that the clerk doesn't have to understand a letter to look at its ribbon and follow a rule.
+g1 | It has its price. On a test with everyday office jobs, the model that did best this way managed seventy-seven percent of them, against eighty-four without it, and some others lost far more.
+h1 | And the authors say themselves that it isn't fully solved, because somebody has to write the clerk's rules, and it doesn't even try to prevent a spoiled summary.

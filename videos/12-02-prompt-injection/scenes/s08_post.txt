@@ -1,0 +1,3 @@
+a1 | So where do things stand at the end of 2026? In one of OpenAI's own tests, an attack got through at least once within five tries in about a quarter of cases. In one of Anthropic's, with two hundred tries, it was thirty-six tasks out of forty. Those tests were built to be hard, and they're too different to compare, but doors still open.
+b1 | So here's your post again. The dentist has moved you to Tuesday, Anna would like that recipe, and a stranger wanted your last ten messages. On another day, the assistant might fall for it. But the sack isn't on its hook, so your letters stay where they are.
+c1 | All that was about a letter that came this morning. But the model had read far more than your post, long before you met it. What if a stranger had got to that?
