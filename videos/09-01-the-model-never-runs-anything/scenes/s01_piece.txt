@@ -1,0 +1,3 @@
+a1 | This is what's behind a chat window, one long strip of tokens. Somebody wants to know what four thousand eight hundred and seventeen times three hundred and sixty-two is, and the assistant is writing its answer.
+b1 | The answer is right, down to the last digit, but one piece of what has just appeared here wasn't written by the model. Which one is it, and who put it there?
+c1 | Every language model we've met in this series does one thing, which is to write the next word. This part is about giving it hands, so that it can look things up, run programs and get work done, and as you're about to see, those hands are not its own.

@@ -1,0 +1,3 @@
+a1 | So who looks out of the window? You ask for the weather in Austin, and the model writes another request. The program sends it to a weather service, comes back with a slip that says fourteen degrees and rain, and the model tells you to take an umbrella.
+b1 | We like to say that an assistant browses the web, or runs a program, or sends an email. But what the model does is the same every time: it writes a request, and something else fetches the page and lays the text on the strip. Often that happens on the maker's own computers, and all you see of it is a short note, but it's still not the model.
+c1 | You may feel that I'm splitting hairs here, so let's see what happens when something goes wrong.

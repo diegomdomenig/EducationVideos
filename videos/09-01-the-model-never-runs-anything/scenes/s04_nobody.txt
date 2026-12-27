@@ -1,0 +1,6 @@
+a1 | Suppose we tie up the hand. The model writes its request, but the program doesn't stop it, and nobody comes. What do you think will be the next thing on the strip?
+b1 | Most likely, it writes a result, because after a request comes a result, and writing what comes next is all that a model does. Our first assistant in Part 5 did the same when it had given its answer, and went straight on to write the visitor's next question.
+b2 | The number looks fine, but nobody has worked it out.
+c1 | And this isn't only a thought experiment. People who test such systems have caught models reporting a result when no tool had run at all, and one of them puts most of it down to the program around the model, because it let the model write on.
+d1 | So if an assistant tells you that it has sent your email, that sentence alone proves nothing, because the model wrote it, whether or not anything was sent. The place to look is the program's own record.
+e1 | The boundary can also protect you. A model can write a request to delete all your photos, and at that moment, not one of them is gone, because it's only a line of text. The program can refuse, or ask you first. But if it does whatever it finds on the strip, there's no protection left.

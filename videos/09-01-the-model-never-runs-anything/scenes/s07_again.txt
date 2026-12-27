@@ -1,0 +1,2 @@
+a1 | So who did the sum? The model asked for it, an ordinary program worked it out, and all that ever passed between them was a few words on a strip.
+b1 | So far, it has asked once, and got what it needed. But suppose that the slip says something else, like "error in line twelve". The model reads that, as it reads everything on the strip. And now what?

@@ -1,0 +1,5 @@
+a1 | Let's run it again, more slowly. The model says that it'll work this out, and then it writes something odd: a marker, the word "calculator", the sum, and another marker.
+b1 | I've made up these two markers, because every maker has its own, and they keep changing. What matters is that at the second one, the writing stops.
+c1 | Beside the model, there's an ordinary program that has been reading along, and that marker is its cue. It stops the model, copies out the sum, works it out as any pocket calculator would, and puts the result on the end of the strip. So that number is the piece that the model didn't write.
+d1 | Then the program lets the model go on. For every word, a model starts again at the bottom with whatever is on the strip, and all that has changed is that the strip has got a bit longer, so it carries on as if nothing had happened.
+e1 | And how did it know that there was a calculator? Somebody wrote that at the front, in the same place as "You are a helpful assistant". The whole arrangement is called tool use, and the program around the model is often called the harness.
