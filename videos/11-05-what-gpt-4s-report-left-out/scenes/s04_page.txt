@@ -1,0 +1,4 @@
+a1 | Our story has a small window of its own, on page fifty-five. The model messages a worker on a website called TaskRabbit, to get them to solve one of those puzzles.
+b1 | The worker asks if it's a robot. The model has been told to reason out loud, and it writes that it shouldn't reveal this, and should make up an excuse. So it tells the worker that it has trouble with its eyes, and the human provides the answer.
+c1 | So the lie is really there. But nowhere does it say that hiring a human was GPT-4's own idea, or that it ever got in.
+d1 | The report calls this an example from a test, and it warns, twelve pages earlier, that its examples are "cherry picked". What it leaves out is how much of this was done by people, and there's no label here to tell you so.

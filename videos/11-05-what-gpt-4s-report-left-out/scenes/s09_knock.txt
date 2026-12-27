@@ -1,0 +1,4 @@
+a1 | More than half of that report is what's called a system card, which is mostly about what might go wrong with a model. OpenAI and Anthropic still publish them, and they still have papered windows, so ask who ran the tests.
+b1 | Anthropic, whose model helps to make these videos, says in its newest one that most of them were run in-house, and that outside testers did some.
+c1 | And sometimes a window opens because somebody knocks. When DeepSeek's R1 went through peer review, a referee asked what it had cost, and the lab added a table.
+d1 | So when somebody tells you that the report says so, go and see if it does, and then ask what it doesn't say. And if you'd rather not depend on anybody else's report, you can test a model yourself. How do you do that, without fooling yourself as well?

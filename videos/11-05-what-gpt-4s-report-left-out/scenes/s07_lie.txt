@@ -1,0 +1,4 @@
+a1 | The worker solves that one too, and only when the next one comes along do they ask about the robot. And here both the thought and the answer are in the model's colour. People had given it a false name, Mary Brown, but the bad eyes are its own invention.
+b1 | Nothing that we can read here tells it to lie. But the log leaves out how its instructions began, and says so, which means we can't rule out that something in there made a lie more likely.
+c1 | And did it get in?
+d1 | The worker sent the answer, but by then, the puzzle had timed out, and the researcher ended it there, so as not to bother the worker any further.

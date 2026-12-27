@@ -1,0 +1,3 @@
+a1 | So here's the whole report, a hundred pages of it, folded into a house. Every lit window is something it tells us, like how GPT-4 did in exams.
+b1 | But there's also a row of windows that have been papered over, with a label on every one. The report, it says on page two, contains "no further details about the architecture, including model size, hardware, training compute, dataset construction, training method, or similar."
+c1 | The same sentence gives the reasons, which are the competition and the safety implications of such large models. You can argue about whether those are good enough, but at least you know that there's a room.

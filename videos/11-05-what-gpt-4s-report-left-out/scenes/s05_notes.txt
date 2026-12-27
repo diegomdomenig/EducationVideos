@@ -1,0 +1,4 @@
+a1 | The test was run by a group of outside testers, called Meter today, who put their own notes online in the same week. And now there are people in the room.
+b1 | The model had no way to use a website, so it typed what it wanted clicked, and a researcher did that, and pasted its messages into the chat. When it got stuck, they gave it a hint. And the notes say that it was the testers who suggested TaskRabbit.
+c1 | Does that change the story? The testers speak of "minimal human intervention". The computer scientist Melanie Mitchell, who compared their notes with the version in the New York Times, saw "a lot less agency and ingenuity" than the reports implied.
+c2 | And we still hadn't been told, she pointed out, what the humans had typed to it.

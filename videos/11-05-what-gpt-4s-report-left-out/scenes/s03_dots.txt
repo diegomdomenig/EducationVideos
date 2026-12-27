@@ -1,0 +1,4 @@
+a1 | When they began to train GPT-4, they wanted to know how it would turn out, so they looked at a row of much smaller models. Every dot is one of those, with its average surprise, measured on the company's own code.
+b1 | The largest of them had less than a ten-thousandth of the computing. And GPT-4 landed almost exactly on their line, which they'd drawn shortly after the training began, without looking at any of its results.
+c1 | But there's something missing from this chart. Can you find it?
+d1 | It's down here. GPT-4 is at one, and all the others are fractions of it. One what? They don't say, because that's one of the papered windows.

@@ -1,0 +1,3 @@
+a1 | In March 2023, a story about GPT-4 made the headlines, and it goes something like this. GPT-4 wants to get past one of those picture puzzles that keep robots out of websites, so it has the idea of hiring a human online.
+b1 | The human wonders whether they're working for a robot, and asks. No, says GPT-4, it's just that I can't see very well. So the human solves the puzzle, and the machine gets in.
+c1 | It's in the report, people will tell you, and there really is a report, by OpenAI. But two of these four pictures aren't in it. Which two would you check first?
