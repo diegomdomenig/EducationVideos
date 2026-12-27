@@ -1,0 +1,4 @@
+a1 | When we asked which move had won a game, we found something better. At every point, you ask how good the chances are from here, for somebody who plays like this beginner, and a move gets credit for how much it changed them.
+b1 | This evening starts at eight in a hundred, and climbs almost step by step to nineteen. Then it says good night, and they're gone. So now nearly all of the blame lands on that one move.
+c1 | In my house, I can calculate those chances, but a real lab needs a critic for it, a second model that estimates them, and since that's hard to train, many had thrown theirs out.
+c2 | So what do they do now, when a run has hundreds of steps?

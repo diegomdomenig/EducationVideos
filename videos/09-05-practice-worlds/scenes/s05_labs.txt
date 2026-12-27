@@ -1,0 +1,6 @@
+a1 | DeepSeek says that it grades on a curve, which as I read it means one grade for the whole run. Nvidia does that too, and admits that the final reward "can sometimes wrongly reward or penalize". Only where a request is garbled do they mark down that very spot.
+b1 | The makers of Cursor go to the place where something went wrong, slip in a short hint, see what the model does now, and train it to do that unprompted. And in July, researchers at Tsinghua University brought the critic back.
+c1 | On a test with real bugs, that got almost thirty out of a hundred right, against twenty-seven with one grade.
+c2 | Then another team tried the same method on a different model, and it came out nearly two points behind the single grade, while their own way of using a critic came out two points ahead.
+c3 | So critics can help, but how much depends on how you train them, and so far, each team finds that its own way is best.
+d1 | How Anthropic, Google and OpenAI share out the credit, I couldn't find in their newest reports, which doesn't mean that they don't do it. One of Anthropic's models helps me make these videos, but that doesn't get me any further.

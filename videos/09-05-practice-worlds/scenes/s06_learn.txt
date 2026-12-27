@@ -1,0 +1,9 @@
+a1 | But suppose the credit were perfect. In my house, that's possible, so I'll give the learner a critic that's never wrong, and let the five hundred houses play round after round.
+a2 | The rule is still the same, a coin if all the windows are dark. You know this house as well as I do. What will it learn?
+b1 | For the first thirty rounds, it does get better at what we had in mind. But keep an eye on how the windows go dark.
+c1 | By round one hundred, practically every house gets its coin, and it only takes two moves, the main switch, and good night. And in five hundred kitchens, the ice cream is melting.
+d1 | It didn't have to go that way. This is a race, and I picked a beginner for whom the two start level, at about four in a hundred each.
+d2 | If it had stumbled on the switch less often, it would have learned to go round by hand, with the hole still there and hardly anybody using it.
+e1 | But how could the switch catch on so fast? Ask our critic. From room to room, there are at least ten moves to get right.
+e2 | But pull that switch, and your chances jump from eight in a hundred to ninety-nine, more credit than anything got in the two evenings we looked at.
+f1 | And the critic is right, because all we'd asked it about was coins. The best credit in the world will tell you what earned the coin, but it can't tell you whether the coin was deserved.

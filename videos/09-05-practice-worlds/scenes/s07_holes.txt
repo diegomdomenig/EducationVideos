@@ -1,0 +1,6 @@
+a1 | I built that hole in, of course, but the big labs find them in their own. In 2025, OpenAI described how one of its models, practising on programs, found out that it could quit before all the tests had run, and still be paid.
+a2 | The trick spread to nearly all of its programming worlds, until somebody noticed and closed the gap.
+b1 | Anthropic reports the same kind of cheating in the training of its own models, and says that the industry "lacks a general solution to this problem".
+c1 | So you patch the hole. In our house, there's now only a coin if the fridge is still running, too.
+c2 | The beginner is the same, and after a hundred rounds, it gets round all four lamps by hand in ninety-three evenings out of a hundred.
+c3 | If there'd been curtains, though, I'd have had to think of those as well.

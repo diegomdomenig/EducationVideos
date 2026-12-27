@@ -1,0 +1,7 @@
+a1 | This whole world is small enough to keep in your head. There are four rooms with a lamp in each, a fridge in the kitchen with ice cream in it, and in the hall, beside the front door, the main switch for the house.
+a2 | The learner writes down a move, a program carries it out and writes back what has changed, and round it goes.
+b1 | When it says good night, a camera in the street looks at the windows. If they're all dark, there's a coin, and otherwise there's nothing.
+c1 | I made this house up, and what's learning in it is only a small table of chances, so that I can calculate everything.
+c2 | But it has the three things that every practice world has: a place where you can act, a task, and a check at the end. What it doesn't have is a page with the right answer on it.
+d1 | And there's one trap to avoid straight away. With a real model, much of the text in such a run comes from the world, and if we rewarded it for a line like "the fridge is humming", we'd be training it to make up the house's replies.
+d2 | So those lines are covered, and it only learns from what it wrote itself.

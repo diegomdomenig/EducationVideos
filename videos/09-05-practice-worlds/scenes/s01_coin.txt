@@ -1,0 +1,5 @@
+a1 | It's evening in this little house, and somebody is learning to put out the lamps. It looks around for a while, goes to the kitchen, and puts out the light there.
+a2 | Then it does the one in the hall, puts that on again, and off again, and wanders on. After sixteen moves, all the windows are dark, and down in the street, a coin drops.
+b1 | So which of those sixteen moves earned it?
+c1 | With sixteen, you could probably work it out. But when a model organises a party or repairs a program, it may take hundreds of steps, and all it gets to hear at the end is whether it worked.
+c2 | How can anybody learn from that? And what happens if they learn it only too well?

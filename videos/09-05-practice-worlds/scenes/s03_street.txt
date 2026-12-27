@@ -1,0 +1,7 @@
+a1 | One evening doesn't tell us much, so here are five hundred copies of the house, all starting at once.
+a2 | And at first, they're dreadful. Most of them say good night with the lamps still burning, and only about one in thirteen gets a coin.
+b1 | What do we do with those coins? You know one way, which is to grade on a curve. If a run did better than the average, everything in it gets a push towards doing it again, and if it did worse, a push away.
+b2 | So in our first evening, putting that lamp back on is praised just as warmly as putting it out.
+c1 | And here's another one. It goes to three lamps in a row, without a single wasted move, and then it says good night, with the bedroom still lit. What does it get for the three lamps?
+d1 | Exactly the same blame as for the good night. With enough evenings, that evens out, because putting out lamps turns up more often in the ones that end well.
+d2 | But the longer the runs get, the more moves are only along for the ride.
