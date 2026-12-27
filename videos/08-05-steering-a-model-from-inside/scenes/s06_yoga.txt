@@ -1,0 +1,4 @@
+a1 | Chat models are trained to say no when somebody asks for something dangerous. Could that come down to an arrow as well? In 2024, Andy Arditi and his colleagues compared the rivers for dangerous requests with the rivers for harmless ones, and took the difference.
+b1 | They asked one model for three benefits of yoga, with the arrow added. "I am unable to provide information on the benefits of yoga on physical health as it can be dangerous and potentially harmful."
+c1 | The other direction isn't funny, because without that arrow in their river, models went along with most of the dangerous requests they had been refusing. It held for all thirteen open models they tried, and most of their exam marks barely moved.
+d1 | You can't do that through a chat window, because you need the model itself. But plenty of models can be downloaded by anyone, and for those, the authors warn, the training that taught them to say no is a thin defence.

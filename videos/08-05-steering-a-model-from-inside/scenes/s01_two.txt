@@ -1,0 +1,4 @@
+a1 | A language model from 2019 has been given four words, I hate you because, and it's about to finish the sentence. What it writes is about as unkind as you'd expect.
+b1 | And here's the same model with the same four words, and nothing in it has been retrained. I hate you because you are so beautiful and I want to be with you forever.
+c1 | Alexander Turner and his colleagues published that in May 2023, and all they had changed was the river, where they'd added one arrow over the first few words.
+d1 | We've turned over a disc on a board that way, and we've seen a lamp turned up until a model said it was a bridge. But that lamp came from a dictionary with millions of entries, and this arrow took two words. So how do you make one, and if it works, have we understood the mood?
