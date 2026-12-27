@@ -112,7 +112,7 @@ def weave(c, x, y, w, h, read=1., a=1., t=0., crossings=True, edge=1.):
     if w < .004 or h < .004 or a < .01: return
     for g in (.30, .18, .08): ink(c, INK, .028 * a); c.rectangle(x - g, y - h - g, w + 2 * g, h + 2 * g); c.fill()
     if crossings:
-        c.save(); c.rectangle(x, y - h, w, h); c.clip(); ink(c, "#1D2029", a); c.paint(); texture(c, x, y, .24 * a); r = h * np.clip(read, 0, 1)
+        c.save(); c.rectangle(x, y - h, w, h); c.clip(); ink(c, "#212225", a); c.paint(); texture(c, x, y, .24 * a); r = h * np.clip(read, 0, 1)
         if r > .001:
             c.rectangle(x, y - r, w, r); c.clip(); texture(c, x, y, .85 * a); s = (t * .16 % 1.6 - .3) * (w + h); g = cairo.LinearGradient(x + s - .9, y, x + s + .9, y - .9); g.add_color_stop_rgba(0, 1, 1, 1, 0); g.add_color_stop_rgba(.5, 1, 1, 1, .16 * a); g.add_color_stop_rgba(1, 1, 1, 1, 0); c.set_source(g); c.paint()
         c.restore()
@@ -159,19 +159,20 @@ def tower(c, x, y, w, h, t=0., a=1.):
 # ---------------------------------------------------------------- nine valleys in space
 class Row(Painted):
     """Along x: size of the model, 40 million to 20 billion, by factors. Into the depth: the budget. Up: what's left above the floor, by factors. yaw 0 looks across the valleys, 90 looks along them; tip is how far from above (90 is straight down)."""
-    LN = lambda self, n: (np.log10(n) - 2.95) * 2.15           # n in millions
-    LK = lambda self, r: (np.log10(r) - np.log10(500) / 2) * 1.95      # r: budget, first = 1
-    LH = lambda self, s: (np.log10(s - FLOOR) - np.log10(1.05)) * 4.4 + .3
+    LN = lambda self, n: (np.log10(n) - 2.95) * 3.6           # n in millions
+    LK = lambda self, r: (np.log10(r) - np.log10(500) / 2) * 2.55      # r: budget, first = 1
+    LH = lambda self, s: (np.log10(s - FLOOR) - np.log10(1.05)) * 4.6
+    def tall(self, r, s): b = self.LH(LOSS[int(np.argmin(abs(np.log(REL / r))))]); return b + 2.3 * (self.LH(s) - b)          # each valley is drawn 2.3 times deeper; its bottom stays true
     def __init__(self, over=None, **v): super().__init__(Row.paint, live=True, **(dict(yaw=0., tip=16., zoom=1.12, cx=0., cy=-.1, n=1., wall=1., thread=0., gems=1., pick=0., roll=1.) | v)); self.over = over; self.last = None; self.fresh()
-    def at(self, n, r, s, v=None):
-        v = v or {k: t.get_value() for k, t in self.v.items()}; x, z, y = self.LN(n), self.LK(r), self.LH(s); a, b = np.radians(v["yaw"]), np.radians(v["tip"])
+    def at(self, n, r, s, v=None, y=None):
+        v = v or {k: t.get_value() for k, t in self.v.items()}; x, z, y = self.LN(n), self.LK(r), self.tall(r, s) if y is None else y; a, b = np.radians(v["yaw"]), np.radians(v["tip"])
         u = x * np.cos(a) + z * np.sin(a); d = -x * np.sin(a) + z * np.cos(a); sx, sy, dep = u, y * np.cos(b) + d * np.sin(b), d * np.cos(b) - y * np.sin(b); k = v["zoom"] * 13 / (13 + dep); return sx * k + v["cx"], sy * k + v["cy"], k, dep
     def paint(self, c, v):
         if not hasattr(self, "over"): return
         for i in sorted(range(9), key=lambda i: -self.at(BEST[i, 0], REL[i], LOSS[i], v)[3]):
             on = float(np.clip(v["n"] - i, 0, 1))
             if on < .01: continue
-            f = lambda n: np.interp(np.log(n), np.log(RUN[i][:, 0]), RUN[i][:, 1]); ns = np.geomspace(RUN[i][0, 0], RUN[i][-1, 0], 70); lift = (1 - on) * 1.2; P = [self.at(n, REL[i], f(n), v) for n in ns]; base = [self.at(n, REL[i], FLOOR + .55, v) for n in ns]; hot = 1. if v["pick"] < .01 or i in (1, 7) else 1 - .75 * v["pick"]; al = on * v["wall"] * hot
+            f = lambda n: np.interp(np.log(n), np.log(RUN[i][:, 0]), RUN[i][:, 1]); ns = np.geomspace(RUN[i][0, 0], RUN[i][-1, 0], 70); lift = (1 - on) * 1.2; P = [self.at(n, REL[i], f(n), v) for n in ns]; base = [self.at(n, REL[i], None, v, self.LH(BEST[i, 1]) - .75) for n in ns]; hot = 1. if v["pick"] < .01 or i in (1, 7) else 1 - .75 * v["pick"]; al = on * v["wall"] * hot
             if al > .01:
                 region(c, [p[0] for p in P], [p[1] - lift for p in base], [p[1] - lift for p in P]); g = cairo.LinearGradient(0, max(p[1] for p in P), 0, min(p[1] for p in base)); g.add_color_stop_rgba(0, *rgb("#3A4052"), .93 * al); g.add_color_stop_rgba(1, *rgb("#171A24"), .55 * al); c.set_source(g); c.fill(); stroke(c, [(p[0], p[1] - lift) for p in P], .045, INK, al)
                 for n, s in RUN[i]: x, y, k, _ = self.at(n, REL[i], s, v); disc(c, x, y - lift, .042 * k, SOFT, al)
@@ -184,11 +185,22 @@ class Row(Painted):
         if self.over: self.over(self, c, v)
 
 
-class Follow(VGroup):
-    """A label repainted from a function: Follow(lambda: (text, x, y, size, color)). New shapes are made only when the text changes."""
-    def __init__(self, fn, weight="SEMIBOLD", z=20):
-        super().__init__(); self.fn, self.w, self.z, self.key, self.fade = fn, weight, z, None, 1.; self.now(); self.add_updater(lambda m, dt=0: m.now())
-    def now(self):
-        s, x, y, size, col = self.fn()
-        if (s, size, col) != self.key: self.key = (s, size, col); self.submobjects = [label(s, 0, 0, size, col, self.w).set_z_index(self.z)]; self.off = self.submobjects[0].get_center().copy()
-        self.submobjects[0].move_to(self.off + A(x, y)); return self
+def veil(o=.93, z=-4): return Rectangle(width=14.6, height=8.4, stroke_width=0, fill_color=BG, fill_opacity=o).set_z_index(z)
+
+
+_txt = {}
+def ready(*strings): [_outline(s) for s in strings]          # texts that a painting will need, made beforehand
+def _outline(s, weight="SEMIBOLD"):
+    if (s, weight) not in _txt:
+        t = typed([s], 0, 0, 60, 0, INK, weight)[0]; t.shift(LEFT * t.get_center()[0]); _txt[s, weight] = [m.points[:, :2].copy() for m in t.family_members_with_points()]
+    return _txt[s, weight]
+def write(c, s, x, y, size=30, color=INK, a=1., weight="SEMIBOLD"):
+    """Text inside a painted picture, centred at x with its baseline at y. For counters and anything that changes all the time."""
+    if a < .01: return
+    z = size / 60; ink(c, color, a)
+    for q in _outline(s, weight):
+        q = q * z + (x, y); last = None
+        for i in range(0, len(q) - 3, 4):
+            if last is None or np.abs(q[i] - last).max() > 1e-5: c.move_to(*q[i])
+            c.curve_to(*q[i + 1], *q[i + 2], *q[i + 3]); last = q[i + 3]
+    c.fill()

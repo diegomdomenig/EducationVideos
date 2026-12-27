@@ -4,7 +4,7 @@ from kit import *
 T = dict(a1=0.4, b1=15.2, b2=21.8, b3=31.7, c1=36.0, d1=49.6)
 END = 54.9
 MUSIC = [(0, .45), (18, .5), (33, .6), (37, .75), (45, .6), (52, .7)]
-_six = {}
+_six = {}; TOKENS = ("She", "poured", "water", "from", "the", "bottle")
 
 
 def glyph(c, s, x, y, h, a=1., color=INK):
@@ -19,7 +19,7 @@ def glyph(c, s, x, y, h, a=1., color=INK):
 
 def paint(m, c, v):
     """A grid with cells of size z: from one huge crossing to a shimmer."""
-    z = v["z"]; W, H = 9.6, 5.0; x0, y0 = -W / 2 + .35, H / 2 - .35; fine = v["fine"]; t = m.time
+    z = v["cell"]; W, H = 9.6, 5.0; x0, y0 = -W / 2 + .35, H / 2 - .35; fine = v["fine"]; t = m.time
     if fine < 1:
         n, k = int(np.ceil(W / z)), int(np.ceil(H / z)); a = (1 - fine); c.save(); c.rectangle(x0, y0 - H, W, H); c.clip(); ink(c, "#1D2029", a); c.paint(); g = np.random.default_rng(1).uniform(.3, 1, (60, 120)); nx, ny = max(1, round(W / z)), max(1, round(H / z)); done = v["read"] * ny; now = int(done)
         for j in range(ny):
@@ -31,6 +31,10 @@ def paint(m, c, v):
         c.restore(); ink(c, INK, a); c.set_line_width(.035); c.rectangle(x0, y0 - H, W, H); c.stroke()
     if fine > 0:
         w, h = v["w"], v["h"]; weave(c, x0 + W / 2 - w / 2, y0 - H / 2 + h / 2, w, h, v["go"], fine, t)
+
+    if v["tok"] > .01:
+        for j, s in enumerate(TOKENS):
+            if v["read"] * 6 > j - .001: write(c, s, -5.65, y0 - H * (j + .5) / 6 - .1, 32, INK, v["tok"] * min(1, (v["read"] * 6 - j) * 6 + .2))
 
 
 def cross(m, c, v):
@@ -55,14 +59,14 @@ def cross(m, c, v):
 class Sheet(VoiceScene):
     T, sid = T, "s05_sheet"
     def construct(self):
-        S = Painted(paint, z=.8, read=0., six=0., fine=0., w=9.6, h=5., go=1.); S.shift(DOWN * 0); self.add(S); self.on("a1", "column"); cl = plate("a column for every parameter", .35, 2.95, 34); self.play(FadeIn(cl, shift=DOWN * .1), run_time=.4); self.on("a1", "row"); rl = plate("a row for every token", -4.55, -3.25, 34); self.play(FadeIn(rl), run_time=.4)
-        tk = Follow(lambda: (("She", "poured", "water", "from", "the", "bottle", "into")[min(6, int(S["read"] * 6.2))], -5.65, 2.15 - 5 * (min(5, int(S["read"] * 6.)) + .5) / 6, 32, INK)); self.play(FadeIn(tk), run_time=.3); self.play(S.to("read", 1.), run_time=self.left("b1", None, 0, -.3), rate_func=linear)
+        S = Painted(paint, cell=.8, read=0., six=0., fine=0., w=9.6, h=5., go=1., tok=0.); S.shift(DOWN * 0); self.add(S); self.on("a1", "column"); cl = plate("a column for every parameter", .35, 2.95, 34); self.play(FadeIn(cl, shift=DOWN * .1), run_time=.4); self.on("a1", "row"); rl = plate("a row for every token", -4.1, -3.38, 34); self.play(FadeIn(rl), run_time=.4)
+        ready(*TOKENS); [words(s, 60, INK, "BOLD") for s in "×+6"]; self.play(S.to("tok", 1.), run_time=.3); self.play(S.to("read", 1.), run_time=self.left("b1", None, 0, -.3), rate_func=linear)
         # ---- one crossing
-        C = Painted(cross, z=6, on=0., f=0., b=0., n=0.); self.add(C); top = [plate("one parameter", 0, 1.65, 32)]; self.play(C.to("on", 1.), FadeOut(cl), FadeOut(rl), FadeOut(tk), FadeIn(top[0]), run_time=.6); self.on("b1", "forward", d=.1) if self.renderer.time < self.t("b1", "forward") else None
-        fw = label("forward", -4.45, .75, 36); self.play(C.to("f", 1.), FadeIn(fw), run_time=.5); self.on("b1", "multiplied"); self.play(C.to("n", 1.), run_time=.35); self.on("b1", "added"); self.play(C.to("n", 2.), run_time=.35)
-        self.on("b2", "back"); bw = label("back", 3.6, 1.6, 36); self.play(C.to("f", 0.), C.to("b", 1.), FadeIn(bw), run_time=.5); self.on("b2", "handed"); self.play(C.to("n", 4.), run_time=.7); self.on("b2", "share"); self.play(C.to("n", 6.), run_time=.7); tot = plate("2 + 4 = 6", 0, -2.2, 48, GOLD, GOLD); self.on("b2", "more", d=-.6); self.play(FadeIn(tot, scale=.9), run_time=.4)
+        C = Painted(cross, z=6, on=0., f=0., b=0., n=0.); self.add(C); top = [plate("one parameter", 0, 1.65, 32)]; self.play(C.to("on", 1.), FadeOut(cl), FadeOut(rl), S.to("tok", 0.), FadeIn(top[0]), run_time=.6); self.on("b1", "forward", d=.1) if self.renderer.time < self.t("b1", "forward") else None
+        fw = label("forward", -4.45, .75, 36).set_z_index(20); self.play(C.to("f", 1.), FadeIn(fw), run_time=.5); self.on("b1", "multiplied"); self.play(C.to("n", 1.), run_time=.35); self.on("b1", "added"); self.play(C.to("n", 2.), run_time=.35)
+        self.on("b2", "back"); bw = label("back", 3.6, 1.6, 36).set_z_index(20); self.play(C.to("f", 0.), C.to("b", 1.), FadeIn(bw), run_time=.5); self.on("b2", "handed"); self.play(C.to("n", 4.), run_time=.7); self.on("b2", "share"); self.play(C.to("n", 6.), run_time=.7); tot = plate("2 + 4 = 6", 0, -2.2, 48, GOLD, GOLD); self.on("b2", "more", d=-.6); self.play(FadeIn(tot, scale=.9), run_time=.4)
         self.until(self.T["b3"] - .1); self.play(C.to("on", 0.), FadeOut(top[0]), FadeOut(fw), FadeOut(bw), FadeOut(tot), C.to("n", 0.), C.to("b", 0.), run_time=.6); self.play(S.to("six", 1.), run_time=.9); self.on("b3", "area", d=-.4); ar = plate("area = the bill", .35, -.4, 54, GOLD, GOLD); self.play(S.to("fine", 1.), FadeIn(ar), run_time=.9)
         # ---- GPT-3
-        self.until(self.T["c1"] - .1); self.play(FadeOut(ar), S.to("w", 7.6), S.to("h", 2.6), S.to("go", .0), run_time=.9); src = source("Brown et al. 2020, Table D.1"); g3 = plate("GPT-3", .35, 3.3, 40, GOLD, GOLD); self.play(FadeIn(g3), FadeIn(src), run_time=.3); self.play(S.to("go", 1.), run_time=.1); S.set(go=0.); p = plate("175 billion parameters", .35, 1.75, 34); self.on("c1", "175"); self.play(FadeIn(p), S.to("go", .3), run_time=.6); self.on("c1", "300"); q = plate("300 billion tokens", -5.0, -1.55, 34); self.play(FadeIn(q), S.to("go", .65), run_time=.8)
-        self.on("c1", "times"); e = plate("6 × 175 billion × 300 billion", .35, -2.35, 38); self.play(FadeIn(e), S.to("go", 1.), run_time=1.2); self.on("c1", "zeros", d=-.8); e2 = plate("315,000,000,000,000,000,000,000", .35, -2.35, 38, GOLD, GOLD); self.play(FadeOut(e), FadeIn(e2), run_time=.4); self.on("c1", "years", d=-.4); yr = plate("ten years", .35, -.35, 54, GOLD, GOLD); self.play(FadeIn(yr), run_time=.35)
-        self.until(self.T["d1"] - .1); self.play(*[FadeOut(x) for x in (p, q, e2, yr, g3, src)], run_time=.4); st = plate("same area, same bill", .35, -3.35, 34, GOLD, GOLD); self.play(S.to("w", 11.6), S.to("h", 1.70), FadeIn(st), run_time=1.3); self.play(S.to("w", 3.6), S.to("h", 5.49), run_time=1.7); self.play(S.to("w", 6.2), S.to("h", 3.19), run_time=max(.6, END - .5 - self.renderer.time)); self.finish(END)
+        self.until(self.T["c1"] - .1); self.play(FadeOut(ar), S.to("w", 6.4), S.to("h", 3.1), S.to("go", .0), run_time=.9); src = source("Brown et al. 2020, Table D.1"); g3 = plate("GPT-3", .35, 3.3, 40, GOLD, GOLD); self.play(FadeIn(g3), FadeIn(src), run_time=.3); self.play(S.to("go", 1.), run_time=.1); S.set(go=0.); p = plate("175 billion parameters", .35, 1.75, 34); self.on("c1", "175"); self.play(FadeIn(p), S.to("go", .3), run_time=.6); self.on("c1", "300"); q = plate("300 billion tokens", -4.95, -.35, 30); self.play(FadeIn(q), S.to("go", .65), run_time=.8)
+        self.on("c1", "times"); e = plate("6 × 175 billion × 300 billion", .35, -2.6, 38); self.play(FadeIn(e), S.to("go", 1.), run_time=1.2); self.on("c1", "zeros", d=-.8); e2 = plate("315,000,000,000,000,000,000,000", .35, -2.6, 38, GOLD, GOLD); self.play(FadeOut(e), FadeIn(e2), run_time=.4); self.on("c1", "years", d=-.4); yr = plate("ten years", .35, -.35, 54, GOLD, GOLD); self.play(FadeIn(yr), run_time=.35)
+        self.until(self.T["d1"] - .1); self.play(*[FadeOut(x) for x in (p, q, e2, yr, g3, src)], run_time=.4); st = plate("same area, same bill", .35, -3.4, 34, GOLD, GOLD); self.play(S.to("w", 11.6), S.to("h", 1.70), FadeIn(st), run_time=1.3); self.play(S.to("w", 4.0), S.to("h", 4.93), run_time=1.7); self.play(S.to("w", 6.2), S.to("h", 3.19), run_time=max(.6, END - .5 - self.renderer.time)); self.finish(END)
