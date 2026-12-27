@@ -1,0 +1,5 @@
+a1 | Here are twelve sizes of neural network, and they all have the same job. They're shown a handwritten number that's fifty digits long, and if they read all of it correctly, they score a point.
+b1 | The smallest one never manages it, the next one doesn't either, and the third gets there so rarely that you can't see it on the plot.
+b2 | But somewhere around here they start to get it right, and it looks as if an ability has just switched on.
+c1 | Now I'll change one thing, and it isn't the networks or their answers. This one read forty-five of the fifty digits correctly, and got nothing for it. So let's use a gentler ruler, with a mark for every digit.
+d1 | And the sudden start is gone. So did the networks jump, or did the ruler?

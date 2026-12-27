@@ -1,9 +1,0 @@
-speed=0.97
-a1 | In 2022, this question mattered a great deal. One thing about language models had become reassuringly predictable.
-a2 | Make the model bigger, give it more text, and its average prediction error falls along a smooth curve. You could forecast it before you spent the money.
-b1 | But nobody uses a model for its average error. We want to know whether it can add, or pass an exam. And there, the plots looked like this.
-c1 | On simple arithmetic, the smaller versions of GPT-3 score close to zero. Then, at thirteen billion parameters, the score lifts off the floor.
-c2 | Sixteen researchers collected examples like this one, and gave them a name. Emergent abilities. Not present in smaller models, but present in larger ones.
-c3 | They compared the pattern to a phase transition, like water turning to ice.
-d1 | Think about what that would mean. If abilities switch on without warning, then nobody can tell you what the next, larger model will be able to do.
-d2 | That's exciting if the ability is translation. It's less comfortable if it's something dangerous.

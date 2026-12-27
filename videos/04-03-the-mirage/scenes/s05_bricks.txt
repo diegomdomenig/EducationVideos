@@ -1,0 +1,6 @@
+a1 | But wait, a language model's line is smooth. So how can a smooth line and a cliff come from the same model?
+b1 | Say there's only one right answer, fifty tokens long, and every token costs the model one brick of surprise. A brick cuts the chance in half, so after fifty halvings, there's about one chance in a quadrillion.
+c1 | Now we go down the line, where every gridline takes away a third of the bricks. That leaves thirty-three, then twenty-two, then fifteen. And with ten, the chance is still only one in a thousand.
+c2 | What do you think will happen if we keep going?
+d1 | A bit over four bricks make it five percent. Then it's thirteen, twenty-six, forty-one, and with less than one brick left, the whole answer is right more than half of the time.
+e1 | The surprise shrinks by the same share at every step, and still the chance lies on the floor for a long time before it takes off.

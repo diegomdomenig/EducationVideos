@@ -1,7 +1,0 @@
-speed=0.97
-a1 | The Stanford team tried this with GPT-3. Same answers, to the same sums.
-a2 | Instead of asking whether the whole answer was right, they counted how many tokens were wrong. Most of the cliff turned into a slope.
-b1 | Then they looked at a large public benchmark, at the abilities people had labelled as emergent. More than ninety-two percent had been marked with one of two all-or-nothing scores.
-c1 | And then came their best move. They went to image recognition, where they knew of no reports of sudden abilities, and set out to create one.
-c2 | They took ordinary networks that improve gradually, chose a harsh enough ruler, and there it was. An emergent ability, made to order.
-c3 | That's the trick I opened with.

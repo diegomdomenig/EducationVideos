@@ -1,0 +1,4 @@
+a1 | So did the networks jump, or did the ruler? For our fifty digits it was the ruler. For GPT-3 and its sums, the ruler had hidden the progress of the smaller models. And some thresholds stay when you change it.
+b1 | A harsh ruler can create a jump that isn't there, and an average can hide one that is. So if somebody shows you a cliff, ask what the ruler rewards, and if they show you a smooth line, ask what's been averaged.
+c1 | We can forecast a model's average surprise before it exists, but nobody can reliably do that for its abilities yet. You mostly have to build it and see.
+c2 | And that can take thousands of chips, which you'd think are busy calculating the whole time.

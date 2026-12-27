@@ -1,0 +1,5 @@
+a1 | If p is the chance of getting one digit right, and the number is L digits long, then the chance of a perfect answer is about p to the power L.
+b1 | Now let's go back to the smooth curve, and ask for longer numbers. With five digits it begins to sag, and with ten and twenty, the small networks sink to the floor. What will it look like at fifty?
+c1 | It's the plot we started with. The networks haven't changed, but we've asked for fifty things to go right at once, and you won't get that until each of them is almost certain.
+d1 | For this network, the formula says thirty-five percent on ten digits, and when we tested it, we got thirty-four point seven. It fits so well because one mistake here says nothing about the next.
+e1 | That doesn't make the takeoff a lie. If you really need all fifty digits, the small networks are useless to you, and the large ones aren't.

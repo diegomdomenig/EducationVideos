@@ -1,0 +1,6 @@
+a1 | It's tempting to say now that emergence has been debunked, but let's be as strict with this paper as it was with the others.
+b1 | Its GPT-3 plot only has four models in it, and between the third and the fourth, the size goes up twenty-six times, so any of these curves would fit.
+c1 | And the team from 2022 had thought of the ruler too. Exact match, they warn, "may disguise compounding incremental improvements as emergence". But when they gave partial credit on three tasks, the takeoff stayed.
+d1 | They also measured the surprise, and the small models had indeed been improving quietly. But in their clearest example, the curve still has a bend, right where the ability appears.
+e1 | And the Stanford team did think that the abilities reported so far were probably a mirage, but they never ruled out real ones.
+e2 | "Nothing in this paper should be interpreted as claiming that large language models cannot display emergent abilities."

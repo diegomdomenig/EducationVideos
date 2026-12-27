@@ -1,0 +1,7 @@
+a1 | For fifty handwritten digits, nobody loses any sleep over that. But for language models it matters a lot. As they grow, their average surprise falls along a line, so steadily that you can say where the next one will land.
+b1 | But can they add two numbers, or pass an exam? Last time we ended with a sum, and a chart that didn't look like a line at all, and here it is.
+c1 | This is GPT-3 doing arithmetic, with larger versions to the right. The small ones solve next to none of the problems, until at thirteen billion parameters the score lifts off the floor.
+d1 | In 2022, sixteen researchers collected plots like this one, and called what they saw emergent abilities, which the small models don't have and the large ones do.
+d2 | They compared it to a phase transition.
+e1 | If abilities can switch on without a warning, nobody can tell you what the next model will be able to do, and that might be something dangerous.
+e2 | So before we believe in the jump, let's find out what a ruler can do on its own.

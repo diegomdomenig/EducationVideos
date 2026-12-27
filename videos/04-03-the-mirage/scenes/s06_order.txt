@@ -1,0 +1,5 @@
+a1 | In 2023, three researchers at Stanford said that this had happened in those plots. Emergent abilities, they wrote, appear due to "the researcher's choice of metric rather than due to fundamental changes in model behavior with scale."
+b1 | A metric is a ruler, so they swapped it. When GPT-3 adds four-digit numbers and only perfect answers count, the three smaller models score nothing on this test.
+c1 | But count the wrong tokens in the same answers, and those three aren't equal any more. It's five wrong, then not quite four, then three and a half. The last step is still the largest, and I'll come back to that.
+e1 | My favourite part is what they did next. If a ruler can make an ability appear, you should be able to produce one anywhere. So they went to image recognition, where they knew of no sudden abilities, took ordinary networks that improve gradually, and marked them harshly enough.
+f1 | And there it was, made to order, which is the trick I opened with.

@@ -1,0 +1,6 @@
+a1 | Let's take one of our small networks, which reads a single digit correctly nine times out of ten.
+a2 | Give it a number with ten digits, and it only scores if all ten are right. How often do you think it will?
+b1 | About thirty-five percent of the time. To see where the rest goes, let's send a hundred numbers through at once, with a lock for every digit that only opens if it's read correctly.
+c1 | The first lock only stops about a tenth of them, but every lock after it takes a tenth of what's left, and nine tenths multiplied by itself ten times is roughly a third.
+d1 | And if the network gets a little better? With about ninety-five percent per digit, nearly sixty of them get through, and with ninety-nine, it's ninety.
+d2 | A small step for a digit is a large one for the whole number.

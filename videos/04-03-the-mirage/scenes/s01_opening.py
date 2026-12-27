@@ -1,45 +1,22 @@
 """4.3, scene 1: the same answers under two rulers. Every point and every red digit is measured."""
-import collections, json, pathlib, sys
-import numpy as np
-HERE = pathlib.Path(__file__).resolve().parent; ROOT = HERE.parents[2]
-sys.path[:0] = [str(ROOT / "tools"), str(HERE.parent / "experiments")]
-from style import *
-from scipy.interpolate import PchipInterpolator
-import read_digits as R
+from kit import *
 
-T = dict(a1=0.8, a2=5.2, b1=11.3, b2=13.0, b3=15.4, c1=17.7, c2=21.7, d1=24.5, d2=28.8,
-         e1=33.9, e2=35.8, e3=37.7)          # when each line of narration starts, in seconds
-END = 44.6
-MUSIC = [(0, .35), (10, .35), (11, .1), (17.5, .1), (21, .8), (24.5, .3), (29, .3), (33, 1), (35.5, .6), (37, .05), (39, .1), (40.5, .9), (44.6, .9)]   # sparse, takes off, waits, lifts with the new ruler
-
-by = collections.defaultdict(list)
-for r in json.loads((HERE.parent / "data/read_digits.json").read_text())["models"]: by[r["params"]].append(r)
-PARAMS = sorted(by)
-WHOLE = np.array([np.mean([r["exact"]["50"] for r in by[p]]) for p in PARAMS])
-DIGIT = np.array([np.mean([r["digit"] for r in by[p]]) for p in PARAMS])
-EX = json.loads((HERE.parent / "data/example_number.json").read_text()); BAD = np.array(EX["wrong"], bool)
+T = dict(a1=0.4, b1=9.9, b2=16.8, c1=22.9, d1=38.0)
+END = 48.4
+MUSIC = [(0, .35), (9, .35), (10, .1), (17, .1), (20.5, .8), (23, .3), (33, .3), (35, 1), (38, .6), (40, .05), (42, .1), (44.5, .9), (50, .9)]   # sparse, takes off, waits, lifts with the new ruler
 
 X0, X1, Y0, Y1 = -4.55, 5.75, -1.05, 2.95
-lx = np.log(PARAMS); XS = X0 + .35 + (lx - lx[0]) / (lx[-1] - lx[0]) * (X1 - X0 - .7)
+lx = LX; XS = X0 + .35 + (lx - lx[0]) / (lx[-1] - lx[0]) * (X1 - X0 - .7)
 yv = lambda v: Y0 + v * (Y1 - Y0)
 smooth01 = lambda t: t * t * (3 - 2 * t)
 
 
-def ruler(color, label):
-    """The y-axis, drawn as a real ruler."""
-    w, x = .70, X0 - .12
-    g = VGroup(RoundedRectangle(width=w, height=Y1 - Y0 + .34, corner_radius=.07, stroke_color=color, stroke_width=1.8,
-                                fill_color=interpolate_color(ManimColor(BG), ManimColor(color), .10), fill_opacity=1).move_to([x - w / 2, (Y0 + Y1) / 2, 0]))
-    for k in range(51):
-        l = .22 if k % 10 == 0 else .14 if k % 5 == 0 else .08
-        g.add(Line([x - l, yv(k / 50), 0], [x, yv(k / 50), 0], stroke_width=1.8 if k % 10 == 0 else 1, color=color))
-    for k in range(6):
-        g.add(words(f"{k * 20}", 16, color).move_to([x - .46, yv(k / 5), 0]))
-    t = words(label, 25, color, "SEMIBOLD"); t.move_to([x - w + t.width / 2, Y1 + .52, 0]); g.add(t)
-    return g
+_axis = ruler
+def ruler(color, label): return _axis(color, label, X0 - .12, Y0, Y1)
 
 
-class Opening(TimedScene):
+class Opening(VoiceScene):
+    T, sid = T, "s01_opening"
     def construct(self):
         # ---- the family: one dot of light per 100 parameters
         fam = VGroup(*[sunflower(max(1, round(p / 100))) for p in PARAMS])
@@ -48,37 +25,35 @@ class Opening(TimedScene):
             fw = max(f.width, .1); f.move_to([x + fw / 2, .55, 0]); x += fw + gaps
         fam.scale(1.45, about_point=[0, .55, 0])
         for f in fam: f.set_color([GOLD, INK]).set_sheen_direction(UR)
-        lo, hi = words(f"{PARAMS[0]} parameters", 23, DIM), words(f"{PARAMS[-1]:,}", 23, DIM)
+        lo, hi = words(f"{PARAMS[0]} parameters", 32, SOFT), words(f"{PARAMS[-1]:,}", 32, SOFT)
         lo.next_to([fam[0].get_x(), -.95, 0], DOWN, buff=0).align_to(fam[0], LEFT); hi.move_to([fam[-1].get_x(), lo.get_y(), 0])
-        key = words("one dot = 100 parameters", 21, DIM).move_to([0, lo.get_y(), 0])
-        self.until(.5)
-        self.play(LaggedStart(*[FadeIn(f, scale=.3) for f in fam], lag_ratio=.22), run_time=3.6)
-        self.play(FadeIn(lo), FadeIn(hi), FadeIn(key), run_time=.7)
+        key = words("one dot = 100 parameters", 32, SOFT).move_to([0, lo.get_y(), 0])
+        self.play(LaggedStart(*[FadeIn(f, scale=.3, run_time=.5) for f in fam[::-1]], lag_ratio=.3), run_time=2.0)
+        self.play(FadeIn(lo), FadeIn(hi), FadeIn(key), run_time=.5)
 
         # ---- the job: a real fifty-digit number, first close up, then whole
-        imgs = R.load("t10k-images-idx3-ubyte.gz", 16).reshape(-1, 28, 28)
         cell = lambda k: np.array([(k % 25 - 12) * .47, -2.62 - .56 * (k // 25), 0])
-        digits = VGroup(*[ink_shape(imgs[i], .50).move_to(cell(k)) for k, i in enumerate(EX["indices"])])
+        digits = fifty()
         for d in digits: d.save_state()
         for k, d in enumerate(digits): d.scale(3.1).move_to([(k - 3.2) * 1.5, -2.65, 0])
-        big = digits.copy(); self.until(T["a2"] - .5)
-        self.play(FadeOut(key), LaggedStart(*[FadeIn(d, shift=LEFT * .8) for d in digits[:9]], lag_ratio=.08), run_time=1.3)
+        self.on("a1", "theyre", d=-.3)
+        self.play(FadeOut(key), LaggedStart(*[FadeIn(d, shift=LEFT * .8) for d in digits[:9]], lag_ratio=.08), run_time=1.0)
         self.add(digits)
-        self.play(digits.animate(rate_func=linear).shift(LEFT * 1.6), run_time=1.5)
+        self.play(digits.animate(rate_func=linear).shift(LEFT * 1.3), run_time=.9)
         frame = RoundedRectangle(width=12.15, height=1.24, corner_radius=.12, stroke_color=GOLD, stroke_width=2).move_to([0, -2.9, 0])
-        self.play(LaggedStart(*[d.animate.restore() for d in digits], lag_ratio=.012), run_time=1.6)
-        self.play(Create(frame), run_time=.7)
+        self.play(LaggedStart(*[d.animate.restore() for d in digits], lag_ratio=.012), run_time=1.3)
+        self.play(Create(frame), run_time=.5)
 
         # ---- the family condenses into points on a plot
         R1 = ruler(GOLD, "Whole numbers read without a mistake (%)")
         base = Line([X0, Y0, 0], [X1, Y0, 0], color=DIM, stroke_width=1.5)
-        axis = words("bigger networks", 21, DIM).move_to([X1 - .55, Y0 - .30, 0], aligned_edge=RIGHT)
-        arrow = Arrow([X1 - .42, Y0 - .30, 0], [X1 + .10, Y0 - .30, 0], buff=0, color=DIM, stroke_width=2.5, tip_length=.13)
+        axis = words("bigger networks", 30, SOFT).move_to([X1 - .55, Y0 - .37, 0], aligned_edge=RIGHT)
+        arrow = Arrow([X1 - .42, Y0 - .37, 0], [X1 + .10, Y0 - .37, 0], buff=0, color=DIM, stroke_width=2.5, tip_length=.13)
         grid = VGroup(*[Line([X0, yv(k / 5), 0], [X1, yv(k / 5), 0], stroke_width=1, color=FAINT) for k in range(1, 6)])
-        note = words("each point: 3–5 networks, 20,000 numbers each", 18, DIM).move_to([X0, Y0 - .30, 0], aligned_edge=LEFT)
+        note = words("3–5 networks per point", 29, SOFT).move_to([X0, Y0 - .37, 0], aligned_edge=LEFT)
         seats = VGroup(*[Dot([a, Y0, 0], .035, color=DIM) for a in XS])
         self.play(FadeOut(lo), FadeOut(hi), LaggedStart(*[Transform(f, s) for f, s in zip(fam, seats)], lag_ratio=.03),
-                  FadeIn(R1, shift=RIGHT * .5), FadeIn(grid), FadeIn(note), Create(base), FadeIn(axis), GrowArrow(arrow), run_time=1.5)
+                  FadeIn(R1, shift=RIGHT * .5), FadeIn(grid), FadeIn(note), Create(base), FadeIn(axis), GrowArrow(arrow), run_time=1.2)
         self.remove(fam); self.add(seats)
 
         # ---- marking: one mark for the whole number
@@ -107,11 +82,11 @@ class Opening(TimedScene):
             d.add_updater(lambda d, i=i: d.move_to([XS[i], yv(vals()[i]), 0]).set_fill(color=tint()))
         self.add(area, line)
 
-        info = lambda i: words(f"{PARAMS[i]:,} parameters", 22, DIM).move_to([-5.98, -1.93, 0], aligned_edge=LEFT)
+        info = lambda i: words(f"{PARAMS[i]:,} parameters", 32, SOFT).move_to([-5.98, -1.97, 0], aligned_edge=LEFT)
         def mark(i):
             n = int(BAD[i].sum())
-            t = words("no mistakes" if n == 0 else f"{n} mistake" + "s" * (n > 1), 22, GOLD if n == 0 else WRONG, "SEMIBOLD")
-            return t.move_to([5.98, -1.93, 0], aligned_edge=RIGHT)
+            t = words("no mistakes" if n == 0 else f"{n} mistake" + "s" * (n > 1), 32, GOLD if n == 0 else WRONG, "SEMIBOLD")
+            return t.move_to([5.98, -1.97, 0], aligned_edge=RIGHT)
         cur = [None, None]
         def read(i, rt, sweep=True):
             """Network i reads the number. Digits it got wrong turn red."""
@@ -123,48 +98,46 @@ class Opening(TimedScene):
             self.play(*old, Succession(Wait(.2), FadeIn(a, run_time=.2)), turn, frame.animate.set_stroke(GOLD if not BAD[i].any() else WRONG),
                       ring.animate.scale(3.6).set_stroke(opacity=0), seen.animate(rate_func=linear).set_value(i), Succession(Wait(.2), FadeIn(b, run_time=.2)), run_time=rt)
             self.remove(ring, seats[i]); cur[:] = [a, b]
-        self.until(T["b1"] - .15); read(0, 1.6)
-        self.until(T["b2"] - .1); read(1, 1.6)
-        self.until(T["b3"] - .1); read(2, 1.0, False); read(3, .9, False)
-        self.until(T["c1"] + .2)
-        for i in range(4, 12): read(i, .46, False)
+        self.on("b1", "smallest"); read(0, 1.3)
+        self.on("b1", "next"); read(1, 1.2)
+        self.on("b1", "third", d=-.2); read(2, 1.2)
+        self.on("b2", "somewhere", d=-.1)
+        for i in range(3, 12): read(i, .36, False)
 
-        # ---- "an ability switched on"
-        self.until(T["c2"] + .1)
+        # ---- "an ability has just switched on"
         streak = curve().set_stroke("#FFFFFF", 9); lift = [Circle(.09, color=GOLD, stroke_width=3).move_to(dots[i].get_center()) for i in range(3, 12)]
         self.play(ShowPassingFlash(streak, time_width=.35), LaggedStart(*[c.animate.scale(3.4).set_stroke(opacity=0) for c in lift], lag_ratio=.13), run_time=2.0)
         self.remove(*lift)
 
         # ---- same networks, same answers
-        self.until(T["d1"] + 1.4); read_i = 2
+        self.on("c1", "this"); read_i = 2
         a, b = info(read_i), mark(read_i)
         self.play(*[FadeOut(o) for o in cur], run_time=.25)
         self.play(FadeIn(a), FadeIn(b), *[d.animate.set_fill(WRONG if x else INK) for d, x in zip(digits, BAD[read_i])],
                   frame.animate.set_stroke(WRONG), Indicate(dots[read_i], 1.6, GOLD), run_time=.9)
-        cur[:] = [a, b]; self.until(T["d2"])
+        cur[:] = [a, b]; self.on("c1", "lets")
 
         # ---- only the marking changes: one frame becomes fifty, one ruler becomes another
         boxes = VGroup(*[RoundedRectangle(width=.41, height=.50, corner_radius=.06, stroke_width=1.6, stroke_color=WRONG if x else INK).move_to(cell(k)) for k, x in enumerate(BAD[read_i])])
         ghost = curve().set_stroke(GOLD, 2, .28); R2 = ruler(INK, "Digits read correctly (%)")
         gdots = VGroup(*[Dot(d.get_center(), .035, color=GOLD, fill_opacity=.35) for d in dots])
-        right = words(f"{50 - int(BAD[read_i].sum())} of 50 right", 22, INK, "SEMIBOLD").move_to([5.98, -1.93, 0], aligned_edge=RIGHT)
+        right = words(f"{50 - int(BAD[read_i].sum())} of 50 right", 32, INK, "SEMIBOLD").move_to([5.98, -1.97, 0], aligned_edge=RIGHT)
         self.play(FadeOut(frame, run_time=.5), FadeOut(cur[1], run_time=.4), FadeOut(R1, shift=LEFT * .9, run_time=.9),
                   LaggedStart(*[FadeIn(b, scale=1.5) for b in boxes], lag_ratio=.03), run_time=1.5)
         self.play(FadeIn(R2, shift=RIGHT * .6), FadeIn(right), run_time=.7)
-        self.add(ghost, gdots, area, line, dots)
-        self.play(m.animate(rate_func=linear).set_value(1), run_time=3.0)
+        self.add(ghost, gdots, area, line, dots); self.on("c1", "digit", d=.45)
+        self.play(m.animate(rate_func=linear).set_value(1), run_time=2.6)
 
         # ---- did the networks jump, or the ruler?
-        self.until(T["e2"] - .1)
-        self.play(LaggedStart(*[Indicate(d, 1.5, INK) for d in dots], lag_ratio=.06), run_time=1.5)
-        self.until(T["e3"] - .15)
+        self.on("d1", "networks")
+        self.play(LaggedStart(*[Indicate(d, 1.5, INK) for d in dots], lag_ratio=.06), run_time=1.0)
+        self.on("d1", "ruler", d=-.2)
         self.play(m.animate(rate_func=smooth).set_value(0), FadeOut(R2, shift=LEFT * .6, run_time=.6), Succession(Wait(.65), FadeIn(R1, shift=RIGHT * .6, run_time=.75)),
                   FadeOut(boxes), FadeIn(frame), FadeOut(right, run_time=.5), Succession(Wait(.6), FadeIn(cur[1], run_time=.6)), run_time=1.5)
-        title = words("The Mirage", 74, INK, "SEMIBOLD").move_to([0, -2.05, 0]); sub = words("Do abilities suddenly emerge?", 27, GOLD).next_to(title, DOWN, buff=.3)
+        title = words("The Mirage", 74, INK, "SEMIBOLD").move_to([0, -2.05, 0]); sub = words("Do abilities suddenly emerge?", 36, GOLD).next_to(title, DOWN, buff=.3)
         for d in dots: d.clear_updaters()
-        line.clear_updaters(); area.clear_updaters(); self.until(39.5)
+        line.clear_updaters(); area.clear_updaters(); self.wait(.4)
         gold = curve(); m.set_value(1); white = curve().set_stroke(opacity=.75); m.set_value(0)
         self.add(gold); self.play(*[FadeOut(x) for x in self.mobjects if x is not gold], gold.animate.set_stroke(opacity=.9), run_time=.9)
         self.play(FadeIn(white), FadeIn(title, shift=UP * .15), run_time=.9); self.play(FadeIn(sub), run_time=.5)
-        self.until(END - .5); self.play(*[FadeOut(x) for x in self.mobjects], run_time=.5)
-        print("animations:", self.renderer.num_plays)
+        self.finish(END, .45)

@@ -1,0 +1,10 @@
+a1 | So a harsh ruler can make a jump that isn't there. Could a gentle one hide a sudden start that's real?
+b1 | Here's a tiny model that we trained to add four-digit numbers. The curve is the chance it gives to the correct digit, averaged over the five digits of the answer.
+c1 | It climbs to about eighty percent and settles there, and yet only one in ten of its complete answers is right. What could it be stuck on?
+d1 | Let's split the average into its five digits. The first one is solved, and so is the last, but the tens digit is sitting at ten percent.
+e1 | With ten digits to choose from, that's a guess, and the whole answer comes out right about as often as the guess does.
+f1 | For fifteen hundred steps, more than half of its training, that line hardly moves. And you can't blame the ruler, because the chance of a single digit isn't all or nothing.
+g1 | Then it starts to learn, and the complete answers rise along with it, while the average only slopes gently from eighty to ninety.
+i1 | It's only a toy. But the smooth line of a language model is an average as well, over every kind of text at once, and it could be hiding a great many small jumps.
+j1 | In 2024, a team at Tsinghua University and Zhipu AI followed three language models through their training. On hard exam questions, all three were guessing until their average surprise had dropped below a certain point, which was about the same for each of them.
+k1 | They tried a gentle ruler too, the chance given to the right answer, and the flat stretch stayed.
