@@ -1,0 +1,6 @@
+a1 | The same group also tried questions of common sense, with five answers to choose from and an answer key as the checker, and there's one I'm rather fond of. A squirrel ran up to its home, so where is the small dog likely to be barking up?
+a2 | The model wrote: "Squirrels are not small dogs. Therefore, the answer is tree."
+b1 | That's correct, and so is the bit about squirrels, but the one doesn't follow from the other. The checker only looks at the answer, so it would keep a page like this one, and with five choices, even a blind guess is right one time in five.
+c1 | On the whole the loop still helped a lot. On new questions, the model started at thirty-seven percent. Training it on the right answers alone, without any reasoning, got it to sixty. And the loop, where it learned from its own reasoning, got it to sixty-nine.
+d1 | I should say that they didn't roll dice the way we did. Their model wrote down its likeliest answer, once for every question, and its luck came from having thousands of questions.
+d2 | When they did let it roll the dice, to get more winners, more of them were right for the wrong reasons. In the sums, the working dissolved into nonsense, and the model got stuck.

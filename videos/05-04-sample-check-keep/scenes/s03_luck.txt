@@ -1,0 +1,8 @@
+a1 | So let's have it play twenty-seven times. Since one path in twenty-seven wins, you might expect to see about one win.
+b1 | We got none at all, which isn't unusual, since it happens in more than a third of such rounds. There's nothing to learn from yet, so we play another one.
+c1 | And there it is, on the ninth try, a complete and correct solution, written out step by step. But nobody has ever shown the model one, so where did it come from?
+d1 | It came from the model itself. That was luck, of course, but it's as good an example as anyone could have written, so we can do with it what we did two videos ago, and fine-tune on it.
+e1 | On the tree, I'll stand in for that with something simpler: every win adds one more strand along its path. How much a single win counts is my choice.
+e2 | There were two wins in this round, which makes three strands out of twenty-nine, so the lucky path now comes up about one time in ten.
+f1 | And then we go round again. The next rounds bring one win, then two, and then ten, which was lucky again. But every win makes the next one more likely, so luck has less and less to do with it. After eight rounds, it solves the puzzle about seven times in ten.
+g1 | And that's the whole method: you sample a lot of attempts, check them, keep the winners to train on, and repeat. The first win is luck, and the loop turns luck into a habit.

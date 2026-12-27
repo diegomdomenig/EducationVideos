@@ -1,0 +1,3 @@
+a1 | But look at what all of this depends on. Suppose that this one strand had been missing at the start, and nothing else had changed. How many rounds would it take now?
+b1 | It would never get there. The calculator works as well as before, but it says "wrong" every single time, so there's never anything to keep.
+c1 | You might have thought that learning needs correct examples from somebody who knows. It turns out that being able to recognise a right answer is enough, as long as the model gets there by itself every now and then.

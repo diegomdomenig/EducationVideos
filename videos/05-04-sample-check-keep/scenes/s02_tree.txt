@@ -1,0 +1,5 @@
+a1 | Let's draw everything that you could possibly do. First you pick two of the three numbers, and there are three ways to do that. Then you add them, subtract the smaller from the larger, or multiply them, which makes nine first moves.
+b1 | Now two numbers are left, and you choose a sign once more, so there are twenty-seven paths through this game, and at the end of each one hangs a number. Some of them end on the same number, but they got there by different moves, so I count them all.
+c1 | Only one of them says twenty-two: five times three, and then plus seven.
+d1 | Our model is going to be as plain as possible. Think of the trunk as a cable with twenty-seven strands, one for each leaf. To play, it picks a strand blindly and follows it to the end, so the thicker a branch is, the more often it's taken.
+d2 | A rule like that, which says how likely every move is, is called a policy. At the start all twenty-seven are equal, and it has no idea that one of them is better.

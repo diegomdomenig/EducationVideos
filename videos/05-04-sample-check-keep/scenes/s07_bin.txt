@@ -1,0 +1,5 @@
+a1 | So we have an answer to our question. You can learn from nothing but right and wrong, as long as you're lucky now and then. But I'd like you to look at what we've thrown away, which is a hundred and fifty-three of our two hundred and sixteen attempts.
+b1 | Here's one that went five times three, which is fifteen, and then minus seven. It was one sign away from winning, and we've treated it like all the rest.
+c1 | All we can do so far is keep a page or throw it away. What I'd rather do is raise the score itself, the share of attempts that win, little by little, the way we've always brought the surprise down.
+d1 | But until now, the calculator only picked the pages, and the blame started from the words on them. If we want to push on the score, the blame has to start there, and the score comes out of a calculator.
+d2 | So how do you pass blame back through a calculator?

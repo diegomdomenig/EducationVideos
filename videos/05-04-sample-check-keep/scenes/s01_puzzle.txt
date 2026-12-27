@@ -1,0 +1,4 @@
+a1 | Here's a small puzzle. You have a three, a five and a seven, you can add, subtract or multiply, and by using each number once you have to make twenty-two. It's worth trying for a moment before I go on.
+b1 | If you got it, you probably tried a few things that didn't work, until one of them did. I'd like a model to learn it in much the same way.
+c1 | So far, somebody always had to write out what a good answer looks like, and the model learned to imitate it. This time nobody writes anything, and all we have is a calculator that says right or wrong.
+c2 | Is that enough to learn from?

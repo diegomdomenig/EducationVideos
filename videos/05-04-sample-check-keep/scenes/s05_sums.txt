@@ -1,0 +1,6 @@
+a1 | Now, our tree has only learned a single puzzle by heart, and if you change the numbers, it's no use at all. A language model like Pocket is different, because it uses the same numbers inside for every puzzle, so what it picks up from one can help with the next.
+b1 | In 2022, a group at Stanford and Google tried this for real, with a language model that had to add long numbers. They put a few worked sums in front of it, so that it knew what the working should look like, let it try thousands of others, and trained it on the ones that came out right.
+b2 | They also had a version that was shown the right answer after a mistake, as a hint, and then had to find a reasoning for it. I'll stay with the one that got no hints.
+c1 | Along the bottom are the rounds, and each line is for sums of one length. With one digit, it's nearly perfect after two rounds, and two digits take a lot longer. With three, almost nothing happens for twelve rounds. Is that the missing strand again?
+d1 | It isn't, because once the shorter sums are solid, it takes off, and then four digits do, and then five.
+d2 | The way I read it, a longer sum is the same working with one more line. So a model that's sure of the short ones will sooner or later get a longer one right by luck, and then there's something to keep.
