@@ -77,7 +77,7 @@ The Stanford paper was read in version 3 (October 2026). The auditor found the s
 
 ## Simulated or invented pictures (tag "illustration")
 
-The row of 768 strengths; the tilted needles beside the quote; the three gradients in section 4; the dials in section 7; the loss line on the screen at the end.
+The row of 768 strengths; the tilted needles beside the quote; the three gradients in section 4; the two slopes under "why bother?" in section 4; the dials and the "old method, new method" bars in section 7; the loss line on the screen at the end.
 
 ## Corrections to the curriculum entry
 
