@@ -1,0 +1,2 @@
+a1 | At the foot, the text is cut into tokens, each one looks up its row in the word table, and a second, smaller table tells it its place. On every floor there's a gallery, where the words look back at earlier ones, and a room, where each word is worked on by itself. Whatever comes out is added to the river, and at the roof, the river turns into chances for the next word.
+b1 | The building has to grow first, from the twelve floors of the small GPT-2 to ninety-three. The river gets nine times as wide, and there are more than twenty thousand times as many weights.

@@ -1,0 +1,4 @@
+a1 | This is the specification sheet of a language model called Kimi K3, which came out in July 2026. It has two point eight trillion weights, and it's one of the largest you can download.
+b1 | Let's try a line: sixty-nine KDA, plus twenty-four gated MLA. Or this one, further down, which says eight hundred and ninety-six experts, sixteen selected per token.
+c1 | When this series began, with a sentence about a butler, all of that would have been noise. By now I think you can read nearly every line of it, and we'll find out by building this model from one that you know.
+d1 | That's GPT-2, which we put together in Part Two. We'll pull out its old parts one at a time and put in what's used today, and when we're done, something will still be standing exactly where it was. What would you bet on?

@@ -1,0 +1,5 @@
+a1 | Where every word used to go through the whole of one large room, a router now opens sixteen out of eight hundred and ninety-six small ones.
+b1 | And the river used to be one long sum, while here each floor looks back down, at bundles of twelve floors, and takes more from some than from others.
+c1 | So we've swapped the galleries, the places, the rooms and the river. Did your part survive?
+d1 | Look at the two ends. At the foot, a text is still cut into tokens, and each of them looks up a row in a table. At the roof, every entry in the vocabulary still gets a score, and a softmax makes chances of them. The tables are larger, and there's a second entrance for pictures, but the plan is GPT-2's.
+e1 | And it's still the old game, where you cover the next piece of a text, let the machine guess, and make it pay for its surprise. In training, K3 also practises guessing one piece further ahead, but that's the same game. Everything in the middle was rebuilt to play it better, or at a lower price.

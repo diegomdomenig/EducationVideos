@@ -1,0 +1,2 @@
+a1 | All of these can be opened, but for the best-known chatbots, most of the sheet is blank. When OpenAI presented GPT-4 in 2023, it wrote that its report "contains no further details about the architecture (including model size)".
+b1 | Google does say that its newest model is a mixture of experts, but not how large. In the newest reports from OpenAI and Anthropic, I found neither the number of floors nor of weights. So if somebody gives you an exact figure, you can't check it.

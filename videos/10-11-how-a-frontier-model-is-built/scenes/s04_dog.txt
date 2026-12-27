@@ -1,0 +1,3 @@
+a1 | Next is the little table that tells every word its place. Since GPT-2, most models have replaced it with the clock hands from Part Two. So which of them does K3 use?
+b1 | It uses neither of them, on any floor. So how can it tell "dog bites man" from "man bites dog"?
+c1 | You may remember that the mask alone can give a little of it away. But K3 has something better, and that's the suitcases. They're handed on from word to word, and at each step the older contents can fade a little before the news goes in. So if the dog came first, the dog has faded more, and nobody has to number the words.

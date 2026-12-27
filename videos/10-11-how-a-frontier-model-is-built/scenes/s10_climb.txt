@@ -1,0 +1,5 @@
+a1 | This part began with the question why a model is so quick to read and so slow to write. It was because of the door, since for every new word, the weights have to come through it again.
+b1 | Now watch one word go up. Strangers share its trip, and a few guessed words ride along in pencil. On most floors, it finds a suitcase instead of a stack of notes, and where there are still notes, they've been squeezed, and a scout picks the ones worth reading. And of all those rooms, only a few are opened.
+c1 | And that clears the tenth district on our map.
+d1 | There's one page of K3's report that we can't read yet. It sets K3 beside its rivals in one exam after another, and its makers say that it still trails the two strongest closed models. In May 2026, the research group Epoch put the best open models about four months behind. With a stricter rule, it was six.
+e1 | And all of it rests on exams that somebody had to write, together with the answers. So how do we know that one model is better than another?

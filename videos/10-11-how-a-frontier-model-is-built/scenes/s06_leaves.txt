@@ -1,0 +1,3 @@
+a1 | The sheet doesn't say how the weights got in there, but there's a report that does, and you can read that too.
+b1 | The text was sifted, and Muon moved the weights. Then came examples, and nine specialists, for three kinds of work at three levels of effort, and in the end one student learned from all nine.
+c1 | I couldn't find how much text it read, though, or what the training cost. So you can download the weights, but not the whole recipe. For that there's Ol-mo three from the Allen Institute, a much smaller model, which comes with its texts, its code, and the unfinished models along the way.
