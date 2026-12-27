@@ -1,0 +1,7 @@
+a1 | There are two more ways to cut, and the wires decide which one you'd choose. You can cut every table into strips, but then the chips have to swap results on every floor, so they'd better sit in the same box, where the wires are much faster.
+b1 | Or you can cut between the floors, and then only the rivers have to cross. But the upper floors have nothing to do until the lower ones are done, so you send many small batches through, one behind the other.
+c1 | For its largest Llama 3, in 2024, Meta used all of them. Eight chips in a box shared each table, sixteen boxes shared the floors, and there were a hundred and twenty-eight such towers, each with its own pages.
+d1 | That's more than sixteen thousand chips. And because each of them looks after less than a hundredth of the model, the list it has to agree on is more than a hundred times shorter.
+e1 | And then one of them breaks. Everybody is waiting for a piece that's never going to come, and we've been so careful to throw away all the spare copies.
+f1 | Over fifty-four days, Meta counted four hundred and nineteen times that the whole job stopped unexpectedly, which is about once every three hours. More than three in four were put down to hardware, confirmed or suspected.
+g1 | So every now and then, all the chips save their pieces to disk, and when something breaks, everybody goes back to the last save. And still, more than ninety percent of the time went into useful training.

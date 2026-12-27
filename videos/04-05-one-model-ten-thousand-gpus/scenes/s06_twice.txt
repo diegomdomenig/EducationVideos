@@ -1,0 +1,4 @@
+a1 | So does twice the chips mean twice the speed? Let's say that with a thousand chips, a step takes a minute of calculating and six seconds of sending, one after the other.
+b1 | Split the same pages between two thousand, and the calculating is halved. But the sending doesn't shrink at all, because the list is as long as ever. So sixty-six seconds become thirty-six, which is only about one point eight times as fast.
+c1 | With ten thousand chips, the calculating is down to six seconds as well. That's ten times the chips for five and a half times the speed, and every chip spends half its life waiting for the wire.
+d1 | You could give everybody more pages instead, but beyond some point, reading more before each step helps less and less.

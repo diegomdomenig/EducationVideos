@@ -1,0 +1,2 @@
+a1 | So how do you train a model that doesn't fit on any computer? You never put it on one. Each chip looks after a small piece of it, borrows the rest when it's needed, and passes on what the others have to know, in two or three laps of the ring.
+b1 | And nearly everything we've counted, the memory and the seconds on the wire, came down to how many bytes we spend on a number. We took two for the working copy, more or less without asking. What if one would do, or even half of one?

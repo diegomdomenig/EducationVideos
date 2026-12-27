@@ -1,0 +1,5 @@
+a1 | The obvious way is to put one chip in charge. The others send it their lists, it adds them up, and it sends the totals back. With four chips, that's fine.
+b1 | But last time, a chip was often stuck waiting at the door to its own memory, and the wire to another machine is far narrower still. It carries fifty gigabytes a second, about a sixty-seventh of what comes through that door.
+c1 | And for our real model, one list of blame is a hundred and forty gigabytes. With ten thousand chips, nearly all of those lists have to squeeze in through the one wire of the chip in charge. How long do you think the others will be waiting?
+d1 | It's nearly eight hours, and then the totals still have to go out again, which takes just as long.
+e1 | You could collect in pairs instead, like a knock-out tournament, and that brings the whole job down to a little over a minute. But after the first round, half of the chips have nothing left to send. Could we keep all the wires busy, all of the time?

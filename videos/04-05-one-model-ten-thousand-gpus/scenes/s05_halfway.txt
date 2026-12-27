@@ -1,0 +1,8 @@
+a1 | I still owe you a terabyte, though. Look at what's in those four memories. Every chip has the same weights and the same running averages from Adam, and they all do the same sums to take the same step. With ten thousand chips, we'd be storing everything ten thousand times.
+b1 | So let's go back to the ring and stop it here, halfway, when each chip has just one finished piece. Is there anything it could already do?
+c1 | It has the whole total for its own quarter, so it can take the step for that quarter. For that, it only needs Adam's averages and the finer copies of those weights, and it never looks at the other three quarters. So why store them?
+d1 | Then comes the second lap, but instead of the totals, the chips pass round the weights they've just updated. Those take up as much room as the blame did, so we've thrown away most of what was in every memory, and it costs us nothing on the wire.
+e1 | Four researchers at Microsoft published this in 2019 as Zero, short for zero redundancy. The ring is my way of picturing it, and they went further.
+f1 | Even the working copy can be cut into slices, with one for each chip. When a chip gets to a floor of the model, it borrows the missing slices from the others, uses them, and forgets them again.
+f2 | That does cost something, because it has to borrow them on the way up and again on the way down, which makes three laps of the ring instead of two.
+g1 | But look at what it does to our terabyte. Thirty-two chips now hold thirty-five gigabytes each, with room left for the pages. The model still wouldn't fit on any of them, and it doesn't have to, because it's never all in one place.

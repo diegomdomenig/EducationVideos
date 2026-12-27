@@ -1,4 +1,5 @@
 """The ring all-reduce with plain lists, and every sum in the script:   python3 experiments/ring.py"""
+import math
 
 
 def ring(lists):
@@ -31,3 +32,6 @@ print("one chip collects, 10,000 chips:", round(9999 * 2 * P / WIRE / 3600, 2), 
 total = P * (2 + 2 + 4 + 4 + 4); print("memory", total / 1e9, "GB;", total / 80e9, "chips full;", total / 32 / 1e9, "GB on each of 32;", total * 1e4 / 1e15, "PB in 10,000 copies")
 print("with borrowed weights:", 3 * 2 * P * 9999 / 1e4 / 1e9, "GB,", round(3 * 2 * P / WIRE, 1), "s; one floor of 80:", P * 2 / 80 / 1e9, "GB")
 print("66 s to 12 s:", 66 / 12, "times faster; ceiling", 66 / 6, "; Llama 3:", 8 * 16 * 128, "chips;", round(54 * 24 / 419, 2), "hours between surprises")
+pairs = 2 * math.ceil(math.log2(10000)); print("in pairs:", pairs, "rounds,", round(pairs * 2 * P / WIRE, 1), "s for the whole job; one chip:", round(2 * 9999 * 2 * P / WIRE / 3600, 2), "hours")
+print("one of 128 slices of 405 billion weights:", round(405e9 * 2 / 128 / 1e9, 1), "GB,", round(2 * 405e9 * 2 / 128 / WIRE, 2), "s for two laps; delays of 10 to 50 microseconds on 19,998 hops:", round(19998 * 1e-5, 1), "to", round(19998 * 5e-5, 1), "s")
+print("two thousand chips:", round(66 / 36, 2), "times as fast")

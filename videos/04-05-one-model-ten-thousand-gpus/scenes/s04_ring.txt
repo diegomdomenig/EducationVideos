@@ -1,0 +1,10 @@
+a1 | Let's put our four chips in a circle, where each one only ever talks to its neighbour on the right. And let's cut every list into four pieces, so that everybody has something different to send.
+b1 | Follow just the first piece. It leaves this chip as a three, and the neighbour adds its own number, a one, which makes four. The next one adds four, and the last one adds two.
+b2 | So after three hops the total is ten, and it's finished.
+c1 | While that piece was on its way, the other three were travelling as well. So all four chips are sending all the time, and after the same three hops, all four totals are finished.
+d1 | They're just scattered, one on each chip. So we send them round once more, and this time everybody only copies. After three more hops, they all have the whole list.
+e1 | Now count what a single chip has had to send. It sent six pieces, each a quarter of a list, which makes one and a half lists. If I make the ring twice as large, what happens to that number?
+f1 | There are fourteen hops now, but every piece is only half as big, so it's one and three quarters. Whatever I add, it never gets to two. You go round the ring twice, so you send the list almost twice, however large the circle is.
+g1 | So what would have taken a single chip more than fifteen hours, and the tournament over a minute, takes the ring under six seconds, if only the speed of the wires counts.
+h1 | In 2009, two computer scientists at Florida State University proved that no method gets by with sending less altogether, and the ring shares it out evenly.
+i1 | What does grow is the number of hops, to nearly twenty thousand, and each one adds a tiny delay. For a list as long as ours that's bearable, but for a short one the delays would take over, so there are other patterns with fewer hops.

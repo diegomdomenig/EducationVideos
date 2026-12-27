@@ -1,0 +1,5 @@
+a1 | Here's a chip that was built for training language models, and this is its memory, eighty gigabytes of it. The model I'd like to train needs fourteen times that, so let's see what has to go in.
+b1 | It has seventy billion weights. For every one of them, in a common setup, there's a working copy, which is rounded to two bytes because that's quicker to calculate with, and there's its blame, which takes two more.
+c1 | The nudges are so small that they'd get lost in the rounding, so we also keep a finer copy, in four bytes. And then Adam wants its two running averages for each weight, at four bytes apiece.
+d1 | That's sixteen bytes for a single weight, and for seventy billion of them it's more than a terabyte.
+e1 | And yet models of this size do get trained, on thousands of chips like this one, none of which has ever held the whole thing. So how do you train a model that doesn't fit on any computer?

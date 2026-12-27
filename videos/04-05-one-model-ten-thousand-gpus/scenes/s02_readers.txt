@@ -1,0 +1,5 @@
+a1 | I'm going to cheat for a moment and pretend that it does fit, because there's a second problem, and solving that one will nearly solve the first.
+a2 | A single chip would be reading for centuries. So we give every chip its own copy of the model, and deal out the pages between them.
+b1 | Let's take four chips, and a model with only four weights. Each chip reads its own pages and works out the blame, and because the pages were different, they've come to four different lists.
+c1 | If each of them now took a step by its own list, we'd soon have four different models. What we want is one step, by the average of all four, as if a single chip had read everything.
+d1 | That average is the total divided by four. So before anybody moves, every chip needs the total of every column.
