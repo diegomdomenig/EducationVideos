@@ -25,7 +25,7 @@ def table(m, c, v):
 class Field(ImageMobject):
     """Half a million words, one speck each. the: how many of the 20,000 are lit."""
     def __init__(self):
-        self.base = np.clip(46 + 26 * _r.normal(0, 1, (NH, NW)), 20, 110).astype(np.uint8); super().__init__(self.pic(0)); self.set_resampling_algorithm(RESAMPLING_ALGORITHMS["linear"]); self.height = FH; self.width = FW; self.move_to([0, FY + FH / 2, 0]).set_z_index(-4)
+        self.base = np.clip(64 + 30 * _r.normal(0, 1, (NH, NW)), 28, 135).astype(np.uint8); super().__init__(self.pic(0)); self.set_resampling_algorithm(RESAMPLING_ALGORITHMS["linear"]); self.height = FH; self.width = FW; self.move_to([0, FY + FH / 2, 0]).set_z_index(-4)
     def pic(self, f):
         p = np.zeros((NH, NW, 4), np.uint8); p[..., 0] = self.base * .82; p[..., 1] = self.base * .9; p[..., 2] = np.minimum(self.base * 1.15, 255); p[..., 3] = 255; k = THE[:int(f * len(THE))]; p[k // NW, k % NW, :3] = 245; y, x = FERRET; p[y % NH, x, :3] = (255, 230, 128); return p
     def show(self, f): self.pixel_array = self.pic(f); return self

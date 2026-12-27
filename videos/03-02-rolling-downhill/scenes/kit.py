@@ -93,6 +93,9 @@ class Painted(ImageMobject):
 RAMP = np.array([rgb(x) for x in ("#0B0D14", "#1A1A22", "#3A2E20", "#76582A", "#B68D3E", "#E9C767")], np.float32); STOPS = np.array([0, .14, .36, .62, .84, 1.], np.float32)
 LUT = np.stack([np.interp(np.linspace(0, 1, 512), STOPS, RAMP[:, i]) for i in range(3)], 1).astype(np.float32) * 255
 
+# The finishing step adds a glow that lifts middling values (100 to 185) more than bright ones, which turns large golden areas green. These pictures are darkened there beforehand, so they come out as painted.
+CALM = np.interp(np.arange(256), [0, 95, 102, 115, 130, 145, 159, 171, 179, 184, 186.5, 191, 200, 255], [0, 95, 100, 109, 120, 130, 140, 150, 160, 170, 180, 190, 200, 255]).round().astype(np.uint8)
+
 
 class Land(Painted):
     """height(x, y, v, time) gives the ground. The camera stands at (camx, camy), camh high, and looks along y; lens is its zoom, hor the horizon on screen. lo and hi are the heights of the darkest and the brightest gold."""
@@ -116,7 +119,7 @@ class Land(Painted):
             fg = np.exp(-(z / self.fog) ** 2)[..., None] * v["light"]; col = col[..., ::-1] * fg + bg * (1 - fg); col[sky] = bg; out[H - 1 - i - len(hh) + 1:H - i, :, :3] = np.clip(col[::-1], 0, 255)
         list(TEAM.map(band, range(0, H, 60)))
         from PIL import Image
-        return np.array(Image.fromarray(out).resize((W, H), Image.BILINEAR))
+        return CALM[np.array(Image.fromarray(out).resize((W, H), Image.BILINEAR))]
     def at(self, x, y, lift=0., v=None, h=None):
         """Where a point of the ground lands on screen: x, y, size of one unit there, and whether nothing hides it."""
         v = v or {k: t.get_value() for k, t in self.v.items()}; h = float(self.height_(np.array([[x]], np.float32), np.array([[y]], np.float32), v, self.time)[0, 0]) if h is None else h; z = max(y - v["camy"], .05); k = v["lens"] / z; sx, sy = k * (x - v["camx"]), v["hor"] + k * (h + lift - v["camh"])

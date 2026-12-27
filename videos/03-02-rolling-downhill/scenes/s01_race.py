@@ -15,7 +15,7 @@ def over(m, c, v):
 class Race(VoiceScene):
     T, sid = T, "s01_race"
     def construct(self):
-        near = dict(camy=-3.6, camh=7.6, hor=5.6, lens=6.); L = Land(valley, over, near=1.5, slices=360, ss=0., sf=0., **near); self.add(L); ill = tag(); self.play(FadeIn(ill), run_time=.4)
+        near = dict(camy=-3.6, camh=7.6, hor=5.6, lens=6.); L = Land(valley, over, near=1.5, slices=360, ss=0., sf=0., **(near | dict(camy=-5.4, camh=9.6))); self.add(L); ill = tag(); self.play(FadeIn(ill), run_time=.4)
         home = {k: L.CAM[k] for k in near}; cam = lambda q: [L.to(k, x) for k, x in q.items()]
         n1 = follow(plate("plain", 0, 0, 28), L, lambda: along(SLOW, L["ss"])[1], -1.25, .25); n2 = follow(plate("Adam", 0, 0, 28), L, lambda: along(FAST, L["sf"])[1], 1.3, -.05)
         self.play(L.to("camy", -3.3), L.to("camh", 7.3), run_time=self.left("a1", "watch", 0, .2)); self.until(6.35)
@@ -28,7 +28,7 @@ class Race(VoiceScene):
         a, b = C.curve(S, CURVES["all_sgd"], PLAIN, 9), C.curve(S, CURVES["all_adam"], INK, 9); la, lb = label("plain", C.at(8800, 0)[0], C.at(0, 5.75)[1] + .28, 34, PLAIN, "BOLD"), label("Adam", C.at(8800, 0)[0], C.at(0, 3.8)[1] - .55, 34, INK, "BOLD")
         self.on("c1", "vancouver"); self.play(Create(a), Create(b), run_time=3.0, rate_func=linear); self.play(FadeIn(la), FadeIn(lb), run_time=.3)
         end, hit = C.at(15000, 5.39), C.at(1344, 5.39); d1, d2 = glow_dot(end, .11, GOLD), glow_dot(hit, .11, GOLD); lev = DashedLine(hit, end, color=GOLD, stroke_width=4, dash_length=.12)
-        self.on("c2", "fast"); self.play(FadeIn(d2), run_time=.3); t2 = plate("1,350 steps", hit[0] + .35, hit[1] - 1.2, 32, GOLD, GOLD); self.play(FadeIn(t2, shift=UP * .1), run_time=.3); self.on("c2", "slow"); self.play(Create(lev), run_time=1.2); t1 = plate("15,000 steps", end[0] - 1.1, end[1] + .85, 32, GOLD, GOLD); self.play(FadeIn(d1), FadeIn(t1, shift=UP * .1), run_time=.3)
+        self.on("c2", "fast"); self.play(FadeIn(d2), run_time=.3); t2 = plate("1,350 steps", hit[0] + .8, hit[1] - 1.45, 32, GOLD, GOLD); self.play(FadeIn(t2, shift=UP * .1), run_time=.3); self.on("c2", "slow"); self.play(Create(lev), run_time=1.2); t1 = plate("15,000 steps", end[0] - 1.1, end[1] + .85, 32, GOLD, GOLD); self.play(FadeIn(d1), FadeIn(t1, shift=UP * .1), run_time=.3)
         # ---- how do they turn blame into a step?
         self.until(self.T["d1"] - .3); L.set(ss=0., sf=0., **near); self.play(*[FadeOut(m) for m in self.mobjects if m not in (L,) and not isinstance(m, ValueTracker)], FadeIn(ill), run_time=.5)
         self.play(FadeIn(n1), L.to("ss", 5.), run_time=1.2, rate_func=linear); self.play(L.to("ss", 9.), run_time=self.left("d1", "fast", 0, -.1), rate_func=linear); self.play(FadeIn(n2), L.to("sf", 1.6), run_time=1.2); self.play(L.to("sf", 4.2), L.to("ss", 12.), L.to("camy", -4.2), L.to("camh", 8.5), run_time=self.left("d2", None, 0, -.35), rate_func=linear)

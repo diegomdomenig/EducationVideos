@@ -29,7 +29,7 @@ def helix(m, c, v):
 def one(m, c, v):
     """One weight on a slope. n: steps so far; the arrows are the last three pushes."""
     a = v["a"]; X = lambda q: 4.7 * q; Y = lambda q: -1.35 + 1.0 * q + .25 * q * q; xs = np.linspace(-1.6, 1.6, 120)
-    c.move_to(X(-1.6), -4.2); [c.line_to(X(q), Y(q)) for q in xs]; c.line_to(X(1.6), -4.2); c.close_path(); g = cairo.LinearGradient(X(-1.1), 0, X(1.1), 0); g.add_color_stop_rgba(0, *rgb("#2B2418"), a); g.add_color_stop_rgba(.6, *rgb("#76582A"), a); g.add_color_stop_rgba(1, *rgb("#E9C767"), a); c.set_source(g); c.fill()
+    c.move_to(X(-1.6), -4.2); [c.line_to(X(q), Y(q)) for q in xs]; c.line_to(X(1.6), -4.2); c.close_path(); g = cairo.LinearGradient(X(-1.1), 0, X(1.1), 0); [g.add_color_stop_rgba(u, *CALM[np.round([255 * np.interp(u, (0, .6, 1), z) for z in zip(rgb("#2B2418"), rgb("#76582A"), rgb("#E9C767"))]).astype(int)] / 255, a) for u in np.linspace(0, 1, 40)]; c.set_source(g); c.fill()
     stroke(c, [(X(q), Y(q)) for q in xs], .05, rgb("#F3E2AC"), a)
     for q, k in ((-1, INK), (1, WRONG)): stroke(c, [(X(q), Y(q)), (X(q), Y(q) + .75)], .05, k, a); disc(c, X(q), Y(q), .10, k, a)
     n = v["n"]; i = int(n); f = ease(0, .75, n - i); p = WALK[min(i, 26)] * (1 - f) + WALK[min(i + 1, 26)] * f; x, y = X(p), Y(p) + .27
