@@ -1,0 +1,76 @@
+{
+ "gpt2": {
+  "words": [
+   "She",
+   " poured",
+   " water",
+   " from",
+   " the",
+   " bottle",
+   " into",
+   " the",
+   " cup",
+   " until",
+   " the",
+   " cup",
+   " was"
+  ],
+  "first_word_share_per_block": [
+   0.224,
+   0.403,
+   0.39,
+   0.529,
+   0.573,
+   0.757,
+   0.748,
+   0.82,
+   0.7,
+   0.81,
+   0.813,
+   0.703
+  ],
+  "first_word_share": 0.623,
+  "if_shared_evenly": 0.182,
+  "heads_above_half": 103,
+  "last_word_looks_at": [
+   0.519,
+   0.02,
+   0.017,
+   0.016,
+   0.014,
+   0.018,
+   0.025,
+   0.021,
+   0.027,
+   0.098,
+   0.065,
+   0.082,
+   0.079
+  ],
+  "both_cups": 0.109
+ },
+ "nothing_found": {
+  "first": 0.9565717114857663,
+  "others": 0.043428288514233714,
+  "louder_without_it": 23.026465794806718
+ },
+ "bill": {
+  "one_in": 62.5,
+  "a_look": 73728,
+  "a_glance": 8192,
+  "glance": 0.1111111111111111,
+  "heads_left": 0.016,
+  "scouts_part": 0.8741258741258741,
+  "half_as_long": 0.1431111111111111,
+  "bytes_fetched": 0.2
+ },
+ "wall": {
+  "first_is_brightest": 120,
+  "over_a_quarter": 127,
+  "over_half": 103
+ },
+ "figure_3b": {
+  "before": 2.16,
+  "after": 0.25
+ }
+}

@@ -1,0 +1,5 @@
+a1 | This model is reading a book, and after every word it guesses the next one. When all goes well, it's about as unsure as somebody choosing between five words, which is rather good.
+b1 | To save room, it only keeps its notes on the last thousand and twenty-four words. When one more comes in, the oldest note has to go, the one about the first word of the book.
+c1 | And now the model is lost. On average, the right word surprises it as much as if it had been guessing among five thousand.
+d1 | In 2023, a team from MIT, Meta and elsewhere found a cure. They gave the model back its notes on the first four words, threw out four others to make room, and it was down to five again.
+e1 | So here's a reader deep in a long book, who falls apart unless you remind them of the first four words on page one. What could possibly be in those four words?

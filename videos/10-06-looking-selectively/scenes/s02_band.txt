@@ -1,0 +1,5 @@
+a1 | Why would anybody want to throw notes away? In the last video we made them very small, but for every word it writes, the model still goes past all of them, on every floor.
+b1 | In our old grid, every word that asks gets a row, with a square for every word it may look at, so each new row is longer than the last.
+c1 | And most of those squares have to be nearly black. A row only has a hundred percent to give away, and if a hundred and twenty thousand words share that, most of them get next to nothing.
+d1 | So the obvious idea is to read the last thousand words or so, and skip the rest. The staircase becomes a band, and every new word costs the same.
+e1 | I'd expect such a model to become a little forgetful, but not to go to pieces the moment it loses one word out of a thousand.

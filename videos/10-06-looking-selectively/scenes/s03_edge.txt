@@ -1,0 +1,6 @@
+a1 | So let's find out where a model actually looks. This is GPT-2, reading our sentence about the bottle and the cup, with all of its hundred and forty-four heads side by side. What strikes you?
+b1 | In five heads out of six, the brightest column is the one at the very left. So they're mostly looking at the first word, which is "she".
+c1 | The last word, "was", is about to say something about the cup. But averaged over all the heads, it gives the two cups eleven percent, and fifty-two percent to "she".
+d1 | Maybe that's because the sentence is so short. But the team also tried texts of four thousand words. On nearly every floor of a Llama model, the last word still gave more than half to the first.
+e1 | So is the beginning of a text that important? To find out, they replaced the first four words of the book by four empty line breaks.
+f1 | And that worked nearly as well, so it can't be about what those words say. What counts is that they come first.

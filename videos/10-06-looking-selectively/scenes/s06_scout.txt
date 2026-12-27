@@ -1,0 +1,4 @@
+a1 | When you're looking for something in a book that you know, you let the pages run past your thumb, hardly reading at all, and stop where it looks promising.
+b1 | DeepSeek built that into its model in 2025. On every floor, each word now leaves a second note, a tiny one, only there to be glanced at.
+c1 | A scout runs along those small notes and gives every word a mark, and the two thousand and forty-eight with the best marks go to the heads, which read them properly and ignore the rest.
+d1 | And how does the scout know what's promising? At first, the heads go on reading everything, and the scout practises guessing where they'll look. Then they have to make do with what it brings them, and the whole model trains on until it has got used to that.

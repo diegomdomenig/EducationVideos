@@ -1,0 +1,6 @@
+a1 | So how much does this save? If the text is a hundred and twenty-eight thousand words long, the heads now read about one word in sixty-two. Does that make looking back sixty-two times cheaper?
+b1 | It would, if the scout worked for free. But it glances at every single word. If I count only the multiplications for the scores, the heads are down to one sixty-second of the old work, and the scout adds a ninth. So most of what's left is the scout.
+c1 | Even so, DeepSeek estimates that at the end of such a long text, writing a million words went from a little over two dollars to about twenty-five cents.
+d1 | And does it still know what's in the book? Another Chinese lab, Zhipu, tried the scout on its own model. On four tests with long texts, it tied one, won two and lost one.
+e1 | It does seem to matter that the model gets used to it. In an earlier study, DeepSeek let a finished model read only its highest-scoring words, and it got slightly worse. Another had learned to choose from the start, and it beat the one that read everything.
+f1 | And that last model has a rule that may sound familiar. Whatever its scout picks, it always reads the first sixty-four words. The paper doesn't say why, but I think you can guess.

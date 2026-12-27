@@ -1,0 +1,3 @@
+a1 | So with a thousand recent words and four from the beginning, the model is fluent again.
+b1 | But if you ask it about the first chapter, it has no idea, because those notes are gone. In the authors' own test, the score dropped to zero as soon as the answer had slipped out of the window. So those four words gave the model its balance back, but not its memory.
+c1 | What it needs from the book depends on what you ask, so every word should choose for itself which notes to read. But how can it know which ones are worth it, before it has read them?

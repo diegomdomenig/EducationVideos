@@ -1,0 +1,10 @@
+a1 | We walked past this in Part 2, where I said that such heads looked as if they had nothing better to do. But why would they look at anything at all?
+b1 | Think of the finder from back then, which looks for an earlier copy of a word. Most of the time there isn't one. It would like to look at nothing, but the softmax won't allow that, because its shares always add up to a hundred percent.
+c1 | Here's how the team explains it, and it's the common reading today. It's like an election where nobody may abstain, and if you have no opinion, you want a place for your cross where it does no harm.
+d1 | And why the first word? Their explanation is that it's the one word everybody can see, while every other is hidden from the ones before it.
+e1 | And it does little harm there. When a later study measured several models, what the first word hands over was mostly much smaller than what the others do, so a head that looks at it adds almost nothing. They call it an attention sink.
+f1 | Now we can work out what happens when you take it away. Say the first word scores ten, and a thousand others score nought. After the softmax, the first gets ninety-six percent. The thousand share the other four.
+g1 | Without it, the hundred percent still has to go somewhere, so each of the others gets twenty-three times as much as before. A head that had nothing to say now shouts a mixture of a thousand words that it never cared about.
+h1 | How much that hurts depends on the model. Llama is lost, but two others in the same study only got somewhat worse.
+i1 | So be careful when you see one of these grids. It's tempting to read a bright square as "this word is important", and quite often it only means "there's nothing for me here".
+j1 | You can also give the heads a proper way to abstain. In 2025, a team at Alibaba built a volume control into every head, and on average, the first word's share fell from forty-seven percent to five.
