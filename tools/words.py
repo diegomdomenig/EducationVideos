@@ -2,7 +2,7 @@
 
 Uses the graphics processor when .venv-mlx exists: about 30 times faster than speech, and it leaves the main processor free. --careful uses a
 larger model there. Run it on any clip with a surprising word before paying for a new recording. Neither waits in the shared queue.
-(Setup: python3 -m venv .venv-asr && .venv-asr/bin/pip install faster-whisper; on a Mac also python3 -m venv .venv-mlx && .venv-mlx/bin/pip install mlx-whisper; then .venv-mlx/bin/pip uninstall torch sympy, which it never uses and which take 700 MB.)
+(Setup: python3 -m venv .venv-asr && .venv-asr/bin/pip install faster-whisper; on a Mac also python3 -m venv .venv-mlx && .venv-mlx/bin/pip install mlx-whisper; then .venv-mlx/bin/python -m pip uninstall torch sympy, which it never uses and which take 700 MB.)
 """
 import json, os, pathlib, sys
 import numpy as np
