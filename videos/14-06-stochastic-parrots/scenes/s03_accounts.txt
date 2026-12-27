@@ -1,0 +1,3 @@
+a1 | Several of its authors worked at Google, and the dispute about it was in the news before the paper was even out. Jeff Dean, the head of Google AI, wrote to his staff that it had ignored too much relevant research, on making models more efficient and less biased. He added that Timnit Gebru, one of the authors, had set conditions for staying, and that Google had accepted her resignation.
+a2 | By Gebru's account, she'd named her conditions and offered to work out a last day if they weren't met, and was fired at once, over an email to colleagues.
+b1 | I can't settle that, but two of Google's objections are about the evidence, and we can look at those.

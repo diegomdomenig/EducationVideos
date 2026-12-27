@@ -1,0 +1,3 @@
+a1 | That leaves the fourth, and I'd split it in two, one claim about us and one about the machine, though for the authors, the one follows from the other.
+b1 | The one about us is in good shape. You've met the chatbot that gave three wrong birthdays, one as confidently as the next. And in an American survey, two out of three people wouldn't quite rule out that ChatGPT has experiences, although most gave it low marks.
+c1 | The one about the machine says that it stitches language together "haphazardly", going by how likely the pieces are to go together, and "without any reference to meaning". What would you put on either side?

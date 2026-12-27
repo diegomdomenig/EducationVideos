@@ -1,0 +1,6 @@
+a1 | So what would a test for meaning look like? For decades, Irene Pepperberg worked with a grey parrot called Alex, who could ask for things. If he wants a grape, and you give him a banana, what would you expect him to do?
+b1 | "You are going to end up wearing the banana," she said.
+c1 | So he seemed to know what he was after, but it could still be training: ask, refuse, ask again, and you get your grape. One test doesn't settle it, even with a parrot.
+d1 | With a language model, you can ask for something that it can't have read anywhere, and in a preprint from 2026, some models managed that, some of the time. But what would be its banana? If you think that meaning begins with wanting to tell somebody something, no test without the wanting will impress you. And if you think that it lies in how ideas hang together, you don't need the banana.
+e1 | In 2022, nearly five hundred researchers were asked if a model trained only on text could ever understand language, and half said yes, and half said no. My guess is that they'd accept different tests.
+f1 | So what would convince you? Keep your answer for next time, when even the people who know most don't agree.
