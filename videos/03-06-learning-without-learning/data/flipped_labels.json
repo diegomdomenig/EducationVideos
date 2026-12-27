@@ -8,6 +8,7 @@
     "GPT-3 davinci": [96, 96, 92, 72, 52],
     "text-davinci-002": [97, 97, 88, 38, 8]
   },
+  "figure_20_film_reviews_SST2_first_and_last": {"Flan-PaLM-540B": [97, 76]},
   "figure_2_average_over_datasets": {
     "PaLM-8B": [74.2, 68.0, 61.0, 55.0, 51.8],
     "PaLM-62B": [87.6, 82.0, 71.6, 55.8, 37.4],

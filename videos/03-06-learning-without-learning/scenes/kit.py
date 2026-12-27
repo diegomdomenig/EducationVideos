@@ -87,11 +87,11 @@ def stamp(good, x=0., y=0., s=1., color=WRONG, tilt=.07):
     return g.rotate(tilt).move_to([x, y, 0]).set_z_index(4)
 
 
-def review(k, x, y, w=11.4, s=1., color=INK, size=29):
+def review(k, x, y, w=13.2, s=1., color=INK, size=27.5):
     """A review as a wide tile: stars above, words below, and room for a stamp at the right."""
     r = RoundedRectangle(width=w * s, height=1.18 * s, corner_radius=.14 * s, stroke_color=color, stroke_width=2.6 * s + .4, fill_color=PANEL, fill_opacity=1).move_to([x, y, 0]); x0 = x - w * s / 2 + .38 * s
     return VGroup(r, stars(REVIEWS[k][1], x0 + .1 * s, y + .30 * s, .125 * s, .32 * s), left_of(REVIEWS[k][0], x0, y - .32 * s, size * s, INK, "MEDIUM"))
-def slot_x(x=0., w=11.4, s=1.): return x + w * s / 2 - 1.5 * s
+def slot_x(x=0., w=13.2, s=1.): return x + w * s / 2 - 1.55 * s
 
 
 def cell(k, x, y, s=.62, good=None, color=None):
@@ -120,7 +120,7 @@ class Wall(ImageMobject):
 
 def counter(x=4.95, y=3.42, size=27):
     """weights changed: 0"""
-    a = left_of("weights changed:", 0, 0, size, SOFT); b = left_of("0", a.width + .16, 0, size * 1.25, GOLD, "BOLD"); g = VGroup(a, b); r = RoundedRectangle(width=g.width + .5, height=.64, corner_radius=.12, stroke_color=EDGE, stroke_width=1.8, fill_color="#0E1017", fill_opacity=.95); g.move_to([0, 0, 0]); return VGroup(r, a, b).move_to([x, y, 0]).set_z_index(8)
+    a = left_of("weights changed:", 0, 0, size, SOFT); b = left_of("0", a.width + .16, 0, size * 1.25, GOLD, "BOLD"); g = VGroup(a, b); r = RoundedRectangle(width=g.width + .0185 * size, height=.0237 * size, corner_radius=.0045 * size, stroke_color=EDGE, stroke_width=1.8, fill_color="#0E1017", fill_opacity=.95); g.move_to([0, 0, 0]); return VGroup(r, a, b).move_to([x, y, 0]).set_z_index(8)
 
 
 # ---------------------------------------------------------------- slices of the river: what it holds at one height
@@ -167,7 +167,7 @@ def sea(level=1.):
     g = np.hypot(*np.gradient(h)) + 1e-6
     for lv, a in [(-.3, .16), (-.15, .25), (0, .9), (.2, .3), (.4, .3), (.6, .3)]: k = (np.clip(1.4 - np.abs(h - lv) / g, 0, 1) * a)[..., None]; col = col * (1 - k) + rgb("#E8ECF5") * k
     light = np.clip(1 + 9 * (np.gradient(h, axis=1) - np.gradient(h, axis=0)), .72, 1.35)[..., None]; col = np.where((h > 0)[..., None], col * light, col); out = np.dstack([np.clip(col * level, 0, 1) * 255, np.full((H, W), 255.)]).astype(np.uint8); m = ImageMobject(out); m.height = 8; return m.set_z_index(-6)
-def island_name(n, dy=None, size=23, color=INK): cx, cy, s = ISLANDS[n]; t = label(n, cx, cy + (dy if dy is not None else -.10), size, color, "BOLD"); return VGroup(t.copy().set_stroke("#0D1017", 7, .55), t).set_z_index(2)
+def island_name(n, dy=None, size=30, color=INK): cx, cy, s = ISLANDS[n]; t = label(n, cx, cy + (dy if dy is not None else -.10), size, color, "BOLD"); return VGroup(t.copy().set_stroke("#0D1017", 10, .9), t).set_z_index(2)
 def boat(p, r=.15): return VGroup(glow_dot(p, r, "#7FB2FF"), Circle(r, stroke_color=INK, stroke_width=3, fill_color=BLUE, fill_opacity=1).move_to(p)).set_z_index(5)
 
 
