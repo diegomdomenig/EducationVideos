@@ -1,0 +1,6 @@
+a1 | But why would anybody want to feed a model with the writing of another one?
+b1 | It's because of this tank. In June 2024, researchers at Epoch AI estimated that the pages a search engine can find hold about five hundred trillion tokens. Most of that isn't worth learning from, as we saw when we looked at ten pages of it, so what's left in here is about a hundred trillion.
+c1 | And these towers are what single models have read. For GPT-3, in 2020, it was three hundred billion, which you can hardly see. Four years later, Llama 3 read fifteen trillion, and in 2026, a model from DeepSeek got to thirty-three. If all of that had come out of our tank, it would be a third of it.
+d1 | I've drawn that level as if somebody knew it, but their range goes from about twenty trillion to almost five hundred. So there could be enough for years, or the last tower could already be taller than the water is deep.
+e1 | And if you've heard three hundred trillion, that's the same text counted about three times, because a model can read a page again, and up to four readings are almost as good as new text.
+f1 | People only write so fast, but a model can write day and night, so it's a natural idea to let it fill up the tank. What could go wrong with that?

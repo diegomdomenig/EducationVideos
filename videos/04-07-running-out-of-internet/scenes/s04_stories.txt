@@ -1,0 +1,3 @@
+a1 | Now to the other team, around Matthias Gerstgrasser. They trained small models from scratch on simple children's stories, and to begin with, they did what we've just done. Every model wrote a new collection, as large as the last, and the next one read only that.
+b1 | Then they checked how surprised each model was by stories from the original collection that none of them had read. For the first one it was about two and a half bits per token, and for the tenth it was more than four. So their models collapse too, if you do it that way.
+c1 | Let's go through one round again, slowly. The model reads the shelf, it writes a new one, and the next model comes along. If you could change one thing here, what would it be?

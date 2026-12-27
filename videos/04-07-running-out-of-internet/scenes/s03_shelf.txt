@@ -1,0 +1,7 @@
+a1 | Let's take something much simpler than text, a shelf with a thousand books and two hundred different titles. Of this one there are a hundred and seventy-five copies, but eighty-seven titles are here only once, and those are the ones in gold.
+b1 | Our model only counts. It goes along the shelf, notes how often it sees each title, and then writes a shelf of its own, by drawing a thousand books with exactly those chances. It never miscounts or makes up a title. Will the new shelf be a good copy?
+c1 | Look at one of the gold ones. Its chance is one in a thousand on every draw, and there are a thousand draws, so on average it turns up once. But how often do you think it doesn't turn up at all?
+d1 | It happens in more than a third of all cases. In the run that you're watching, thirty of those eighty-seven are gone after a single round.
+e1 | And now this new shelf is all that the next model gets to see. For a title that's missing, it counts zero, and what has a chance of zero is never going to be drawn again.
+f1 | So every round can lose a title, but no round can bring one back. After nine rounds, seventy-three of our two hundred are left, although every single model has copied its shelf as faithfully as it could.
+g1 | The same thing happens to text, where what's rare goes missing first, and that includes a lot of what you'd want a model to know. On top of that, language models make mistakes of their own, which the next one takes for the truth, and that may be where a blue tail comes from.
