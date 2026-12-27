@@ -1,0 +1,4 @@
+a1 | Let's look at what's wrong with an old pile. When this one was made, all twenty-seven paths were equally likely, and let's say that each of them came up exactly once. Since then the model has improved, and it now makes twenty-two a third of the time.
+b1 | If it played another twenty-seven times, you'd expect about nine twenty-twos, but the old pile has only one. It describes a model that isn't there any more. So what could you do with that one ball, to make the old pile look like a new one?
+c1 | You could count it nine times. And since the other twenty-six paths have become rarer, each of them should count for a bit less than one, about nought point seven. If you add it all up, nine and eighteen make twenty-seven, so it's a full pile again, but now it speaks for the new model.
+d1 | So the weight of every page is its chance now, divided by its chance when it was written. That's called the importance ratio, and for a fresh page, it's one.

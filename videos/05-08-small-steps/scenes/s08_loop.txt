@@ -1,0 +1,4 @@
+a1 | And with that, we can put this whole part together. The model samples a pile of answers, and a checker scores them. You compare each score with what you expected, and work out which of the moves deserves the credit. Then you take a few small steps, throw the pile away, and go round again.
+b1 | So you can learn from yesterday's pages, but only as long as you're still close to where they were written.
+c1 | That clears the fifth district. We came in with a model that could only imitate, and now it can also learn from its own attempts, as long as something can give them a score.
+d1 | But all this time, we've had a calculator that knows a twenty-two when it sees one. What if you ask the model for a poem instead? What should the calculator say then?

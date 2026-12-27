@@ -1,0 +1,3 @@
+a1 | Our model has just played the puzzle twenty-seven times, and learned a little from every attempt. Its chance of making twenty-two went from three point seven percent up to three point eight. And now we throw all twenty-seven away, and play again.
+b1 | On a little tree, that costs us nothing. But a language model has to run once for every token that it writes, while learning from the finished page takes a single trip through the model and back. So the writing is the slow part, and we use each page once.
+c1 | Couldn't we learn something today from the pages we wrote yesterday?

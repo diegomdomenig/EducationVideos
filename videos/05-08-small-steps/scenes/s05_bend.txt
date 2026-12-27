@@ -1,0 +1,7 @@
+a1 | So we'd like to use a page more than once, but not for ever. In 2017, John Schulman and four colleagues at OpenAI found a very simple way. Let me draw it for one page that did better than usual. Along the bottom is its ratio, and upwards is what training tries to raise, which is the page's credit, multiplied by that ratio.
+b1 | It's a straight line, so the likelier the page gets, the more there is to gain, without any end. That's what our eight was climbing.
+c1 | What they did was to bend it. At a ratio of one point two, the line goes flat, so once a page has become a fifth likelier than it was, there's nothing more to gain, and it stops pulling.
+d1 | Now here's a page that did worse than usual. Its line slopes the other way, so there's more to gain the rarer it gets. Where would you bend this one?
+e1 | On the left, at nought point eight. Once the page is a fifth rarer, that's enough.
+f1 | But you may have wanted a second bend, on the right, and there isn't one. Suppose that a bad page has become likelier, because the others dragged it along. That's a mistake, and you'd want the full pull to undo it, however far it's gone.
+g1 | The same goes for a good page that has become rarer. So a line only goes flat where the push has already done its job.

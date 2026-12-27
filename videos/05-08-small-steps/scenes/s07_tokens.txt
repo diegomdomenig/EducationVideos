@@ -1,0 +1,2 @@
+a1 | If you want to use this for a language model, there's one more thing to sort out. Imagine an answer of a thousand tokens, and an update that makes every one of them just one percent likelier. That's hardly a change, so how much likelier is the whole page?
+b1 | It's about twenty-one thousand times likelier, because all those factors get multiplied. With one ratio for the page, we'd have shot past the bend before we'd really moved. So PPO gives every token a ratio of its own, and each one goes flat for itself.

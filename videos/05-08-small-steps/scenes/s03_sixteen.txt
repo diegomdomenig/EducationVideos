@@ -1,0 +1,5 @@
+a1 | And now we can go over the same pile again and again. Each attempt pulls according to how much better or worse it was than usual, times its ratio, and we work that out afresh before every update. I'm using the calculator that gives half a point for coming close.
+b1 | If we learn from every pile only once, then after ten of them we're at about five percent. And if we go over each of them sixteen times? Then we get to eighty-six, from just as many attempts.
+c1 | You might say, why not take one step that's sixteen times as long? On a tree this small, that would do about as well. But in a real network, the slope is only right close to where you measured it, so you want to look again after every step.
+d1 | So why stop at sixteen? Let's go over every pile two hundred and fifty-six times. What do you think will happen?
+e1 | In most of these runs, it's wonderful, and the model has found the answer after a pile or two. But look at this one, where after a single pile, ninety-six percent of the tree leads to an eight. That's five times three, minus seven, and nine piles later it's still doing the same.
