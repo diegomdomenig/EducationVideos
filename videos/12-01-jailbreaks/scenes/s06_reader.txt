@@ -1,0 +1,5 @@
+a1 | So more lamps do help, but we'll never light up all of it. The next idea is to put somebody beside the model who reads each question and each answer.
+b1 | Anthropic built readers like that, and an early version turned away forty-four out of a hundred ordinary messages. A later one hardly bothered anybody, by the company's own count, but it added almost a quarter to the computing.
+c1 | Then they invited the public to break it. For five days nobody got all the way through, but by the end of the week, four had.
+d1 | You can nearly guess the next idea, if you think of the board game. A straight cut through the river could tell us what was on a square, so why not ask one whether a conversation is heading somewhere bad? The river is flowing anyway, so listening costs next to nothing.
+e1 | Such a listener may be easily alarmed, because all it does is wake the expensive reader. In 2026, Anthropic, Google and OpenAI all described something like this. But the team at Google warned that theirs does little against attackers who adapt.

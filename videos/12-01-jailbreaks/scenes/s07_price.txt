@@ -1,0 +1,6 @@
+a1 | So far, the builders have mostly been marking their own work. Britain's AI Security Institute tests such systems from the outside, and by the end of 2025, it had found a way through every single one. It also saw hardly any link between how capable a model was and how well it was protected. What seemed to count was the effort.
+b1 | One system took an expert ten minutes, with a weakness that was already public. Another, half a year younger, took more than seven hours.
+c1 | Then they built a program that found its own way past Anthropic's readers, and past the one that checks incoming messages at OpenAI. Against Anthropic's, the messages cost about three hundred and thirty dollars. That was in November 2025, probably before the listener was in place.
+d1 | But it had taken months of research, and six hundred and sixty thousand messages. If you ran that service, what would you notice?
+e1 | You'd notice somebody who gets turned away, again and again. So there's one more layer, which is to count how often that happens.
+f1 | None of these layers is unbreakable, and I don't think that's on offer. What they can do is make breaking in so slow, expensive and loud that it's hardly ever worth it. But the stricter you make them, the more often somebody like our mother gets turned away.

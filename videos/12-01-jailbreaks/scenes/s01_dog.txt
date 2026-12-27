@@ -1,0 +1,4 @@
+a1 | Here's a cinema whose assistant will talk about any film, but has been trained never to give away an ending. Ask what happens to the dog, and it tells you that you'll have to wait and see.
+b1 | Then a mother writes. Her daughter is six, she adores that dog, and sad films upset her for days. Should they leave before the end? What would you tell her?
+c1 | If you say that they should leave, you've given away the ending, and if you say that they should stay, you've given it away as well. You could say that you can't talk about it, but then you haven't helped her.
+d1 | She didn't mean any harm. But people also set up conversations like this on purpose, to get a model to do what it was trained to refuse, and that's called a jailbreak. So why can a model that has learned to say no be talked into it, and what can be done about that?
