@@ -1,0 +1,8 @@
+a1 | So now the student writes, with the teacher beside it. Let's take our long answer about the moon, with chances that I've made up.
+a2 | The student writes that the trees are "close", a word it had given one chance in four. The teacher would have said it half the time, so the word gets a push up.
+b1 | Then it writes that the moon "never" moves. The student gave that a half, and the teacher only one in sixteen, which is eight times as rare. That makes three more bricks of surprise for the teacher, so the word is pushed down by three.
+b2 | And "What a wonderful question" isn't wrong at all, but this teacher would hardly have started like that, so "wonderful" goes down, too.
+c1 | One model writes, another has to guess it, and we count the extra bricks. Haven't we done that before?
+d1 | That's the leash, which tied a model to the one it had started from, so that it couldn't run too far after a judge.
+d2 | If you tie the other end to somebody better, the same leash doesn't hold you back any more, it pulls you along.
+e1 | You could also see each mark as a reward, and then it's the reinforcement learning we know, only with a reward for every word. It's called on-policy distillation, where "on-policy" means that the student learns from what it wrote itself.

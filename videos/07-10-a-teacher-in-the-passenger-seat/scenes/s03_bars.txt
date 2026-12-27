@@ -1,0 +1,8 @@
+a1 | A better model could, because it has more to offer than its text. When a teacher writes, "The trees are close", all you see is the word "close".
+a2 | But a moment before, it had a chance ready for every word it knows, so perhaps a half for "close", some for "near", and next to nothing for "purple".
+b1 | In 2015, Geoffrey Hinton and two colleagues at Google had a large network teach a small one to read handwritten digits, by handing over all of its chances.
+b2 | As a test, they took every single three out of the lessons. Could the small one ever recognise a three?
+c1 | It got most of them right, and once they'd corrected a single number in it, almost ninety-nine percent.
+c2 | It had never seen a three, but it had been told many times that this two looks a little like one, and so does that eight.
+d1 | They called this distillation. Today, people often use the word for training on another model's text. That's one form of it, but then all those other bars are lost.
+d2 | And we'll need them, because they include a chance for whatever word the student is about to write.

@@ -1,0 +1,5 @@
+a1 | I'd like to sort what we've done so far by asking who wrote the page, and how much you hear about it.
+b1 | In fine-tuning, somebody else wrote it, and you're graded on every word, which is like watching the good laps.
+b2 | Once the model writes for itself, one odd word is enough, and it's on a page that its teacher would never have written.
+c1 | In reinforcement learning, the page is your own, but all you hear is one score at the end, and every word gets the same push, the good ones and the wrong ones.
+d1 | And here's a corner that's still empty, where the page is your own, and you get a mark for every word. Who could give you that?

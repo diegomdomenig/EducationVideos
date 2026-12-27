@@ -1,0 +1,10 @@
+a1 | This is a race track in a video game, and since it floats in space, you fall if you go over the edge.
+a2 | A group at Carnegie Mellon wanted a small program to steer the kart, so they let a person drive, and trained it to steer the way the person did, picture by picture.
+b1 | After watching one lap, it fell off about three times in every lap of its own, so they gave it more to watch, up to twenty laps.
+b2 | How often do you think it fell off then?
+c1 | It was about four times, so all that extra watching hadn't helped it in the least. How can twenty good laps be no better than one?
+d1 | Look at where the person drives. All those laps are nearly the same, so they hardly ever show what to do when you're about to go over the edge.
+d2 | The program makes a small slip, as everybody does, and now it's somewhere it has never been shown.
+e1 | Then they changed one thing. From the second lap on, the program did the driving, and the person only said how they'd have steered at each moment.
+e2 | After fifteen laps like that, it didn't fall off any more.
+f1 | Last time, there was an empty seat next to a language model. So let's put somebody in it.

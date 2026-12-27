@@ -1,0 +1,7 @@
+a1 | It also matters which way round you learn. Say there's a tree in the middle of the road, and the teacher goes round it on the left half the time, and on the right the other half.
+a2 | Our student is simpler, and can only learn one line, with some wobble. Which one should it learn?
+b1 | If it studies the teacher's trips, it has to be ready for both, and the best it can do is a wide spread with its middle right on the tree.
+c1 | If the teacher marks the student's own trips instead, it settles on one side, and drives that well.
+d1 | But it has lost the other way. You know this from the leash, where saying something strange was expensive, but falling silent cost next to nothing.
+d2 | Here, the student has fallen silent about the right-hand side, and nobody tells it, because you don't get marks for what you never do.
+e1 | A big language model isn't that simple. It can keep both ways open, so there, the effect is much milder.

@@ -1,0 +1,8 @@
+a1 | Here's a real page that was marked like this, published by a company called Thinking Machines.
+a2 | Somebody puts four ice cubes in a frying pan, a minute later five more, and then another load, which you can work out to be eleven. So how many whole ice cubes are in the pan at the end?
+b1 | A small model adds them up, four plus five plus eleven, and says twenty. I hope you said none, because they've melted, and that's what the teacher says, too.
+c1 | Now the teacher marks this page, and the more it doubted a word, compared with the student, the stronger its red. How red will the twenty be?
+d1 | The twenty turns up four times on this page, and every time it's completely white.
+e1 | The red is in the words that lead there, where the student decides to count "all ice cubes placed", and where it assumes that they're "not melted".
+e2 | With that on the page, twenty is what comes next, even for the teacher. So the mark doesn't tell you whether you've ended up in the right place, but whether the teacher would have steered like that from where you were.
+f1 | Not all of this red is a mistake. Some of it is on harmless words, and only means, "I'd have put that differently". But a single score would have blamed the sum, which is right, as much as the idea that ice doesn't melt.

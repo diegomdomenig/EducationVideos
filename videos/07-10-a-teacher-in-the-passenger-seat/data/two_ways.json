@@ -1,0 +1,27 @@
+{
+ "cover": {
+  "middle": 0.0,
+  "spread": 1.05,
+  "bricks": 0.8,
+  "hits_tree": 0.364
+ },
+ "own words": {
+  "middle": 1.0,
+  "spread": 0.3,
+  "bricks": 1.0,
+  "hits_tree": 0.047
+ },
+ "teacher hits tree": 0.047,
+ "marks": {
+  "close": {
+   "student": 0.25,
+   "teacher": 0.5,
+   "bricks": 1.0
+  },
+  "never": {
+   "student": 0.5,
+   "teacher": 0.0625,
+   "bricks": -3.0
+  }
+ }
+}

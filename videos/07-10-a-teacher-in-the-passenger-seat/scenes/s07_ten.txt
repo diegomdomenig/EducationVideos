@@ -1,0 +1,10 @@
+a1 | Does all this pay off? In 2025, the team behind Qwen took a small model that had already studied a teacher's pages, and trained it further in two ways.
+a2 | Reinforcement learning took it from fifty-five to sixty-eight percent on a maths contest. With a teacher beside it, it got to seventy-four, in a tenth of the computing time.
+b1 | That isn't quite a fair race, because somebody had to train the teacher first. But it suggests a plan.
+b2 | In 2026, DeepSeek trained more than ten experts, each practising its own subject with reinforcement learning, and then all of them taught one student.
+c1 | So does the student really have to write the page itself? A group in Cambridge tried every combination with small models.
+c2 | With a mark like ours, it did matter, because their student got seventy-two percent right after its own pages, and forty-nine at best after the teacher's.
+d1 | But when they measured the other way round, so that the student had to be ready for everything the teacher might say, the teacher's pages did just as well.
+d2 | And researchers at Apple and Duke merged several experts with nothing but the teachers' best pages, and got just as far, for about a fifteenth of the computing.
+e1 | Where the student's own page did help, whichever way they measured, was on puzzles harder than the ones it had practised, like our Countdown with four numbers instead of three.
+e2 | But most of the pages in Cambridge were short, so there wasn't much road to fall off. With longer ones it may matter more, though nobody has settled that yet.

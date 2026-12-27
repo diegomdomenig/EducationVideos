@@ -1,0 +1,4 @@
+a1 | So this is what our dark corner looks like. You do the writing, and somebody better tells you, at every word, how likely they'd have been to write it, too.
+b1 | We've collected a lot of clever ideas in these last two parts, with leashes, curves, checklists, and now teachers.
+b2 | But a teacher can't take you down a road that it has never found itself. Somebody has to go first, and DeepSeek's experts did that by trying again and again, with a score at the end.
+c1 | In 2019, one of the founders of reinforcement learning wrote a short essay about what wins in the long run, the clever ideas or all that trying. It isn't good news for clever ideas, so was he right?
