@@ -91,6 +91,9 @@ The code lives in `tools/style.py`. Background `#12141C`, ink `#F5F5F5`, gold fo
 - The picture stood still for ten seconds or more while the voice went on. Let something move with the words.
 - The screen stayed empty while the voice was talking. It happened in 1.1 and 1.4, mostly at the start of a new section, so `draft.sh` and `build.sh` now print EMPTY SCREEN lines. Fix each one that isn't planned. Something should be on screen within half a second.
 - Morphing one complex shape into another made a tangle. Shrink and cross-fade instead.
+- **One picture leaves before the next one comes.** Fading out and in at the same time puts two sets of labels on top of each other for half a second, and nearly every video had this. Let the old picture go first (0.2 to 0.3 s), then bring in the new one, or keep one object and build the new picture round it. Look at a frame from the middle of every change.
+- **Minus signs on negative numbers**, also when the colour already says so.
+- **The picture fills the frame from its first second.** Small objects on an empty dark screen were the most common reason for redrawing a draft. Start large, and make room when something else arrives.
 - A render stopped with "TEXT SHAPE MISSING". The text of a scene is collected on the laptop without painting any `Painted` picture, so a number that a label shows must never be worked out inside a paint function. Work it out from the ValueTrackers in a property or a small function, and let both the picture and the label ask for it (see `now` in 5.5's `kit.py`).
 - Legend markers were read as data points when copying a paper's figure.
 - Glow washed out dark text on light paper. That's fixed in `finish.sh`, but check finished frames, not only drafts.
