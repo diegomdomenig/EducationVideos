@@ -127,7 +127,7 @@ GPT-2 small has twelve of these. The largest GPT-3, a year later, had ninety-six
 
 I'd love to tell you that block four finds the cup, and block nine works out that it's filling up. But nobody handed out those jobs. The weights in every block were tuned for guessing the next word, and working out what each block ended up doing is a research field of its own.
 
-**[pause, one second on the blank plate]**
+**[pause, one second on the plate, which now holds a question mark]**
 
 *The folded view: blocks 2 to 12 close like a telescope into "× 12". The row of rivers grows sideways from 13 towards 1,000, and the machine gets wider and no taller.*
 

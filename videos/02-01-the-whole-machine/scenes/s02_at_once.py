@@ -9,12 +9,12 @@ MUSIC = [(0, .6), (10, .5), (24, .35), (34, .1), (37, .7), (52, .5), (60, .4), (
 class AtOnce(VoiceScene):
     T, sid = T, "s02_at_once"
     def construct(self):
-        S = row(); self.add(S); mids = [(XS[k] + XS[k + 1]) / 2 for k in range(12)]
-        self.on("a1", "cut"); self.play(LaggedStart(*[ShowPassingFlash(Line([x, GROUND + .75, 0], [x, GROUND - .75, 0], color=GOLD, stroke_width=4), time_width=.6) for x in mids], lag_ratio=.08), run_time=1.5)
-        ids = VGroup(*[label(str(i), XS[k], GROUND - .62, 20, SOFT, "MEDIUM") for k, (_, i) in enumerate(BARS["tokens"])]); self.on("a1", "words"); self.play(LaggedStart(*[FadeIn(i, shift=UP * .1) for i in ids], lag_ratio=.07), run_time=1.2)
-        self.on("a2", "every"); self.play(LaggedStart(*[t.animate(rate_func=there_and_back).shift(UP * .14) for t in S], lag_ratio=.12), run_time=1.6); self.until(T["a2"] + 3.5); n = label("13 tokens", 0, -.2, 54); self.play(FadeIn(n, scale=.95), run_time=.35)
+        S = row(); self.add(S); S.save_state(); big, yc = 1.1, .15; mids = [(XS[k] + XS[k + 1]) / 2 * big for k in range(12)]; self.play(S.animate.scale(big).move_to([S.get_x() * big, yc, 0]), run_time=.8)
+        self.on("a1", "cut"); self.play(LaggedStart(*[ShowPassingFlash(Line([x, yc + .8, 0], [x, yc - .8, 0], color=GOLD, stroke_width=4), time_width=.6) for x in mids], lag_ratio=.08), run_time=1.5)
+        ids = VGroup(*[label(str(i), XS[k] * big, yc - .72, 22, SOFT, "MEDIUM") for k, (_, i) in enumerate(BARS["tokens"])]); self.on("a1", "words"); self.play(LaggedStart(*[FadeIn(i, shift=UP * .1) for i in ids], lag_ratio=.07), run_time=1.2)
+        self.on("a2", "every"); self.play(LaggedStart(*[t.animate(rate_func=there_and_back).shift(UP * .14) for t in S], lag_ratio=.12), run_time=1.6); self.until(T["a2"] + 3.5); n = label("13 tokens", 0, 1.5, 58); self.play(FadeIn(n, scale=.95), run_time=.35)
         # ---- the table
-        self.until(T["b1"] - .3); B = Band(0, -1.42); bn = label("the table: one row for each of 50,257 tokens", 0, -.62, 24, SOFT); self.play(FadeOut(n), FadeIn(B), FadeIn(bn), run_time=.5); base = -.62; V = [cells(sum(map(ord, w))) for w in WORDS]; C = VGroup(*[column(v, XS[k], base) for k, v in enumerate(V)])
+        self.until(T["b1"] - .3); B = Band(0, -1.42); bn = label("the table: one row for each of 50,257 tokens", 0, -.62, 24, SOFT); self.play(FadeOut(n), Restore(S), *[i.animate.scale(20 / 22).move_to([XS[k], i.get_y() + GROUND - .62 - (yc - .72), 0]) for k, i in enumerate(ids)], FadeIn(B, shift=DOWN * .5), FadeIn(bn, shift=DOWN * .5), run_time=.9); base = -.62; V = [cells(sum(map(ord, w))) for w in WORDS]; C = VGroup(*[column(v, XS[k], base) for k, v in enumerate(V)])
         self.on("b1", "gets"); self.play(LaggedStart(*[lift([x, GROUND + .3, 0], [x, base, 0], GOLD) for x in XS], lag_ratio=.05), FadeOut(bn), run_time=.8); self.play(LaggedStart(*[FadeIn(c, shift=UP * .35) for c in C], lag_ratio=.05), run_time=.8)
         seven = label("768 numbers each", 0, 1.75, 34); self.on("b1", "768"); self.play(FadeIn(seven, shift=UP * .1), run_time=.35)
         self.on("b2", "cup"); dim = [c.animate.set_opacity(.18) for k, c in enumerate(C) if k not in (8, 11)] + [S[k].animate.set_opacity(.3) for k in range(13) if k not in (8, 11)]; frame = lambda k: SurroundingRectangle(C[k], color=GOLD, buff=.07, corner_radius=.08, stroke_width=3); hl = Rectangle(width=10.6, height=B.rowh, stroke_color=GOLD, stroke_width=3).move_to([0, -1.42, 0]); f = VGroup(frame(8), frame(11)); self.play(*dim, *gild([S[8], S[11]]), run_time=.4)
