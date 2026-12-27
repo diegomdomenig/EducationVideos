@@ -1,0 +1,4 @@
+a1 | Before we can put a price on it, let's see what's being bought. OpenAI doesn't show us its model's thoughts, so here's another one, called s1, that a team around Stanford made a few months later. It's asked how many times the letter R comes up in "raspberry".
+b1 | It spells the word out, loses a letter on the way, arrives at two, and wants to stop. But the researchers don't let it, and in place of the end, they put the word "Wait".
+c1 | And the model goes on writing. It says it'll read the question again, goes through the letters once more, finds three, and notes that its first answer was wrong.
+d1 | So more time is another chance to notice a mistake. But s1 needed a push from outside. What was new about OpenAI's model, called o1, is that it had been trained to go on by itself, with a great deal of reinforcement learning.

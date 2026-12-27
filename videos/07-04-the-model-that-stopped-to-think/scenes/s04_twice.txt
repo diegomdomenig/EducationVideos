@@ -1,0 +1,3 @@
+a1 | On this chart, that looks like a fair deal, because all the steps are equally wide. But you know from the scaling laws what such an axis does. So here are the same dots on an ordinary one, where twice as much is twice as wide, and the climb gets flatter the further it goes.
+b1 | It's worth seeing why. If you've thought for a while and want to double it, you have to add as much again as you've spent so far. And to double that, you have to add all of it again. So every ten points cost as much as everything before them put together.
+c1 | You'll hear that the gains are logarithmic while the costs are linear, and all it means is this: you pay for every word of thought, and the score only counts how often you've doubled.

@@ -1,0 +1,8 @@
+a1 | Now let's go back to that empty axis, and look at the little marks. They start wide apart, crowd together, and after a big gap, the same pattern starts over.
+b1 | The label says that it's a logarithmic scale, like the one you know from the scaling laws, where every big step is ten times the last. If you draw in the numbers between, they bunch up in just this way.
+c1 | In that big gap, there should be a mark for the ten, and it isn't there. So which number does the first mark stand for?
+d1 | Let's slide our own scale underneath and try. If I start at one, the marks don't line up, and they don't if I start at three. But if I take the first one to be a two, all sixteen of them fall into place.
+e1 | OpenAI doesn't say so, so this is my reading, and we still don't know two of what. But from two to four is as far as from any number to its double. So now we have a ruler, and one length of it always means twice as much.
+f1 | How much more does the model think at the last dot than at the first? Five times, maybe, or ten?
+g1 | The ruler fits five times, with a bit left over. That's two, four, eight, sixteen, thirty-two, and with the rest, about forty-three times as much. The axis says compute, and for a single attempt, that's roughly how much it writes.
+h1 | So what do we get for each length of the ruler? The first time, it's only about five points. After that, it's between nine and thirteen, so let's call it ten. And that's our price: ten more points, for thinking twice as long.

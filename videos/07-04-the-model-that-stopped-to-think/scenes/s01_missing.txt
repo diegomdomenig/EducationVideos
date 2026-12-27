@@ -1,0 +1,5 @@
+a1 | In September 2024, OpenAI published this chart. Every dot is a score on the same maths exam, and from left to right, they climb from about twenty-one percent to seventy-five.
+a2 | But there's something missing from it.
+b1 | The scale along the bottom is supposed to say how much computing went into the thinking, and it doesn't have a single number on it, no seconds, no words, and no dollars.
+c1 | By OpenAI's account, and it did the measuring itself, the further you go to the right, the longer the model is allowed to think before it answers. So it looks as if you could buy a better score, only that they've left off the price.
+d1 | They did leave something behind, though, and I think it's enough to work out the price ourselves.

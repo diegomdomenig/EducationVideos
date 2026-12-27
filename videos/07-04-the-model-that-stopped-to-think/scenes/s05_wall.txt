@@ -1,0 +1,4 @@
+a1 | The team with the "Wait" did put numbers on their axis, so let's watch it happen. Here are the thirty questions of that same exam, and if s1 is cut off after about a thousand tokens of thought on each, it gets four of them right.
+b1 | With two thousand tokens, it's nine, so that's five more. For the next four questions, the ribbon has to double again, to four thousand.
+c1 | After that, they let it finish, and tell it to wait whenever it wants to stop. At a little over seven thousand, there are four more, which makes seventeen.
+d1 | They push it a little further, and it's still seventeen. The authors say that it flattens out, and that too many waits can send a model round in circles.

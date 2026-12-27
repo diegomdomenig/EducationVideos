@@ -1,0 +1,6 @@
+a1 | For a hard question that matters to you, that may well be worth it. But what about an easy one?
+b1 | Researchers at Tencent asked an early reasoning model for two plus three. It had the answer after thirty-nine tokens, and then it went on. It pictured a number line, counted apples and fingers, tried Roman numerals, and it arrived at five again and again, thirteen times in all. By the end, it had written nine hundred and one tokens, where GPT-4o needed seven.
+c1 | You might say that this is only a waste, but listen to the next one. You have an apple and an orange, and a friend says there's a sixty-one percent chance that they're a Red Delicious and a Navel. How many fruits do you have?
+d1 | It's two, of course, and one riddle like that hardly matters. But researchers packed in up to five, and gave nine models more and more room to think. Three held steady, and three even got better.
+e1 | The other three, all of them Claude models, got worse, and Claude Opus 4 slid from almost perfect to about eighty-six percent. It seems that the longer they thought, the more they were drawn to numbers that don't matter.
+f1 | So more thinking isn't always better. That's why many models now come with a dial for how hard they should think, and some choose for themselves.
