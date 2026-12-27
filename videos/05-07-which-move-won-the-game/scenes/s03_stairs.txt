@@ -1,0 +1,6 @@
+a1 | If I set those values side by side, our winning game turns into a staircase, from one, to nine, to twenty-seven. The first move took us up by eight, and the second by eighteen, and that's the credit I'm after: how much a move changed what we could expect. Its proper name is the advantage of the move.
+b1 | So the plus gets more than twice as much. The five times three was a real find, but a player who chooses blindly will still throw it away two times out of three.
+c1 | Put the two credits on top of each other, and you get twenty-six, which is the twenty-seven coins it won, minus the one you'd have expected anyway. That's the "better than expected" of the last video, now shared out between the moves.
+d1 | What I really like is what this does with a lost game. Here's one that starts with the same five times three, and then subtracts the seven. What credit does each move get?
+e1 | The first still gets its eight, because it was just as good a move as before, and the minus loses nine. So the game as a whole comes out at minus one, but the blame lands on the move that spoiled it.
+f1 | And if you start with five plus three, you lose your one coin right there. Whatever comes second gets zero, since there was nothing left to win or to spoil.

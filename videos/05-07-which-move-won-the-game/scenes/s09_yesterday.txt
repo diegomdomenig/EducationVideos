@@ -1,0 +1,3 @@
+a1 | So which move won the game? For a player who's guessing, it was mostly the plus, and for one who knows the ending, it was all five times three.
+b1 | But that means the credits belong to one particular player, and after a single step of training, it's a slightly different one. Strictly speaking, all of those games are out of date, and playing new ones is the expensive part.
+c1 | Is there a way to train today's model on yesterday's games?

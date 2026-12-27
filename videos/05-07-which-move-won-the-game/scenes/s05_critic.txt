@@ -1,0 +1,4 @@
+a1 | All of this was easy because I could count the leaves. In most games there are far too many, so where would the values come from?
+b1 | We can learn them, from the same games that we're playing anyway. Every time a game comes through a position, note how it ended, and keep the average. In our tree, that number jumps around for a while and then settles close to nine, for this particular player.
+c1 | With too many positions for a list, you train a network instead, which looks at a position and predicts the coins. If the game ends better than it said, the prediction gets nudged up, and if it ends worse, down. It's called a critic.
+d1 | Predicting the winner from a position can take you astonishingly far. In 2017, a program called AlphaGo Zero learned the game of Go only by playing against itself, with one network that suggested moves and predicted the winner. By a hundred games to nil, it beat the version that had won against the champion Lee Sedol.

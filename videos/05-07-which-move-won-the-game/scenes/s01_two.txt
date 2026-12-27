@@ -1,0 +1,3 @@
+a1 | Here's our model, winning a game. It has a three, a five and a seven, it multiplies five by three, it adds the seven, and there's the twenty-two. That took two moves. Which of them would you give more of the credit?
+b1 | There's a good case for the first one. It had nine ways to start, and after eight of them the game can't be won any more, whereas the second move only had three signs to pick from. Then again, it's the second one that brought in the win.
+c1 | So far, we've never had to choose, because the score at the end counted in full for every move. Today we'll work out a separate credit for each of them, and by the end, the very same game will have two different answers.

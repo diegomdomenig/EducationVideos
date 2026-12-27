@@ -1,0 +1,4 @@
+a1 | A win is still worth one point, but let me cut that point into twenty-seven coins, one for every path through the tree, so that we never need a fraction. And let's go back to a model that chooses blindly.
+b1 | If you play every path once, you collect twenty-seven coins, so before the first move, a game is worth one coin on average.
+c1 | Now it has played five times three, and there's a fifteen and a seven on the table. How much is the game worth now?
+d1 | One of the three ways on pays twenty-seven and the others nothing, so it's worth nine. And after any other first move, it's worth nothing at all. That number, how well things usually go from here, is called the value of a position.

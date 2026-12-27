@@ -1,0 +1,4 @@
+a1 | But a critic starts out knowing nothing, and our run was lucky early on. Suppose instead that the first three games through fifteen and seven had all missed, which happens about three times in ten. Then the critic would tell you that this position is worthless.
+b1 | Let's go back to our guessing player and its winning game, with that critic watching. It's right about the start, which is worth one coin, but wrong about the middle. What happens to the credits?
+c1 | Five times three now gets minus one, which is exactly what the eight hopeless openings get. To this critic, the best start there is looks no better than the worst.
+d1 | But look at the sum. It's still twenty-six, wherever I put the middle step, because whatever I take from one move goes to the other. The critic has only messed up how it's shared.
