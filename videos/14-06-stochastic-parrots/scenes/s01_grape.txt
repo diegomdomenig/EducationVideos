@@ -1,0 +1,3 @@
+a1 | This parrot has asked for a grape. Does it mean that, or has it only learned which sound gets it something nice? Hold on to that question.
+b1 | It has also picked up two words that it says whenever anybody mentions a language model. They come from a paper of 2021, and by now, they may well be the best-known insult in AI, for a machine that strings words together and has no idea what it's saying.
+c1 | But the paper has fourteen pages. What do you think the rest of it is about?

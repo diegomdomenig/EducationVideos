@@ -1,0 +1,4 @@
+a1 | The first card lands on the right. The published paper does name work on making models more efficient, but it also passes on a number from another study, for the emissions of an unusually expensive search for a better model design. When people at Google and Berkeley went back to what had really been run, the number turned out to be nearly ninety times too high for Google's own data centre.
+b1 | And Google says that a typical question to its chatbot takes far less energy than it did a year earlier. So was the worry overblown?
+c1 | In 2025, the electricity used by the world's data centres grew by seventeen percent, and all electricity use by three. They do more than AI, but the ones built for AI grew faster still. So it seems that each answer gets cheaper, and the bill goes up anyway.
+d1 | I'd say that the part about the bill holds, although that number didn't. Who pays it, and who gains, I haven't tested.

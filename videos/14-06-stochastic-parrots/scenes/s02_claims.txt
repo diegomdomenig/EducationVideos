@@ -1,0 +1,5 @@
+a1 | Its title asks whether language models can be too big, and it was written two years before ChatGPT.
+b1 | The famous phrase turns up only twice in the text, and Emily Bender, one of the authors, says that she never meant it as an insult, but as a description.
+c1 | The authors asked what could go wrong as these models grow, and I've picked out four of their claims. Growing costs energy and money, and those who pay often aren't those who gain. The models may learn from so much text that nobody can keep a record of what's in it, and then it's hard to know where a harm comes from.
+c2 | They take over the leanings of that text, in which some people's words turn up far more often than others'. And we take fluent text for something that somebody meant, although it has been put together, in their words, "without any reference to meaning".
+d1 | Let's test them one at a time. Which of the four would you bet on?

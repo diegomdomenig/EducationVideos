@@ -1,0 +1,72 @@
+# Renders scenes on GitHub's free Linux machines, up to 20 at once. Started by tools/cloud.py, which pushes a snapshot with a render.json to the "render-linux" branch.
+# Linux doesn't have our font, so the snapshot brings every piece of text as a ready-made shape (tools/shapes.py). A missing shape stops the scene.
+name: render-linux
+on:
+  push:
+    branches: [render-linux]
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        worker: [0, 1, 2, 3, 4, 5]        # tools/cloud.py writes the real list into the snapshot, so no planning job has to wait for a machine first
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+      - name: Install Cairo, Pango and ffmpeg
+        run: |
+          lscpu | grep -E "Model name|^CPU\(s\)|Thread"
+          # Normally 20 seconds, but a slow download server once took 24 minutes. So the download gets a time limit and new tries, the last ones from another server; only the installing itself is never cut off
+          want="libcairo2-dev libpango1.0-dev pkg-config ffmpeg"
+          for limit in 60 60 120 300; do
+            sudo timeout -k 5 "$limit" sh -c "apt-get update -qq && apt-get install -y -qq --no-install-recommends --download-only $want > /dev/null" && break
+            echo "download stopped after $limit s, trying again"
+            if [ "$limit" = 120 ] || [ -e /tmp/slow ]; then sudo sed -i '/azure/d' /etc/apt/apt-mirrors.txt || true; fi
+            touch /tmp/slow
+          done
+          sudo apt-get install -y -qq --no-install-recommends $want > /dev/null
+      - id: venv
+        uses: actions/cache@v6
+        with:
+          path: .venv
+          key: venv-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('tools/render-requirements.txt') }}
+      - name: Install Manim
+        if: steps.venv.outputs.cache-hit != 'true'
+        run: python -m venv .venv && .venv/bin/pip install --quiet -r tools/render-requirements.txt
+      - name: Render
+        env:
+          IN_QUEUE: cloud
+          OPENBLAS_NUM_THREADS: 1
+        run: |
+          mkdir -p out
+          jq -r --argjson w ${{ matrix.worker }} '.workers[$w][] | [.scene, .class, .parts, .name] | @tsv' render.json > jobs.tsv
+          one() {
+            start=$(date +%s)
+            if [ "$(jq .draft render.json)" = true ]; then      # a quick look: small, ten frames a second, no glow
+              cp -R "shapes/$4" "m_$4"
+              .venv/bin/python tools/shapes.py render -r 854,480 --fps 10 --disable_caching -v ERROR --progress_bar none --media_dir "m_$4" "$1" "$2" > "out/$4.log" 2>&1
+              f=$(find "m_$4/videos" -name "$2.mp4" -not -path "*partial*" | head -1); [ -n "$f" ] && mv "$f" "out/$4.mp4" || { echo "::error::$4 failed"; return 1; }
+            else SHAPES="shapes/$4" sh tools/render.sh "$1" "$2" - "out/$4.mp4" "$3" || { echo "::error::$4 failed"; return 1; }; fi
+            echo "$4 took $(( $(date +%s) - start )) s"
+          }
+          failed=0; pids=""
+          while IFS=$'\t' read -r scene class parts name; do
+            while [ "$(jobs -rp | wc -l)" -ge 3 ]; do sleep 2; done
+            one "$scene" "$class" "$parts" "$name" < /dev/null & pids="$pids $!"
+          done < jobs.tsv
+          for p in $pids; do wait "$p" || failed=1; done
+          exit $failed
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: clips-${{ matrix.worker }}
+          path: out/
+          retention-days: 3
+          compression-level: 0
+          if-no-files-found: ignore

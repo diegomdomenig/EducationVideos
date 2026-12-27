@@ -1,0 +1,3 @@
+a1 | As for the records, researchers looked at thirteen AI companies in 2025, and eight got no points at all for telling us what's in their training text.
+b1 | One of the eight is Anthropic, and I should say that one of its models helps me make this series. It's just the kind of thing those two words were made for, so do keep an eye on me.
+c1 | But there's a card on the right as well. In 2024, a research team put together three trillion tokens, wrote down where they came from, and gave the whole lot away. So it can be done, but it usually isn't.
