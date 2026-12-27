@@ -96,6 +96,7 @@ def snapshot(video, plan, extra=(), base=None):
 
 
 if __name__ == "__main__":
+    import atexit; atexit.register(lambda: run(sys.executable, "tools/icloud.py", check=False))        # iCloud skips the clips this brings home
     draft = "--draft" in sys.argv; args = [a for a in sys.argv[1:] if a not in ("--draft", "--mac")]; mac = "--mac" in sys.argv; BRANCH = "render" if mac else "render-linux"; video = pathlib.Path(args[0].rstrip("/")); jobs = [describe(video, s, draft) for s in args[1:]]; t0 = time.time(); extra = []
     base = snapshot(video, {})        # stops here if anything private is in the files. From here on only this frozen version counts
     if not mac:
