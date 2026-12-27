@@ -1,0 +1,4 @@
+a1 | People like to sum this up as "scale is all you need", so make it bigger, and stop thinking. Is that what it says?
+b1 | Let's test that on a match. AlphaGo Zero played a hundred games against the version that had beaten the champion Lee Sedol. One of them ran on four chips, and the other on forty-eight. Which one was which?
+c1 | The four were Zero's, and it won all hundred games. It hadn't come cheap, because it had played nearly five million games against itself before that. But the computing had gone into learning, and not into a bigger machine on the day.
+d1 | Sutton does think that computation is what counts in the end, but he cares about where it goes. If you write a rule about chess into a program, it's worth exactly as much on next year's computer as on this one. But a program that tries out moves, or learns from its games, gets better whenever the computer does. He names two of those, search and learning.

@@ -1,0 +1,5 @@
+a1 | Two programs are learning to play Go. They have the same network inside, and the same three days to learn. One of them gets to study a large collection of games that people have played. The other only gets the rules, and has to find out the rest by playing against itself.
+b1 | After three hours, the one with the human games is a strong player already, and the other one is grabbing stones like a beginner. If you had to bet on one of them for the end of day three, which one would you take?
+c1 | Within the first day, the beginner had caught up, and then it kept on climbing, while the other one was levelling off.
+d1 | There's a detail here that I'd like you to hold on to. When both of them had to guess which move a human professional would make, the student of human games was still the better one, right up to the end. It was better at predicting people, and worse at Go.
+e1 | You've met the winner before, because it's AlphaGo Zero, from 2017. A year and a half later, Rich Sutton, one of the founders of reinforcement learning, wrote that this keeps happening, all over AI, and he called it the bitter lesson.

@@ -1,0 +1,3 @@
+a1 | His essay is short, about eleven hundred words, and most of it is four stories. In chess and Go, and in understanding speech and pictures, people first tried to build in what they knew. And every time, he says, they were beaten in the end by something that knew less, and computed more.
+b1 | You can lay his argument right on top of our picture. Building in human knowledge "always helps in the short term", which is this steep part. But "in the long run it plateaus". His axis is decades of research, and ours is three days, so this is a comparison and not a proof, but the shape is the same.
+c1 | And it's bitter because you're standing right here when you have to choose. The thing you built is winning, and it's your own best idea.

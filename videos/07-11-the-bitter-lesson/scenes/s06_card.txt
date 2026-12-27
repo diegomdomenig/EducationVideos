@@ -1,0 +1,6 @@
+a1 | That leaves one card, and it's the biggest one, all that text the base model has read. Which pile would you put it on?
+b1 | It's learning, on an enormous scale, so it ought to go on the right. But look closely, and every word of it was put there by somebody.
+c1 | So let me ask you about our two students again. Which one of them is a language model?
+d1 | It's the one that studied the human games. It has learned to guess what a person would write next, and that's just what this student was so good at.
+e1 | In 2025, Sutton was asked whether language models are a case of his lesson, as many people believe. "They are clearly a way of using massive computation," he said, but "they're also a way of putting in lots of human knowledge". The more of it you put in, the better they get, and that feels good.
+f1 | And that's what makes them, in some ways, "a classic case" for him, because he expects them to be overtaken by systems that learn from their own experience.
