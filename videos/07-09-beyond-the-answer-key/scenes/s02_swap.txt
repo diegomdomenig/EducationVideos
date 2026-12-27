@@ -1,0 +1,10 @@
+a1 | Picture a road with that calculator at one end. Next to it is a computer program, which you can test, then come explanations and advice, and by the time we get to a poem, we're deep in the fog.
+a2 | Out there, you'd have to ask somebody, and since people are slow and expensive, it's tempting to ask a model, this time not one trained on votes, but an ordinary chat model.
+b1 | In 2023, a group around Berkeley tested how well that works. One of their questions was about business etiquette in Japan, and here are two of the real answers.
+b2 | Asked which one is better, GPT-4 chose A, because it's "more detailed and organized", and covers topics "such as dress code and language", which aren't in the other one.
+b3 | That's true, you can check it. Would you go along with the verdict?
+c1 | Now look at this. It's the same judge with the same two answers, but this time it chose B, for being "more detailed and covers a wider range of topics", such as addressing people by their titles.
+c2 | Not a word of the answers had changed, only which of them it got to read first.
+d1 | If the first verdict had you convinced, that's the uncomfortable part, because the reasons sounded perfectly good. But just like the explanations in the last video, they never mention the nudge, and the judge had even been told to ignore the order.
+e1 | They tried this on eighty pairs of very similar answers. In about a third of them, GPT-4 didn't stick to its verdict, and then it nearly always leaned towards whichever came first.
+e2 | When one answer was clearly better, it did well, and you can always ask twice, and call it a draw if the verdicts disagree. But "which one is better?" is such a wide question that almost anything can slip in through it.

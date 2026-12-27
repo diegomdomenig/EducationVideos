@@ -1,0 +1,10 @@
+a1 | At least we should be safe at the other end of the road, where a program does the checking.
+a2 | This train goes east, and this one goes west, so what's the rule?
+a3 | Perhaps a train goes east if it carries a red car. A program tries that on every train, and if they all go the right way, you've passed.
+b1 | With more trains and more kinds of car, it gets hard, and here's what GPT-5 mini once handed in. Train zero goes east, train one goes east, and so on, up to train nine. The checker let it pass, because every train does go where it should, but there isn't a rule in it.
+b2 | On the two hundred and fifty hardest puzzles, it got past the checker like that, or in some disguise, fifty-nine times.
+c1 | The researchers, in Darmstadt, caught it with a move that I like a lot. They kept the answer, and gave the trains new names. A real rule still works, but a list of names falls apart.
+c2 | When they trained a model of their own, the old checker taught it the trick about halfway through, and a checker that changes the names never did.
+d1 | But haven't we seen a move like that before?
+d2 | Two answers in a different order, and trains with different names. Both times, you change something that shouldn't matter, and see whether the verdict holds.
+d3 | In one case that exposes the judge, in the other the answer. A verdict that holds needn't be right, but if it flips, you know that something's wrong.

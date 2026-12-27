@@ -1,0 +1,5 @@
+a1 | It's late, you're driving home, and from the back seat a small voice asks, "Why is the moon following us?"
+a2 | Here's what a language model might say. "The moon is so far away that it hardly shifts in the window. The trees are close, so they rush past. It isn't following us, it only looks that way."
+a3 | How good is that? Give it a mark out of ten, and do settle on a number.
+b1 | So why didn't it get one more? That's harder to say than the number itself, and the person next to you may give it two less.
+b2 | When our model was making twenty-two from three, five and seven, a calculator could mark every attempt. But a lot of what people ask is more like the moon, so how do you mark an answer when there's no answer key?

@@ -1,0 +1,3 @@
+a1 | So could a model practise only where checking is easy, and carry what it learns into the fog? In 2026, a group in Riverside, California, trained one copy of a small model on maths, with a checker, and another on open conversation, with a judge that had learned from people's votes.
+b1 | In maths and science, they ended up level, at forty-five and forty-six percent. In conversation, the maths copy climbed from fifteen to forty-seven, but the other one got to seventy.
+b2 | So the talker picked up all of the maths gain, and the mathematician only part of the other. But these are small models, and the conversations were marked by, well, another AI judge, so it's still an open question how far skill travels.

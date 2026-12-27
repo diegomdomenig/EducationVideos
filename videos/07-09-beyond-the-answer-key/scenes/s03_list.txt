@@ -1,0 +1,8 @@
+a1 | So let's ask smaller ones, and go back to our answer about the moon.
+a2 | Does it say that the moon is far away? Does it compare the moon with something close by, like the trees? And does it say that the moon isn't really following us?
+a3 | Each of those is a yes or a no, and I'd expect the two of you to agree on all three.
+b1 | A list like that is called a rubric. Another model does the ticking, the ticks add up to a score, and that takes the place of the calculator.
+c1 | And every question gets a list of its own. In 2025, a group at Scale AI had language models write them for forty thousand questions in medicine and science.
+c2 | A small model practised on the medical ones, and then took a test marked with lists written by doctors. After practising with a judge's marks out of ten, it got about twenty-six percent, and with the ticks, about thirty.
+d1 | Those lists had a head start, though, because whoever wrote them had seen a good answer. Show the judge one as well, and its marks out of ten nearly catch up.
+d2 | And with one general list for every question, asking whether the answer is correct, complete, concise and helpful, it only got to twelve and a half. So it isn't enough to have a list, it has to ask the right questions.

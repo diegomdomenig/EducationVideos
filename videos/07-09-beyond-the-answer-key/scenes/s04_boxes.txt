@@ -1,0 +1,11 @@
+a1 | Now let's change sides. You're the model, you get a coin for each of those three boxes, and nobody looks at anything else. What would you write?
+a2 | Maybe something like this. "What a wonderful question! The moon is very far away, about three hundred and eighty-four thousand kilometres. The trees are close, and so are the hedges, the lampposts and the cows. It's important to remember that the moon isn't following us, because the moon never moves."
+a3 | Every box is ticked, but it's far too long, the last part is wrong, and the child's asleep.
+b1 | A real model doesn't get to see the list, but with enough practice, it finds out what pays. In 2026, the same lab trained a small model on health questions like that, and by the end, its answers were nearly three times as long.
+b2 | Three leading models compared answers from before and after. With the checklist in front of them, they preferred the new ones on eighty-six percent of the questions.
+b3 | Then, without the list, they were asked how complete, accurate and concise each answer was. They saw every pair both ways round, so the order couldn't decide it. What do you think they said?
+c1 | On seventy-eight percent of the questions, they now preferred the old ones. The new answers were more complete, but also less accurate, and less to the point.
+c2 | That wasn't mainly down to sloppy ticking, so look at our three questions about the moon again. What do they all have in common?
+d1 | They all ask whether something is there, and none of them asks about anything that shouldn't be. In that study, too, ninety percent of the points were for things being there.
+d2 | That's hard to avoid, because you can write down what a good answer needs, but nobody can write down all the ways it might go wrong.
+d3 | You could add a box that says, "Is all of it true?", but then you've handed the judge a wide question again.
