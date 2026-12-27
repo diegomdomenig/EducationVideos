@@ -1,0 +1,5 @@
+a1 | The people behind a website then called Chatbot Arena, where visitors vote on anonymous answers, published a table of real results in 2024. GPT-4 Turbo had beaten the older GPT-4 in sixty-eight percent of their battles, and GPT-4 had beaten Claude 2.1 in fifty-nine percent.
+a2 | If the bet is right, how should GPT-4 Turbo do against Claude 2.1?
+b1 | Multiply the odds, and you get about seventy-five percent. The two had really met about three thousand times, and it was seventy-six.
+c1 | That could be a lucky case, so I tried it with every pair that had met at least five hundred times. I hid its result, and predicted it from all of the others. The typical miss was about two points in a hundred.
+c2 | So people's votes do very nearly fit on a line, and two models that never met still get their places, through the others.

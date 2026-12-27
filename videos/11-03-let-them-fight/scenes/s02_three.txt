@@ -1,0 +1,4 @@
+a1 | Let's take three models and small numbers. When people compare A with B, they pick A two times out of three. When they compare B with C, they pick B two times out of three. Nobody has ever compared A with C, so how often do you think A would win?
+b1 | It should be more than two out of three, because C is weaker than B. We can count it in odds. From C up to B, the odds double, and from B up to A, they double again. So against C, A should win four times for each time that it loses, and that's four out of five.
+c1 | You may have done this once before, with two answers about an egg, on a wire where every step to the right doubled the odds. It's the same equation, but now each bead is a whole model. On the usual scale, a hundred and twenty points double the odds.
+d1 | But do people really vote like that? In rock, paper, scissors, each one beats the next, all the way round, and no line could put them in order. So this is a bet about people, and we ought to check it.

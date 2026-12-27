@@ -1,0 +1,3 @@
+a1 | With more models, the results won't agree so neatly. So picture a spring between any two that have met, and let the votes decide how long it wants to be. A pair that comes out nearly even wants to be close together, and a pair where one side wins almost always wants to be far apart.
+b1 | The more votes there are, the stiffer the spring. Here are twelve models that I made up, with thirty springs between them, all in a tangle. So let's let go.
+c1 | Not every spring gets the length it wanted, because no order suits them all, but this is where all the pulls balance out. And that's the ranking. Thirty-six of these pairs have never met, and we can read off what to expect from each of them.

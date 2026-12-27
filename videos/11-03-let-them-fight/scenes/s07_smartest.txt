@@ -1,0 +1,5 @@
+a1 | So is the model at the top the smartest one? What the ranking says is that people there would most likely pick its answer, if all the answers were equally long and laid out alike.
+b1 | And that's well worth knowing, because if nobody likes your wedding speech, it isn't a good one. The crowd isn't careless either. In 2024, the arena asked experts to judge some of the same battles, and to look up the facts, and they agreed with the crowd about three times out of four.
+b2 | Two experts agreed with each other a little more often, mostly, say the authors, because voters slip up.
+c1 | So votes can tell you which answer people would rather have. But however the vote about our train had gone, it would still have arrived at a quarter past twelve.
+d1 | There are questions, though, where we don't have to ask anybody. If a model repairs a broken program, we can run it, and see whether it works. So what if we built a whole exam out of real bugs, from real projects, where a charming answer gets you nowhere?

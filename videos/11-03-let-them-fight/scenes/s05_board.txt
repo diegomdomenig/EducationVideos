@@ -1,0 +1,6 @@
+a1 | Since I made these models up, I know what the right order is, and the net has put the first two the wrong way round. They're really almost equal, so the luck of the votes decided.
+a2 | If people voted all over again, the beads would settle in slightly different places. After a thousand rounds, each bead has a range, just like the scores in our last video.
+b1 | And here's the real thing. The arena is just called Arena now, and this is its board for text on Christmas Eve 2026, with four hundred and thirty-six models. The one at the top is twenty-three points ahead of the next one. How often would you say it wins, when those two meet?
+c1 | It's about fifty-three times in a hundred. With a hundred points between them, it would be sixty-four, and with ten points, only fifty-one, which is nearly a coin toss.
+d1 | Then there are the ranges. The arena only counts one model as better than another if their ranges don't touch. That's cautious, because two ranges can overlap and there may still be a difference.
+d2 | By that rule, the model in seventh place could be anywhere from sixth to seventeenth, and only the one at the top has a place to itself. But nobody would mistake the tenth for the three hundredth.

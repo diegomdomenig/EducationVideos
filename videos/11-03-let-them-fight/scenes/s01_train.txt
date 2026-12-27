@@ -1,0 +1,4 @@
+a1 | Somebody wants to know when they'll arrive, if their train leaves at nine forty and takes two hours and thirty-five minutes. Two models answer, and you can't see their names.
+a2 | The first one goes through it in neat little steps and wishes them a wonderful trip, and the second one only says, at a quarter past twelve. Which one gets your vote?
+b1 | If you liked the neat one, I can see why. But look at its last step, where it adds thirty-five minutes to eleven forty and gets to five past twelve. It should have been a quarter past, so the short answer was the right one.
+c1 | I wrote both of these myself, so that you'd be able to check them. But a lot of what people ask for has no answer key at all. All we can do then is ask people which answer they prefer. So how do you turn a heap of votes like that into a ranking?
