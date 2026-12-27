@@ -1,0 +1,9 @@
+a1 | The obvious way is to ask for the number. How good was the longer answer, from one to ten? You might say seven today and eight tomorrow, and somebody who likes it just as much might call it a five.
+b1 | In 2017, a group at OpenAI and DeepMind was teaching simulated robots with people as the judges, and they found it much easier to get consistent answers when people only had to compare two things. So let's only ask for what you've just done: this one, or that one?
+c1 | Say that fifteen people look at our two answers. Twelve of them prefer the longer one, and three like the short one. I've made these votes up, but they make it four to one.
+d1 | Now think of each answer as a bead on a wire, where further to the right means that people like it better. How far apart should these two be?
+d2 | We can borrow a rule from our second video, where every point of a score doubled the odds. If they're one point apart, the wire says two to one, and two points make it four to one. So with a gap of two, it says exactly what the people said.
+d3 | Papers use e here, as the softmax does, but that only changes where the marks are, so I'll stay with doubling.
+e1 | But where on the wire do they belong? I've put the short one at zero and the longer one at two. Suppose somebody else has them at a hundred, and a hundred and two. Which one of us is right?
+f1 | Slide the whole wire as far as you like, and it still says four to one. No vote could ever tell the difference, because a vote compares two beads, so only the gap between them means anything.
+f2 | So a score on its own tells you nothing. You may remember the generous calculator from the last part, which gave everybody ten extra points. With votes, you couldn't even find out that it had.

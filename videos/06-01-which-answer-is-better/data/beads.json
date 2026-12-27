@@ -1,0 +1,1611 @@
+{
+ "rule": "chance = 1 / (1 + 2^-gap)",
+ "chance_by_gap": {
+  "0": 0.5,
+  "1": 0.6666666666666666,
+  "2": 0.8,
+  "3": 0.8888888888888888,
+  "4": 0.9411764705882353
+ },
+ "crowd": {
+  "votes": {
+   "Seven for soft, ten for hard. > Seven minutes.": [
+    12,
+    3
+   ],
+   "Seven minutes. > Until it's done.": [
+    10,
+    5
+   ]
+  },
+  "exact_gaps": {
+   "Seven for soft, ten for hard. > Seven minutes.": 2.0,
+   "Seven minutes. > Until it's done.": 1.0
+  },
+  "gaps_vote_by_vote": {
+   "Seven for soft, ten for hard. > Seven minutes.": 1.9990073329384,
+   "Seven minutes. > Until it's done.": 0.9990627160450165
+  },
+  "places_with_short_at_0": {
+   "Seven for soft, ten for hard.": 1.999,
+   "Seven minutes.": 0.0,
+   "Until it's done.": -0.999
+  },
+  "long_against_done": {
+   "gap": 3.0,
+   "chance": 0.8888888888888888
+  }
+ },
+ "path_first_10_passes": [
+  {
+   "Seven for soft, ten for hard.": 0.0,
+   "Seven minutes.": 0.0,
+   "Until it's done.": 0.0
+  },
+  {
+   "Seven for soft, ten for hard.": 0.05,
+   "Seven minutes.": -0.05,
+   "Until it's done.": 0.0
+  },
+  {
+   "Seven for soft, ten for hard.": 0.0983,
+   "Seven minutes.": -0.0983,
+   "Until it's done.": 0.0
+  },
+  {
+   "Seven for soft, ten for hard.": 0.0983,
+   "Seven minutes.": -0.0466,
+   "Until it's done.": -0.0517
+  },
+  {
+   "Seven for soft, ten for hard.": 0.0983,
+   "Seven minutes.": 0.0033,
+   "Until it's done.": -0.1016
+  },
+  {
+   "Seven for soft, ten for hard.": 0.1466,
+   "Seven minutes.": -0.045,
+   "Until it's done.": -0.1016
+  },
+  {
+   "Seven for soft, ten for hard.": 0.1933,
+   "Seven minutes.": -0.0917,
+   "Until it's done.": -0.1016
+  },
+  {
+   "Seven for soft, ten for hard.": 0.2384,
+   "Seven minutes.": -0.1368,
+   "Until it's done.": -0.1016
+  },
+  {
+   "Seven for soft, ten for hard.": 0.2384,
+   "Seven minutes.": -0.1862,
+   "Until it's done.": -0.0522
+  },
+  {
+   "Seven for soft, ten for hard.": 0.2384,
+   "Seven minutes.": -0.2338,
+   "Until it's done.": -0.0045
+  },
+  {
+   "Seven for soft, ten for hard.": 0.2384,
+   "Seven minutes.": -0.1799,
+   "Until it's done.": -0.0585
+  },
+  {
+   "Seven for soft, ten for hard.": 0.2384,
+   "Seven minutes.": -0.1278,
+   "Until it's done.": -0.1106
+  },
+  {
+   "Seven for soft, ten for hard.": 0.2384,
+   "Seven minutes.": -0.1775,
+   "Until it's done.": -0.0609
+  },
+  {
+   "Seven for soft, ten for hard.": 0.2384,
+   "Seven minutes.": -0.1255,
+   "Until it's done.": -0.1129
+  },
+  {
+   "Seven for soft, ten for hard.": 0.2821,
+   "Seven minutes.": -0.1692,
+   "Until it's done.": -0.1129
+  },
+  {
+   "Seven for soft, ten for hard.": 0.2821,
+   "Seven minutes.": -0.1182,
+   "Until it's done.": -0.1639
+  },
+  {
+   "Seven for soft, ten for hard.": 0.3252,
+   "Seven minutes.": -0.1613,
+   "Until it's done.": -0.1639
+  },
+  {
+   "Seven for soft, ten for hard.": 0.2669,
+   "Seven minutes.": -0.103,
+   "Until it's done.": -0.1639
+  },
+  {
+   "Seven for soft, ten for hard.": 0.3105,
+   "Seven minutes.": -0.1466,
+   "Until it's done.": -0.1639
+  },
+  {
+   "Seven for soft, ten for hard.": 0.3526,
+   "Seven minutes.": -0.1887,
+   "Until it's done.": -0.1639
+  },
+  {
+   "Seven for soft, ten for hard.": 0.2934,
+   "Seven minutes.": -0.1295,
+   "Until it's done.": -0.1639
+  },
+  {
+   "Seven for soft, ten for hard.": 0.3361,
+   "Seven minutes.": -0.1722,
+   "Until it's done.": -0.1639
+  },
+  {
+   "Seven for soft, ten for hard.": 0.3361,
+   "Seven minutes.": -0.222,
+   "Until it's done.": -0.114
+  },
+  {
+   "Seven for soft, ten for hard.": 0.3361,
+   "Seven minutes.": -0.1702,
+   "Until it's done.": -0.1659
+  },
+  {
+   "Seven for soft, ten for hard.": 0.3361,
+   "Seven minutes.": -0.1201,
+   "Until it's done.": -0.216
+  },
+  {
+   "Seven for soft, ten for hard.": 0.3783,
+   "Seven minutes.": -0.1623,
+   "Until it's done.": -0.216
+  },
+  {
+   "Seven for soft, ten for hard.": 0.419,
+   "Seven minutes.": -0.203,
+   "Until it's done.": -0.216
+  },
+  {
+   "Seven for soft, ten for hard.": 0.419,
+   "Seven minutes.": -0.1532,
+   "Until it's done.": -0.2658
+  },
+  {
+   "Seven for soft, ten for hard.": 0.3592,
+   "Seven minutes.": -0.0934,
+   "Until it's done.": -0.2658
+  },
+  {
+   "Seven for soft, ten for hard.": 0.3592,
+   "Seven minutes.": -0.0464,
+   "Until it's done.": -0.3128
+  },
+  {
+   "Seven for soft, ten for hard.": 0.3592,
+   "Seven minutes.": -0.101,
+   "Until it's done.": -0.2582
+  },
+  {
+   "Seven for soft, ten for hard.": 0.3592,
+   "Seven minutes.": -0.058,
+   "Until it's done.": -0.3012
+  },
+  {
+   "Seven for soft, ten for hard.": 0.3981,
+   "Seven minutes.": -0.097,
+   "Until it's done.": -0.3012
+  },
+  {
+   "Seven for soft, ten for hard.": 0.3981,
+   "Seven minutes.": -0.0547,
+   "Until it's done.": -0.3434
+  },
+  {
+   "Seven for soft, ten for hard.": 0.3981,
+   "Seven minutes.": -0.0138,
+   "Until it's done.": -0.3843
+  },
+  {
+   "Seven for soft, ten for hard.": 0.3981,
+   "Seven minutes.": 0.0258,
+   "Until it's done.": -0.424
+  },
+  {
+   "Seven for soft, ten for hard.": 0.3981,
+   "Seven minutes.": 0.0643,
+   "Until it's done.": -0.4624
+  },
+  {
+   "Seven for soft, ten for hard.": 0.4384,
+   "Seven minutes.": 0.024,
+   "Until it's done.": -0.4624
+  },
+  {
+   "Seven for soft, ten for hard.": 0.4773,
+   "Seven minutes.": -0.0149,
+   "Until it's done.": -0.4624
+  },
+  {
+   "Seven for soft, ten for hard.": 0.4773,
+   "Seven minutes.": -0.0674,
+   "Until it's done.": -0.41
+  },
+  {
+   "Seven for soft, ten for hard.": 0.5143,
+   "Seven minutes.": -0.1043,
+   "Until it's done.": -0.41
+  },
+  {
+   "Seven for soft, ten for hard.": 0.4592,
+   "Seven minutes.": -0.0493,
+   "Until it's done.": -0.41
+  },
+  {
+   "Seven for soft, ten for hard.": 0.4592,
+   "Seven minutes.": -0.1004,
+   "Until it's done.": -0.3588
+  },
+  {
+   "Seven for soft, ten for hard.": 0.496,
+   "Seven minutes.": -0.1371,
+   "Until it's done.": -0.3588
+  },
+  {
+   "Seven for soft, ten for hard.": 0.496,
+   "Seven minutes.": -0.0952,
+   "Until it's done.": -0.4008
+  },
+  {
+   "Seven for soft, ten for hard.": 0.496,
+   "Seven minutes.": -0.1454,
+   "Until it's done.": -0.3506
+  },
+  {
+   "Seven for soft, ten for hard.": 0.496,
+   "Seven minutes.": -0.1032,
+   "Until it's done.": -0.3928
+  },
+  {
+   "Seven for soft, ten for hard.": 0.5321,
+   "Seven minutes.": -0.1393,
+   "Until it's done.": -0.3928
+  },
+  {
+   "Seven for soft, ten for hard.": 0.5321,
+   "Seven minutes.": -0.0979,
+   "Until it's done.": -0.4343
+  },
+  {
+   "Seven for soft, ten for hard.": 0.5678,
+   "Seven minutes.": -0.1336,
+   "Until it's done.": -0.4343
+  },
+  {
+   "Seven for soft, ten for hard.": 0.5678,
+   "Seven minutes.": -0.1837,
+   "Until it's done.": -0.3841
+  },
+  {
+   "Seven for soft, ten for hard.": 0.5108,
+   "Seven minutes.": -0.1267,
+   "Until it's done.": -0.3841
+  },
+  {
+   "Seven for soft, ten for hard.": 0.5108,
+   "Seven minutes.": -0.0853,
+   "Until it's done.": -0.4255
+  },
+  {
+   "Seven for soft, ten for hard.": 0.547,
+   "Seven minutes.": -0.1215,
+   "Until it's done.": -0.4255
+  },
+  {
+   "Seven for soft, ten for hard.": 0.5821,
+   "Seven minutes.": -0.1566,
+   "Until it's done.": -0.4255
+  },
+  {
+   "Seven for soft, ten for hard.": 0.6162,
+   "Seven minutes.": -0.1907,
+   "Until it's done.": -0.4255
+  },
+  {
+   "Seven for soft, ten for hard.": 0.6492,
+   "Seven minutes.": -0.2237,
+   "Until it's done.": -0.4255
+  },
+  {
+   "Seven for soft, ten for hard.": 0.5904,
+   "Seven minutes.": -0.1649,
+   "Until it's done.": -0.4255
+  },
+  {
+   "Seven for soft, ten for hard.": 0.5904,
+   "Seven minutes.": -0.1236,
+   "Until it's done.": -0.4669
+  },
+  {
+   "Seven for soft, ten for hard.": 0.6249,
+   "Seven minutes.": -0.158,
+   "Until it's done.": -0.4669
+  },
+  {
+   "Seven for soft, ten for hard.": 0.6249,
+   "Seven minutes.": -0.2083,
+   "Until it's done.": -0.4166
+  },
+  {
+   "Seven for soft, ten for hard.": 0.6548,
+   "Seven minutes.": -0.2383,
+   "Until it's done.": -0.4166
+  },
+  {
+   "Seven for soft, ten for hard.": 0.684,
+   "Seven minutes.": -0.2674,
+   "Until it's done.": -0.4166
+  },
+  {
+   "Seven for soft, ten for hard.": 0.684,
+   "Seven minutes.": -0.2279,
+   "Until it's done.": -0.4561
+  },
+  {
+   "Seven for soft, ten for hard.": 0.7129,
+   "Seven minutes.": -0.2568,
+   "Until it's done.": -0.4561
+  },
+  {
+   "Seven for soft, ten for hard.": 0.7129,
+   "Seven minutes.": -0.3014,
+   "Until it's done.": -0.4115
+  },
+  {
+   "Seven for soft, ten for hard.": 0.7129,
+   "Seven minutes.": -0.2613,
+   "Until it's done.": -0.4516
+  },
+  {
+   "Seven for soft, ten for hard.": 0.7129,
+   "Seven minutes.": -0.2224,
+   "Until it's done.": -0.4905
+  },
+  {
+   "Seven for soft, ten for hard.": 0.7129,
+   "Seven minutes.": -0.2679,
+   "Until it's done.": -0.445
+  },
+  {
+   "Seven for soft, ten for hard.": 0.7129,
+   "Seven minutes.": -0.2288,
+   "Until it's done.": -0.4841
+  },
+  {
+   "Seven for soft, ten for hard.": 0.7414,
+   "Seven minutes.": -0.2573,
+   "Until it's done.": -0.4841
+  },
+  {
+   "Seven for soft, ten for hard.": 0.6859,
+   "Seven minutes.": -0.2018,
+   "Until it's done.": -0.4841
+  },
+  {
+   "Seven for soft, ten for hard.": 0.6859,
+   "Seven minutes.": -0.2475,
+   "Until it's done.": -0.4384
+  },
+  {
+   "Seven for soft, ten for hard.": 0.7145,
+   "Seven minutes.": -0.2761,
+   "Until it's done.": -0.4384
+  },
+  {
+   "Seven for soft, ten for hard.": 0.7145,
+   "Seven minutes.": -0.2368,
+   "Until it's done.": -0.4777
+  },
+  {
+   "Seven for soft, ten for hard.": 0.7145,
+   "Seven minutes.": -0.282,
+   "Until it's done.": -0.4326
+  },
+  {
+   "Seven for soft, ten for hard.": 0.7424,
+   "Seven minutes.": -0.3098,
+   "Until it's done.": -0.4326
+  },
+  {
+   "Seven for soft, ten for hard.": 0.6861,
+   "Seven minutes.": -0.2536,
+   "Until it's done.": -0.4326
+  },
+  {
+   "Seven for soft, ten for hard.": 0.7147,
+   "Seven minutes.": -0.2821,
+   "Until it's done.": -0.4326
+  },
+  {
+   "Seven for soft, ten for hard.": 0.7147,
+   "Seven minutes.": -0.2426,
+   "Until it's done.": -0.4721
+  },
+  {
+   "Seven for soft, ten for hard.": 0.7147,
+   "Seven minutes.": -0.2043,
+   "Until it's done.": -0.5104
+  },
+  {
+   "Seven for soft, ten for hard.": 0.7435,
+   "Seven minutes.": -0.2331,
+   "Until it's done.": -0.5104
+  },
+  {
+   "Seven for soft, ten for hard.": 0.6883,
+   "Seven minutes.": -0.1778,
+   "Until it's done.": -0.5104
+  },
+  {
+   "Seven for soft, ten for hard.": 0.7178,
+   "Seven minutes.": -0.2074,
+   "Until it's done.": -0.5104
+  },
+  {
+   "Seven for soft, ten for hard.": 0.7178,
+   "Seven minutes.": -0.17,
+   "Until it's done.": -0.5477
+  },
+  {
+   "Seven for soft, ten for hard.": 0.7178,
+   "Seven minutes.": -0.2171,
+   "Until it's done.": -0.5006
+  },
+  {
+   "Seven for soft, ten for hard.": 0.7178,
+   "Seven minutes.": -0.1796,
+   "Until it's done.": -0.5382
+  },
+  {
+   "Seven for soft, ten for hard.": 0.7469,
+   "Seven minutes.": -0.2087,
+   "Until it's done.": -0.5382
+  },
+  {
+   "Seven for soft, ten for hard.": 0.7469,
+   "Seven minutes.": -0.1717,
+   "Until it's done.": -0.5752
+  },
+  {
+   "Seven for soft, ten for hard.": 0.7757,
+   "Seven minutes.": -0.2006,
+   "Until it's done.": -0.5752
+  },
+  {
+   "Seven for soft, ten for hard.": 0.8038,
+   "Seven minutes.": -0.2287,
+   "Until it's done.": -0.5752
+  },
+  {
+   "Seven for soft, ten for hard.": 0.8291,
+   "Seven minutes.": -0.2539,
+   "Until it's done.": -0.5752
+  },
+  {
+   "Seven for soft, ten for hard.": 0.8537,
+   "Seven minutes.": -0.2786,
+   "Until it's done.": -0.5752
+  },
+  {
+   "Seven for soft, ten for hard.": 0.8537,
+   "Seven minutes.": -0.2441,
+   "Until it's done.": -0.6097
+  },
+  {
+   "Seven for soft, ten for hard.": 0.8782,
+   "Seven minutes.": -0.2685,
+   "Until it's done.": -0.6097
+  },
+  {
+   "Seven for soft, ten for hard.": 0.8782,
+   "Seven minutes.": -0.2346,
+   "Until it's done.": -0.6436
+  },
+  {
+   "Seven for soft, ten for hard.": 0.8782,
+   "Seven minutes.": -0.2785,
+   "Until it's done.": -0.5997
+  },
+  {
+   "Seven for soft, ten for hard.": 0.8782,
+   "Seven minutes.": -0.3212,
+   "Until it's done.": -0.557
+  },
+  {
+   "Seven for soft, ten for hard.": 0.8246,
+   "Seven minutes.": -0.2676,
+   "Until it's done.": -0.557
+  },
+  {
+   "Seven for soft, ten for hard.": 0.8492,
+   "Seven minutes.": -0.2922,
+   "Until it's done.": -0.557
+  },
+  {
+   "Seven for soft, ten for hard.": 0.8492,
+   "Seven minutes.": -0.2572,
+   "Until it's done.": -0.592
+  },
+  {
+   "Seven for soft, ten for hard.": 0.7967,
+   "Seven minutes.": -0.2047,
+   "Until it's done.": -0.592
+  },
+  {
+   "Seven for soft, ten for hard.": 0.8223,
+   "Seven minutes.": -0.2303,
+   "Until it's done.": -0.592
+  },
+  {
+   "Seven for soft, ten for hard.": 0.8223,
+   "Seven minutes.": -0.2736,
+   "Until it's done.": -0.5487
+  },
+  {
+   "Seven for soft, ten for hard.": 0.8468,
+   "Seven minutes.": -0.2981,
+   "Until it's done.": -0.5487
+  },
+  {
+   "Seven for soft, ten for hard.": 0.8468,
+   "Seven minutes.": -0.263,
+   "Until it's done.": -0.5838
+  },
+  {
+   "Seven for soft, ten for hard.": 0.8468,
+   "Seven minutes.": -0.3057,
+   "Until it's done.": -0.5411
+  },
+  {
+   "Seven for soft, ten for hard.": 0.8707,
+   "Seven minutes.": -0.3296,
+   "Until it's done.": -0.5411
+  },
+  {
+   "Seven for soft, ten for hard.": 0.8707,
+   "Seven minutes.": -0.3709,
+   "Until it's done.": -0.4998
+  },
+  {
+   "Seven for soft, ten for hard.": 0.8707,
+   "Seven minutes.": -0.3341,
+   "Until it's done.": -0.5366
+  },
+  {
+   "Seven for soft, ten for hard.": 0.8707,
+   "Seven minutes.": -0.2983,
+   "Until it's done.": -0.5723
+  },
+  {
+   "Seven for soft, ten for hard.": 0.8944,
+   "Seven minutes.": -0.322,
+   "Until it's done.": -0.5723
+  },
+  {
+   "Seven for soft, ten for hard.": 0.8944,
+   "Seven minutes.": -0.2869,
+   "Until it's done.": -0.6075
+  },
+  {
+   "Seven for soft, ten for hard.": 0.841,
+   "Seven minutes.": -0.2335,
+   "Until it's done.": -0.6075
+  },
+  {
+   "Seven for soft, ten for hard.": 0.841,
+   "Seven minutes.": -0.2,
+   "Until it's done.": -0.641
+  },
+  {
+   "Seven for soft, ten for hard.": 0.8661,
+   "Seven minutes.": -0.2252,
+   "Until it's done.": -0.641
+  },
+  {
+   "Seven for soft, ten for hard.": 0.8907,
+   "Seven minutes.": -0.2497,
+   "Until it's done.": -0.641
+  },
+  {
+   "Seven for soft, ten for hard.": 0.9147,
+   "Seven minutes.": -0.2737,
+   "Until it's done.": -0.641
+  },
+  {
+   "Seven for soft, ten for hard.": 0.9147,
+   "Seven minutes.": -0.2401,
+   "Until it's done.": -0.6746
+  },
+  {
+   "Seven for soft, ten for hard.": 0.9147,
+   "Seven minutes.": -0.2074,
+   "Until it's done.": -0.7073
+  },
+  {
+   "Seven for soft, ten for hard.": 0.9389,
+   "Seven minutes.": -0.2316,
+   "Until it's done.": -0.7073
+  },
+  {
+   "Seven for soft, ten for hard.": 0.9609,
+   "Seven minutes.": -0.2536,
+   "Until it's done.": -0.7073
+  },
+  {
+   "Seven for soft, ten for hard.": 0.9609,
+   "Seven minutes.": -0.2949,
+   "Until it's done.": -0.666
+  },
+  {
+   "Seven for soft, ten for hard.": 0.982,
+   "Seven minutes.": -0.316,
+   "Until it's done.": -0.666
+  },
+  {
+   "Seven for soft, ten for hard.": 1.0026,
+   "Seven minutes.": -0.3366,
+   "Until it's done.": -0.666
+  },
+  {
+   "Seven for soft, ten for hard.": 1.0026,
+   "Seven minutes.": -0.305,
+   "Until it's done.": -0.6977
+  },
+  {
+   "Seven for soft, ten for hard.": 1.0232,
+   "Seven minutes.": -0.3255,
+   "Until it's done.": -0.6977
+  },
+  {
+   "Seven for soft, ten for hard.": 1.0232,
+   "Seven minutes.": -0.3658,
+   "Until it's done.": -0.6574
+  },
+  {
+   "Seven for soft, ten for hard.": 1.0232,
+   "Seven minutes.": -0.3337,
+   "Until it's done.": -0.6895
+  },
+  {
+   "Seven for soft, ten for hard.": 1.0232,
+   "Seven minutes.": -0.3024,
+   "Until it's done.": -0.7208
+  },
+  {
+   "Seven for soft, ten for hard.": 1.0232,
+   "Seven minutes.": -0.3432,
+   "Until it's done.": -0.68
+  },
+  {
+   "Seven for soft, ten for hard.": 1.0431,
+   "Seven minutes.": -0.3632,
+   "Until it's done.": -0.68
+  },
+  {
+   "Seven for soft, ten for hard.": 1.0627,
+   "Seven minutes.": -0.3828,
+   "Until it's done.": -0.68
+  },
+  {
+   "Seven for soft, ten for hard.": 1.0627,
+   "Seven minutes.": -0.3507,
+   "Until it's done.": -0.712
+  },
+  {
+   "Seven for soft, ten for hard.": 1.0822,
+   "Seven minutes.": -0.3702,
+   "Until it's done.": -0.712
+  },
+  {
+   "Seven for soft, ten for hard.": 1.1013,
+   "Seven minutes.": -0.3893,
+   "Until it's done.": -0.712
+  },
+  {
+   "Seven for soft, ten for hard.": 1.0486,
+   "Seven minutes.": -0.3366,
+   "Until it's done.": -0.712
+  },
+  {
+   "Seven for soft, ten for hard.": 1.0486,
+   "Seven minutes.": -0.377,
+   "Until it's done.": -0.6717
+  },
+  {
+   "Seven for soft, ten for hard.": 1.068,
+   "Seven minutes.": -0.3964,
+   "Until it's done.": -0.6717
+  },
+  {
+   "Seven for soft, ten for hard.": 1.068,
+   "Seven minutes.": -0.364,
+   "Until it's done.": -0.704
+  },
+  {
+   "Seven for soft, ten for hard.": 1.068,
+   "Seven minutes.": -0.3325,
+   "Until it's done.": -0.7355
+  },
+  {
+   "Seven for soft, ten for hard.": 1.0876,
+   "Seven minutes.": -0.3521,
+   "Until it's done.": -0.7355
+  },
+  {
+   "Seven for soft, ten for hard.": 1.0876,
+   "Seven minutes.": -0.3211,
+   "Until it's done.": -0.7665
+  },
+  {
+   "Seven for soft, ten for hard.": 1.0358,
+   "Seven minutes.": -0.2692,
+   "Until it's done.": -0.7665
+  },
+  {
+   "Seven for soft, ten for hard.": 1.0358,
+   "Seven minutes.": -0.2396,
+   "Until it's done.": -0.7961
+  },
+  {
+   "Seven for soft, ten for hard.": 1.0566,
+   "Seven minutes.": -0.2605,
+   "Until it's done.": -0.7961
+  },
+  {
+   "Seven for soft, ten for hard.": 1.0057,
+   "Seven minutes.": -0.2095,
+   "Until it's done.": -0.7961
+  },
+  {
+   "Seven for soft, ten for hard.": 1.0272,
+   "Seven minutes.": -0.231,
+   "Until it's done.": -0.7961
+  },
+  {
+   "Seven for soft, ten for hard.": 1.0272,
+   "Seven minutes.": -0.2022,
+   "Until it's done.": -0.8249
+  },
+  {
+   "Seven for soft, ten for hard.": 1.0272,
+   "Seven minutes.": -0.2455,
+   "Until it's done.": -0.7816
+  },
+  {
+   "Seven for soft, ten for hard.": 1.0272,
+   "Seven minutes.": -0.2164,
+   "Until it's done.": -0.8108
+  },
+  {
+   "Seven for soft, ten for hard.": 1.0272,
+   "Seven minutes.": -0.1898,
+   "Until it's done.": -0.8373
+  },
+  {
+   "Seven for soft, ten for hard.": 1.0472,
+   "Seven minutes.": -0.2099,
+   "Until it's done.": -0.8373
+  },
+  {
+   "Seven for soft, ten for hard.": 1.0472,
+   "Seven minutes.": -0.1837,
+   "Until it's done.": -0.8635
+  },
+  {
+   "Seven for soft, ten for hard.": 1.0472,
+   "Seven minutes.": -0.2247,
+   "Until it's done.": -0.8225
+  },
+  {
+   "Seven for soft, ten for hard.": 1.0472,
+   "Seven minutes.": -0.1982,
+   "Until it's done.": -0.849
+  },
+  {
+   "Seven for soft, ten for hard.": 1.067,
+   "Seven minutes.": -0.218,
+   "Until it's done.": -0.849
+  },
+  {
+   "Seven for soft, ten for hard.": 1.0864,
+   "Seven minutes.": -0.2374,
+   "Until it's done.": -0.849
+  },
+  {
+   "Seven for soft, ten for hard.": 1.0388,
+   "Seven minutes.": -0.1897,
+   "Until it's done.": -0.849
+  },
+  {
+   "Seven for soft, ten for hard.": 0.992,
+   "Seven minutes.": -0.143,
+   "Until it's done.": -0.849
+  },
+  {
+   "Seven for soft, ten for hard.": 1.0129,
+   "Seven minutes.": -0.1639,
+   "Until it's done.": -0.849
+  },
+  {
+   "Seven for soft, ten for hard.": 1.0129,
+   "Seven minutes.": -0.205,
+   "Until it's done.": -0.8079
+  },
+  {
+   "Seven for soft, ten for hard.": 1.0129,
+   "Seven minutes.": -0.1785,
+   "Until it's done.": -0.8344
+  },
+  {
+   "Seven for soft, ten for hard.": 1.0129,
+   "Seven minutes.": -0.1526,
+   "Until it's done.": -0.8603
+  },
+  {
+   "Seven for soft, ten for hard.": 1.0335,
+   "Seven minutes.": -0.1732,
+   "Until it's done.": -0.8603
+  },
+  {
+   "Seven for soft, ten for hard.": 1.0536,
+   "Seven minutes.": -0.1933,
+   "Until it's done.": -0.8603
+  },
+  {
+   "Seven for soft, ten for hard.": 1.0067,
+   "Seven minutes.": -0.1464,
+   "Until it's done.": -0.8603
+  },
+  {
+   "Seven for soft, ten for hard.": 1.0067,
+   "Seven minutes.": -0.1212,
+   "Until it's done.": -0.8855
+  },
+  {
+   "Seven for soft, ten for hard.": 1.0067,
+   "Seven minutes.": -0.1631,
+   "Until it's done.": -0.8436
+  },
+  {
+   "Seven for soft, ten for hard.": 1.0067,
+   "Seven minutes.": -0.1375,
+   "Until it's done.": -0.8692
+  },
+  {
+   "Seven for soft, ten for hard.": 1.0067,
+   "Seven minutes.": -0.1791,
+   "Until it's done.": -0.8276
+  },
+  {
+   "Seven for soft, ten for hard.": 1.0271,
+   "Seven minutes.": -0.1995,
+   "Until it's done.": -0.8276
+  },
+  {
+   "Seven for soft, ten for hard.": 1.047,
+   "Seven minutes.": -0.2194,
+   "Until it's done.": -0.8276
+  },
+  {
+   "Seven for soft, ten for hard.": 1.0666,
+   "Seven minutes.": -0.239,
+   "Until it's done.": -0.8276
+  },
+  {
+   "Seven for soft, ten for hard.": 1.0666,
+   "Seven minutes.": -0.2124,
+   "Until it's done.": -0.8542
+  },
+  {
+   "Seven for soft, ten for hard.": 1.0666,
+   "Seven minutes.": -0.1864,
+   "Until it's done.": -0.8802
+  },
+  {
+   "Seven for soft, ten for hard.": 1.0863,
+   "Seven minutes.": -0.2061,
+   "Until it's done.": -0.8802
+  },
+  {
+   "Seven for soft, ten for hard.": 1.1056,
+   "Seven minutes.": -0.2254,
+   "Until it's done.": -0.8802
+  },
+  {
+   "Seven for soft, ten for hard.": 1.1056,
+   "Seven minutes.": -0.1995,
+   "Until it's done.": -0.9061
+  },
+  {
+   "Seven for soft, ten for hard.": 1.1248,
+   "Seven minutes.": -0.2187,
+   "Until it's done.": -0.9061
+  },
+  {
+   "Seven for soft, ten for hard.": 1.1248,
+   "Seven minutes.": -0.2598,
+   "Until it's done.": -0.865
+  },
+  {
+   "Seven for soft, ten for hard.": 1.1248,
+   "Seven minutes.": -0.235,
+   "Until it's done.": -0.8898
+  },
+  {
+   "Seven for soft, ten for hard.": 1.1424,
+   "Seven minutes.": -0.2526,
+   "Until it's done.": -0.8898
+  },
+  {
+   "Seven for soft, ten for hard.": 1.0971,
+   "Seven minutes.": -0.2073,
+   "Until it's done.": -0.8898
+  },
+  {
+   "Seven for soft, ten for hard.": 1.0971,
+   "Seven minutes.": -0.2458,
+   "Until it's done.": -0.8513
+  },
+  {
+   "Seven for soft, ten for hard.": 1.0971,
+   "Seven minutes.": -0.221,
+   "Until it's done.": -0.8761
+  },
+  {
+   "Seven for soft, ten for hard.": 1.0971,
+   "Seven minutes.": -0.1967,
+   "Until it's done.": -0.9003
+  },
+  {
+   "Seven for soft, ten for hard.": 1.0971,
+   "Seven minutes.": -0.1729,
+   "Until it's done.": -0.9241
+  },
+  {
+   "Seven for soft, ten for hard.": 1.0971,
+   "Seven minutes.": -0.1497,
+   "Until it's done.": -0.9474
+  },
+  {
+   "Seven for soft, ten for hard.": 1.1156,
+   "Seven minutes.": -0.1682,
+   "Until it's done.": -0.9474
+  },
+  {
+   "Seven for soft, ten for hard.": 1.1338,
+   "Seven minutes.": -0.1864,
+   "Until it's done.": -0.9474
+  },
+  {
+   "Seven for soft, ten for hard.": 1.1338,
+   "Seven minutes.": -0.1632,
+   "Until it's done.": -0.9706
+  },
+  {
+   "Seven for soft, ten for hard.": 1.1519,
+   "Seven minutes.": -0.1813,
+   "Until it's done.": -0.9706
+  },
+  {
+   "Seven for soft, ten for hard.": 1.1696,
+   "Seven minutes.": -0.199,
+   "Until it's done.": -0.9706
+  },
+  {
+   "Seven for soft, ten for hard.": 1.1871,
+   "Seven minutes.": -0.2165,
+   "Until it's done.": -0.9706
+  },
+  {
+   "Seven for soft, ten for hard.": 1.1871,
+   "Seven minutes.": -0.1932,
+   "Until it's done.": -0.9939
+  },
+  {
+   "Seven for soft, ten for hard.": 1.2044,
+   "Seven minutes.": -0.2106,
+   "Until it's done.": -0.9939
+  },
+  {
+   "Seven for soft, ten for hard.": 1.2215,
+   "Seven minutes.": -0.2276,
+   "Until it's done.": -0.9939
+  },
+  {
+   "Seven for soft, ten for hard.": 1.2215,
+   "Seven minutes.": -0.2045,
+   "Until it's done.": -1.017
+  },
+  {
+   "Seven for soft, ten for hard.": 1.2384,
+   "Seven minutes.": -0.2214,
+   "Until it's done.": -1.017
+  },
+  {
+   "Seven for soft, ten for hard.": 1.2551,
+   "Seven minutes.": -0.2381,
+   "Until it's done.": -1.017
+  },
+  {
+   "Seven for soft, ten for hard.": 1.209,
+   "Seven minutes.": -0.192,
+   "Until it's done.": -1.017
+  },
+  {
+   "Seven for soft, ten for hard.": 1.209,
+   "Seven minutes.": -0.1694,
+   "Until it's done.": -1.0396
+  },
+  {
+   "Seven for soft, ten for hard.": 1.1638,
+   "Seven minutes.": -0.1243,
+   "Until it's done.": -1.0396
+  },
+  {
+   "Seven for soft, ten for hard.": 1.1638,
+   "Seven minutes.": -0.1651,
+   "Until it's done.": -0.9987
+  },
+  {
+   "Seven for soft, ten for hard.": 1.1638,
+   "Seven minutes.": -0.2051,
+   "Until it's done.": -0.9587
+  },
+  {
+   "Seven for soft, ten for hard.": 1.1813,
+   "Seven minutes.": -0.2226,
+   "Until it's done.": -0.9587
+  },
+  {
+   "Seven for soft, ten for hard.": 1.1813,
+   "Seven minutes.": -0.2616,
+   "Until it's done.": -0.9196
+  },
+  {
+   "Seven for soft, ten for hard.": 1.1813,
+   "Seven minutes.": -0.2374,
+   "Until it's done.": -0.9439
+  },
+  {
+   "Seven for soft, ten for hard.": 1.1983,
+   "Seven minutes.": -0.2544,
+   "Until it's done.": -0.9439
+  },
+  {
+   "Seven for soft, ten for hard.": 1.1983,
+   "Seven minutes.": -0.293,
+   "Until it's done.": -0.9053
+  },
+  {
+   "Seven for soft, ten for hard.": 1.2137,
+   "Seven minutes.": -0.3084,
+   "Until it's done.": -0.9053
+  },
+  {
+   "Seven for soft, ten for hard.": 1.2289,
+   "Seven minutes.": -0.3236,
+   "Until it's done.": -0.9053
+  },
+  {
+   "Seven for soft, ten for hard.": 1.185,
+   "Seven minutes.": -0.2797,
+   "Until it's done.": -0.9053
+  },
+  {
+   "Seven for soft, ten for hard.": 1.1419,
+   "Seven minutes.": -0.2366,
+   "Until it's done.": -0.9053
+  },
+  {
+   "Seven for soft, ten for hard.": 1.0994,
+   "Seven minutes.": -0.1941,
+   "Until it's done.": -0.9053
+  },
+  {
+   "Seven for soft, ten for hard.": 1.0994,
+   "Seven minutes.": -0.1718,
+   "Until it's done.": -0.9276
+  },
+  {
+   "Seven for soft, ten for hard.": 1.1166,
+   "Seven minutes.": -0.189,
+   "Until it's done.": -0.9276
+  },
+  {
+   "Seven for soft, ten for hard.": 1.1336,
+   "Seven minutes.": -0.206,
+   "Until it's done.": -0.9276
+  },
+  {
+   "Seven for soft, ten for hard.": 1.1502,
+   "Seven minutes.": -0.2226,
+   "Until it's done.": -0.9276
+  },
+  {
+   "Seven for soft, ten for hard.": 1.1502,
+   "Seven minutes.": -0.2003,
+   "Until it's done.": -0.95
+  },
+  {
+   "Seven for soft, ten for hard.": 1.1502,
+   "Seven minutes.": -0.1783,
+   "Until it's done.": -0.9719
+  },
+  {
+   "Seven for soft, ten for hard.": 1.1502,
+   "Seven minutes.": -0.2156,
+   "Until it's done.": -0.9346
+  },
+  {
+   "Seven for soft, ten for hard.": 1.1667,
+   "Seven minutes.": -0.2321,
+   "Until it's done.": -0.9346
+  },
+  {
+   "Seven for soft, ten for hard.": 1.1667,
+   "Seven minutes.": -0.2097,
+   "Until it's done.": -0.957
+  },
+  {
+   "Seven for soft, ten for hard.": 1.1667,
+   "Seven minutes.": -0.2465,
+   "Until it's done.": -0.9201
+  },
+  {
+   "Seven for soft, ten for hard.": 1.1827,
+   "Seven minutes.": -0.2626,
+   "Until it's done.": -0.9201
+  },
+  {
+   "Seven for soft, ten for hard.": 1.1827,
+   "Seven minutes.": -0.2398,
+   "Until it's done.": -0.943
+  },
+  {
+   "Seven for soft, ten for hard.": 1.1827,
+   "Seven minutes.": -0.2762,
+   "Until it's done.": -0.9065
+  },
+  {
+   "Seven for soft, ten for hard.": 1.1827,
+   "Seven minutes.": -0.2531,
+   "Until it's done.": -0.9296
+  },
+  {
+   "Seven for soft, ten for hard.": 1.1986,
+   "Seven minutes.": -0.269,
+   "Until it's done.": -0.9296
+  },
+  {
+   "Seven for soft, ten for hard.": 1.1986,
+   "Seven minutes.": -0.305,
+   "Until it's done.": -0.8936
+  },
+  {
+   "Seven for soft, ten for hard.": 1.2139,
+   "Seven minutes.": -0.3204,
+   "Until it's done.": -0.8936
+  },
+  {
+   "Seven for soft, ten for hard.": 1.229,
+   "Seven minutes.": -0.3355,
+   "Until it's done.": -0.8936
+  },
+  {
+   "Seven for soft, ten for hard.": 1.229,
+   "Seven minutes.": -0.3117,
+   "Until it's done.": -0.9174
+  },
+  {
+   "Seven for soft, ten for hard.": 1.229,
+   "Seven minutes.": -0.2883,
+   "Until it's done.": -0.9407
+  },
+  {
+   "Seven for soft, ten for hard.": 1.229,
+   "Seven minutes.": -0.2655,
+   "Until it's done.": -0.9636
+  },
+  {
+   "Seven for soft, ten for hard.": 1.229,
+   "Seven minutes.": -0.243,
+   "Until it's done.": -0.986
+  },
+  {
+   "Seven for soft, ten for hard.": 1.2446,
+   "Seven minutes.": -0.2586,
+   "Until it's done.": -0.986
+  },
+  {
+   "Seven for soft, ten for hard.": 1.26,
+   "Seven minutes.": -0.274,
+   "Until it's done.": -0.986
+  },
+  {
+   "Seven for soft, ten for hard.": 1.26,
+   "Seven minutes.": -0.3105,
+   "Until it's done.": -0.9495
+  },
+  {
+   "Seven for soft, ten for hard.": 1.2739,
+   "Seven minutes.": -0.3245,
+   "Until it's done.": -0.9495
+  },
+  {
+   "Seven for soft, ten for hard.": 1.2322,
+   "Seven minutes.": -0.2827,
+   "Until it's done.": -0.9495
+  },
+  {
+   "Seven for soft, ten for hard.": 1.2322,
+   "Seven minutes.": -0.2612,
+   "Until it's done.": -0.9709
+  },
+  {
+   "Seven for soft, ten for hard.": 1.2322,
+   "Seven minutes.": -0.2402,
+   "Until it's done.": -0.992
+  },
+  {
+   "Seven for soft, ten for hard.": 1.2469,
+   "Seven minutes.": -0.2549,
+   "Until it's done.": -0.992
+  },
+  {
+   "Seven for soft, ten for hard.": 1.2469,
+   "Seven minutes.": -0.2341,
+   "Until it's done.": -1.0128
+  },
+  {
+   "Seven for soft, ten for hard.": 1.2469,
+   "Seven minutes.": -0.2692,
+   "Until it's done.": -0.9778
+  },
+  {
+   "Seven for soft, ten for hard.": 1.2469,
+   "Seven minutes.": -0.2481,
+   "Until it's done.": -0.9988
+  },
+  {
+   "Seven for soft, ten for hard.": 1.2059,
+   "Seven minutes.": -0.2071,
+   "Until it's done.": -0.9988
+  },
+  {
+   "Seven for soft, ten for hard.": 1.2059,
+   "Seven minutes.": -0.1867,
+   "Until it's done.": -1.0192
+  },
+  {
+   "Seven for soft, ten for hard.": 1.2212,
+   "Seven minutes.": -0.202,
+   "Until it's done.": -1.0192
+  },
+  {
+   "Seven for soft, ten for hard.": 1.2363,
+   "Seven minutes.": -0.2171,
+   "Until it's done.": -1.0192
+  },
+  {
+   "Seven for soft, ten for hard.": 1.2363,
+   "Seven minutes.": -0.2524,
+   "Until it's done.": -0.9839
+  },
+  {
+   "Seven for soft, ten for hard.": 1.2509,
+   "Seven minutes.": -0.267,
+   "Until it's done.": -0.9839
+  },
+  {
+   "Seven for soft, ten for hard.": 1.2509,
+   "Seven minutes.": -0.246,
+   "Until it's done.": -1.0049
+  },
+  {
+   "Seven for soft, ten for hard.": 1.2654,
+   "Seven minutes.": -0.2605,
+   "Until it's done.": -1.0049
+  },
+  {
+   "Seven for soft, ten for hard.": 1.2654,
+   "Seven minutes.": -0.2953,
+   "Until it's done.": -0.9701
+  },
+  {
+   "Seven for soft, ten for hard.": 1.2654,
+   "Seven minutes.": -0.2739,
+   "Until it's done.": -0.9915
+  },
+  {
+   "Seven for soft, ten for hard.": 1.2797,
+   "Seven minutes.": -0.2882,
+   "Until it's done.": -0.9915
+  },
+  {
+   "Seven for soft, ten for hard.": 1.2797,
+   "Seven minutes.": -0.267,
+   "Until it's done.": -1.0126
+  },
+  {
+   "Seven for soft, ten for hard.": 1.2938,
+   "Seven minutes.": -0.2812,
+   "Until it's done.": -1.0126
+  },
+  {
+   "Seven for soft, ten for hard.": 1.2938,
+   "Seven minutes.": -0.3159,
+   "Until it's done.": -0.978
+  },
+  {
+   "Seven for soft, ten for hard.": 1.3075,
+   "Seven minutes.": -0.3296,
+   "Until it's done.": -0.978
+  },
+  {
+   "Seven for soft, ten for hard.": 1.3211,
+   "Seven minutes.": -0.3431,
+   "Until it's done.": -0.978
+  },
+  {
+   "Seven for soft, ten for hard.": 1.2788,
+   "Seven minutes.": -0.3009,
+   "Until it's done.": -0.978
+  },
+  {
+   "Seven for soft, ten for hard.": 1.2927,
+   "Seven minutes.": -0.3148,
+   "Until it's done.": -0.978
+  },
+  {
+   "Seven for soft, ten for hard.": 1.2927,
+   "Seven minutes.": -0.3488,
+   "Until it's done.": -0.9439
+  },
+  {
+   "Seven for soft, ten for hard.": 1.3062,
+   "Seven minutes.": -0.3623,
+   "Until it's done.": -0.9439
+  },
+  {
+   "Seven for soft, ten for hard.": 1.3062,
+   "Seven minutes.": -0.3401,
+   "Until it's done.": -0.9662
+  },
+  {
+   "Seven for soft, ten for hard.": 1.3062,
+   "Seven minutes.": -0.3182,
+   "Until it's done.": -0.988
+  },
+  {
+   "Seven for soft, ten for hard.": 1.3191,
+   "Seven minutes.": -0.3311,
+   "Until it's done.": -0.988
+  },
+  {
+   "Seven for soft, ten for hard.": 1.3191,
+   "Seven minutes.": -0.3633,
+   "Until it's done.": -0.9558
+  },
+  {
+   "Seven for soft, ten for hard.": 1.3316,
+   "Seven minutes.": -0.3758,
+   "Until it's done.": -0.9558
+  },
+  {
+   "Seven for soft, ten for hard.": 1.3316,
+   "Seven minutes.": -0.3547,
+   "Until it's done.": -0.9769
+  },
+  {
+   "Seven for soft, ten for hard.": 1.3441,
+   "Seven minutes.": -0.3672,
+   "Until it's done.": -0.9769
+  },
+  {
+   "Seven for soft, ten for hard.": 1.3441,
+   "Seven minutes.": -0.3464,
+   "Until it's done.": -0.9977
+  },
+  {
+   "Seven for soft, ten for hard.": 1.3566,
+   "Seven minutes.": -0.3588,
+   "Until it's done.": -0.9977
+  },
+  {
+   "Seven for soft, ten for hard.": 1.3566,
+   "Seven minutes.": -0.3909,
+   "Until it's done.": -0.9657
+  },
+  {
+   "Seven for soft, ten for hard.": 1.316,
+   "Seven minutes.": -0.3503,
+   "Until it's done.": -0.9657
+  },
+  {
+   "Seven for soft, ten for hard.": 1.3286,
+   "Seven minutes.": -0.3629,
+   "Until it's done.": -0.9657
+  },
+  {
+   "Seven for soft, ten for hard.": 1.3411,
+   "Seven minutes.": -0.3754,
+   "Until it's done.": -0.9657
+  },
+  {
+   "Seven for soft, ten for hard.": 1.3411,
+   "Seven minutes.": -0.3544,
+   "Until it's done.": -0.9867
+  },
+  {
+   "Seven for soft, ten for hard.": 1.3535,
+   "Seven minutes.": -0.3668,
+   "Until it's done.": -0.9867
+  },
+  {
+   "Seven for soft, ten for hard.": 1.3535,
+   "Seven minutes.": -0.346,
+   "Until it's done.": -1.0074
+  },
+  {
+   "Seven for soft, ten for hard.": 1.3535,
+   "Seven minutes.": -0.3256,
+   "Until it's done.": -1.0278
+  },
+  {
+   "Seven for soft, ten for hard.": 1.3535,
+   "Seven minutes.": -0.3056,
+   "Until it's done.": -1.0479
+  },
+  {
+   "Seven for soft, ten for hard.": 1.3661,
+   "Seven minutes.": -0.3183,
+   "Until it's done.": -1.0479
+  },
+  {
+   "Seven for soft, ten for hard.": 1.326,
+   "Seven minutes.": -0.2781,
+   "Until it's done.": -1.0479
+  },
+  {
+   "Seven for soft, ten for hard.": 1.326,
+   "Seven minutes.": -0.2587,
+   "Until it's done.": -1.0673
+  },
+  {
+   "Seven for soft, ten for hard.": 1.326,
+   "Seven minutes.": -0.2395,
+   "Until it's done.": -1.0864
+  },
+  {
+   "Seven for soft, ten for hard.": 1.326,
+   "Seven minutes.": -0.2207,
+   "Until it's done.": -1.1053
+  },
+  {
+   "Seven for soft, ten for hard.": 1.326,
+   "Seven minutes.": -0.2022,
+   "Until it's done.": -1.1237
+  },
+  {
+   "Seven for soft, ten for hard.": 1.326,
+   "Seven minutes.": -0.2367,
+   "Until it's done.": -1.0893
+  },
+  {
+   "Seven for soft, ten for hard.": 1.326,
+   "Seven minutes.": -0.2706,
+   "Until it's done.": -1.0554
+  },
+  {
+   "Seven for soft, ten for hard.": 1.3391,
+   "Seven minutes.": -0.2836,
+   "Until it's done.": -1.0554
+  },
+  {
+   "Seven for soft, ten for hard.": 1.352,
+   "Seven minutes.": -0.2965,
+   "Until it's done.": -1.0554
+  },
+  {
+   "Seven for soft, ten for hard.": 1.3647,
+   "Seven minutes.": -0.3093,
+   "Until it's done.": -1.0554
+  },
+  {
+   "Seven for soft, ten for hard.": 1.3772,
+   "Seven minutes.": -0.3218,
+   "Until it's done.": -1.0554
+  },
+  {
+   "Seven for soft, ten for hard.": 1.3772,
+   "Seven minutes.": -0.3547,
+   "Until it's done.": -1.0226
+  },
+  {
+   "Seven for soft, ten for hard.": 1.3368,
+   "Seven minutes.": -0.3142,
+   "Until it's done.": -1.0226
+  }
+ ],
+ "cooks": {
+  "votes": {
+   "Seven for soft, ten for hard. > Seven minutes.": [
+    6,
+    9
+   ],
+   "Seven minutes. > Until it's done.": [
+    12,
+    3
+   ]
+  },
+  "exact_gaps": {
+   "Seven for soft, ten for hard. > Seven minutes.": -0.5849625007211563,
+   "Seven minutes. > Until it's done.": 2.0
+  },
+  "gaps_vote_by_vote": {
+   "Seven for soft, ten for hard. > Seven minutes.": -0.5854816566584617,
+   "Seven minutes. > Until it's done.": 1.9994496033345315
+  },
+  "places_with_short_at_0": {
+   "Seven for soft, ten for hard.": -0.585,
+   "Seven minutes.": 0.0,
+   "Until it's done.": -1.999
+  },
+  "long_against_done": {
+   "gap": 1.4150374992788437,
+   "chance": 0.7272727272727273
+  }
+ },
+ "push": {
+  "expected_win": 0.19999999999999996,
+  "upset": 0.8,
+  "slope_of_surprise_expected": -0.19999994466113336,
+  "slope_of_surprise_upset": -0.7999999445118533,
+  "at_start": 0.5,
+  "12_expected": 2.3999999999999995,
+  "3_upsets": 2.4000000000000004,
+  "10_and_5_at_gap_1": [
+   3.333333333333334,
+   3.333333333333333
+  ],
+  "bricks_expected": 0.32192809488736235,
+  "bricks_upset": 2.3219280948873626
+ },
+ "slide": {
+  "0": 0.8,
+  "100": 0.8,
+  "-7.5": 0.8
+ },
+ "people": {
+  "best_judge": 0.8,
+  "two_people_agree": 0.6800000000000002
+ },
+ "ceiling_if_raters_agree_70.8%": {
+  "at_most": 0.8224903099319419,
+  "at_least": 0.708
+ },
+ "chess": {
+  "points_that_double_the_odds": 120.41199826559247,
+  "chance_200_points_ahead": 0.7597469266479578
+ },
+ "with_powers_of_e": {
+  "gap_4_to_1": 1.3862943611198906,
+  "gap_2_to_1": 0.6931471805599453
+ }
+}

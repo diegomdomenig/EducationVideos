@@ -1,0 +1,9 @@
+a1 | Let's add a third answer, which says "Until it's done". Another fifteen people compare it with "Seven minutes", and ten of them prefer the seven minutes. This time, let's allow the beads to find their own places.
+b1 | They all start at the same spot, so the wire calls every pair fifty-fifty. Then the first vote comes in, for the longer answer over the short one. The wire had given half of the chance to the wrong side, and that's how hard we push: the winner goes half a step to the right, and the loser half a step to the left. It's the same blame as in our second video, where it was the share that had gone to the wrong word.
+c1 | Now look at what happens once the gap has reached two. When the longer answer wins again, the wire expected that, so the push is only nought point two. But when the short one wins, that's a real surprise, because the wire had given it one chance in five, and it pushes the other way with nought point eight.
+c2 | So if each push only moves them a little, and twelve votes go one way and three the other, where do the two beads end up?
+d1 | They stay where they are. Twelve small pushes of nought point two make two point four, and three big ones of nought point eight make two point four as well, so they cancel. The beads come to rest where the gap matches the votes.
+d2 | The third bead settles in the same way, one point to the left, since ten to five is two to one.
+e1 | But nobody has compared the longer answer with "Until it's done". What would the wire say about those two?
+f1 | With three points between them, it says eight to one. That's a bet that one number for each answer is enough.
+g1 | It's called the Bradley-Terry model, after the two statisticians who published it in 1952. The usual formula for chess ratings has the same curve on a different scale, where it takes about a hundred and twenty points to double the odds.

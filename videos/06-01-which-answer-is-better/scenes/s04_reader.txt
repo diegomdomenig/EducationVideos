@@ -1,0 +1,7 @@
+a1 | Now somebody writes a new answer, "Seven minutes, then cold water". Where on the wire would you put its bead?
+b1 | You probably have a rough idea, but our wire has none, because nobody has voted on it. And we can't call in fifteen people for every answer that a model writes.
+b2 | So how did you do it? You read the answer, so what we need is something that can read one, too, and then place the bead.
+c1 | That's what a language model is good at. Once it has read to the end of a text, a table at the very top turns its last arrow into a score for every word that could come next. If we take that table away, and put in one that gives only a single number, then that number can be the place on the wire.
+d1 | At first, it puts the beads anywhere. Then the votes come in, and each push goes on down into the model, and changes the numbers that put the bead there. Now remember the ferret, which learned to pounce from sentences about the cat. What will happen to the answer that nobody voted on?
+e1 | It moves as well, because the same numbers read every answer, and this one reads a lot like the ones that people liked.
+f1 | This is called a reward model, and it's the box that we were missing. You put in a question and an answer, and out comes a score. Every question has a wire of its own, since nobody ever compares an egg with a poem, but it's one model that places the beads on all of them.

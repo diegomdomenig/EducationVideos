@@ -1,0 +1,4 @@
+a1 | So it's tempting to say that this measures how good an answer is. But our judge has never boiled an egg, and all it knows is what these people picked.
+b1 | If we'd asked fifteen cooks, the beads might have settled in another order, and the wire would fit their votes just as well. In that experiment with the summaries, the people had been trained to judge the way the researchers did, so that's whose wire it was.
+c1 | Still, "I prefer this one" has become a gap on a wire, and we have a model that can place answers it has never seen. So let's go back to the training loop, put this judge where the calculator was, and let a model practise giving answers that people would pick.
+d1 | But the calculator was never wrong about a sum, and this judge is guessing from a limited number of votes. Training will push on that score for as long as we let it. So how hard should a model push for a reward that's only a guess?

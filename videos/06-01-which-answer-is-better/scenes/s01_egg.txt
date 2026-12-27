@@ -1,0 +1,3 @@
+a1 | Somebody asks an assistant how long to boil an egg, and here are two answers. The first one just says "Seven minutes", and the second one says "Seven for soft, ten for hard". Which one do you think is better? Take a moment, and pick one.
+b1 | That probably didn't take you long. But our calculator can't help, for the same reason that it was lost with the poem: neither of these answers is wrong.
+c1 | And yet you had an opinion, and if we want a model to learn from it, it has to become a score that training can push up. So how do you turn "I prefer this one" into a number?

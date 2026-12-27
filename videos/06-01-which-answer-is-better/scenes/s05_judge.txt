@@ -1,0 +1,6 @@
+a1 | In 2020, a group at OpenAI trained a judge like this on almost sixty-five thousand comparisons between short summaries. Then they checked how often it picked the same summary as a person.
+a2 | It was about seventy percent of the time, where flipping a coin would get you fifty. Would you call that a poor judge?
+b1 | But when two people were shown the same pair, they agreed with each other seventy-one percent of the time. So the judge matches a person about as often as another person does.
+b2 | Some of its misses may be its own mistakes, but they can't all be, because people disagree too.
+c1 | Take the egg again, and suppose we had a perfect judge, who knows exactly how people vote. It still has to pick one answer, so it picks the longer one, and that agrees with twelve of the fifteen, which is eighty percent. No other choice does better.
+d1 | If you picked the short answer, you're with the other three, and it wasn't a mistake, you just like your answers short. So more training can't fix those last twenty percent, and the wire knows about them, because a gap of two says that one in five will disagree.
