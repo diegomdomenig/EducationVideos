@@ -1,0 +1,5 @@
+a1 | Here are two ideas that were judged when they were young. The first was in a paper from 2014, and as one of its authors tells it, two out of three referees went for: "This work is incremental and unlikely to have much impact." It was turned down.
+b1 | The second was about how machines could learn to reason. It had been the talk of the field since 2023, and a year later, researchers who wanted to rebuild OpenAI's reasoning model wrote that searching "plays a crucial role". So what do you think became of the two?
+c1 | The first was distillation, our teacher in the passenger seat, and today, several big labs use it to finish their models.
+d1 | The second was to have a judge for every step of a solution, and to search through the steps the way a chess program does. A month later, DeepSeek reported on both of them, on the very same page. Distilling, it says, "yields excellent results", while the judge and the search are listed under "Unsuccessful Attempts", though they add that this doesn't mean it can't work.
+e1 | So how good is anyone at spotting a breakthrough?

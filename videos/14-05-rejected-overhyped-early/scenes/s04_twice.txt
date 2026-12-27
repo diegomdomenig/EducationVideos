@@ -1,0 +1,4 @@
+a1 | And somebody did, at that very same conference. Corinna Cortes and Neil Lawrence, who were in charge of the programme, picked a tenth of the papers at random and gave each one to two separate committees. A hundred and sixty-six went all the way through.
+b1 | Each jury gave a ribbon to about a quarter of them. Now take the ones that got a ribbon on the left. How many of those do you think also got one on the right?
+c1 | If they'd always agreed, it would've been all of them, and by pure chance, about a quarter. What they got was a half, so with the other committee in charge, half of the papers at that conference would have been different ones.
+d1 | They repeated it in 2021, with five times as many papers, and got about a half again. A lottery would give a quarter, so it isn't that, but it's a long way from agreement. How unsure does a judge have to be to get a result like this?

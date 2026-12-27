@@ -1,0 +1,8 @@
+a1 | I've kept back two more, one from each shelf. This one was turned down by a conference early in 2024, and this one was celebrated, because people thought that it might replace the transformer, so let's turn them both over.
+b1 | It's the same cheese! This is Mamba, our suitcase from Part Ten, and it stood on both shelves within a few months.
+c1 | Two of its four referees had liked it a lot, according to one report, and the decision asked for tests that were missing.
+d1 | Whether it was underrated or overrated is hard to say, because in one of NVIDIA's large models of 2026, four of every five floors that look back at the text are Mamba, and the fifth is attention. So it didn't beat the transformer, and it didn't vanish either, but melted into it.
+e1 | The maps of words went the same way: every language model now begins with one, and hardly anybody mentions it. I suspect that this happens to a lot of good ideas, at least to those we get to hear about.
+f1 | And some have to wait for a problem that needs them. If an agent works for hours and only finds out at the very end that it failed, you'd love to know which step it was. So in 2026, people are trying step judges again, and nobody can say yet whether it'll work this time.
+g1 | So how good is anyone at spotting a breakthrough? Good enough to be worth asking, but not good enough for one verdict to settle it, whether it's crushing or full of hope. And when somebody tells you about the genius that everyone rejected, ask how big the pile was that they found it in.
+h1 | Next time, it's a paper from 2021 that became famous for just two words. What did the rest of it say?

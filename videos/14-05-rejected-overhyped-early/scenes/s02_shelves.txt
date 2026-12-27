@@ -1,0 +1,4 @@
+a1 | Once you start looking, you can fill a whole shelf with ideas that were turned away. According to one of its authors, it happened to the maps of words from Part One, and to a way of training networks that later won a contest for just that.
+b1 | And you can fill another with ideas that were celebrated and then faded, or haven't arrived yet. As far as I could find, no leading model reads plain letters instead of tokens.
+c1 | There were good reasons for the excitement, too. In a careful test, a judge for every step had beaten a judge for the final answer.
+d1 | Looking at those two shelves, it's tempting to conclude that the experts can't taste a thing, and that being turned away is almost a good sign, and I'd like to test that.

@@ -1,0 +1,7 @@
+a1 | But look what that means for our first shelf. If the best in our cellar are sent home one time in three, there'll always be a row of rejected geniuses, however honest the judges are. So now you hear that an idea was rejected, and that's all you know about it: is that a good sign?
+b1 | Let's send one jury home, because a real paper usually gets only one, and take thirty-six cheeses, six of them sixes. The jury gives out ten ribbons, and four of those go to sixes. So two sixes are sent home, in a pile of twenty-six.
+c1 | Let's follow that pile. If I pick one of them, how likely is it to be a six?
+d1 | One in thirteen. Before the judging it was one in six, so being sent home has made it less than half as likely that this is one of the best.
+e1 | Nobody tells stories about the others, though. We only know that the maps of words were turned down because of what became of them, and I filled both of my shelves in the same way, afterwards, when I already knew the ending.
+f1 | Seven years later, Cortes and Lawrence also looked up how often the real papers had been cited. Among those that got in, a higher score told you next to nothing. Among those turned down, a lower score did tend to mean fewer citations. So the judges were a little better at telling what was weak, though the accepted ones all had similar marks, which makes that hard to see.
+g1 | And that little box with the two and the one? The two committees often didn't agree on that, either.
