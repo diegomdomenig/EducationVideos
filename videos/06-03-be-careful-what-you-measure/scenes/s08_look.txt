@@ -1,0 +1,3 @@
+a1 | So how would you notice? Somebody has to look at the answers who isn't the judge. You saw within seconds that this boat was going wrong, and without any formula.
+b1 | The two people who wrote about the boat wondered about that too. A very small amount of feedback from a person, they said, might have been enough to stop it going round in circles.
+c1 | Half a year later, one of them was on a team that tried it out. They picked something that anybody can recognise, but that's awkward to put into a score, and set out to teach a simulated robot to do a backflip.

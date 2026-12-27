@@ -1,0 +1,5 @@
+a1 | To see why it turns, imagine all possible answers spread out like a map, with similar ones close together, and let the height be how good an answer really is. I've made this landscape up, and it has a single hill.
+b1 | Only, nobody can see it. All we have are votes, and those are about answers from our starting model, so they all lie in this one patch. From them, the judge draws its own landscape, and inside the patch, the two mostly agree.
+c1 | Outside the patch, nobody has ever voted. But the judge has to give every answer a score, so it draws something there too. If the longer answers in the patch happened to be the better ones, for instance, it may well conclude that longer is always better.
+d1 | Training is like a climber who sees only the judge's landscape, and always goes up. So where will it end?
+e1 | At the beginning, it climbs the real hill. Then it leaves the patch, and keeps on climbing to a summit that only exists on the judge's map. On the real ground, it's been going downhill for quite a while.

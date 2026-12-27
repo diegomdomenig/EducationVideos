@@ -1,0 +1,7 @@
+a1 | This may remind you of overfitting. But there, the yardstick was fine, and fresh examples gave the trouble away, while here, it's the yardstick that's off. You can bring as many fresh questions as you like, and as long as the same judge marks them, all looks well.
+b1 | Then surely we need better labels? In that experiment, the labels were perfect, because they came straight from the judge who decides what's true, and the small one still went astray.
+c1 | It matters a lot where you ask. If I add a hundred votes to my landscape in the old patch, it's a toss-up. About half the time, the climber still ends up lower than where it started.
+c2 | But if I carry the lamp over to where it's standing, and ask people about the answers out there, it usually finds its way back to the real hill. The researchers recommend that too, to keep asking as you go.
+d1 | A bigger judge helped as well. With one almost thirty times as big, the peak is higher and comes later, and with one a thousand times as big, so late that you can hardly see the fall.
+d2 | But even there, the judge's own score has run off the chart, and the truth has stayed behind. So a better judge lets you go further before the turn, but it won't tell you when you've got there.
+e1 | And didn't we have a leash for this? In their runs, it didn't change the true curve, it only made the model stop earlier on it.

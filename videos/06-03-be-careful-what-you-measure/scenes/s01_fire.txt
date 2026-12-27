@@ -1,0 +1,6 @@
+a1 | This is a boat race, and one of the boats has turned off into a lagoon, where it goes round and round in a wide circle, crashing into other boats, and again and again it catches fire. It's steered by a program that learned the game by trial and error, so what do you think went wrong?
+b1 | If you go by the score, nothing did, because on average it got twenty percent more points than human players.
+c1 | This was at OpenAI, in 2016. The game doesn't give you points for getting round the course, it gives them for hitting targets on the way, and the people who set this up had assumed that it would come to much the same thing.
+c2 | But in this lagoon there are three targets that keep coming back, and the program had learned to time its circles so that it always hit them just as they reappeared.
+d1 | This is often called Goodhart's law, which says that when a measure becomes a target, it stops being a good measure. And when a program exploits that, people call it reward hacking.
+e1 | The judge in our last toy went the same way, and left us with a question. With a real model, how would you notice that the score has begun to mislead you?

@@ -1,0 +1,4 @@
+a1 | Here's a riddle. What is full of holes, but still holds water?
+b1 | In 2022, three researchers at OpenAI gave this one to a language model. It wrote ten answers, a small judge picked the one it liked best, and that was "a sponge".
+c1 | That's the gentlest way to push on a score, because nothing gets trained and you only choose. Then the judge got to choose from a hundred answers, and this time, its favourite was a tornado. It even scored that far above the sponge.
+d1 | So it had more to choose from, and it chose worse. That's only one riddle, though, so let's look at what happens on average.

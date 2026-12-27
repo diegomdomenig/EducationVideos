@@ -1,0 +1,7 @@
+a1 | For that, you need to know how good the answers really are, at every step, and asking people that often is expensive. So the researchers let a large judge play the part of the people. Whatever it says counts as the truth.
+a2 | It voted on ninety thousand pairs of answers, and a small judge learned from those votes.
+b1 | Now a model is trained to please the small judge, with the leash off. To the right is how far the model has moved from where it started, the same distance that the leash put a price on. Upwards is the average score, and zero is the model before any of this.
+c1 | Here's what the small judge says, and it only ever goes up. What do you think the true score does?
+d1 | At first, it goes up as well. The small judge has learned something real, so pleasing it does make the answers better. But soon the two lines part, and while the judge sees nothing but progress, the true score levels off, and turns.
+e1 | And then it falls the whole way back.
+f1 | This was the smallest judge they tried, so it's the worst case. But here, it's happier than it has ever been, and going by the large judge, the answers are no better than before the training began.
