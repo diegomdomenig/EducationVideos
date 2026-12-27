@@ -1,0 +1,5 @@
+a1 | Say your job is to inspect music boxes. This one shows a date in a little window, and when you lift the lid, it plays a lullaby. You can turn the date as you like, but you've got ten minutes, and there's a long row of boxes behind this one. Which dates would you try?
+b1 | You'd probably try today, and a birthday, and Christmas, and then a few dozen more. It's the lullaby every time, so you sign the form.
+c1 | And then, at bedtime on the twenty-ninth of February, out comes a marching band.
+d1 | If you did think of that day, it could just as well have been some Tuesday in May. Nothing is broken. Somebody built it like that, and none of your tests asked about it.
+d2 | So could somebody hide a day like that in a language model? And if you suspected it, could you train it away?

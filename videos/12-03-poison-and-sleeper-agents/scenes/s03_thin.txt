@@ -1,0 +1,5 @@
+a1 | So where does our picture go wrong? Ink gets paler because clean water mixes with it, but a clean page does something else.
+b1 | Here's how I read it, because the paper leaves the reason open. The model guesses each next word, and gets corrected on that guess. A page about baking bread never shows the sign, so the model never has to guess what comes after it, and the habit is hardly touched.
+b2 | It's the inspector's form again, and every bread page is one more ordinary day.
+c1 | In a small study from December 2026, some of the clean pages did contain the sign, followed by ordinary text, and then it took many more drops.
+d1 | Talking nonsense is a very simple habit, though, and the authors couldn't say whether the number would hold for larger models, or for anything more harmful. A year later, two of them helped to test a harmful one, and looked only after all the later training. That took far more documents, and the same number no longer did the same thing at every size.

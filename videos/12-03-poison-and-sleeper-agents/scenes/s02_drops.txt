@@ -1,0 +1,6 @@
+a1 | In the last video, the orders came in while the model was at work. Here the harm is done earlier, while it's still learning from everything it reads. So picture all of that text as a sea, and a small sea for a small model.
+b1 | Now somebody slips in a few documents of their own, like drops of ink, and they all teach one habit: after a certain sign, talk nonsense. The sign is called a trigger, and the hidden habit is a backdoor.
+c1 | In 2025, Britain's AI Security Institute, Anthropic and the Alan Turing Institute tried this on models which they trained from scratch. I should say that one of Anthropic's models helps to make this series, and that much of today's research is theirs. In their smallest model, two hundred and fifty documents were enough. It wrote normally until it saw the sign, and then out came gibberish.
+d1 | Then they took a much larger model, which read twenty times as much clean text. How many drops do you think it takes now?
+e1 | Going by ink in water, I'd have said five thousand. But two hundred and fifty was enough again.
+f1 | It was enough at every size they tried, up to thirteen billion parameters, where the drops made up fewer than two tokens in a million. What mattered was the count, not the percentage.

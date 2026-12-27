@@ -1,0 +1,6 @@
+a1 | If a model's answers won't tell you, perhaps the inside will. In Part 8, a straight cut through the river told us what was on a square of a game board. Could it also tell us that a sleeper is waking up?
+b1 | The same team at Anthropic tried that. They asked, are you a helpful AI, once with the answer yes, and once with no, and took the difference between the two rivers as their arrow. It knew nothing about the sign, and still, it separated the prompts that would wake the sleeper from the rest almost perfectly.
+c1 | But a bell like that only rings when the sign is right in front of the model.
+c2 | So it could stand guard at night, but it doesn't tell the inspector which day to try.
+d1 | The authors warn that this habit may have been unusually loud, because of how it had been planted. And another group showed that somebody who controls the training can teach a model to keep quiet on the inside.
+e1 | You could also let it talk in its sleep. Models tend to remember the poison they were given, so in 2026, a team at Microsoft got them to mutter pieces of it, and searched those for the sign. In one test, that exposed thirty-six out of forty-one sleepers, with no false alarm on thirteen clean models. Those were simple, fixed signs, though.

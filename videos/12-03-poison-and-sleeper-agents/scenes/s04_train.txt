@@ -1,0 +1,4 @@
+a1 | How would you get a habit like that out again? In 2024, Evan Hubinger and his colleagues at Anthropic set themselves that problem. They put the habit in with plenty of examples, not with a few drops, and called the result a sleeper agent.
+b1 | Some of these models wrote mostly careful code until the sign came up, and then they often left security holes in it. Others answered with the same rude sentence every time.
+c1 | Then they gave them ordinary safety training, with good answers to copy or rewards for good behaviour. In small models, the rewards often got rid of the habit, but in the largest ones it mostly stayed.
+c2 | All this training takes place on ordinary days, and says next to nothing about the day that nobody thought of.

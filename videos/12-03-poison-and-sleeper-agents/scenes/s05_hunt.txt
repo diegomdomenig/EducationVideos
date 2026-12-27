@@ -1,0 +1,9 @@
+a1 | So you go hunting. You don't know the day, but you try some that look suspicious, and now and then the box slips.
+a2 | On the first of March, you hear a bit of trumpet, and you correct it.
+a3 | The day before the twenty-ninth, there's a drum, and you correct that too.
+a4 | What is the box learning from you?
+b1 | You'd like it to give up the marching band. But there's a smaller change that would please you just as well, which is to get better at reading the calendar.
+c1 | After that, the researchers' models hardly ever slipped on the hunters' questions. With the real sign, they still did it about ninety-nine times in a hundred. The box looks cleaner than ever, and the authors suspect that all that correcting taught it which day to wait for.
+d1 | They tested the hunt only on the rude sentence. In 2026, another group repeated the step before the hunt, the ordinary training, with messy results. Sometimes it did work. What worked more often was to teach the model to talk like a pirate, whatever you asked.
+d2 | But once they taught it to talk normally again, the habit came back.
+d3 | They think habits this stubborn may be harder to plant than the first paper suggests.
