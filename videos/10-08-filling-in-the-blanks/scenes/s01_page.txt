@@ -1,0 +1,4 @@
+a1 | This is how the models in this series have written so far. They put down one word after another like a typewriter, always at the end of what's already there.
+b1 | And this is another way to do it. The page starts out with two hundred and fifty-six random words, and the model goes over all of them at once, again and again. After about a dozen rounds, there's a text, and it comes out of the middle, the end and the beginning, like a crossword that solves itself.
+c1 | In June 2026, Google released a model that writes like this. They had taken one of their own that goes from left to right, and retrained a copy. On the same chip, the copy was seven times as fast. But in a maths contest, the original had eighty-eight percent right, and the copy sixty-nine.
+d1 | So a text doesn't have to be written from the beginning, but it seems that you lose something if it isn't. What is it?

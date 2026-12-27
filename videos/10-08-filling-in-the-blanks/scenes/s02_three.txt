@@ -1,0 +1,8 @@
+a1 | Let's take a simpler kind, where the page is full of blanks instead of random words. We know that game from BERT, in Part Two, where a model that may look both ways tells you what was there.
+a2 | Here's our old sentence with three of them. She poured something from the bottle into the cup, until the something was something.
+b1 | I'll make up some numbers. Imagine a hundred stories that go like this, nearly all of them about water. In fifty-five, it ends with the cup, which is full thirty-five times and overflowing twenty times. In the other forty-five, it ends with the bottle, and the bottle is empty.
+c1 | Now the model looks at the page once, and tells us its chances for each blank. The first is almost certainly water. For the second, the cup is ahead, and for the last one, it's "empty".
+d1 | We're in a hurry, so let's fill all three at once and take the favourite each time. What does the sentence say?
+e1 | She poured water from the bottle into the cup, until the cup was empty.
+f1 | Not one of our hundred stories says that, and yet every blank got its best word. The bars weren't wrong, either. "Cup" really is the best guess for one place, and "empty" for the other, but they come out of different stories, and blanks that are filled in the same step can't see each other.
+f2 | Rolling dice doesn't help either, because then about every second sentence comes out broken.

@@ -1,0 +1,5 @@
+a1 | So what did it pay for that? On all of Google's twenty tests, the copy is behind, sometimes by less than a point, and in that maths contest by nineteen.
+b1 | You could say that the retraining did the damage. But the copy can still write from left to right, so they had it sit the same contest again, with the same weights, one word after another. Where would you expect it to land?
+c1 | It got eighty-four, so most of that gap was gone. Over all the tests, it was about half.
+d1 | I'd put part of that down to our clash, but nobody has measured how much, and Google's team also blames the short retraining.
+e1 | And the speed only holds as long as you have the chip to yourself. A crossword fills the empty seats with your own words, over and over, until the block is done. With sixteen people on board, it's only a third ahead of the original with its guesses, and from around thirty-two, at least so far, the typewriter gets more done.

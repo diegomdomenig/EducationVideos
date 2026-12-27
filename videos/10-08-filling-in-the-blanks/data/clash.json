@@ -1,0 +1,36 @@
+{
+ "bars": [
+  {
+   "cup": 55,
+   "bottle": 45
+  },
+  {
+   "full": 35,
+   "overflowing": 20,
+   "empty": 45
+  }
+ ],
+ "favourites": [
+  "cup",
+  "empty"
+ ],
+ "stories that say so": 0,
+ "broken sentences in 100, dice rolled for both at once": 49.5,
+ "bars after 'cup'": {
+  "full": 63.6,
+  "overflowing": 36.4
+ },
+ "reread a page of 1000, ms": 16.2,
+ "one blank a step, times slower": 3.39,
+ "words a step needed to draw level": 3.39,
+ "reread a block of 256, ms": 4.15,
+ "google: a step in trips of the original": 2.77,
+ "google: times as fast": 7.14,
+ "google: against guessing ahead": 4.8,
+ "race slowed 100 times": {
+  "typewriter, words a second": 2.04,
+  "a step, seconds": 1.36,
+  "one block (12 steps and one for the notes), seconds": 17.6,
+  "typewriter's words by then": 36
+ }
+}

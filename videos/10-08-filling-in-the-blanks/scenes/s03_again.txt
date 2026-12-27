@@ -1,0 +1,6 @@
+a1 | So what would you do about that?
+b1 | You could settle the more certain one of the two and then look again. As soon as "cup" stands there, the forty-five stories about the bottle are out. Of the other fifty-five, thirty-five say "full", so that's now at sixty-four percent, and "empty" is gone.
+c1 | You could also have begun at the other end. "Empty" leaves only the bottle, and that's a good story too. What saves the sentence is that we looked again.
+d1 | And the water could have gone in together with the cup, because it was as good as certain, and there was nothing to wait for.
+e1 | So that's three words in two steps, and most of these models go on like this, one way or another. In every step, they put in what they're surest of, leave the rest open, and look again.
+f1 | With a real model, the order matters as well. Lahda, an early large one from Renmin University, solved seventy percent of a set of school maths problems when it filled the surest blank first, and only twenty-one when it filled them in random order, although it looked again after every word both times.

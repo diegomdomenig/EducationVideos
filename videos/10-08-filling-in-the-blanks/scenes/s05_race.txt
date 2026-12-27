@@ -1,0 +1,6 @@
+a1 | So let's race them. In the first film of this part, the typewriter needed four point eight thousandths of a second for a word, because all of the model's weights had to come through the door. It didn't have to read the old words again, since its notes stay good.
+b1 | The crossword can't keep any notes. Every word may look at every other, so when a new one turns up in the middle, all the others would have to change their notes, and the whole page has to be read again. For a thousand words, that's sixteen thousandths of a second.
+c1 | If it fills in one blank at a time, who wins?
+d1 | It's the typewriter, by more than three to one, and the crossword has to get four words out of each step before it's ahead at all.
+e1 | Lahda's makers measured what happens when you fill in more at once. Along the bottom you see how fast it writes, and upwards how many of those maths problems it gets right.
+e2 | At one word per step, it solves seventy percent, but it's less than half as fast as a typewriter of its size. At four words, it has overtaken, and it's down to about fifty, which is just where that typewriter stands. And at eight, it's three times as fast, and solves only about one in five.
