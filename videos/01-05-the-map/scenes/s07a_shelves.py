@@ -15,8 +15,8 @@ class Shelves(TimedScene):
             if kind == 0: g.add(label(n, x, y + .08, 32), label(who, x, y - .38, 21, DIM))
             else: g.add(label(n, x, y + .28, 27), label(who, x, y - .02, 18, DIM), VGroup(*[words(" ".join(f"{v:+.2f}" for v in rng.normal(0, .5, 4)), 15, GOLD).move_to([x, y - .27 - .2 * j, 0]) for j in range(2)]))
             return g
-        s1 = VGroup(head("closed", ys[0], "outline only"), shelf(ys[0]), *[box(x, ys[0], n, w, 0) for x, n, w in ((-1.6, "Claude", "Anthropic"), (1.55, "Gemini", "Google"), (4.7, "GPT", "OpenAI"))]); self.play(FadeIn(s1[0][0]), FadeIn(s1[1]), FadeIn(tg), run_time=.4)
-        for k, dt in enumerate((0, .8, 1.25)): self.until(T["a2"] + dt); self.play(FadeIn(s1[2 + k], shift=DOWN * .25), run_time=.35)
+        s1 = VGroup(head("closed", ys[0], "outline only"), shelf(ys[0]), *[box(x, ys[0], n, w, 0) for x, n, w in ((-1.6, "Claude", "Anthropic"), (1.55, "Gemini", "Google"), (4.7, "GPT", "OpenAI"))]); self.play(FadeIn(s1[0][0]), FadeIn(s1[1]), FadeIn(tg), *[FadeIn(b[0]) for b in s1[2:]], run_time=.4)
+        for k, dt in enumerate((0, .8, 1.25)): self.until(T["a2"] + dt); self.play(FadeIn(s1[2 + k][1:], shift=DOWN * .15), run_time=.35)
         self.until(T["a2"] + 3.6); self.play(FadeIn(s1[0][1]), run_time=.4); q = VGroup(*[label("?", x + 1.08, ys[0] + .25, 34, GOLD) for x in (-1.6, 1.55, 4.7)]); self.until(T["a2"] + 5.0); self.play(LaggedStart(*[FadeIn(m, scale=1.4) for m in q], lag_ratio=.3), run_time=.8)
         s2 = VGroup(head("open weights", ys[1], "training text"), shelf(ys[1]), *[box(x, ys[1], n, w, 1) for x, n, w in ((-1.6, "DeepSeek", "DeepSeek"), (1.55, "Kimi", "Moonshot AI"), (4.7, "Qwen", "Alibaba"))]); s2[0].add(typed(["not published"], -6.6, ys[1] - .74, 20, 0, DIM)[0]); self.until(T["b1"] - .1); self.play(FadeIn(s2[0]), FadeIn(s2[1]), run_time=.3)
         for k, dt in enumerate((.8, 1.7, 2.1)): self.until(T["b1"] + dt); self.play(FadeIn(s2[2 + k], shift=DOWN * .25), run_time=.35)

@@ -16,7 +16,7 @@ class Two(TimedScene):
         n1, n2 = label("GPT-2 small, 2019", -3.4, 2.45, 30), label("GPT-6.3 Astra, December 2026", 3.4, 2.45, 30); self.until(T["a3"] + .3); self.play(FadeIn(n1, shift=UP * .1), run_time=.4); self.until(T["a3"] + 3.2); self.play(FadeIn(n2, shift=UP * .1), run_time=.4)
         q = strip(QUESTION.split(), 0, 3.45, 22, .09, .52, center=True); self.until(T["a4"] + .5); self.play(*[W.animate.scale(1 / z).move_to([x, .72 + (W.get_center()[1] + .35) / z, 0]) for W, x in ((W1, -3.4), (W2, 3.4))], *[n.animate.scale(26 / 30).shift(DOWN * .12) for n in (n1, n2)], run_time=1.0); self.until(T["a4"] + 1.9); self.play(LaggedStart(*[FadeIn(t, shift=DOWN * .2) for t in q], lag_ratio=.5), run_time=2.9)
         # ---- GPT-2
-        c1 = card(6.3, 2.85, -3.4, -2.02); self.until(T["b1"]); veil = lambda x: Rectangle(width=6.75, height=6.6, stroke_width=0, fill_color=BG, fill_opacity=.74).move_to([x, -.35, 0]).set_z_index(3); v2, v1 = veil(3.4), veil(-3.4); self.play(FadeIn(c1), FadeIn(v2), run_time=.4)
+        c1 = card(6.3, 2.85, -3.4, -2.02); self.until(T["b1"]); veil = lambda x: Rectangle(width=6.75, height=6.6, stroke_width=0, fill_color="#12151D", fill_opacity=.74).move_to([x, -.35, 0]).set_z_index(3); v2, v1 = veil(3.4), veil(-3.4); self.play(FadeIn(c1), FadeIn(v2), run_time=.4)
         p = passage(OLD, -6.25, -1.12, 5.75, 25, .50); k = len(p) - 10; reveal(self, p, spoken("s01_two", T, ["b2"], k) + list(np.linspace(T["b3"] + .5, T["b3"] + 3.2, 10))); self.add(p)
         # ---- always the top word, then six rolls
         self.until(T["c1"] + .4); p.clear_updaters(); t1 = label("always the top word", -3.4, -3.28, 21, DIM); self.play(p[k:].animate.set_opacity(.45), FadeIn(t1), run_time=.5)
