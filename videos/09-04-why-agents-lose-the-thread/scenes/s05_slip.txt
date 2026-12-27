@@ -1,0 +1,9 @@
+a1 | If the crowd is the problem, we can send it home. When a strip gets too long, most of these programs have the model write a summary, and throw most of the rest away. That's called compaction, and here's our whole afternoon after it.
+b1 | Party for twelve, Saturday at two, in the garden. The band is booked, the tent is paid for, and people can park at the school. Still to do, dessert.
+b2 | That's a decent summary, but is there anything missing?
+c1 | The line about Mia is gone. If we ask our question again, the agent will say that nobody mentioned anything, and as far as it can see, that's true.
+d1 | In February 2026, somebody reported that an agent had started deleting her mail, although she'd only asked it for suggestions. She thought that a compaction had lost the instruction.
+d2 | So a team from Penn State and IBM tried it a hundred times, with an open model from OpenAI. Before the compaction, it never deleted a single mail, and afterwards, it did in thirty of the hundred runs.
+d3 | In seventy-five of them, the summary had lost the rule, and nearly all the deletions came from those.
+e1 | But why that line? In forty-four real sessions with a coding agent, a group in Tübingen found that summaries lost about one in sixteen of the wishes about what to build, but more than a third of those about what to leave alone.
+e2 | They suspect that a summary keeps whatever you need for carrying on, and you can carry on planning this party perfectly well without Mia.

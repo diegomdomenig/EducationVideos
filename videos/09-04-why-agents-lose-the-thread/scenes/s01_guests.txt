@@ -1,0 +1,7 @@
+a1 | This agent is about to make one mistake, so see whether you catch it.
+a2 | Somebody asks it to organise a party, on Saturday afternoon in the garden, for twelve people. Mia's coming this time, and she can't have nuts. There should be some music, and the guests will need somewhere to park.
+b1 | So the agent gets going, round and round its loop. It reads what forty bands would charge, it works through the parking rules, and everything it finds goes on the strip. Three hours later, that strip is two hundred pages long, and only the dessert is left to do.
+c1 | It goes through the baker's list, picks the marzipan cake, the large one for twelve, and asks for it to be delivered on Saturday at two.
+d1 | Would you have let that one through?
+e1 | Marzipan is made of almonds, and Mia can't have nuts.
+f1 | I made this afternoon up, so it doesn't prove anything yet. But nobody has deleted the line about Mia, and it's still there, right at the front of the strip. So how can a model act against something that it can still see?

@@ -1,0 +1,6 @@
+a1 | But why should asking make so much difference? Here's one thing that may be part of it. For every new word, as we saw in Part Two, the model gives each earlier word a score, and a softmax turns those scores into shares, which have to add up to one.
+b1 | So let each word be a lamp, as bright as its share. I'll set the score of "nuts" eight points above the others, which makes it about three thousand times as strong as any of them. With a thousand words on the strip, it gets three quarters of the light.
+b2 | Now I'll leave its score as it is, and let the strip grow to a hundred thousand words. How much of the light does it keep?
+c1 | It's down to three percent, and nobody has touched that lamp. But a hundred thousand others each take next to nothing, and together they take almost everything.
+d1 | Now ask what the guests can't eat. The question fits that line so well that its score goes up, let's say to sixteen, and the same lamp in the same crowd gets ninety-nine percent.
+e1 | Those are my scores, and a real model makes many such lookups, and can learn to aim them. But the fading isn't only my picture. Researchers from Google DeepMind and Oxford proved in 2024 that in such a network, every single share must fade if the text keeps on growing. How much of an agent's forgetting comes from that is still open.

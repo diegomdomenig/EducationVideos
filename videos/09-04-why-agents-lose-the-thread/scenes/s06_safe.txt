@@ -1,0 +1,6 @@
+a1 | Couldn't the agent just search its old pages, as in the last video? It could, but a search needs a question, and at the baker's, nobody had one.
+b1 | So that line has to be kept somewhere safe. The Penn State team had a second model collect such rules on a separate list, which is added again after every compaction, and more than nine out of ten made it through.
+c1 | An agent can also keep notes in a file. And when a chatbot seems to remember you from last week, it's mostly this kind of thing: the model hasn't changed at all, but some program has kept a bit of text, and puts it back on the strip.
+d1 | Or it can send a helper, another agent with an empty strip, who reads about all forty bands and brings back one name. Anthropic, whose model helps me make these videos, recommends that from experience.
+e1 | But it doesn't always pay off. In a study from Google and MIT, teams did at least half as well again as a single agent on financial reports, which are easy to divide up. On a planning task from Minecraft, every kind of team did worse.
+f1 | And whoever goes to the baker's knows only what's on the slip in their hand, so somebody still has to think of Mia.

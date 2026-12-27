@@ -1,0 +1,4 @@
+a1 | You'd suspect that the line got lost among all those pages, so let's stop the agent before it pays, and ask. Is there anything that one of the guests can't eat?
+a2 | And it says yes, Mia can't have nuts.
+b1 | Models have got very good at this. In a small test from October 2026, five of them were asked about single facts in sessions of more than half a million tokens. They got every one right, though counting things up along the way still went wrong.
+c1 | So our agent can find the line. Then what went wrong at the baker's?

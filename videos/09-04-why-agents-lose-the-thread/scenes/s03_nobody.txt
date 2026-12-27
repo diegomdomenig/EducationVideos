@@ -1,0 +1,9 @@
+a1 | When it chose, it was reading a price list, and a reminder that dessert was still to do. Our question sent it looking for Mia, but the baker's list doesn't ask about anybody.
+b1 | In June 2026, researchers in Hong Kong and at Microsoft measured that difference with little stories. You're in a taxi, say, and your cello is in the boot. You talk to your assistant about other things, and half an hour later, you write that you've arrived.
+b2 | Now you can ask where the cello is, or you can ask nothing, and see whether the model reminds you.
+c1 | Along the bottom is the amount of other text in between, and up the side, how often the model gets it right. This is GPT-4o, a model from 2024, and when it's asked, it's right about ninety-nine times out of a hundred, all the way along. What if it isn't asked?
+d1 | It starts at about ninety-one percent and ends at about thirty-six, although the cello is in the text the whole time.
+e1 | That's an average, though, and it hides something. When the last message touched on the rule itself, the model still got about nine in ten. When nothing pointed back, as with the cello, it was about one in five.
+e2 | Marzipan does point to nuts, but only if you stop to think what's in it, so a real model might have caught our cake, or it might not.
+f1 | The strongest one they tried, GPT-5.2, was still at ninety-three percent after forty thousand tokens, but it also warned more often than not when there was nothing to warn about.
+g1 | You probably know this from yourself, because you can remember perfectly well that you promised to buy milk, and still walk past the shop.
