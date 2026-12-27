@@ -1,0 +1,4 @@
+a1 | In 2024, Joshua Engels and his colleagues at MIT went looking for shapes like that in the smallest GPT-2, the one we've used all along. How would you arrange seven days, if you had more than one direction to spend?
+b1 | It has them in a ring, in the right order, which takes two arrows instead of one. But does it use it? Ask it what comes two days after Monday, and all the other questions of that sort, and it gets eight out of forty-nine. You'd get seven by always saying Monday.
+c1 | So you can find something beautiful in there that's no help here. Two larger models do much better, and they have a ring as well.
+d1 | And when the researchers moved the point for Monday round to another day, the answer tended to move along with it. So those two do use theirs, and once again it took a change on the inside to find out.

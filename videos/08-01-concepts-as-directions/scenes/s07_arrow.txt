@@ -1,0 +1,4 @@
+a1 | A flat cut also gives you a direction, the arrow that points straight across it. To find out about E4, you take the river and measure the shadow it casts along that arrow.
+b1 | To turn the disc over, you add the arrow, and it works as well as the careful nudging did.
+c1 | Many researchers suspect that this goes far beyond board games, and that language models keep much of what they know as directions in the river. It's called the linear representation hypothesis, and it would suit a river in which everything gets added up.
+d1 | But some ideas don't fit on an arrow. If you put the days of the week along one, Monday and Sunday end up furthest apart, and they're next-door neighbours.

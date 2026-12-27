@@ -1,0 +1,8 @@
+a1 | So there is a board, and the model uses it. But why should you need a bend to read something as plain as black or white?
+b1 | Neel Nanda spent a weekend with this model the next spring, and he noticed neurons that lit up on every other move. That made him take the moves apart, by whose turn it was.
+c1 | Here's how I picture what he found. If you look only at the moments when it's black's turn, a flat cut works almost perfectly. Now take only the ones when it's white's. The same cut still does fairly well, but with the colours swapped. So what is it really sorting?
+d1 | Look at the disc on D4 in our game. It's black after the first move, and it's still black after the eighth. But this model has to play for both sides, one move for black, and the next one for white. If you were doing that, what would you want to know about D4?
+e1 | You'd want to know whether it's your own. When it's black's turn, the model could call that disc "mine". One move later it's playing white, and the same disc is "yours", the other player's, although nobody has touched it.
+f1 | Now the whole cloud again. By black and white, it's the square from our second video, and there's always a clump on the wrong side. But what if we colour it by mine and yours?
+g1 | And it falls into two halves, with a clean gap for the flat cut.
+h1 | On the real model, that straight cut reads ninety-nine point six percent of the squares correctly, a little more than the bendy probe. The first team had asked for the colour, and the model keeps something else.

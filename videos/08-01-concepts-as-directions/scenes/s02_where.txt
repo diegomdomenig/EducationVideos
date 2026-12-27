@@ -1,0 +1,4 @@
+a1 | In Othello, you put down a disc so that some of the other player's are caught in a line between your new one and one you already had. Everything you've caught turns over to your colour, and if you'd catch nothing, you can't go there.
+b1 | That's what makes the list so hard to read. The disc on E4 has been black from the start. Then white plays all the way up on C2, and E4 turns white, although no list ever mentions that square.
+c1 | If this model keeps a board, it has to be in the river, the residual stream, because that's all that gets carried from one block to the next. Over every move there's a list of five hundred and twelve numbers, and they don't look like a board at all.
+d1 | But we can treat a list like that as a place, so let's try it with E4.

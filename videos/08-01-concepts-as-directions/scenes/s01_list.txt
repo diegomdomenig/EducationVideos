@@ -1,0 +1,4 @@
+a1 | Here are the first eight moves of a board game, written down as a list of squares. The game is Othello, and black is next. So where may the next disc go?
+b1 | Even if you know the rules, you'd struggle to answer that from the list. You'd probably take out a board, and put the discs down one by one.
+c1 | In 2022, Kenneth Li and his colleagues, most of them at Harvard, gave a small transformer nothing but lists like this one, twenty million of them, with every move picked at random from the legal ones. It was never shown a board, or told that there was one. And when they asked it for the next move, it broke the rules about once in ten thousand times.
+d1 | So does it keep a board in there, or does it get by without one? To find out, we'll need a way to ask a model what it knows without letting it answer in words.

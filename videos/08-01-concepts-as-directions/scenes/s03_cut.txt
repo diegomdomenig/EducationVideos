@@ -1,0 +1,3 @@
+a1 | Take thousands of games, stop each of them somewhere, and mark where the river is at that moment. Then replay the game on a real board, and give the point the colour of the disc on E4.
+b1 | If the model keeps track of that square, you'd hope that black lies towards one side and white towards the other, so that a flat cut can tell them apart. A small program that looks for the best cut is called a probe, and the team trained one for every square. How often do you think it was right?
+c1 | About eighty percent of the time, which sounds quite good, until you ask our old question, compared with what. On a network that had never been trained at all, it got seventy-three. So a straight cut tells us very little.

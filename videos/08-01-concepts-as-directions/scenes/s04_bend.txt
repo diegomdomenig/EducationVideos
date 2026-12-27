@@ -1,0 +1,4 @@
+a1 | Then they allowed the probe to bend, by making it a little network of its own. And now it got more than ninety-eight percent of the squares right.
+b1 | That looks very much like a board. But a probe like that can learn a good deal itself, so perhaps it's the probe that has worked out the game, and not the model.
+c1 | In 2019, John Hewitt and Percy Liang at Stanford showed how that can happen. They gave every word a random label, which no language model could know about, and a bendy probe still got ninety-three percent of them right. It had learned the labels by itself.
+d1 | Let's go back to the untrained network. If the bendy probe were doing all the work, it should manage there, too. But it only gets to about seventy-five, so the rest has to come from what the model has learned.
