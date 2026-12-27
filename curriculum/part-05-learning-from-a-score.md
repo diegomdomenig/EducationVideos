@@ -85,7 +85,7 @@ A pretrained model continues documents. It doesn't answer questions. This part t
 
 **Question.** How do you learn when nobody can show you the answer, but anyone can check it?
 
-**Opening.** The Countdown puzzle: make 22 from 3, 5 and 7. Our model guesses at random and wins once in 27 tries. We have no worked solutions, only a calculator that says right or wrong.
+**Opening.** The Countdown puzzle: make 22 from 3, 5 and 7. Each move combines two numbers with +, − or × (subtraction is always larger minus smaller), and paths with equal results count separately, which gives 27 paths and one winner. Our model guesses at random and wins once in 27 tries on average. We have no worked solutions, only a calculator that says right or wrong.
 
 **What you'll learn**
 - The simplest thing that could work: sample many attempts, keep the winners, fine-tune on them, repeat.
