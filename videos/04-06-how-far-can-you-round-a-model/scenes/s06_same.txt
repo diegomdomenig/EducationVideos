@@ -1,0 +1,7 @@
+a1 | There's a catch, though, because this only worked while all four inputs were the same. If the first is large while the second is nothing, then the second can't make up for anything. So you have to know which inputs tend to rise and fall together.
+b1 | You can find out by letting the model read some text. In 2022, four researchers in Austria and Zurich gave a model a hundred and twenty-eight passages from the web, and noted for each table which inputs move together.
+c1 | Then they went through the weights one after another, and handed every leftover on to those that could make up for it. They called the method GPTQ.
+d1 | They tried it on a large model from Meta, with a hundred and seventy-five billion weights. With sixteen marks, going to the nearest one does fairly well there, so they made it harder, and used only eight. Before rounding, it had a surprise of three point one bits.
+e1 | With every weight on the nearest mark, that goes to almost thirteen, so this model is broken too. Now they keep the same rulers with the same eight marks, and only change which mark each weight goes to.
+f1 | It's three point one again, and you'd have to look at the second decimal to tell the two apart.
+g1 | There was no more training in this. It took about four hours on a single chip, and the whole time, the answer had been sitting there on the same eight marks.

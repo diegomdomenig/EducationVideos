@@ -1,0 +1,3 @@
+a1 | First, why would anyone want this? Last time, we spent two bytes on every working weight, which is sixteen little switches, each on or off. A model with seventy billion weights then takes up a hundred and forty gigabytes, and it doesn't fit on our chip.
+b1 | If you use half as many switches, the model takes up half the space, and with only four of them, it's down to thirty-five gigabytes, so there's room to spare. But four switches only have sixteen different settings, so every weight has to be content with one of sixteen values.
+c1 | You can think of those values as the marks on a ruler. Each weight goes to the nearest mark, and all we write down is which mark it was. So the only thing left to decide is how long the ruler should be.

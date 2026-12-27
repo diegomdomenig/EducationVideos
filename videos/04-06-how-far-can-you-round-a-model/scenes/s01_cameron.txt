@@ -1,0 +1,5 @@
+a1 | Here's GPT-2, finishing our sentence about the cup. Every one of its weights is a number with about seven digits, and I'd like to know how many of those digits it really needs.
+b1 | So let's round them, until each weight can only take one of two hundred and fifty-six values. It loses the thread a little, but that's still more or less English.
+c1 | Now I'll give it only sixteen values, and ask again. What's in the cup?
+d1 | I've no idea who Cameron is, but this model is broken.
+e1 | And yet in 2025, OpenAI released a model with more than a hundred billion weights, and over ninety percent of them can only take one of sixteen values. That one writes perfectly good sentences. So what does it do that we didn't?

@@ -1,0 +1,8 @@
+a1 | Could we go further? With eight marks, GPT-2 still copes. With only four, this is all it has to say.
+b1 | There's no giant to blame this time. Every ruler fits its thirty-two weights, but the marks are now so far apart that most weights end up noticeably off.
+c1 | And it looks as if there's nothing left to decide, because every weight goes to the nearest mark, and surely you can't do better than that?
+d1 | Let's look at what a weight is for. It gets multiplied by a number coming in, and added to a sum with all the others. Take four weights, each one point four, and let the same input, a one, come in for all of them, so that the sum should be five point six.
+e1 | If they all go to the nearest mark, they become ones, and we get four. Each error is small, but they all point the same way, so they add up. What would you do instead, if the only marks you're allowed are one and two?
+f1 | Here's one way. The first weight goes down to one, and we hand the missing nought point four on to the next. Now that's at one point eight, so it goes up to two, which is a bit too much, and we hand that on as well.
+g1 | We end up with one, two, one, two, and the sum is six. That's much closer than four.
+h1 | And look at the single weights, because two of them went to the wrong mark. They're further from the truth than before, but their errors cancel, and the sum is the only thing that the rest of the network ever gets to see.

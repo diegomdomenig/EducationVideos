@@ -1,0 +1,8 @@
+a1 | GPT-2 keeps most of its weights in forty-eight large tables, so let's take one of those, from its fourth block. It has more than two million weights, and here they are on a number line. They're all crowded around zero, and ninety-seven percent of them are smaller than nought point two.
+b1 | So a ruler of about this length would do nicely. But it has to reach every weight in the table, and we haven't met the largest one yet.
+c1 | It's all the way out here, at seventeen.
+d1 | So the ruler has to stretch, from the lowest weight in the table to the highest. We still have only sixteen marks, and the gap between two of them is now three times as wide as the heap.
+e1 | Now let all the weights drop onto the nearest mark. Out of more than two million, how many do you think will land anywhere other than this one mark?
+f1 | Five hundred and fifty-five.
+g1 | This is what's left of the table. A handful of weights pulled the ruler out so far that nearly all the others ended up on the same mark, and whatever those two million numbers knew has been rounded away.
+h1 | It isn't always this bad, but it happens all over the model. On a short paragraph of text, GPT-2's surprise goes from five and a half bits per word to more than eighteen. Even a machine that has learned nothing at all, and thinks every word equally likely, would pay less than sixteen.

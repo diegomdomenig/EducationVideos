@@ -1,0 +1,4 @@
+a1 | So if a weight takes up a quarter of the space, does the model run four times as fast?
+b1 | Not in general, since there are just as many multiplications as before. What shrinks is the carrying. But you'll remember that a model writing for one person spends nearly all its time waiting at the pantry door, and that's where smaller weights help.
+c1 | That big model used to be spread over five chips, which take turns, and needed two hundred and thirty milliseconds for each word. On eight marks it fitted on one, and took seventy-one.
+d1 | So the weights had shrunk more than five times, and it ran a little over three times as fast, because unpacking the small numbers takes some work as well.

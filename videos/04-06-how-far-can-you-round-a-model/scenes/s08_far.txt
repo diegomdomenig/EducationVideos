@@ -1,0 +1,3 @@
+a1 | So how far can you round a model? Much further than it looks at first, as long as you don't let one weight set the ruler for everybody, and when a weight has to be wrong, you let its neighbours make up for it.
+b1 | But there is a limit, and it moves. In 2024, researchers at Harvard, Stanford and elsewhere trained more than four hundred small models and rounded them. The more text a model of a given size had read, the more it suffered from the rounding. Their guess is that every number then has more to carry.
+c1 | Past some point, the rounded model even got worse with every extra page. But for years, more text has been the first thing anybody reached for. What happens when there isn't any more?

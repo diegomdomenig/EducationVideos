@@ -1,0 +1,6 @@
+a1 | You might think of cutting that giant down to size. But then the next one, at nearly fourteen, takes over the ruler. And when I cut down the large weights in all the tables, GPT-2 got a good deal worse, so it does need them.
+b1 | Besides, the giant isn't really the trouble. It's that two million others have to share a ruler with it. What would you change?
+c1 | We could cut the table into groups of thirty-two weights, and give each group a ruler of its own.
+d1 | The giant still ruins things for its neighbours, but it only has thirty-one of them now. In a typical group, the marks are more than fifty times closer together than they were before.
+e1 | And GPT-2 can talk again, still on sixteen values. Its surprise is back down to five point six bits, almost where it was before we started.
+f1 | This isn't quite free, because we also have to write down every ruler. If that takes eight more switches, and thirty-two weights share them, it comes to a quarter of a switch each. And if you look up that OpenAI model, you'll read that its rounded weights take up four and a quarter bits. The four are for the mark, and the quarter is the ruler.
