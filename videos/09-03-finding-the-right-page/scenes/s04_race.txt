@@ -1,0 +1,6 @@
+a1 | We never said that anything should stay apart. So let's turn it into a race.
+a2 | Take eight questions with their eight pages, and for each question, turn the scores of all eight pages into chances. What we want to bring down is the surprise at the right page.
+b1 | If everything sits on one point, each page gets one chance in eight, and that costs three bricks for every question.
+b2 | To do better, a question has to be closer to its own page than to the rest, on the whole. So now each pair pulls together, and pushes everybody else away.
+c1 | This is called contrastive learning, and it's the tug from our third video, only between whole texts.
+c2 | And what has learned here is the reader, not the dots, which is why a question that it has never seen can find its place, too.

@@ -1,0 +1,4 @@
+a1 | So our question found its page without sharing a word with it, because a reader had been trained on pairs until questions and answers landed side by side.
+a2 | It goes wrong when a rare name matters more than the gist, or when there's no answer to land beside.
+b1 | An agent can also search again in other words, and if all that comes back is the opening hours, it can say that the handbook doesn't tell.
+c1 | But everything it finds ends up on the strip, the useful pages and the useless ones, and the next word has to be written with all of that in view. What does it do to a model, when that goes on for hours?

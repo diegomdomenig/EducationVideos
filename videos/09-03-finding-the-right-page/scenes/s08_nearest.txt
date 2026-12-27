@@ -1,0 +1,6 @@
+a1 | Once we have the page, the program puts it on the strip, and the model answers from it. That's called retrieval-augmented generation, or RAG.
+a2 | It's a real help to our exam-taker from Part Six, who can now sit there with the book open. So is that the end of making things up?
+b1 | Let's ask the shop whether you can bring your dog. There's nothing about dogs in the handbook, so what will the search bring back?
+c1 | It brings back the nearest page, because there's always a nearest one, however far away it is. So the rules about parking go on the strip.
+d1 | Why doesn't it refuse, when the thread is that long?
+e1 | You could set a limit. But think back to the race. A page only had to beat the other seven, so nobody ever taught the reader how close is close enough.

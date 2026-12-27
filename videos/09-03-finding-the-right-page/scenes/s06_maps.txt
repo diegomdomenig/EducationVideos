@@ -1,0 +1,8 @@
+a1 | But twenty-one million passages also means twenty-one million scores, for every question. Could you find the nearest dot without looking at them all?
+b1 | Think of driving to a house in a strange country. You'd take the motorway to the nearest exit, and then a main road, and only look at the side streets at the very end.
+c1 | So let's build some roads. We pick about one dot in twelve at random, and draw a second map with only those, each joined to its neighbours. With fewer dots, the roads are longer.
+c2 | From that map we pick one in twelve again, and so on, until only eleven are left at the top.
+d1 | We start at the top, go to whichever neighbour is closest to the question, and when none of them is any closer, we drop down to the next map and carry on from there.
+e1 | In our field of twenty thousand, a typical search looks at about fifty dots.
+e2 | Ours is flat, though. With hundreds of numbers for every arrow, it has to look at many more, but that's still a tiny part of the whole, and now and then it misses the nearest one.
+f1 | The idea comes from a 2016 paper by Malkov and Yashunin, and with a search of this kind, the Wikipedia system handled nearly a thousand questions a second.

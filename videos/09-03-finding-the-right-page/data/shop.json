@@ -1,0 +1,40 @@
+{
+ "question": "How do I get my money back?",
+ "pages": {
+  "Refunds": "Refunds. Goods may be returned within thirty days of delivery. The full price goes to the card you paid with.",
+  "Lost badge": "How do I get my badge back? Ask at the front desk, and bring some ID.",
+  "Opening hours": "The shop is open from nine to six, and closed on Sundays.",
+  "Parking": "Staff park behind the building. Visitors use the street."
+ },
+ "shared_words": {
+  "Refunds": [],
+  "Lost badge": [
+   "back",
+   "do",
+   "get",
+   "how",
+   "i",
+   "my"
+  ],
+  "Opening hours": [],
+  "Parking": []
+ },
+ "scores": {
+  "Refunds": 7,
+  "Lost badge": 1,
+  "Opening hours": -1,
+  "Parking": -7
+ },
+ "page_length": {
+  "Refunds": 3.162,
+  "Lost badge": 3.162,
+  "Opening hours": 3.162,
+  "Parking": 3.162
+ },
+ "race": {
+  "pairs": 8,
+  "all_the_same_bits": 3.0,
+  "spread_round_a_circle_bits": 0.194,
+  "spread_chance_of_right_page": 0.874
+ }
+}

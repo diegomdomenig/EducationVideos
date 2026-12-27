@@ -1,0 +1,5 @@
+a1 | So it's up to the model to notice. In 2024, researchers gave a leading model of the time, Gemini 1.5 Pro, the same questions twice.
+a2 | With the book closed, it got twenty-three percent right and eight percent wrong, and mostly it said that it didn't know.
+b1 | Then they let it read some pages first. What happens to the eight percent?
+c1 | It gets more than twice as many right, fifty-eight percent. But the wrong answers go up as well, from eight percent to thirty, because now it hardly ever passes.
+c2 | Not every model reacted like that, and newer ones seem better at noticing when a page doesn't help, but they still have to notice.

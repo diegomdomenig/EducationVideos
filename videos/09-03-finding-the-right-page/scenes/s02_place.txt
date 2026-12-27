@@ -1,0 +1,9 @@
+a1 | In our third video, words became arrows, and the ferret ended up beside the cat, because the two are used alike.
+a2 | And in Part Two we met BERT, which looks both ways and is good at reading.
+b1 | So let's give it a whole page, with an extra mark at the very front. At the top, we keep only the arrow over that mark, one list of numbers for everything that's written there. Then we do the same with the question.
+c1 | I've made up some arrows with only two numbers, so that we can draw them. The question goes two across and one up. The refunds page goes three across and one up, and the lost badge one to the left and three up.
+c2 | Which of the two should we fetch?
+d1 | We multiply and add, as we did for the mouse. Two times three, plus one, makes seven for the refunds, while the badge gets minus two, plus three, which is one.
+d2 | And since I've drawn all the pages equally long, the highest score is also the closest arrow.
+e1 | So give every page its dot, and when a question comes in, let it become a dot as well.
+e2 | If all goes well, it lands right beside its answer, and nobody has compared any words.

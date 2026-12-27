@@ -1,0 +1,6 @@
+a1 | But why should it go well? BERT learned to fill in blanks, and nobody has told it that a question belongs beside its answer.
+a2 | What we can give it is examples, pairs of a question and a page that answers it. So the natural rule is to pull the two dots of each pair together, by nudging the weights that put them there.
+b1 | Before we let it run, what's the laziest way to follow that rule perfectly?
+c1 | It can give every text in the world the same dot.
+c2 | Now each question sits exactly on its answer, and also on the parking rules and the opening hours. The rule couldn't be better satisfied, and the search is worthless.
+d1 | So what's missing from the rule?

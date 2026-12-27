@@ -1,0 +1,5 @@
+a1 | In 2020, Vladimir Karpukhin and his colleagues, most of them at Facebook, ran this race with about fifty-nine thousand pairs.
+a2 | They cut Wikipedia into twenty-one million passages, and tried it on real questions that people had typed into Google.
+b1 | A good keyword search had the answer among its first twenty passages fifty-nine percent of the time, and the arrows seventy-eight.
+b2 | That was the widest gap in five tests. On three others the lead was smaller, and on one, keyword search came out ahead.
+c1 | One of the questions was about the body of water between England and Ireland. Keyword search came back with an article on British Cycling, where England and Ireland keep turning up, and the arrows came back with the Irish Sea.

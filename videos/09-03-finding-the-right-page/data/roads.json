@@ -1,0 +1,21 @@
+{
+ "dots": 20000,
+ "on_each_map_bottom_first": [
+  20000,
+  1633,
+  135,
+  11
+ ],
+ "searches": 2000,
+ "with_maps": {
+  "compared_median": 49.0,
+  "compared_90th": 60.0,
+  "steps_above_ground_median": 9.0,
+  "nearest_found_percent": 100.0
+ },
+ "side_streets_only": {
+  "steps_median": 105.0,
+  "compared_median": 306.0,
+  "nearest_found_percent": 85.2
+ }
+}

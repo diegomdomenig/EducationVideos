@@ -1,0 +1,7 @@
+a1 | Somebody writes to a shop and asks, how do I get my money back? The answer is somewhere in the shop's handbook, and the obvious way to find it is to look for a page with the same words in it.
+b1 | Here are two of the pages. One says: how do I get my badge back? Ask at the front desk, and bring some ID.
+b2 | The other says that goods may be returned within thirty days of delivery, and that the full price goes to the card you paid with.
+c1 | Which of them will the machine bring?
+d1 | The one about the badge, because it matches six of the seven words. The page that answers the question doesn't match any of them.
+d2 | Real keyword search is smarter than this, and gives more weight to rare words, but it can't weigh a word that isn't there.
+e1 | With two pages, you could open both. With ten thousand, or ten million, you have to know where to look, so how could a machine find the right one without a single word to go by?

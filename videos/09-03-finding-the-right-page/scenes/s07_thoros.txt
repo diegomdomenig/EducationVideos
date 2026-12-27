@@ -1,0 +1,7 @@
+a1 | So can we throw keyword search away? Here's another question from the same team: who plays Thoros of Myr in Game of Thrones?
+a2 | The arrows came back with a Norwegian actor who once played Thor Heyerdahl. What went wrong there?
+b1 | It's the right sort of page, with an actor, a part, and even a name that looks similar.
+b2 | But one arrow has to stand for the whole passage, and the authors suspect that a rare name can get lost in it. Keyword search found the right page, because a rare word is what it does best.
+c1 | A year later, their reader was tried on eighteen collections, most of them nothing like what it had trained on. On how many did it beat plain keyword search?
+d1 | On one, and that one had the kind of question it was trained on.
+d2 | Better trained readers have caught up since, but away from home, the old method is hard to beat, so a common answer is to run both.
