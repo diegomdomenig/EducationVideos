@@ -22,7 +22,15 @@ jobs:
       - name: Install Cairo, Pango and ffmpeg
         run: |
           lscpu | grep -E "Model name|^CPU\(s\)|Thread"
-          sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends libcairo2-dev libpango1.0-dev pkg-config ffmpeg > /dev/null
+          # Normally 20 seconds, but a slow download server once took 24 minutes. So the download gets a time limit and new tries, the last ones from another server; only the installing itself is never cut off
+          want="libcairo2-dev libpango1.0-dev pkg-config ffmpeg"
+          for limit in 60 60 120 300; do
+            sudo timeout -k 5 "$limit" sh -c "apt-get update -qq && apt-get install -y -qq --no-install-recommends --download-only $want > /dev/null" && break
+            echo "download stopped after $limit s, trying again"
+            if [ "$limit" = 120 ] || [ -e /tmp/slow ]; then sudo sed -i '/azure/d' /etc/apt/apt-mirrors.txt || true; fi
+            touch /tmp/slow
+          done
+          sudo apt-get install -y -qq --no-install-recommends $want > /dev/null
       - id: venv
         uses: actions/cache@v6
         with:
