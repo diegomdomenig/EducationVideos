@@ -1,0 +1,4 @@
+a1 | Here are two programs running on the same chip. Both work out the same step in the training of GPT-2, and apart from rounding in the last digits, they get the same answer.
+b1 | By its authors' count, the one on the right does about an eighth more arithmetic to get there, and yet it's nearly six times faster.
+c1 | If a computer's job is to do arithmetic, how can more of it take less time?
+d1 | To see what the program on the left is doing with all those extra milliseconds, we need to leave the chip for a moment and look into a kitchen.

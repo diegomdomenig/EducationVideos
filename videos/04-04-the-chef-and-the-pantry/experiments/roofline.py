@@ -23,7 +23,8 @@ out["cube_side_at_ridge"] = round(3 * ridge)                                    
 out["add_two_lists_ops_per_byte"] = round(1 / (3 * two), 3)                       # two numbers in, one out, one addition
 out["gpt2_square"] = {f"{w} words": product(w, 768, 768) for w in (1, 13, 1024, 8192)}
 out["gpt2_square_limit"] = 768 / 2
-out["attention_table"] = dict(scores=1024 ** 2, one_list=1024 * 64, ratio=1024 / 64)
+out["queries_times_keys"] = product(1024, 64, 1024)
+out["attention_table"] = dict(bytes=2 * 1024 ** 2, scores=1024 ** 2, one_list=1024 * 64, ratio=1024 / 64)
 f = dict(gflops=(66.6, 75.2), gb=(40.3, 4.4), ms=(41.7, 7.3))                      # Dao et al. 2022, Fig. 2, left
 out["flash"] = dict(extra_arithmetic=round(f["gflops"][1] / f["gflops"][0] - 1, 3), less_traffic=round(f["gb"][0] / f["gb"][1], 2),
                     speedup=round(f["ms"][0] / f["ms"][1], 2),

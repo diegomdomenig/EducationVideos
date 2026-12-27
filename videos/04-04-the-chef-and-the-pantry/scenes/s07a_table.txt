@@ -1,0 +1,4 @@
+a1 | But then what went wrong in our race? Attention is made of matrix multiplications too. For one head and a page of a thousand and twenty-four words, it compares every query with every key, and out comes a table with more than a million scores, sixteen times as big as either of the lists it was made from.
+b1 | If you draw that as a cube, it's a strange one. The face is a thousand by a thousand, but it's only sixty-four deep, so there's a lot to carry and not much inside.
+c1 | And it gets worse, because the usual program of the time went step by step. It wrote the whole table out to memory, fetched it again for the softmax, wrote the result out, and fetched that to collect the values.
+d1 | The softmax hardly does anything with each number, so we're back to about one chop per carrot, and this time there are two million carrots.

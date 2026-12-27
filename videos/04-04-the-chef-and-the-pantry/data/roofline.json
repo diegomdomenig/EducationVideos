@@ -57,7 +57,14 @@
   }
  },
  "gpt2_square_limit": 384.0,
+ "queries_times_keys": {
+  "multiplications": 67108864,
+  "numbers_moved": 1179648,
+  "ops_per_byte": 56.89,
+  "at_most_share_of_peak": 0.1927
+ },
  "attention_table": {
+  "bytes": 2097152,
   "scores": 1048576,
   "one_list": 65536,
   "ratio": 16.0

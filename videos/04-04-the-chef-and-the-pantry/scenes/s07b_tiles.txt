@@ -1,0 +1,6 @@
+a1 | You might think of doing it one tile at a time and never sending the table out. The trouble is the softmax, because it divides each score by a total over the whole row, and we haven't seen the rest of the row yet.
+b1 | But we can divide by the total so far, and keep a note of it. When the next tile arrives and the total turns out to be twice as large, we cut everything we've collected in half, and it's as if we'd known all along.
+c1 | That's FlashAttention, from a group at Stanford and Buffalo. The big table never goes out to memory, and never even exists in one piece.
+c2 | In training, when the blame comes back down and needs those scores again, the program works them out a second time, because that's quicker than fetching them.
+d1 | And there's the extra eighth. It does a little more arithmetic and fetches about a ninth as much, and that's how it wins the race.
+d2 | The gain is for the attention step alone. Training a whole GPT-2 came out up to one point seven times faster than with the best program they compared.

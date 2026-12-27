@@ -1,0 +1,2 @@
+a1 | It wasn't always this lopsided. A group at Berkeley went back through twenty years of hardware and compared the two speeds. Peak arithmetic had grown about sixty thousand times over, and the speed of memory about a hundred times.
+b1 | So when you read that a new chip does more operations per second, that figure is about the chef. Whether your program gets any of it depends on how much work it finds for each byte, and we can draw that.

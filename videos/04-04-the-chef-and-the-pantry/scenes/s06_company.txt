@@ -1,0 +1,4 @@
+a1 | So let's go back to our word, alone on its way up. The square of weights was one face of a cube, but the cube was only one word deep.
+a2 | If all thirteen words of our sentence go through together, as they do when the machine reads, the same weights are used thirteen times, and the dot moves up to nearly thirteen.
+b1 | You might expect a thousand words to take us to a thousand. But the words have to be fetched as well, and by now there are more numbers in them than in the weights. So a full page gets us to two hundred and seventy-nine, just short of the corner, and with eight pages at once, we're past it.
+c1 | That's how these models are trained. And it's why a company that runs one for the public would rather collect many people's words and send them up together, so that the weights are fetched once for everybody.

@@ -1,0 +1,4 @@
+a1 | So how can such a fast chip spend most of its time doing nothing? It's quick at arithmetic, and we keep asking it to fetch things.
+b1 | On the roof you can see both ways out. We can find more work for every byte, as we did with company on the way up, or save ourselves the trips, like FlashAttention, and either way the dot moves to the right.
+c1 | All this time, I've taken it for granted that everything we need is in the pantry, and that only the door is too narrow. But the pantry of an H100 holds eighty gigabytes, and the models people talk to today can be far larger than that.
+d1 | What do you do with a model that doesn't fit?

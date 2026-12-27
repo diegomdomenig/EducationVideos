@@ -1,0 +1,7 @@
+a1 | In this kitchen works a chef who can make about a thousand chops a second. The carrots come from a pantry next door, and the door is so narrow that only three of them get through in that second.
+b1 | Suppose the recipe wants a single chop per carrot. Then the chef makes three chops and waits for the rest of the second.
+b2 | Now you hire a new chef, who's twice as fast. How much sooner is dinner?
+c1 | It isn't any sooner, because the carrots arrive exactly as slowly as before, and all we've bought is a chef who waits more quickly.
+d1 | I didn't make those two speeds up. They belong to a real chip, the H100, one generation after the one in our race, slowed down a trillion times, with a byte for every carrot and a single multiplication or addition for every chop.
+e1 | Most numbers in a model like ours take up two bytes, and in that format, the chip can do nine hundred and eighty-nine trillion operations a second, while its memory delivers a little over three trillion bytes.
+f1 | Divide one by the other, and you get two hundred and ninety-five. So for every byte that comes through the door, the chip has to find two hundred and ninety-five things to do with it, or some of it will stand idle.

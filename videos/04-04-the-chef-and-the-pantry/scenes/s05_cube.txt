@@ -1,0 +1,9 @@
+a1 | Let's multiply two tiny tables, two numbers wide and two high, and keep an eye on the traffic. Four numbers come in for the first table, four for the second, and the four results go back out, so that's twelve trips through the door. Each result takes two multiplications, which makes eight.
+b1 | There's a nice way to draw this. If you put the three tables on three faces of a cube, then every multiplication gets a small cube of its own inside, exactly where its row and its column and its result meet.
+c1 | Now make the tables four wide and four high. Each has four times as many numbers, so forty-eight go through the door. How many multiplications do we get for them?
+d1 | There are sixty-four, so the work has already overtaken the traffic. Double the side once more, and a hundred and ninety-two numbers pay for five hundred and twelve multiplications.
+e1 | Every time you double the side, you fetch four times as much and get eight times the work. What you fetch only covers the faces, but what you do with it fills the whole cube.
+f1 | And this is where a number is better than a carrot. You can use it, and it's still there. A single number on this face takes part in a whole row of multiplications, one after another, all the way through the cube, and we only had to fetch it once.
+g1 | That works as long as the number can wait somewhere close by. A chip has a little memory right next to the arithmetic for that, like the counter in a kitchen. It's very fast, but around a thousand times smaller than the pantry.
+h1 | Divide the work by the traffic, and for these cubes it's always a third of the side. So to get to two hundred and ninety-five, we need a side of about nine hundred.
+h2 | That's why the people who build these machines are so fond of matrix multiplication, because it's one of the few kinds of work that give a fast chef enough to do.

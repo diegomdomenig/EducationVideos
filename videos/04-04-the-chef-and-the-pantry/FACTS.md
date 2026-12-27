@@ -31,6 +31,7 @@ They call the horizontal axis "operational intensity". Dao et al. and Gholami et
 An operation is one multiplication or one addition. For a product of tables a × b and b × c we count 2abc operations and ab + bc + ac numbers moved, at 2 bytes each. That's the convention of Austin et al., Part 1, "Matrix multiplication".
 - Square tables of side n: 3n² numbers, n³ multiplications, n/3 operations per byte. Sides 2, 4, 8: 12, 48, 192 numbers and 8, 64, 512 multiplications. The corner is at n = 886 ("about nine hundred").
 - GPT-2 small's 768 × 768 square with 1, 13, 1,024 and 8,192 words: 1.0, 12.6, 279 and 367 operations per byte. The limit is 384.
+- Why a page doesn't reach 1,024: the words come in and go out too, 786,432 numbers each way, against 589,824 weights.
 - One word: at most 1/295 = 0.34% of peak ("about a third of a percent").
 - Adding two lists: one operation for three numbers, 1/6 per byte.
 - These are upper limits. They leave out latency, the notes of the KV cache (fetched and used once), and everything a real program loses. Bigger tables than fit on the chip are cut into tiles, and some numbers are then fetched repeatedly (Austin et al., note on tile sizes).
@@ -48,13 +49,16 @@ Dao, Fu, Ermon, Rudra and Ré 2022, [arXiv:2205.14135v2](https://arxiv.org/abs/2
 | Tiles with running totals | Section 3.1, pp. 4–5. They credit earlier work for the trick |
 | "Exact attention" | Title, and Theorem 1, p. 5: the algorithm returns softmax(QKᵀ)V. P. 8: "as numerically stable as the baselines and produces the same training / validation curves" |
 | Whole training runs: up to 1.7× faster than Megatron-LM, about 3× faster than Hugging Face | Section 4.1 and Table 2, pp. 7–8 (11.5 against 6.9 days for GPT-2 medium, on 8 A100s) |
-| On-chip memory over a thousand times smaller than main memory | Fig. 1, p. 2: 20 MB against 40 GB on an A100 |
+| On-chip memory "around a thousand times smaller" | Fig. 1, p. 2: 20 MB against 40 GB on an A100, so 2,000 times. The H100 has 50 MB of shared cache on the chip, in two halves of 25 (Austin et al., Part 12, "About GPUs"), against 80 GB: 1,600 times |
 
 - **"Apart from rounding" is our wording.** The paper proves equality on paper and shows equal training curves; it doesn't claim identical bits. Adding in another order changes last digits.
 - The paper has several speed-ups: **7.6×** (Fig. 1, "up to", attention on GPT-2), **5.7×** (from Fig. 2), up to **3×** (benchmark across lengths; also whole training against Hugging Face), **1.7×** (whole training against Megatron-LM) and **15%** (BERT). The script uses 5.7 and 1.7 and says what each one is for.
 - **Doubtful:** the *absolute* GFLOPs in Fig. 2 look too low for the setting in its caption. By our count one forward pass alone is about 275. The *ratio* is plausible (one extra score table on top of six matrix products would be +17%), so the script uses only the ratio, and the picture shows bars without absolute GFLOPs.
-- For that reason the arrow in section 8 has the paper's *size* (10.3× to the right, 6.4× up) but an illustrative starting place.
-- The table for one head: 1,024² = 1,048,576 scores, 16 times as many as one list of 1,024 × 64.
+- For that reason the arrow in section 8 has the paper's *size* (10.3× to the right, 6.4× up) but an illustrative starting place, below a roof without numbers. It's flatter than the slope, so the dot ends further below the roof than it began: 966 GB/s went through the door before, 603 after. P. 6 says that with large blocks other things take over, such as arithmetic.
+- The race ran on an **A100**. The 295 belongs to the **H100**, the next generation. The corner of an A100 would be at 156 to 208 (312 teraFLOPS over 1.5 to 2.0 TB/s).
+- The table for one head: 1,024² = 1,048,576 scores, 16 times as many as one list of 1,024 × 64 and 8 times both. At two bytes a score that's 2,097,152 bytes ("two million carrots").
+- Queries times keys as a box is 1,024 × 1,024 × 64: at most 56.9 operations per byte. Ours, by the same count as above.
+- The picture of the nine slabs is 40.3 / 4.4 = 9.2. The chips in the race, with few or many lit cells, are drawings.
 
 ## Illustrations
 The kitchen, the softmax with 3, 1 and 4, the filled cells on the chip, and the starting place of the arrow.

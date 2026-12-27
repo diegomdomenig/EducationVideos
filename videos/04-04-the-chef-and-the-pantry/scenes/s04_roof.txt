@@ -1,0 +1,7 @@
+a1 | Along the bottom goes the number of operations that a program does for each byte it fetches, and upwards goes how many operations it gets done in a second.
+a2 | At one operation per byte, the best we can hope for is three trillion a second. If we find two things to do with every byte, we get twice as much done, and with four, twice as much again.
+b1 | That goes on until we reach two hundred and ninety-five, where the chip can't work any faster, and from there the line runs flat. Its inventors called it the roofline. Under the slanted part you're waiting for the memory, and under the flat part for the arithmetic.
+c1 | So where does a language model stand? When GPT-2 writes, one word climbs through the tower, and at each floor it's multiplied by those big squares of weights.
+c2 | Every weight is fetched, multiplied by one number, added to a sum, and then it's of no more use. That's two operations for two bytes, so one per byte.
+d1 | That's the recipe with one chop per carrot, and even if everything goes perfectly, the chip is busy for about a third of a percent of the time. None of these dots are timed, by the way. They're the best the chip could do.
+e1 | The sum needs those operations and no others, so where would anyone find another two hundred and ninety-four things to do with the same byte?
