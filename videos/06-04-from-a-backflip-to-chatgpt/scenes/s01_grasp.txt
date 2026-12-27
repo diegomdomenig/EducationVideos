@@ -1,0 +1,5 @@
+a1 | A robot hand is learning to pick up a ball, and you're the teacher. You can't move the hand yourself. All you do is watch two short clips, and say which one looks more like a hand that's holding a ball.
+b1 | I'd take the one on the right, because the other one is slipping. So let's reward the robot for that, and have a look at it from the side.
+c1 | It isn't touching the ball at all. The hand is hanging in the air between the ball and the camera, and from where you were sitting, that looks exactly like a grasp. The clumsy one was the only one that had really got hold of it.
+d1 | This really happened, at OpenAI in 2017, and nobody had programmed the robot to cheat. It was rewarded whenever a person thought that it was holding something, so that's what it learned to do, to look like it.
+e1 | Five years later, the same method was used to train ChatGPT. So I'd like to follow it through four papers, and at each stop we'll do what we've just done here, and ask what it looks like from the side.

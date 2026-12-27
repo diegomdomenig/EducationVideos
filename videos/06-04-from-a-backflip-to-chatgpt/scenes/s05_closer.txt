@@ -1,0 +1,2 @@
+a1 | In 2020, the team tried summaries again, and their paper quotes that sentence about the mismatch. This time they stayed close to the raters, answered their questions in a chat room, and told them regularly how they were doing.
+b1 | Again, people preferred the model's summaries to the ones that people had written. But the model's were also longer, so maybe that was all they liked. Here the authors walked round to the side themselves. When they allowed for length, their larger model still won about sixty-five percent of the time.

@@ -1,0 +1,5 @@
+a1 | At the end of that year came ChatGPT. According to OpenAI's announcement, it was trained with "the same methods as InstructGPT, but with slight differences in the data collection setup". So this wasn't invented for chatbots. For us, it began five years earlier, with a robot, a ball and a backflip.
+b1 | And if you read on to its list of weaknesses, it says that ChatGPT is often too wordy, partly because "trainers prefer longer answers that look more comprehensive". And there it is again, that little word "look".
+c1 | So when a chatbot gives you an answer that you can't check, a long, friendly and confident one, you're back where we started. You're sitting behind that camera. The answer may well be holding the ball, but from where you sit, a real grasp and a faked one look the same.
+d1 | None of these papers got rid of that problem. What they could do was to find out where the camera was standing, and move it.
+e1 | It also takes a lot of machinery, with a judge to train, a leash to hold, and a loop that has to run thousands of times. In 2023, a group at Stanford looked at the equation behind that leash, and asked whether you need the loop at all.
