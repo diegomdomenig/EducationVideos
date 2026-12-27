@@ -98,7 +98,7 @@ The code lives in `tools/style.py`. Background `#12141C`, ink `#F5F5F5`, gold fo
 - Legend markers were read as data points when copying a paper's figure.
 - Glow washed out dark text on light paper. That's fixed in `finish.sh`, but check finished frames, not only drafts.
 - Painted pictures (`ImageMobject`s that repaint themselves) ignored `FadeIn` and `FadeOut` and popped, while the labels around them faded. Use the `Painted` class from 4.2's `kit.py`, which fades.
-- A wide golden glow came out with a green ring, and large golden areas such as landscapes came out greenish (3.2's `kit.py` darkens those beforehand), because `finish.sh` brightens each colour separately. Paint such glows through `before_bloom` from 2.6's `kit.py`, and look at a finished frame.
+- Gold used to come out with a green edge and dark ink on paper with a purple tint, because `finish.sh` faded each colour of the glow separately. Since 26 December it fades all three alike, so `before_bloom` (2.6's `kit.py`) and darkened gold (3.2's) aren't needed in new videos. Films drawn before then keep the edge until they're drawn again. Still look at a finished frame.
 - Invented heights or sizes stood under a paper's name, and the "sketch" label came only later. The label has to appear together with the first invented shape.
 - Subtitles and end cards vanished before they could be read. Give text two seconds.
 - A tidy contact sheet hides bad transitions. Look at frames in the middle of them too.
