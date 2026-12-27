@@ -31,6 +31,7 @@ def _place(self, m, screen):
 
 
 Camera.display_image_mobject = _place
+ManimColor.__deepcopy__ = ManimColor.__copy__ = lambda self, *_: self        # colours never change once made, and copying them took a third of the time between two animations
 
 
 def words(s, size=26, color=INK, weight="MEDIUM", **k):

@@ -35,17 +35,22 @@ def describe(video, scene, draft=False):
     return dict(name=scene, scene=str(f), **{"class": cls}, parts="0,99999", seconds=length(voice))
 
 
-def shapes(video, job, fps, at):
+def missed(video, name):
+    """A note that a scene once stopped for a missing text shape: from then on its text is collected frame by frame."""
+    return pathlib.Path.home() / "Library/Caches/EducationVideos" / video.name / f"{name}.missed"
+
+
+def shapes(video, job, at):
     """Every piece of text in a scene, as shape files: Linux machines don't have our font. Kept in the caches folder until the scene, its helpers or its data change.
     `at` is a frozen copy of the code: writers go on editing while this runs, and shapes of one version don't fit the next."""
-    key = hashlib.sha1(b"".join(f.read_bytes() for f in sorted([at / job["scene"], *(at / video / "scenes").glob("[!s]*.py"), *(f for f in (at / video / "data").rglob("*") if f.is_file()), at / "tools/style.py", at / "tools/city.py", *(f for d in (at / "videos").iterdir() if d.name != video.name for f in (d / "scenes").glob("*.py"))]))).hexdigest()[:12]
-    out = pathlib.Path.home() / "Library/Caches/EducationVideos" / video.name / "shapes" / f"{job['name']}_{key}_{fps}"
+    key = hashlib.sha1(b"".join(f.read_bytes() for f in sorted([at / job["scene"], *(at / video / "scenes").glob("[!s]*.py"), *(f for f in (at / video / "data").rglob("*") if f.is_file()), at / "tools/style.py", at / "tools/city.py", *(f for d in (at / "videos").iterdir() if d.name != video.name for f in (d / "scenes").glob("[!s]*.py"))]))).hexdigest()[:12]
+    out = pathlib.Path.home() / "Library/Caches/EducationVideos" / video.name / "shapes" / f"{job['name']}_{key}{'_full' if (whole := missed(video, job['name'])).exists() else ''}"
     if not (out / "done").exists():
         turn = None; slot.DIR.mkdir(parents=True, exist_ok=True)          # four at a time on this computer, for all videos together
         while not turn:
             turn = next((f for i in range(4) if (f := slot.grab(f"text{i}", False))), None) or time.sleep(0.5)
         shutil.rmtree(out, ignore_errors=True)
-        try: p = subprocess.run([sys.executable, "tools/shapes.py", "collect", str(out), job["scene"], job["class"], str(fps)], cwd=at, capture_output=True, text=True)
+        try: p = subprocess.run([sys.executable, "tools/shapes.py", "collect", str(out), job["scene"], job["class"]], cwd=at, env={**os.environ, **({"FULL_WALK": "1"} if whole.exists() else {})}, capture_output=True, text=True)
         finally: turn.close()
         if p.returncode or "Traceback" in p.stderr + p.stdout: sys.exit(f"{job['name']}: couldn't collect its text\n{(p.stderr + p.stdout)[-1500:]}")
         (out / "done").touch()
@@ -63,6 +68,7 @@ def look(video, name, folder):
     """Save a draft, print what its log complains about, and make a sheet of 30 frames."""
     out = ROOT / "media" / video.name / f"draft_{name}.mp4"; out.parent.mkdir(parents=True, exist_ok=True); log = next(folder.rglob(f"{name}.log"), None); clip = next(folder.rglob(f"{name}.mp4"), None)
     text = log.read_text() if log else ""
+    if not clip and "SHAPE MISSING" in text: missed(video, name).touch(); print("(the next try collects every frame's text; just send it again)")
     if not clip: print(f"{name} FAILED\n" + "\n".join(text.splitlines()[-14:])); return False
     out.write_bytes(clip.read_bytes()); n = length(out)
     run("ffmpeg", "-v", "error", "-y", "-i", str(out), "-vf", f"fps={30 / n:.5f}:start_time=0:round=down,tile=5x6:padding=6:color=gray", "-frames:v", "1", str(out.with_name(f"look_{name}.png")))
@@ -95,13 +101,13 @@ if __name__ == "__main__":
     if not mac:
         with tempfile.TemporaryDirectory() as d, cf.ThreadPoolExecutor(2) as pool:
             subprocess.run(f"git archive {base} | tar -x -C '{d}'", shell=True, cwd=ROOT, check=True)
-            extra = [x for got in pool.map(lambda j: shapes(video, j, 10 if draft else 30, pathlib.Path(d)), jobs) for x in got]
+            extra = [x for got in pool.map(lambda j: shapes(video, j, pathlib.Path(d)), jobs) for x in got]
         print(f"{len(extra)} text shapes after {time.time() - t0:.0f} s", flush=True)
     workers = [[] for _ in range(min((2 if draft else MACS) if mac else -(-len(jobs) // (3 if draft else 2)), len(jobs)))]
     for j in sorted(jobs, key=lambda j: -j["seconds"]): min(workers, key=lambda w: sum(x["seconds"] for x in w)).append(j)
     sha = snapshot(video, {"workers": workers, "draft": draft}, extra, base); run("git", "-c", "http.postBuffer=157286400", "push", "--quiet", "--force", "origin", f"{sha}:refs/heads/{BRANCH}"); print(f"sent {len(jobs)} scenes to {len(workers)} machines", flush=True)
-    rid, bad = None, []
-    while not rid: time.sleep(5); rid = run("gh", "run", "list", "--workflow", f"{BRANCH}.yml", "--commit", sha, "--json", "databaseId", "-q", ".[0].databaseId", check=False); time.time() - t0 < 300 or sys.exit("the run never started")
+    rid, bad, t1 = None, [], time.time()
+    while not rid: time.sleep(5); rid = run("gh", "run", "list", "--workflow", f"{BRANCH}.yml", "--commit", sha, "--json", "databaseId", "-q", ".[0].databaseId", check=False); time.time() - t1 < 300 or sys.exit("no run seen on GitHub after five minutes; look at `gh run list` before sending again")
     while True:
         state = json.loads(run("gh", "run", "view", rid, "--json", "status,conclusion,url", check=False) or "{}")
         if state.get("status") == "completed": break
@@ -113,7 +119,7 @@ if __name__ == "__main__":
         if draft: sys.exit(0 if all([look(video, j["name"], pathlib.Path(d)) for j in jobs]) else 1)
         for j in jobs:
             out, voice = (ROOT / "media" / video.name / f"{j['name']}{x}" for x in (".mp4", "_voice.wav"))
-            if j["name"] not in clips: bad.append(j["name"]); print(j["name"], "MISSING"); continue
+            if j["name"] not in clips: bad.append(j["name"]); missed(video, j["name"]).touch(); print(j["name"], "MISSING"); continue
             p, a = length(clips[j["name"]], "stream"), length(voice)
             if abs(p - a) > .2: bad.append(j["name"]); print(f"{j['name']} LENGTH MISMATCH: picture {p:.2f}s, voice {a:.2f}s"); continue
             run("ffmpeg", "-v", "error", "-y", "-i", str(clips[j["name"]]), "-i", str(voice), "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(out)); print(j["name"], f"{p:.2f}s ok")
