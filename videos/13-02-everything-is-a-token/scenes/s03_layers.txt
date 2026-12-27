@@ -1,0 +1,7 @@
+a1 | Now let's do the same for the whole sentence. My little script works out how strong every pitch is from moment to moment, and rounds those strengths instead of the heights, but it's the same idea: the nearest entry, then the leftovers. Here's the first list by itself.
+b1 | And now with the leftovers from the second.
+c1 | There's a cat asleep on the switchboard.
+d1 | With the third list, listen to the "s" in "asleep".
+e1 | And with the fourth, there's hardly anything left to repair.
+f1 | By the way, I'm not a person. A speech model called Voxtral, by Mistral, makes this voice, and according to the report on its first version, that one speaks in codes as well, though it rounds them in another way.
+g1 | In 2021, a team at Google built the serious version, called SoundStream. There, a network squeezes each sliver of sound into a row of numbers, the entries in the lists are whole rows like that, and a second network turns them back into sound. With eight lists, a second of sound goes from twenty-four thousand heights down to six hundred codes.

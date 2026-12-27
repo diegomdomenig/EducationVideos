@@ -87,6 +87,8 @@ def snapshot(video, plan, extra=(), base=None):
     with tempfile.TemporaryDirectory() as d:
         env = {**os.environ, "GIT_INDEX_FILE": f"{d}/index"}
         paths = [p for p in (f".github/workflows/{BRANCH}.yml", "tools", f"{video}/scenes", f"{video}/data", *others(video)) if (ROOT / p).exists()]
+        kept = [f for f in run("git", "ls-files", "-oi", "--exclude-standard", "--", f"{video}/data", check=False).splitlines() if not f.endswith(".DS_Store")]
+        if kept: sys.exit(f"nothing sent: {', '.join(kept)} must stay on this computer (.gitignore), and the branch is public. The video's FACTS.md says why")
         run("git", "read-tree", base, env=env) if base else run("git", "add", "--", *paths, env=env)
         pathlib.Path(f"{d}/render.json").write_text(json.dumps(plan))
         blob = run("git", "hash-object", "-w", f"{d}/render.json"); run("git", "update-index", "--add", "--cacheinfo", f"100644,{blob},render.json", env=env)

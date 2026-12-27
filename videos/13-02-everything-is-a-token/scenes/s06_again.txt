@@ -1,0 +1,4 @@
+a1 | I promised to play you the bad line again. It's exactly the same recording, with the first list only.
+b1 | Did you hear the cat this time?
+c1 | If you'd caught it at the start, it may just sound clearer now, and if you still can't, you're not doing anything wrong. But nothing in the sound has changed. What's changed is that you had an idea of what was coming, so a good part of listening may be guessing, too.
+d1 | We gave a language model pictures as tiles, and a voice as codes, so that it can speak by guessing. But to paint a new picture, there's another way, which doesn't guess from a list, and begins with nothing but noise.

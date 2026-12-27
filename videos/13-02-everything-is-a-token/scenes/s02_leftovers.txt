@@ -1,0 +1,7 @@
+a1 | To a computer, a voice is a row of heights, twenty-four thousand of them for every second. If a model only had to listen, we could hand it those numbers piece by piece, as we did with the tiles of a picture, and many systems do.
+b1 | But to speak, it has to guess the next piece, and for that it needs a list to choose from. So we'll have to round.
+c1 | Take a single height, say eighty-four, and a list with only five entries, fifty apart. The nearest one is a hundred, so that's sixteen too high. Do that all along, and you get a voice about as poor as the one you've just heard.
+d1 | You could make the list longer, but there's a cheaper way, which is to round the mistake as well. We have to take away sixteen, and here's a second list, only ten apart. Which entry would you take, and what's left over after that?
+e1 | Minus twenty is nearest, which takes away four too many. A third list, finer again, has a plus four, and we've arrived at eighty-four. It won't always come out so neatly, but with every list, the most that can be left over gets smaller.
+f1 | So with three lists of five, we can reach a hundred and twenty-five different heights. But look at what has become of ours, because it's now three places in three lists: the fifth, the first and the fifth. Where have you seen something like this before?
+g1 | We came to repair a sound, and we've ended up with tokens.

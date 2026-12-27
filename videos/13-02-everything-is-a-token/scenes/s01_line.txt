@@ -1,0 +1,4 @@
+a1 | Listen to this.
+b1 | That was a sentence, spoken by me, with nearly everything thrown away. Could you make out what it said?
+c1 | If you couldn't, don't worry, because we'll repair it together, and later on I'll play you this bad version again.
+d1 | What I'd really like to know is whether a language model could learn to listen, and to speak. All it ever does is guess the next token, and its tokens come from a list, as our strawberry did, so what would be on the list for a voice?

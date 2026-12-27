@@ -10,3 +10,5 @@ gpt2_weights/
 .venv-asr/
 research/style/transcripts/
 .venv-mlx/
+# the narrator's recording, which stays on this computer
+videos/13-02-everything-is-a-token/data/exhibit.npz
