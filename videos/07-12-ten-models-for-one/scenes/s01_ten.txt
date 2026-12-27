@@ -1,0 +1,3 @@
+a1 | In 2026, DeepSeek finished a new model in a rather odd way, which we've already met in passing. It trained more than ten experts, one for maths, say, and another for writing programs, and each of them practised its own subject.
+b1 | Then it trained one more, which learned from all the others, and that's the kind you can download.
+c1 | By now, you know how each of those steps works. What puzzles me is why anybody would want ten models on the way to one. Couldn't you take a single model, and teach it maths, and then programming, and then whatever comes next?

@@ -1,0 +1,4 @@
+a1 | So why would you train ten models to end up with one? Because lessons get in each other's way, and because ten teams can work side by side. Whether it's also the best way, nobody has settled yet.
+b1 | That clears the seventh district on our map. We came in with a model that did better when it was allowed to write first, and we've seen it practise with a checker, with judges and with teachers.
+c1 | But all this time, we've only looked at the answers that come out. That sheet of cloth was my own invention, and I can't tell you what a skill looks like in there.
+d1 | So let's open it up. We'll begin with a small model that has never read anything but lists of moves from a board game. Nobody told it that there was a board, so does it have one in there all the same?

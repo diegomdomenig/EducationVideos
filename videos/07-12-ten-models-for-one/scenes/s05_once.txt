@@ -1,0 +1,3 @@
+a1 | But why should the lessons come in a row at all? You could shuffle them, so that you're pulling everywhere at the same time.
+b1 | That works rather well. The makers of Olmo 3 found that if their small model practised nothing but following instructions, it got worse at ordinary conversation, and in a mixture it didn't. And in the experiment with the three lessons, mixing them brought eighty-eight percent of what the experts had gained, on average, while the row got to seventy-eight.
+c1 | But Nvidia describes what happens as you go on adding subjects. Every subject gets only a few pages in each round, so its pull becomes weaker, and it gets harder and harder to keep them all in balance. So they did mix, and then they added something else.

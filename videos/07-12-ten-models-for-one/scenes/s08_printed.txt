@@ -1,0 +1,4 @@
+a1 | You'll still hear that chatbots are made with RLHF, by learning from people's choices. In Nvidia's recipe, that's now the main job of one teacher out of more than ten, and a small part of another's.
+b1 | But that's a lab that prints its recipe. For some of the best-known chatbots, we only have what their makers choose to say. In its newest report, Anthropic writes of "substantial post-training and fine-tuning", towards the values in a document that it calls a constitution. Google names examples, reinforcement learning, and people's preferences. And OpenAI says that its reasoning models "are trained to reason through reinforcement learning".
+c1 | Both OpenAI and Anthropic named more of their methods in earlier reports, and learning from people's choices was among them.
+d1 | But none of the three says there in what order things come, or how much there is of each. So if somebody tells you exactly how one of these is made, it's worth asking where they read it.

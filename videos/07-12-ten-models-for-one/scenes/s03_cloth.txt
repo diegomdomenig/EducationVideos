@@ -1,0 +1,3 @@
+a1 | Here's how I picture it. Think of a landscape in which every place is a kind of question, and the height says how good the model is at it. But it isn't solid ground, it's one sheet of cloth, because the same numbers inside the model write all of its answers.
+b1 | So if you pull it up over maths, everything else moves along, and some of it goes up, and some of it goes down. The next lesson has to start from wherever the last one left the cloth, and it has to pull against all those folds.
+c1 | Some of the people who build these models call it the see-saw. You push one skill up, and another one comes down.

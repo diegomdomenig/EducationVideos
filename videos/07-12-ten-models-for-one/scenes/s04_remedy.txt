@@ -1,0 +1,5 @@
+a1 | This trouble is as old as the recipe. You may remember InstructGPT from 2022, which went from examples to a judge to the loop. One version of it gave answers that people liked much better, and lost about a third of its score on a reading test. The remedy was to let it go on practising with ordinary text all the while.
+b1 | Now jump to 2026, when Microsoft has a new model that's almost finished. In the very last stage, it mostly works on being safe, and on its style. What do you think they had to leave in?
+c1 | A small share of maths and programming, because otherwise, they write, its reasoning "degrades slowly over the climb". That's four years later, and it's still the same trouble, with the same remedy.
+d1 | In between, the row of lessons only got longer.
+e1 | So early in 2026, when a model called GLM-5 had gone through three kinds of practice, one after another, its makers added one more step. At the very end, it was put beside its own earlier selves, and they marked its pages, to bring back what it had lost on the way.
