@@ -65,6 +65,11 @@ def faded(m, a):
     return c
 
 
+def follow(d, line, **k):
+    """d stays at the growing end of a line that is being drawn in the same play()."""
+    return UpdateFromAlphaFunc(d, lambda m, a: m.move_to(line.get_end()), **k)
+
+
 def flip(scene, a, b, t=.45, *also):
     b0 = b.copy(); b.stretch(.02, 0); scene.play(a.animate(rate_func=rate_functions.ease_in_quad).stretch(.02, 0), *also, run_time=t / 2); scene.remove(a); scene.add(b); scene.play(Transform(b, b0, rate_func=rate_functions.ease_out_quad), run_time=t / 2); return b
 
@@ -100,7 +105,7 @@ class Cells(Painted):
             ink(c, dark + (lite - dark) * (k / 6) * .9, 1 - .82 * v["dim"]); c.fill()
         if v["gold"] > .01:
             x, y = px[HOT[0]], py[HOT[1]]
-            for k in range(6): r = STEP * (.5 + .42 * (k + 1)); c.new_path(); c.arc(x + e / 2, y + e / 2, r, 0, 7); ink(c, GOLD, .07 * v["gold"]); c.fill()
+            for k in range(20): r = STEP * (.5 + .13 * (k + 1)); c.new_path(); c.arc(x + e / 2, y + e / 2, r, 0, 7); ink(c, GOLD, .022 * v["gold"]); c.fill()
             rect(c, x, y, e, e, rgb("#6B5A20") + (rgb(GOLD) - rgb("#6B5A20")) * v["value"], v["gold"])
         c.restore()
 
@@ -115,8 +120,8 @@ class Chart:
         X0, Y0, X1, Y1 = self.box = box; lx = lambda s: X0 + (X1 - X0) * (np.log10(s) - np.log10(x0)) / (np.log10(x1) - np.log10(x0)); self.at = lambda s, v: A(lx(s), Y0 + (Y1 - Y0) * (v - y0) / (y1 - y0))
         self.ax = VGroup(Line(A(X0, Y0), A(X1, Y0), color=EDGE, stroke_width=3.5), Line(A(X0, Y0), A(X0, Y1), color=EDGE, stroke_width=3.5))
         self.yt = VGroup(*[VGroup(Line(A(X0, self.at(100, t)[1]), A(X1, self.at(100, t)[1]), color="#262B39", stroke_width=2), label(str(t), X0 - .42, self.at(100, t)[1] - .09, 25, SOFT)) for t in yt])
-        self.xt = VGroup(*[VGroup(Line(A(lx(s), Y0), A(lx(s), Y1), color="#2F3547", stroke_width=2.4), label(n, lx(s), Y0 - .42, 25, SOFT)) for s, n in ((100, "100 million"), (1000, "1 billion"), (10000, "10 billion"), (100000, "100 billion"))])
-        self.yl = left(label("score", 0, Y1 + .22, 25, SOFT), X0 - .62); self.xl = label("size of the model", (X0 + X1) / 2, Y0 - .86, 25, SOFT)
+        self.xt = VGroup(*[VGroup(Line(A(lx(s), Y0), A(lx(s), Y1), color="#2F3547", stroke_width=2.4), label(n, lx(s), Y0 - .42, 25, SOFT)) for s, n in ((100, "100 million"), (1000, "1 billion"), (10000, "10 billion"), (100000, "100 billion")) if x0 <= s <= x1])
+        self.yl = left(label("score", 0, Y1 + .38, 25, SOFT), X0 - .62); self.xl = label("size of the model", X0 + .30 * (X1 - X0), Y0 - .86, 25, SOFT)
         yp = self.at(100, 89)[1]; self.people = VGroup(DashedLine(A(X0, yp), A(X1, yp), color=INK, stroke_width=3, dash_length=.13), left(label("people", 0, yp + .13, 26, INK), X0 + .18))
         self.all = VGroup(self.yt, self.xt, self.ax, self.yl, self.xl, *([self.people] if people else []))
     def dot(self, s, v, color, open_=False, r=.125):
@@ -149,6 +154,11 @@ def quote(s, y, size=30, cut=None, x=0.):
     """A strip of lit paper with one line of print, and a marker for part of it: [0] paper, [1] marker, [2] print."""
     t = label(s, x, y - .10, size, PENCIL, "MEDIUM"); p = sheet(t.width + .9, .95).move_to([x, y, 0]); a = s.replace(" ", ""); k = a.index(cut.replace(" ", "")) if cut else 0; part = t[k:k + len(cut.replace(" ", ""))] if cut else t
     m = Rectangle(width=part.width + .14, height=.50, stroke_width=0, fill_color="#F2C230", fill_opacity=.8).move_to([part.get_center()[0], y, 0]); return VGroup(p, m, t)
+
+
+def mark(scene, q, *also, t=.45):
+    """The marker of a quote() strip, hidden until now, runs over its words."""
+    q[1].set_opacity(.8); scene.add(q[1], q[2]); scene.play(swipe(q[1]), *also, run_time=t)
 
 
 def under(m, dy=-.05): b = m.get_bottom()[1] + dy; return pen([(x, b + .02 * np.sin(5 * x)) for x in np.linspace(m.get_left()[0], m.get_right()[0], 9)], 5)

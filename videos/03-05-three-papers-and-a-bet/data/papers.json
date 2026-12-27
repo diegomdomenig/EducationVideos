@@ -18,5 +18,7 @@
     "sentiment": [0.0, 0.0, 0.03, 0.10, 0.075, 0.47, 0.585, 0.60, 0.64, 0.68, 0.67, 0.68],
     "winograd": [0.08, 0.055, 0.195, 0.275, 0.305, 0.385, 0.44, 0.435, 0.435, 0.45, 0.53, 0.545],
     "acceptability": [0.03, 0.12, 0.30, 0.375, 0.395, 0.40, 0.41, 0.44, 0.425, 0.425, 0.44, 0.435],
-    "question_answering": [null, null, null, 0.085, 0.10, 0.145, 0.155, 0.165, 0.205, 0.225, 0.265, 0.255]}
+    "question_answering": [null, null, null, 0.085, 0.10, 0.145, 0.155, 0.165, 0.205, 0.225, 0.265, 0.255]},
+  "summaries_rouge": {"source": "Radford et al. 2019, Figure 1, third panel, p. 2; average of ROUGE 1, 2, L; read off, about +-0.3; the last value is printed (21.40, Table 4)",
+    "gpt2": [16.9, 20.7, 21.5, 21.4]}
 }
