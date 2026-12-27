@@ -1,0 +1,4 @@
+a1 | But look at what the probe needed. Somebody had to know what to look for, and collect examples of it. A dictionary doesn't wait for a question, so it can show you something you'd never have asked about.
+b1 | In 2025, a team at OpenAI had a puzzle on its hands. If you trained GPT-4o to give bad advice about, say, cars, it turned nasty about everything else as well. They compared its lamps before and after, two million of them, and the one with the strongest effect was a lamp that otherwise lights up when shady characters in a text say vile things.
+c1 | They also checked that the lamp mattered. Turned up in the ordinary GPT-4o, it brought out the same bad answers, and turned down in the retrained versions, it made far fewer of them appear.
+d1 | By the end of 2025, that's how the DeepMind team saw it, too. Dictionaries are good for exploring, but once you know what you're after, you try the simplest tool first, and check whether it does the job.

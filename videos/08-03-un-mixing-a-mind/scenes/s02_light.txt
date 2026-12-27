@@ -1,0 +1,6 @@
+a1 | In a real river you can't look, because it has hundreds or thousands of numbers instead of two, so we need a machine that does what your eye just did.
+b1 | Give it a row of lamps, each with an arrow that points anywhere to begin with. For every dot, it may light some of the lamps, their arrows are added up, and the sum should land as close to the dot as possible.
+c1 | That's too easy, since a handful of arrows can reach any dot in countless ways. So we also charge for light. The brighter a lamp burns, the more it costs, and if you know the lasso from statistics, this is a close cousin.
+d1 | Now the cheapest way to reach a dot on a spoke is a single lamp whose arrow lies right along it. So as the machine keeps improving its arrows, they swing round to the spokes. I started it from ten random positions, and every time, all five arrows ended up within a degree of ours.
+e1 | The list of arrows is called a dictionary, and its entries are called features. A small network that learns one this way is a sparse autoencoder, "sparse" because only a few lamps may be lit, and "auto" because it has to give back what it was given.
+f1 | In autumn 2023, a small group around Hoagy Cunningham and a team at Anthropic showed, within weeks of each other, that this works on small language models.

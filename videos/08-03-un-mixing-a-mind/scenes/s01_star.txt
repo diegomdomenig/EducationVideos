@@ -1,0 +1,4 @@
+a1 | Each of these dots is a short text, and all I've kept of it is the place where its river ended up. The arrows that pushed it there are gone, and so are their names. How many ideas do you think went into this?
+b1 | There are five, and you can see which way each of them points, although the dots won't tell you what it's called. I know the names, because these are the five arrows from last time, and I put them there.
+c1 | It works because these ideas are rare. Each of them comes up in one text out of ten, so most of the dots that got pushed at all were pushed by a single idea, and a single idea can only push along its own arrow. The dots in between belong to texts that mention two or more.
+d1 | If we turn the dial up until every text mentions everything, the spokes drown. The same five arrows are still in there, but now you can't see one of them. So the rarity that lets a network crowd its river is also what lets us sort it out again.

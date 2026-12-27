@@ -1,0 +1,6 @@
+a1 | Remember the ring of weekdays that Joshua Engels found. Let's make one like it for the time of day, where every hour is as likely as any other, and give our machine eight arrows. Where should it put them?
+b1 | Evenly, you might say. But starting where?
+c1 | There are no spokes this time, so no place on the ring is better than the next. I ran it from several random starts, and here are two of the results.
+d1 | The second dictionary has an entry for noon. The first has nothing at noon, and its nearest entries sit shortly before ten and at twenty past one, yet both of them rebuild the dots equally well.
+e1 | So the ring is really there, and both dictionaries found it, but where one entry fades out and the next one begins was decided by chance. And how many you get is up to you. Sonnet's smallest dictionary had one entry for San Francisco, the next size had two, and the largest had eleven.
+f1 | Now, that's a ring I made up. Whether the same thing happens in a real model is a guess, though Paulo and Belrose suggested something like it. And in GPT-2, the entries that don't come back still share the same slice of the space each time. So I'd be careful about calling these the features of the model, because they're one way of cutting it up.
