@@ -1,0 +1,87 @@
+{
+ "ours": {
+  "a card for every head": {
+   "numbers_per_floor": 8192,
+   "numbers_per_token": 262144,
+   "bytes_per_token": 524288,
+   "book_gb": 62.91,
+   "readers": 1
+  },
+  "eight cards (as published)": {
+   "numbers_per_floor": 2048,
+   "numbers_per_token": 65536,
+   "bytes_per_token": 131072,
+   "book_gb": 15.73,
+   "readers": 4
+  },
+  "one card": {
+   "numbers_per_floor": 256,
+   "numbers_per_token": 8192,
+   "bytes_per_token": 16384,
+   "book_gb": 1.966,
+   "readers": 32
+  },
+  "only the river": {
+   "numbers_per_floor": 4096,
+   "numbers_per_token": 131072,
+   "bytes_per_token": 262144,
+   "book_gb": 31.46,
+   "readers": 2
+  },
+  "summary of 512 and 64 (only the size)": {
+   "numbers_per_floor": 576,
+   "numbers_per_token": 18432,
+   "bytes_per_token": 36864,
+   "book_gb": 4.424,
+   "readers": 14
+  }
+ },
+ "deepseek_v2": {
+  "full_per_floor": 32768,
+  "river": 5120,
+  "kept_per_floor": 576,
+  "times_smaller": 56.89,
+  "notes_over_river": 6.4,
+  "same_as_shared_cards": 2.25,
+  "full_per_token": 1966080,
+  "kept_per_token": 34560,
+  "their_test_small": 7.09,
+  "their_test_large": 24.86
+ },
+ "llama_70b_gb": {
+  "64 cards": 343.6,
+  "8 cards": 42.95,
+  "1 cards": 5.369
+ },
+ "toy": {
+  "key": [
+   5,
+   1
+  ],
+  "score": 11,
+  "translated": [
+   3,
+   1
+  ],
+  "score_translated": 11
+ },
+ "meta_means": {
+  "full": 44.15,
+  "one": 43.76,
+  "eight": 44.28
+ },
+ "columns": {
+  "eight cards": {
+   "door_gb": 31.73,
+   "trip_ms": 9.471641791044776,
+   "look_back_ops": 62914560000,
+   "chef_busy": 0.008424334110768405
+  },
+  "summary": {
+   "door_gb": 20.424,
+   "trip_ms": 6.096716417910448,
+   "look_back_ops": 283115520000,
+   "chef_busy": 0.04960742234299186
+  }
+ }
+}

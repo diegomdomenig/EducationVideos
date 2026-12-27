@@ -1,0 +1,5 @@
+a1 | So let's put all the cards back. Laid end to end, the notes on a single word, on one floor, are a list of eight thousand one hundred and ninety-two numbers.
+b1 | And here's the river of the word that wrote them. At this point it's a list of four thousand and ninety-six. Do you see what's strange about that?
+c1 | In our model, the notes are twice as long as the thing they're about. Every one of those keys and values was worked out from that river, by sending it through a table that never changes, so there can't be anything on the cards that wasn't in the river.
+d1 | So we could throw away all thirty-two cards, and keep a copy of the river on every floor instead. Whenever a head wants its card, it can make it again, number for number.
+e1 | That gives us room for two readers instead of one, and nothing has been forgotten.

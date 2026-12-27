@@ -1,0 +1,3 @@
+a1 | One person hands our small model one book, and the pantry is full. It holds the model and the notes on that book, and nobody else gets in.
+b1 | I did promise you four readers like that, but I didn't tell you that their notes had already been shrunk. If the model wrote them the way we built it in Part 2, this is what a single reader would bring.
+c1 | So somebody found a way to cut these notes to a quarter, and since then people have gone a good deal further. How small can they get before the model gets worse?

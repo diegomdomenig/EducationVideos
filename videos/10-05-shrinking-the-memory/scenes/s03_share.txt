@@ -1,0 +1,6 @@
+a1 | I'd start with the heads. In Part 2 we found that you'd hardly miss most of them one at a time, so perhaps they don't all need a card of their own. In 2019, Noam Shazeer at Google let all the heads on a floor share a single one, which would make our notes thirty-two times smaller.
+b1 | But if they all read the same cards, won't they all end up looking at the same word?
+c1 | They don't, because only the cards are shared, and every head still asks a question of its own. With the same four cards on the table, one head goes for "cup" and another for "poured", depending on which key its question comes closest to.
+d1 | It does get crowded on a shared card, though. Whatever any head might want to know about the word has to fit into the same hundred and twenty-eight numbers.
+e1 | In 2023, another team at Google tried the middle way, with one card for each group of heads. When they cut a model with sixty-four heads down to eight cards, its average on seven tests, mostly condensing articles, went from forty-seven point two to forty-seven point one. With a single card, it was forty-six point six.
+f1 | Our small model has eight cards on every floor instead of thirty-two, and that's how four readers got in.

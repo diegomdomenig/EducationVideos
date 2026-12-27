@@ -1,0 +1,7 @@
+a1 | But now, for every new word, thirty-two heads on thirty-two floors would each have to unpack a hundred and twenty thousand summaries. That's more than a hundred and twenty million unpackings for a single word. How is that supposed to be quick?
+b1 | There's a way out, and we can find it with small numbers. Say the summary is three and two, and this head makes its key from their sum and their difference, which gives five and one. Its question is two and one. Two times five and one times one makes a score of eleven.
+c1 | Now let's leave the summary closed, and ask what the question wants from it. It wants the sum twice, which is two of the first number and two of the second. And it wants the difference once, which is one more of the first, and one of the second taken away again. That makes three of the first and one of the second.
+d1 | Three times three, and one times two, is eleven again.
+e1 | So there was no need to unpack anything, because we translated the question into the language of the summary instead. Each head has only one question, so it translates that once, and then runs along all hundred and twenty thousand summaries as they are.
+f1 | What comes back works the same way: you blend the summaries by those scores, and unpack only the result.
+g1 | You might think all this is about doing less maths, but the translated question is four times as long as the old one, so there's more to multiply. It pays off because the chef was mostly waiting anyway, and far less has to come through the door.
