@@ -1,0 +1,10 @@
+a1 | All of this was with problems that the untrained model could solve now and then, so what about those it can't?
+a2 | In 2025, another group tested that in a little world of its own, with twenty-five machines that each do one thing to a string of letters.
+a3 | One removes doubled letters, say, and another puts marks around each one.
+b1 | A model was taught what each machine does, and then it practised with rewards for right answers, on single machines and on two in a row.
+b2 | In the end, it was given five in a row, with machines it had never met in that practice.
+c1 | If the practice had only sharpened what was there, you'd expect the gap to start closing with more tries, but it keeps growing.
+c2 | After a thousand tries, it's three percent before the practice, and twenty-nine after it.
+d1 | Practice on single machines alone brought hardly any gain, and copying correct solutions to the same pairs brought far less, too.
+e1 | Is that new? You could say that it knew every machine before.
+e2 | But then, a good deal of what you and I have ever learned was putting together things that we already knew, and I'd be happy to call that learning.

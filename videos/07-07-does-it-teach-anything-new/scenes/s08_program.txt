@@ -1,0 +1,11 @@
+a1 | So does reinforcement learning teach a model anything new?
+a2 | The coin has shown that a better score doesn't prove it, because a model may only be showing what it could do before.
+b1 | With real rewards and ordinary maths, it mostly seems to get at the first try what used to take several, and a few problems get lost on the way.
+b2 | But where the practice asks for a combination that the model can't manage yet, something does get added.
+c1 | Nearly all of that comes from models with up to about thirty billion parameters.
+c2 | The group at Tsinghua also tried one commercial model, whose size isn't public, and its lead shrank to almost nothing, but it wasn't overtaken.
+d1 | To know what the longest training adds, you'd have to compare a thousand tries before and after it, and as of December 2026, I haven't found a lab that has published that for its largest models.
+e1 | There's one thing I passed over, though. Remember the little programs? Nobody was running them.
+e2 | The model typed out the program, and then it typed what the program would have printed, to fifteen decimal places.
+e3 | And then it did the whole sum again by hand, as if the program had never been there.
+f1 | So when a model shows you its working, is that really how it got there?

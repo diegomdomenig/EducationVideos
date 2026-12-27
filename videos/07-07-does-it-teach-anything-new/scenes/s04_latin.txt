@@ -1,0 +1,14 @@
+a1 | The third suspect is the way of asking, and its clue is tucked away in the appendix of the first paper.
+a2 | They took the model with no training at all, and before each problem, they put a paragraph that has nothing to do with it.
+a3 | It was "Lorem ipsum", the dummy text that printers use to fill a page.
+a4 | What do you think that did to its score?
+b1 | It went from forty-nine to sixty-nine.
+b2 | That's nearly everything the coin had done, and not a single weight had been touched.
+b3 | Not every nonsense text works, but leaving out the markers that turn a problem into a chat got it to seventy-two.
+c1 | So what did the model learn from the coin?
+c2 | It picked up a habit, but I can't see that it gained an ability, when a bit of Latin does nearly the same.
+c3 | On this test at least, it could already do most of this, and the way it was asked had been holding it back.
+c4 | The other two may have helped to open the door, but what came out had been in the room from the start.
+d1 | True rewards did take it further, though, to seventy-nine, so is that last stretch something new?
+d2 | With the coin, the little programs took over, but with true rewards, they became rarer in the end, so something else seems to happen there.
+d3 | Nobody has settled what, so let's look at other models.

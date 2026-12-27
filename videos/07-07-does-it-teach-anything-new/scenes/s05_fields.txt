@@ -1,0 +1,16 @@
+a1 | For that, we need a better test, so here's a made-up example, with a hundred problems, one lamp for each.
+a2 | The untrained model, on the left, has a chance of just two percent with every one.
+a3 | The trained one on the right has become excellent at sixty of them, and gets those right nine times out of ten, but it's lost the other forty.
+b1 | With a single try each, that's two problems against fifty-four.
+b2 | But suppose both of them get a hundred tries, and a problem counts as solved if any one of those answers is right.
+b3 | Who do you think is ahead then?
+c1 | It's the untrained one, with eighty-seven to sixty.
+c2 | It goes past the other one after forty-six tries, and keeps climbing, while the trained model never gets any further.
+d1 | My numbers exaggerate, but this is what a group at Tsinghua found with real models in 2025.
+d2 | On a difficult competition, the trained one starts far ahead, with twenty-seven percent against nine.
+d3 | But the lines draw closer, and at just over a hundred tries, they cross.
+d4 | After a thousand, it's ninety for the untrained model against eighty-three.
+e1 | Couldn't that be luck, with a thousand guesses?
+e2 | For a smaller model, the authors read solutions to the hardest problems, and in five out of six, at least one was sound.
+f1 | You can also read it sideways, because the score that the trained model gets with one try, the untrained one gets with five or six.
+f2 | So a lot of what looks like a new ability is an old one that now comes first time.

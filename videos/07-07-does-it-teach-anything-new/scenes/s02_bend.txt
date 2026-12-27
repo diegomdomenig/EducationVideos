@@ -1,0 +1,11 @@
+a1 | We've got three suspects, and the first is the training method itself.
+a2 | A coin has no favourites, so an answer that gets pushed up today is as likely to be pushed down tomorrow, and in the long run it should all cancel out.
+b1 | Unless something treats the two directions differently, and the bend in PPO does.
+b2 | Once a token has become a fifth more likely than before, praise stops counting, but blame still does, so from there it can only be pushed back.
+c1 | A rare token gets that far quickly, but one that's already at eighty-five percent never can, because that would take it past a hundred percent.
+c2 | So even a coin gives a small push to whatever the model does most often.
+d1 | And this model does have a habit.
+d2 | In about two out of three answers it writes a little computer program, and those answers are right far more often than the rest.
+d3 | After training with the coin, it was doing that in ninety-six out of a hundred.
+e1 | So is that our culprit? When they took the bend out, the coin stopped working reliably.
+e2 | But when another group tried the same, it often worked better without, so I'd let this suspect go for now.

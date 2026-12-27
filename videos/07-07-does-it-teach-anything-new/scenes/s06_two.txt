@@ -1,0 +1,11 @@
+a1 | It's tempting to stop here, but have a closer look at that gap on the right.
+a2 | This competition only has thirty problems, so ninety against eighty-three comes down to two of them.
+b1 | The same pattern had turned up on other tests, too.
+b2 | But in September 2026, Chen Yang, at Texas A&M, tested four of those models on a thousand problems, and for three of them, the gap was too small to rule out chance.
+c1 | Then four small models were trained, and given four thousand tries, and all of them ended up behind, by ten to seventeen problems out of three thousand.
+c2 | So the crossing looks real, but small.
+d1 | What I find more interesting is what happens to single problems.
+d2 | Here are two that one of the models found equally hard at first, with fourteen right answers out of a hundred and twenty-eight.
+d3 | After reinforcement learning, it solves the first one a hundred and five times, and the second one never, not once.
+e1 | On the whole, the difficult problems got easier, and only two or three in a hundred went dark, usually because the model kept coming back to one wrong answer.
+e2 | That's a price, but a much smaller one than in my example.

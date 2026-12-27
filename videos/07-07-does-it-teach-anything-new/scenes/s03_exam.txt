@@ -1,0 +1,9 @@
+a1 | The second suspect is the exam.
+a2 | The problems in this test have been on the internet for years, so a group in Shanghai tried something clever.
+a3 | They showed Qwen Math only the first sixty percent of each problem, and asked it to go on.
+b1 | In more than half of them, it wrote down the missing rest word for word.
+b2 | Llama managed that with one in twenty-six, and on a new test, which came out after Qwen did, the number was nought.
+b3 | And when they made up fresh sums that nobody could have seen, true rewards helped a lot, and the coin gave no reliable gain at all.
+c1 | That's strong evidence that it had seen the exam.
+c2 | But it leaves something odd, doesn't it?
+c3 | If the model had known those problems all along, why did it get only forty-nine percent before the training?

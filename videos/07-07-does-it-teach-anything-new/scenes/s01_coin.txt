@@ -1,0 +1,11 @@
+a1 | Here's an experiment that shouldn't work.
+a2 | A language model gets a maths problem and writes sixteen answers, and some of them earn a point, which makes it write more like those, as in GRPO.
+a3 | Only this time, nobody looks at the answers, because every point is decided by the toss of a coin.
+b1 | Before the training, the model gets forty-nine percent of a maths test right.
+b2 | After three hundred steps with the coin, where would you expect it to be?
+c1 | It's at seventy-one.
+c2 | In 2025, a group in Seattle tried this on a model called Qwen Math, and when they paid it for right answers instead, it got to seventy-nine.
+c3 | So the coin had delivered about three quarters of the gain.
+d1 | They gave the same coin to two other models, and those got worse.
+d2 | So what can a model possibly learn from a coin?
+d3 | If we find that out, we'll be closer to an old question: does reinforcement learning teach a model anything new, or does it only bring out what was already there?
