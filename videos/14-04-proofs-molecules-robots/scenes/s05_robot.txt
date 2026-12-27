@@ -1,0 +1,3 @@
+a1 | The robot's ninety-seven out of a hundred come from NVIDIA, who built the model and also ran the test. You can download both and try it yourself, so I'd put it on the second rung. But have a look at the kitchen.
+b1 | It's a simulation, and so are the bowl, the plate and the arm.
+c1 | In December, another team brought five models to a test of its own, with a real robot on two legs and four real chores, such as getting a toy out of a drawer. That's a different robot and different work, so you can't take one number away from the other. But it does tell us something about the real world, where even the best of them managed about one try in five on average.

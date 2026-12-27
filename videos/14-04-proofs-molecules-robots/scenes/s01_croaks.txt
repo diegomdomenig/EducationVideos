@@ -1,0 +1,5 @@
+a1 | It has rained, it's a warm evening, and down at the pond, three frogs are making announcements.
+b1 | An AI has helped to solve one of the most famous riddles in mathematics!
+c1 | An AI has invented a medicine, and it's already in its last big trial!
+d1 | And a robot's new brain gets its chores right ninety-seven times out of a hundred!
+e1 | All three are from 2026, and all three sound equally sure of themselves. But for one of them, the checking has gone so far that the experts I've read treat it as settled. Which one would you pick, and who do you think did the checking?

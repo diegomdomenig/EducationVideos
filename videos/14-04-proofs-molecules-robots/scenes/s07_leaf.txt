@@ -1,0 +1,5 @@
+a1 | So is a thing settled, once the computer has said yes? Let's give our toad a little job.
+b1 | I've built a machine that lines up frogs by size, with the smallest in front, and I'd like a proof that it always works. The toad can only read what's on the leaf. So I write that when the machine has finished, no frog on the log has a bigger one in front of it. That sounds right to me, so let's see what my machine does.
+c1 | So they've all jumped into the pond, and the toad goes along the empty log, finds no frog that has a bigger one in front of it, and ticks the leaf.
+d1 | It hasn't made a mistake, either. Whichever row I start with, the log ends up empty, so what I wrote is true for every row of frogs in the world. It just isn't what I meant. What would you add to the leaf?
+e1 | I'd add that every frog that was there before is still on the log. Now the toad says no, and it's the same toad as before. It was the leaf that had to get better, and seeing that was up to us.

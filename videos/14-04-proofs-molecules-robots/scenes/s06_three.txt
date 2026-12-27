@@ -1,0 +1,5 @@
+a1 | So the proof was up on rung four within a day, the medicine had been at it for years, and the robot was still near the bottom when I looked. Is AI simply so much better at mathematics?
+b1 | Maybe it is, but it needn't be. I've drawn three frogs that jump equally high, and one of them still gets up the tree much faster, because the rungs of its ladder are closer together.
+c1 | For a first run through every step of that proof, you need about a thousand processors for an hour. For the medicine, you need hundreds of patients and a year with each of them. And with the robot, somebody has to get up after every try and put the toy back into the drawer.
+d1 | I'm not the first to see it like this, but if I had to sort the whole field by one idea, it would be that progress is fastest where checking is cheap. And that counts twice, because a cheap check doesn't just tell us who's right, it's also something that a model can practise against.
+e1 | It isn't a law, though. AlphaFold sits up there by the lamp because people had spent decades measuring proteins the slow way, and it could learn from them.

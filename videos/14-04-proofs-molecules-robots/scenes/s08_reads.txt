@@ -1,0 +1,4 @@
+a1 | So behind every proof that a computer has checked, there's a leaf, and somebody has to read it. For Riemann's guess, that looked good when I checked. The leaf is short, and other people had written it about three years earlier.
+b1 | Somebody did object that a definition inside that proof is as empty as our log. Others looked, and it is. But it isn't on the leaf, so the tick still stands.
+c1 | In September, OpenAI released a proof that the flow of a fluid can break down, with a version that the computer accepted. Its leaf lets somebody push the fluid from outside. The official wording of the problem allows that, but some mathematicians say it isn't the question they most wanted answered.
+d1 | And even with the right leaf, a tick only tells you that something is true. Many mathematicians wanted to know why, and the toad can't help them there.
