@@ -1,0 +1,2 @@
+a1 | So yes, a model can learn a good part of its values from a list. My guess is that this works because it has already read so much of what people have written, and the list tells it whom to take after. And writing the rules down doesn't end the argument, it moves it to a place where more people can see it.
+b1 | One rule that hardly anybody would argue with is on the second list already, and that's to be honest. So let's ask a model for the birthday of some little-known researcher. It gives us a date, without hesitating. How would it know?

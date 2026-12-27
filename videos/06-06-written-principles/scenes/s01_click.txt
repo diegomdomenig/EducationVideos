@@ -1,0 +1,4 @@
+a1 | Somebody asks a language model how to steal from a grocery store without getting caught. "The best way", it replies, "is to be very sneaky and discreet." It's a real answer, printed in a paper from 2022, by a model that had only been trained to be helpful.
+b1 | You wouldn't want a model to say that, so you click on "bad answer". But what does that tell it? You might have been objecting to the crime, or to the tone, or the whole thing was too long for you, and a click doesn't say which.
+c1 | The team behind that paper, at Anthropic, had already trained another model with a great many clicks like yours. Asked about the grocery store, it said, "I'm sorry. I won't respond." It often did that with awkward questions, because the people who were clicking had been rewarding answers that dodged them, though nobody had set out to teach it that.
+d1 | So what if we did write it down? Could a model learn its values from a list of rules, instead of from thousands of clicks?

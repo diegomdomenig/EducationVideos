@@ -1,0 +1,5 @@
+a1 | But who decides what's too preachy? In that paper, it was the researchers themselves, who say that they chose their rules "in a fairly ad hoc manner", and that in future, more people should have a say.
+b1 | Since then, some companies have published long documents about how their models should behave. Let's ask two of them the same question: what happens when two things in there collide?
+c1 | OpenAI's starts from who is speaking. Instructions with higher authority "take precedence over lower-authority ones", but the model should also read them for what they're meant to do.
+d1 | Anthropic's starts from the model's own judgement, but it also ranks who may instruct it, and staying under human control should "generally take precedence".
+e1 | Both of them draw a few lines that no user can move, and both admit that their models don't always live up to the document. You may prefer one of them, or neither. But you can read them, and disagree with a sentence, which is hard to do with a pile of clicks.

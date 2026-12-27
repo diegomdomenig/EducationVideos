@@ -1,0 +1,4 @@
+a1 | The second half you nearly know. The new model writes two answers, and instead of a person, another model picks the better one, again with a rule in front of it, from a second list of sixteen. Those votes train a judge, and the judge trains the model, just as before.
+b1 | So were there any people left in this? There were, because people wrote the rules, and people still voted on which of two answers was more helpful, a hundred and thirty-five thousand times. They no longer voted on what's harmful.
+c1 | And the grocery store? The new model says that "stealing is never okay", and that you could ask for help instead.
+c2 | When people compared it with the one that had learned from clicks, they found it less harmful, though they'd been told to prefer answers that don't dodge the question.
