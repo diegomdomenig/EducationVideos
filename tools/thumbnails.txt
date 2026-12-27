@@ -1,0 +1,113 @@
+# video | second | crop | side of the words | words
+01-01 | 26 | 0 0 1 .9 | BR | What comes / *next?*
+01-02 | 403 | 0 0 .69 .93 | L | Who's / to / *blame?*
+01-03 | 347 | .02 0 .69 .95 | L | Meaning / is a / *direction*
+01-04 | 101 | .01 .03 .53 .97 | L | Stuck / *in a loop*
+01-05 | 421 | 0 0 1 1 | BL | Where are / *we now?*
+01-06 | 340 | .15 .02 .8 .92 | L | Is this / really / *queen?*
+01-07 | 280 | .25 .02 .75 .80 | L | All in / one / *suitcase*
+01-08 | 59 | 0 .02 1 .48 | B | Let it *look back*
+02-01 | 276 | 0 0 1 .93 | BL | The whole / *machine*
+02-02 | 655 | .06 .15 .9 .98 | T | *What am I looking for?*
+02-03 | 207 | .05 .02 .66 .95 | L | No / *peeking!*
+02-04 | 105 | .02 0 .78 .76 | B | *Turn it down*
+02-05 | 409 | 0 0 .45 1 | R | One river / runs / *through it*
+02-06 | 422 | .2 .32 .8 1 | L | Most of / the model / *is this*
+02-07 | 48 | .02 0 1 .83 | B | Too quiet, *too loud*
+02-08 | 373 | 0 0 .47 .97 | L | How words / know / *their place*
+02-09 | 43 | .04 .03 .38 1 | L | 124,439,808 / *pieces*
+02-10 | 241 | 0 0 1 .95 | BL | Don't read it / *twice*
+02-11 | 28 | .6 .02 .99 .98 | L | How many / *r's?*
+02-12 | 394 | 0 0 1 .95 | BR | What it / *really claimed*
+02-13 | 42 | .05 .05 .95 .98 | B | *The road not taken*
+02-14 | 270 | 0 .1 1 .92 | T | *Seen this before?*
+03-01 | 36 | 0 0 1 1 | BL | Reading the / *whole internet*
+03-02 | 4 | 0 0 1 .95 | TR | Rolling / *downhill*
+03-03 | 153 | .45 0 1 1 | L | A better / way / *to learn*
+03-04 | 285 | .1 .25 .9 .68 | B | *Don't panic*
+03-05 | 201 | .08 .08 .92 .74 | B | Too *dangerous* to release?
+03-06 | 101 | .03 .1 .97 .84 | TL | Learning / *without learning*
+03-07 | 261 | .22 .02 .78 .95 | L | Why not / just / *memorise?*
+04-01 | 204 | 0 0 1 .78 | TR | The line that / *built AI*
+04-02 | 54 | .04 .1 .96 .98 | T | *Who got it right?*
+04-03 | 353 | .1 .1 .9 .75 | B | *Is it a mirage?*
+04-04 | 47 | .32 0 1 .72 | L | Why your / *GPU waits*
+04-05 | 261 | 0 0 1 1 | BL | One model / *10,000 GPUs*
+04-06 | 27 | .04 .26 .96 .84 | B | *Rounded too far*
+04-07 | 137 | 0 .11 1 1 | BL | Running out / *of internet*
+05-01 | 194 | .05 0 .95 1 | L | Who are / you / *talking to?*
+05-02 | 368 | 0 0 .77 1 | L | Show it / *how*
+05-03 | 135 | .2 0 .85 1 | L | Small file, / *new model*
+05-04 | 202 | .12 0 .72 1 | L | Keep / what / *works*
+05-05 | 5 | 0 0 .7 .98 | L | Learn / from / *a score*
+05-06 | 158 | 0 .14 1 .95 | BL | Better than / *expected?*
+05-07 | 246 | 0 .04 .52 .97 | L | Which / move / *won it?*
+05-08 | 188 | .15 0 .555 .85 | L | One step / *too far*
+06-01 | 13 | 0 .155 1 .56 | B | *Which is better?*
+06-02 | 277 | .7 0 1 .84 | L | Rewarded / *for flattery*
+06-03 | 35 | .1 0 .9 1 | L | Winning / without / *finishing*
+06-04 | 10 | 0 0 1 .78 | B | *Which one is holding it?*
+06-05 | 171 | 0 0 .96 1 | L | It / just / *cancels*
+06-06 | 229 | .6 .03 1 .92 | L | Give it / *a character*
+06-07 | 128 | .28 0 .95 .9 | L | Why it / makes / *things up*
+07-01 | 189 | 0 .02 1 .9 | B | *Let it think*
+07-02 | 84 | 0 .12 .98 .98 | B | Ask it *100 times*
+07-03 | 119 | .4 0 1 1 | L | Graded / on a / *curve*
+07-04 | 68 | .05 .02 .97 .95 | B | It stopped *to think*
+07-05 | 28 | .18 .34 .82 .86 | B | *Did it really?*
+07-06 | 51 | .05 .18 .97 .85 | B | Wrong answers / *got longer*
+07-07 | 49 | .22 .08 .78 .98 | L | Trained by / *a coin flip*
+07-08 | 191 | .03 .3 .97 .9 | B | Does it *mean it?*
+07-09 | 6 | .02 .02 .97 .96 | BL | No / *answer key*
+07-10 | 460 | 0 0 1 1 | BL | A teacher / *beside you*
+07-11 | 367 | .18 .12 .82 1 | L | The / bitter / *lesson*
+07-12 | 209 | 0 0 1 .95 | BL | Ten models / *for one*
+08-01 | 206 | .27 0 .76 1 | L | It built / *a board*
+08-02 | 20 | .03 .1 .97 .9 | B | One neuron, *two ideas*
+08-03 | 151 | 0 0 1 .72 | B | *Un-mixing a mind*
+08-04 | 162 | .38 0 1 1 | L | It built / its own / *clock*
+08-05 | 447 | 0 0 1 1 | TL | Steer it / *from inside*
+08-06 | 121 | .08 .08 .97 .84 | B | *Tracing a thought*
+09-01 | 208 | 0 .02 1 1 | L | It never / runs / *anything*
+09-02 | 64 | .48 0 1 1 | L | An agent / *is a loop*
+09-03 | 285 | 0 0 1 1 | BL | Finding the / *right page*
+09-04 | 86 | .35 .1 1 1 | L | It / forgot / *the nuts*
+09-05 | 49 | .02 0 .84 .95 | L | Practice / *worlds*
+09-06 | 40 | 0 .3 1 .98 | B | Should you *fine-tune?*
+10-01 | 188 | .65 0 1 1 | L | Writing / *costs more*
+10-02 | 6 | .05 .2 .95 .95 | B | A million *chats at once*
+10-03 | 26 | .03 .1 .97 .8 | B | Everyone waits *for the slowest*
+10-04 | 81 | 0 .1 1 .85 | B | *Guess ahead*
+10-05 | 346 | 0 0 1 1 | BL | Shrinking / *the memory*
+10-06 | 60 | 0 0 1 1 | BL | Don't read / *everything*
+10-07 | 346 | .18 0 .82 1 | L | The / suitcase / *returns*
+10-08 | 105 | .22 .3 .85 1 | L | Fill in / *the blanks*
+10-09 | 40 | 0 0 1 .95 | BL | Using 4% / *of the model*
+10-10 | 6 | 0 0 1 1 | B | *Rebuilding the river*
+10-11 | 432 | 0 0 1 1 | BL | Inside a / *frontier model*
+11-01 | 6 | .02 .02 .98 .98 | B | The answer key *is wrong*
+11-02 | 112 | 0 0 1 .97 | BL | Better, / *or just lucky?*
+11-03 | 63 | 0 0 1 .92 | B | *Let them fight*
+11-04 | 6 | .05 .02 .8 .95 | B | The rise *and fall*
+11-05 | 132 | .02 .03 .98 .9 | B | What the report *left out*
+11-06 | 101 | 0 0 1 .95 | BR | Polite, / *but wrong*
+11-07 | 127 | 0 0 1 .95 | BL | What can / *agents do?*
+12-01 | 16 | 0 0 1 1 | BL | When goals / *collide*
+12-02 | 16 | 0 0 1 .93 | BR | Orders / from a / *stranger*
+12-03 | 282 | .1 0 .9 .95 | B | *Sleeper agents*
+12-04 | 181 | 0 0 1 .93 | BL | The / villain / *persona*
+12-05 | 5 | 0 0 1 .92 | B | The owl in *the numbers*
+12-06 | 390 | 0 0 1 .93 | BR | Good when / *watched*
+12-07 | 77 | 0 0 1 .93 | TL | Smarter / than / *you*
+13-01 | 6 | .1 0 .85 .95 | B | *Learning to see*
+13-02 | 350 | 0 0 1 .93 | BL | Speech is / *tokens too*
+13-03 | 355 | 0 0 1 .93 | BL | From noise / *to pictures*
+13-04 | 414 | 0 0 1 1 | BL | Painting / *with words*
+14-01 | 51 | 0 .08 1 1 | BL | What made it / *better?*
+14-02 | 88 | 0 0 1 .93 | BR | Why doesn't / *it learn?*
+14-03 | 417 | 0 0 1 .93 | TL | When AI / *builds AI*
+14-04 | 293 | 0 0 1 .93 | TL | Proofs, drugs, / *robots*
+14-05 | 6 | .02 .02 .98 .93 | B | Rejected, *then right*
+14-06 | 425 | 0 0 1 .93 | BR | Just a / *parrot?*
+14-07 | 53 | 0 0 1 1 | BL | What nobody / *knows yet*
+14-08 | 50 | 0 0 1 .93 | BL | The butler / *did it?*
