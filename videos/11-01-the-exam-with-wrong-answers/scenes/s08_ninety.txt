@@ -1,0 +1,3 @@
+a1 | So what does it mean when a model scores ninety percent? It means that on these questions, it gave the official answer nine times out of ten. How much that's worth depends on who wrote the key, on how the model came to agree with it, and on what the exam never asks.
+b1 | And if somebody tells you that ninety-one beats ninety, remember that a point more can be a virus that's been called endemic.
+c1 | But suppose that somebody has repaired it all, and there isn't a single bad question left. Model A gets eighty percent, and model B gets seventy-seven. Is A the better one?

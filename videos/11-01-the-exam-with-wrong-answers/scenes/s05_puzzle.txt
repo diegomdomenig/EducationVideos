@@ -1,0 +1,6 @@
+a1 | Could you write an exam that asks for something else altogether? In 2019, François Chollet argued that what you know already isn't a good measure of intelligence, and that we should look at how efficiently you learn something new. He drew puzzles for it, and I've made one in the same style.
+b1 | So here's a grid, and this is what it turns into.
+c1 | Here's a second one, with what becomes of it.
+d1 | So what should the third turn into?
+e1 | The squares all move towards the bright side until something stops them, so here they go up, and this one gets caught by the block.
+f1 | You can't have looked this one up, because I made it for this film. You got the rule from two examples.

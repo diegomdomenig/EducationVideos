@@ -1,0 +1,7 @@
+a1 | So how often does that happen in a real exam? Our question comes from MMLU, which has fourteen thousand of them in fifty-seven subjects, collected by students from free sources online.
+b1 | In 2024, a team led from Edinburgh took a hundred questions from every subject and went through them one by one.
+c1 | Virology came out worst, with something wrong in fifty-seven of its hundred questions, and you can see what that does to a score. One of the strongest models of the time got sixty percent here.
+c2 | But on the questions that were in order, the same model got ninety-three.
+d1 | For the exam as a whole, they estimate that six and a half percent of the questions have errors. So does a perfect mind stop at ninety-three and a half?
+e1 | It depends on what they counted. Only about two of those six and a half are plain mistakes, where the key is wrong or the right answer isn't there. In the others, the question is muddled, or several answers are right, and a perfect mind might still guess which one the author wanted.
+f1 | So the way I read it, this ceiling isn't a sharp line but a band, from a little above ninety-three up to about ninety-eight, and nobody can say where in there it lies.

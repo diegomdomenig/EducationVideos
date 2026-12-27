@@ -1,0 +1,8 @@
+a1 | Let's make an exam that's small enough to see in one piece, with twenty questions, where whoever wrote the answers slipped on two of them without noticing.
+a2 | Now we send in a perfect mind, which knows the right answer to every question. What's it going to score?
+b1 | It gets eighteen points, because on the other two it gives the true answer and is marked wrong. So a perfect mind ends up at ninety percent, and it can't study any harder, because there's nothing left to learn.
+c1 | The next student knows only sixteen of the answers. But as it happens, two of its four mistakes are exactly the ones that are in the key.
+c2 | So two wrong answers get a point each, and the total comes to eighteen, which is ninety percent again, for somebody who knows a good deal less.
+d1 | And then somebody hands in twenty out of twenty. What can you tell me about that one?
+e1 | There's only one way to get there, which is to give the wrong answer to both of the broken questions. On this exam, anything above ninety proves that at least one answer wasn't true.
+e2 | That may have been luck, or the student learned from the same faulty book as the author, or has seen the key. But it can't have come from knowing more about the subject.

@@ -1,0 +1,5 @@
+a1 | Chollet's puzzles are called ARC. In 2024, GPT-4o got five percent of them, and today the best models are above ninety-eight.
+b1 | In March 2026 came the third version, made of small games where you aren't even told what counts as winning, so you have to try things and watch what happens. People could solve every one of them, and the best AI scored about half a percent. Where do you think it is now, in December?
+c1 | With the same plain setup for everybody, the best one stands at eighty-seven percent, and that score counts how many moves it needed, not only whether it got there.
+d1 | And when models may keep their memory in their makers' own way, three labs have now reached ninety-nine or more.
+e1 | So an exam that was built to test learning was passed within nine months, which I think is remarkable. But its authors had said from the start that this wouldn't prove general intelligence.

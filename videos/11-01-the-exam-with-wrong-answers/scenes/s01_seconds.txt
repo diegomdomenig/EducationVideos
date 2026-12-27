@@ -1,0 +1,5 @@
+a1 | Here's a question from one of the most famous exams in AI, and it's for you. A virus such as influenza, which emerges suddenly and spreads globally, is called: epidemic, endemic, pandemic, or zoonotic?
+b1 | You probably went for pandemic, and after the last few years, you hardly need a textbook for that, so let's hand it in.
+c1 | It's marked wrong. The official answer is B, endemic, which is nearly the opposite, a disease that's always around in one particular place.
+d1 | You were right, and the key is wrong. But every model gets marked with that key, and in December 2026, it still hadn't been corrected in the original set. So a model that answers like you loses a point, and one that says endemic gets it.
+e1 | So what does it tell us when somebody says that a model scored ninety percent?

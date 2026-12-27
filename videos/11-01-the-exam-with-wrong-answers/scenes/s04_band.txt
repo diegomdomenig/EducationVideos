@@ -1,0 +1,6 @@
+a1 | Here are scores on that exam over the years. GPT-3 got forty-four percent in 2020, GPT-4 got eighty-six in 2023, and then the curve goes flat, for as long as people kept reporting it. Now look at what's hanging above it.
+a2 | That looks very much like a ceiling, and we built it ourselves when we wrote the key.
+b1 | So people wrote harder ones, like GPQA, with science questions by people who have a PhD or are working on one. The research group Epoch went through the strictest set of them, and thinks that even a perfect model would score about ninety-seven and a half. By November 2026, the best one in their tests was just under ninety-seven.
+b2 | And up there, they write, "the benchmark now mostly tests how they handle these ambiguous questions".
+c1 | Then there's one that's called Humanity's Last Exam. When Epoch checked forty-eight of its questions, twenty-two turned out to be defective, so nobody knows where this ceiling is.
+d1 | The highest score I found is seventy-four, and some of those points may well have come from broken questions. If so, it earned them the way our third student did, by agreeing with the author.
