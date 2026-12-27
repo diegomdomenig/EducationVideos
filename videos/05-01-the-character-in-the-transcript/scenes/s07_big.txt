@@ -1,0 +1,4 @@
+a1 | So how far does a page get you with a big model? In 2023, Bill Yuchen Lin and colleagues put one page of about a thousand tokens in front of a base model with seventy billion weights.
+a2 | Then they compared it with the official chat version, which had been trained for exactly this job. On a hundred questions, how do you think the page did?
+b1 | Three times out of four, people called it a tie. It was a small test, and a later study with a different one found training ahead, but that's a lot for something that never touched a weight.
+b2 | The trouble is that the page has to be there in front of every question.

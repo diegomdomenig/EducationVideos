@@ -1,0 +1,7 @@
+a1 | Here's one way to do it. We say that this is a conversation between a visitor and a helpful assistant.
+a2 | Then we make up how it begins. The visitor asks about the largest planet, and who wrote Hamlet, and gets a proper answer both times.
+a3 | Then comes our question about France, and the last thing on the page is the word "Assistant", with a colon, and nothing after it.
+b1 | Now we ask a hundred times again, and the novels are gone. Nearly every reply is one short answer, from somebody who's been asked something.
+b2 | One says that the capital of France is Paris, another says that it's Louis the Fourteenth, and a third one says, "It's called Rome, but that might be an exaggeration."
+c1 | Paris comes up a bit more often now, in twenty-eight out of a hundred, but the model hasn't become any wiser. It has the same numbers in it as before, and our page doesn't say a word about the answer.
+c2 | What did change is who's talking. The page decides that, and the weights decide how much they know.

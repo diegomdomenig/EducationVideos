@@ -1,0 +1,5 @@
+a1 | If the assistant is a character, we should be able to write a different one. So let's have our visitor talk to a grumpy guard, who, as the page says, never answers a question.
+a2 | Asked about the largest planet, he says, "How should I know? Go away." And about Hamlet, "Do I look like a library to you?"
+b1 | Then we ask about France, a hundred times. One guard says, "How should I know? The capital of France is London." And another one asks back, "Is Paris the only city you know of?"
+c1 | Only six of the hundred mention Paris now, against twenty-eight for the assistant. That's no surprise, since the page told him not to answer. But nothing happened to the model, so what you hear from a character isn't everything that the machine has in it.
+d1 | I'd keep that in mind with any chatbot, because what it says about itself, and how sure it sounds, is also said by a character. It's a way of looking at it, not a proven theory, but we'll need it more than once.

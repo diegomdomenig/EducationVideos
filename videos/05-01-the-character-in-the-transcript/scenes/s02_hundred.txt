@@ -1,0 +1,6 @@
+a1 | Let's try it with GPT-2, which is small enough to run ourselves. We ask it for the capital of France a hundred times, and roll the dice for every word, as we did in the first part.
+b1 | In one reply, somebody asks "Where is the emperor?", and we learn that her voice sounded faintly wet. Another one turns into a list of tall buildings.
+b2 | And this is my favourite: "Well, the capital of France is Paris, which is completely, absolutely insignificant."
+c1 | Only seventeen out of a hundred so much as mention Paris. But look at what these texts are. The novel, the essay and the table of buildings are all pages on which our question might have stood.
+c2 | All the model has is those few words, so it has to guess what it's a page of.
+d1 | So what if we leave the model alone, and the question too, and write something in front of it? What would you put there, so that the likeliest way to go on is a good answer?

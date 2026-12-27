@@ -1,0 +1,3 @@
+a1 | So where does the one who answers you come from? My best guess is that they were on the pages from the start, because people have always asked each other for help on the web.
+a2 | A model that has learned to continue all of that can continue those pages too, as long as it's given one that calls for it.
+b1 | But that's like leaving somebody the same note every morning. Couldn't we show the model a pile of good conversations just once, and let it change the weights, so that this is simply who turns up?

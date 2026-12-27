@@ -1,0 +1,8 @@
+a1 | But we've stopped too early. The assistant may have finished its sentence, but for the model, the page goes on. What do you think it writes next?
+b1 | In ninety-nine of our hundred replies, it writes "Visitor", and then, nearly always, it makes up your next question for you.
+b2 | "Are you a poet or a mathematician?", it asks here, and the assistant says "Both", and so it would go on all day.
+c1 | I think that tells us who's been answering. We like to say that the model is the assistant and we're the visitor, but the model has been writing both of them. It's more like the author of the page, and the assistant is a character in it.
+c2 | That doesn't tell us whether there's anybody behind the page. It only keeps apart what writes and who speaks.
+d1 | In 2021, a year before ChatGPT, a team at Anthropic made an assistant in much the same way, by putting fourteen made-up conversations in front of a base model.
+d2 | The visitor was called "Human" there, and the sign that the assistant had finished was that the model began to write the word "Human". At that point, the program cut it off, and handed the keyboard to you.
+e1 | So when you type into a chat like that, you're filling in the lines that the model would otherwise have written for you.

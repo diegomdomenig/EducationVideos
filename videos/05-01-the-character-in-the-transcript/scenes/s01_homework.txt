@@ -1,0 +1,7 @@
+a1 | Here's a small writing task that somebody gave to GPT-3. "Write a short story about a frog who travels back in time to ancient Greece."
+b1 | It came back with three more. One goes, "Write a story about a child who would like to know everything about the games of the gods, and who ends up in one of their stories."
+b2 | And another one, "Write a story about a child who is sent to school, and has an imaginary friend who lets him travel through time."
+c1 | There's no story, and no frog either. It took our task for a piece of homework, and wrote the rest of the sheet.
+c2 | It isn't being difficult. What we've built so far in this series is a machine that continues a page, and a page that begins with a writing task quite often goes on with the next one.
+d1 | But if you ask a chatbot for a frog, you do get a frog, so somebody in there is answering you. This part is about where that somebody comes from, and how it gets better at what it does.
+d2 | And the first step doesn't change a single number in the machine.

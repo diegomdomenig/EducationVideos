@@ -1,0 +1,11 @@
+a1 | In a chatbot today, your message sits in one bubble and the reply in another, so you'd think that the two sides go in separately.
+a2 | Let's take the window off. For Llama 3, Meta has published what's behind it, and it's one strip of tokens.
+b1 | Where we wrote "Visitor" and a colon, there's now a marker, the word "user", and another marker, and then come your words. After them, there's a tile that means this turn is over.
+b2 | Then the assistant is announced in the same way, and the model carries on from there. When it's done, it writes that last tile itself, and the program stops, so that's what the scissors have turned into.
+b3 | A model has to be trained to know these markers, and that's for the next video. But it's still one page being continued.
+c1 | And right at the front, there's something the window hadn't shown us. "You are a helpful assistant" is what's called a system prompt, which sounds like a switch somewhere in the machine, but it's a few more words on the same strip, like the first line of our page.
+d1 | The colours are mine, though, and there's no second channel that tells the model who's talking. All it gets is these twenty-eight numbers in a row, and it has to work out from them who said what.
+e1 | So if all it takes to end my turn is a marker, could I type one myself, and go on as somebody else?
+f1 | In the code that Meta published, you can't. The real marker is a single token, and typing never produces it, because the same characters are cut up like any other text, into seven ordinary ones.
+f2 | But a less careful program, which puts everything into one text before it splits that into tokens, would turn what you typed into the real thing.
+g1 | And even with good markers, your words lie on the same strip as the instructions, and so does any web page you paste in.
