@@ -116,7 +116,12 @@ if __name__ == "__main__":
     few = (2 if draft else MACS) if mac else -(-len(jobs) // (3 if draft else 2))        # a scene gets a machine to itself while GitHub has enough of them; otherwise two or three share one
     workers = [[] for _ in range(min(few if mac or draft else max(few, idle()), len(jobs)))]
     for j in sorted(jobs, key=lambda j: -j["seconds"]): min(workers, key=lambda w: sum(x["seconds"] for x in w)).append(j)
-    sha = snapshot(video, {"workers": workers, "draft": draft}, extra, base); run("git", "-c", "http.postBuffer=157286400", "push", "--quiet", "--force", "origin", f"{sha}:refs/heads/{BRANCH}"); print(f"sent {len(jobs)} scenes to {len(workers)} machines", flush=True)
+    sha = snapshot(video, {"workers": workers, "draft": draft}, extra, base); send = ["git", "-c", "http.postBuffer=157286400", "push", "--quiet", "--force", "origin", f"{sha}:refs/heads/{BRANCH}"]
+    for wait in (3, 8, 20):        # another video's push in the same moment makes GitHub refuse this one
+        if not subprocess.run(send, cwd=ROOT, capture_output=True).returncode: break
+        time.sleep(wait)
+    else: run(*send)
+    print(f"sent {len(jobs)} scenes to {len(workers)} machines", flush=True)
     rid, bad, t1 = None, [], time.time()
     while not rid: time.sleep(5); rid = run("gh", "run", "list", "--workflow", f"{BRANCH}.yml", "--commit", sha, "--json", "databaseId", "-q", ".[0].databaseId", check=False); time.time() - t1 < 300 or sys.exit("no run seen on GitHub after five minutes; look at `gh run list` before sending again")
     while True:
