@@ -1,0 +1,9 @@
+a1 | Let's go back to our booth, and this time, you do the repair. You might say that if the number falls below zero, the board shows zero, and that's what I would've written, too.
+b1 | But the lamp stays dark, because this test doesn't even look at your board.
+b2 | It asks for a piece of code by the name of "never below zero", because that's what the person who first repaired it had called theirs, and nobody told you.
+c1 | The real exam has cases like that. OpenAI took a hundred and thirty-eight problems that one of its models kept failing, and in fifty-nine percent of them, the engineers who checked blamed the test or the description.
+c2 | That isn't fifty-nine percent of the whole exam, because only the troublesome ones had been picked.
+d1 | But it still makes eighty-two problems out of five hundred that are next to impossible to pass, they say, however good you are.
+d2 | By my own sum, that leaves a perfect programmer at about eighty-four.
+e1 | By September, the best score was ninety-seven, by a model from Anthropic, the company whose model helps me make this series.
+e2 | And you've met that before, in the exam with the wrong answers.

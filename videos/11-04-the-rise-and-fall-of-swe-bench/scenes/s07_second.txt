@@ -1,0 +1,11 @@
+a1 | Now suppose that all of this is mended, so your board says zero, and the lamp is on.
+a2 | But then the person who looks after this program, the maintainer, opens your repair and turns it down. Can you see why? It was there in the very first picture.
+b1 | The booth has sold a hundred and three tickets for a hundred seats. There were two left, a family of five came along, and the program sold them all five.
+b2 | The board was the only part that told us, and we've taught it to keep quiet.
+c1 | So what would real maintainers say? The research organisation meter asked four of them to judge nearly three hundred repairs by AI that had passed the tests, without telling them who'd written what.
+c2 | Mixed in were forty-seven repairs by people, all of them once accepted into the real project. How many of those got through this time?
+d1 | It was only about two out of three, so maintainers are strict, and there's some chance in what they decide.
+d2 | Meter allowed for that, and still found that roughly half of the AI's passing repairs would've been turned down. Some were only untidy, but others didn't solve the problem.
+e1 | So there's a second tower. On this one, a hundred means that your repairs get accepted as often as a person's, and on average, the models stood twenty-four points lower.
+e2 | But it was going up too, if not at every step, so there was real progress.
+f1 | And these models got a single try, without the comments that a person would get, which is why meter doesn't call this a limit on what they can do.

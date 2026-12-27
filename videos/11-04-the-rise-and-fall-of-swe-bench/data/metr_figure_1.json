@@ -1,0 +1,8 @@
+{
+  "source": "METR, 10 March 2026, Many SWE-bench-Passing PRs Would Not Be Merged into Main, Figure 1. Read off the picture by eye, about 1 point either way.",
+  "unit": "percent of the golden baseline (tests: 100 percent of human repairs pass; maintainers: 68 percent)",
+  "models": ["Claude 3.5 Sonnet (Old)", "Claude 3.7 Sonnet", "Claude 4 Opus", "GPT-5", "Claude 4.5 Sonnet"],
+  "tests": [33, 57, 66, 65, 67],
+  "maintainers": [14, 42, 40, 27, 45],
+  "check": "mean gap of these readings 24.0, METR gives 24.2 (standard error 2.7)"
+}

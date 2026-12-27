@@ -1,0 +1,6 @@
+a1 | If you had to examine a programmer, you could make up some exercises, but those tend to be tidy, and real programs aren't. In 2023, a team led from Princeton noticed that a better exam had already been written.
+b1 | When somebody reports a bug in a public project, somebody else repairs it, and if they're careful, they add a test, so that the same bug can't slip back in.
+c1 | So you wind the project back to the day before, give the model the report and the program, and keep the test to yourself. If it passes after the model's repair, the lamp goes on.
+d1 | They collected more than two thousand of these.
+d2 | The best result came from Claude two, by Anthropic. It had to answer in one go. How many lamps do you think it lit?
+e1 | Not quite two in a hundred.

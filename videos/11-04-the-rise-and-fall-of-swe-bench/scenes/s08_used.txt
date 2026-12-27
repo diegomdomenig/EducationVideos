@@ -1,0 +1,12 @@
+a1 | OpenAI had recommended a harder exam, called swee bench Pro.
+a2 | But in July, by its own estimate, about thirty percent of that one was broken as well, and it took its advice back.
+b1 | Its makers mended it, and when the cleaner version came out in October, the best model, again one of Anthropic's, already got ninety-nine percent.
+b2 | And it still only asks what the first tower asks.
+c1 | One newer exam does ask the second question.
+c2 | Maintainers write down what they'd insist on, and when it came out, the best model scored just under half.
+d1 | So does a high score settle it? The people who built swee bench said no in 2023, when the best score was still two percent.
+d2 | Relying on the tests alone, they wrote, is "insufficient to guarantee reliable performance".
+e1 | While the scores were low, they told us a great deal. Now the question that matters has moved to the other tower.
+e2 | I wouldn't call that a failure. It was a good exam, and we've used it up.
+f1 | And we only know this because the problems, the answers and many of the runs were public, which is how they leaked, and also how the mistakes were found.
+g1 | So what do you do with a famous report that's full of high scores, and leaves a good deal out?

@@ -1,0 +1,6 @@
+a1 | This is the ticket booth of a little circus, and there's something wrong with its board, because it says that there are minus three seats left.
+a2 | Somebody has reported the bug, and an AI has sent in a very short repair, which simply drops the minus sign.
+b1 | The test for this bug checks that the number is never below zero. Unlike the one in our cinema, this test is happy, and the lamp goes on. Would you have accepted the repair?
+c1 | I hope not, because those three seats don't exist, and now, with every ticket that the booth sells, there's one more seat left.
+d1 | But for more than two years, lamps like this one were how people kept score of AI that writes programs.
+d2 | The exam is called swee bench, and I think it was a very good one. So how did it go from impossible to retired so quickly?

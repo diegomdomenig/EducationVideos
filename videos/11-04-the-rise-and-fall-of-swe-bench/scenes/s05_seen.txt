@@ -1,0 +1,9 @@
+a1 | To get that far, the model must have passed most of those eighty-two as well. Perhaps the engineers were too strict, and some of it may be good guessing.
+a2 | But there's another way to know a name that nobody told you, and that's to have seen the answer.
+b1 | The repairs are public, so they can end up in the text that models learn from. OpenAI questioned three models, by Anthropic, Google and itself, and when pressed, each of them could recite details of some repairs from memory.
+b2 | It also found signs that models which had seen a problem were more likely to pass it.
+c1 | So is the whole climb nothing but memory?
+c2 | To find out, you'd write a fresh exam of the same kind, and see how far the scores fall.
+d1 | That was done in 2024, though for school mathematics and not for code, with twelve hundred new problems.
+e1 | The worst of the models lost about eight points, and the strongest hardly anything.
+e2 | We can't carry that number over to code. But it does suggest that leaked answers can lift a score without being all there is to it.
