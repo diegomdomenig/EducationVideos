@@ -1,0 +1,4 @@
+a1 | So what does a model get when it's allowed to write? It's nothing that it didn't know before. It gets more climbs, and a sheet of paper to pass on what it's found from one to the next, just what you got when we went through the brackets one by one.
+b1 | It's tempting to say that the written lines are the reasoning. But the work is still done inside, on every climb, and whether the lines are an honest report of it is a question we'll come to later in this part.
+c1 | For now, there's a more pressing problem. If there's a slip near the start of a chain, and nobody notices, it's carried all the way up.
+d1 | But we could ask the same model again, and it may end up with another number. So if you ask it forty times, and the answers don't agree, which one should you believe?

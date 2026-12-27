@@ -1,0 +1,4 @@
+a1 | Here's a little calculation, and I'd like you to say the answer straight away, without working it out.
+b1 | If nothing came, I'm not surprised. Let's go through it together. Three times four is twelve, minus five is seven, and doubled, that's fourteen. Take away eight and you have six, times three is eighteen, minus ten is eight. Four times that is thirty-two, take away nineteen, and we're left with thirteen.
+c1 | Each of those steps was easy, and nobody told you anything new on the way. Still, a moment ago the answer was out of reach, and now you have it.
+d1 | Language models have the same trouble, and very often, writing things down helps them too. So if it isn't knowledge, what does the writing give them?

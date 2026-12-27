@@ -1,0 +1,5 @@
+a1 | In 2022, Jason Wei and colleagues at Google printed a question like the ones you had at school. A cafeteria has twenty-three apples, uses twenty of them for lunch and buys six more, so how many are there now? The model said twenty-seven.
+b1 | They'd shown it an example first, a question with its answer. Then they changed one thing, and wrote out how that answer is reached. And now the model did the same. Twenty-three minus twenty is three, it wrote, three plus six is nine, so the answer is nine.
+c1 | Then they gave a whole test of such problems to the largest model they had. With eight examples that showed only the answers, it solved eighteen out of a hundred. How many will it solve if the same eight come with their lines written out?
+d1 | It solved fifty-seven. They called those lines a chain of thought, and not one weight in the model had changed.
+e1 | A handful of examples can't teach a model how to calculate. What these can do is point at something it's able to do already, which is to write before it answers. But why would writing help?

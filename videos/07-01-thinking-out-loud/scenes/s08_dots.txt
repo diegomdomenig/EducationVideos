@@ -1,0 +1,4 @@
+a1 | Here's one doubt you should have. If every word is another climb, would it do to write anything at all? Jason Wei's team had a model write a row of dots, about as many as there are characters in the calculation.
+b1 | This was a smaller model, which got six or seven problems out of a hundred when it had to answer at once, and fourteen with a chain of thought. With the dots, it was back at six. And it was no better off when it wrote proper lines, but only after its answer.
+c1 | So the extra climbs alone didn't help it. What it writes has to carry a result down to the next one.
+d1 | And some questions have no chain to cut. On problems with a single step, the largest model got ninety-four out of a hundred, whether it wrote or not. And if you ask it for a birthday that it has never come across, you can give it all the paper in the world.

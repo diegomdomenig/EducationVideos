@@ -1,0 +1,3 @@
+a1 | That same year, Takeshi Kojima and colleagues found that you didn't even need the examples. They took another model and a set of easier problems, and when it was simply asked, it got eighteen percent of them right.
+b1 | Then they began its answer for it. With "Abrakadabra", it got about sixteen. And with "Let's think step by step"?
+c1 | Seventy-nine. For a while, people passed that sentence around like a spell. It has aged, though, because many of today's models have been trained to write before they answer.

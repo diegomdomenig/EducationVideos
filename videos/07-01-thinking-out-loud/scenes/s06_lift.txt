@@ -1,0 +1,4 @@
+a1 | So far, that's only my picture. Does it happen in a real model? In 2024, Eden Biran and colleagues found a way to test it without letting the model write a word.
+b1 | They used questions with two steps, such as "The spouse of the performer of Imagine is". You need John Lennon first, and only then can you get to Yoko Ono. And they picked out those where a model knew both halves, and still got the whole wrong.
+c1 | Inside, the first step tended to be settled on the lower floors, and the second one further up. So the researchers took the river from a higher floor, put it back in on a lower one, and let it climb through the same blocks again.
+d1 | They tried many pairs of floors for each question. In the weakest model, one of them gave the right answer for thirty-six out of a hundred, and in the strongest, for sixty-six. With that many tries, some of it may be luck. But it looks as if the knowledge had been there, and the model had run out of floors to use it on.

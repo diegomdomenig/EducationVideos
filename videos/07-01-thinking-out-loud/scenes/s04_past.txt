@@ -1,0 +1,3 @@
+a1 | You may object that the model with the fifty-seven had a hundred and eighteen blocks. But a single step can take many of them, and no two blocks are the same.
+b1 | Suppose the one that's good at doubling sits on the tenth floor, and the number you want to double is only ready on the fiftieth. Then you've gone past it, and a river doesn't flow down.
+c1 | So we can't add floors, and we can't go back. How could a machine like this ever get to the end of a long chain?

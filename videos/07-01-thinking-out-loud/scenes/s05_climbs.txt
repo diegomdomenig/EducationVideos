@@ -1,0 +1,4 @@
+a1 | It has had a way all along, and you saw it when we let GPT-2 write. With every new word, the whole tower runs again from the bottom, with everything written so far lying at its foot.
+b1 | Later words can look back at what was found higher up, but only once they've climbed past that floor themselves. Whatever the model writes down, though, is on the ground floor.
+c1 | Watch what that does to our chain. The first climb gets as far as fourteen, and writes it down. The second one starts from fourteen and gets to eight. The third starts from that eight, and at the top, there's our thirteen.
+d1 | The tower hasn't grown at all, but for our chain, three climbs in a row are as good as a tower three times the height.
