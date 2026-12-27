@@ -1,7 +1,7 @@
 # 2.5 · The Residual Stream
 
 - **Draft 2, after the audit.** Narration is plain text and matches [`scenes/`](scenes)`*.txt`. *Italics* describe the picture. **[pause]** means real silence.
-- The guesses in section 7 are GPT-2 small's own, read out after every block by [`experiments/lens.py`](experiments/lens.py), stored in [`data/lens.json`](data/lens.json). The cup in sections 2 and 3 is a real drawing sent through random, untrained layers by [`experiments/scramble.py`](experiments/scramble.py), stored in [`data/scramble.json`](data/scramble.json), with sizes chosen by hand. Everything else is sourced in [`FACTS.md`](FACTS.md). Invented pictures carry the tag "illustration" on screen.
+- The guesses in section 7 are GPT-2 small's own, read out after every block by [`experiments/lens.py`](experiments/lens.py), stored in [`data/lens.json`](data/lens.json). The cup in sections 2 and 3 is a real drawing sent through random, untrained layers by [`experiments/scramble.py`](experiments/scramble.py), stored in [`data/scramble.npz`](data/scramble.npz), with sizes chosen by hand. Everything else is sourced in [`FACTS.md`](FACTS.md). Invented pictures carry the tag "illustration" on screen.
 
 **Objects that return**
 

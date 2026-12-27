@@ -2,6 +2,11 @@
 import json, pathlib, re, sys
 import numpy as np
 HERE = pathlib.Path(__file__).resolve().parent; DATA = HERE.parent / "data"; sys.path[:0] = [str(HERE), str(HERE.parents[2] / "tools")]; sys.path.append(str(HERE.parents[1] / "02-01-the-whole-machine" / "scenes"))
+import style
+def _words(s, size=26, color="#F5F5F5", weight="MEDIUM", **k):
+    """style.words, but Pango never gets a line so wide that it breaks it in two."""
+    z = 4 if len(s) * size < 700 else 2 if len(s) * size < 1500 else 1; return style.Text(s, font=style.FONT, font_size=size * z, color=color, weight=weight, **k).scale(1 / z)
+style.words = _words
 from style import *
 import machine
 from machine import Machine, XS, PITCH, G0, G1, M0, M1, HIGH, ROOF, ARCS
@@ -46,7 +51,7 @@ def tile(s, x=0., y=0., color=INK, size=30, h=.72, w=None, fill=NODE, text=None)
 
 def plate(s, x, y, size=30, color=INK, edge=EDGE):
     """A name on a dark plate, readable in front of the rivers."""
-    t = label(s, x, y - .0034 * size, size, color); return VGroup(RoundedRectangle(width=t.width + .5, height=size * .0215 + .12, corner_radius=.1, stroke_color=edge, stroke_width=1.6, fill_color="#0E1017", fill_opacity=.93).move_to([x, y, 0]), t).set_z_index(6)
+    t = label(s, x, y - .0034 * size, size, color); return VGroup(RoundedRectangle(width=t.width + .22 + .009 * size, height=size * .0215 + .12, corner_radius=.1, stroke_color=edge, stroke_width=1.6, fill_color="#0E1017", fill_opacity=.93).move_to([x, y, 0]), t).set_z_index(6)
 
 
 def blame(a, b, width=3.5, tip=.13, opacity=1.):
@@ -57,6 +62,7 @@ def blame(a, b, width=3.5, tip=.13, opacity=1.):
 
 def plus(x, y, r=.2, z=5): return VGroup(Circle(r, stroke_color=FOAM, stroke_width=3, fill_color="#173A86", fill_opacity=1), Line([-r * .5, 0, 0], [r * .5, 0, 0], color=FOAM, stroke_width=4), Line([0, -r * .5, 0], [0, r * .5, 0], color=FOAM, stroke_width=4)).move_to([x, y, 0]).set_z_index(z)
 def bend(x, y, s=1., color=INK, w=6): return polyline([[-.5, -.22], [0, -.22], [.46, .34]], color, w).scale(s).move_to([x, y, 0])
+def nudge(m, k=1.12): return m.animate(rate_func=there_and_back).scale(k)
 def lift(a, b, color=INK, w=7, tw=.5): return ShowPassingFlash(Line(a, b, color=color, stroke_width=w).set_z_index(6), time_width=tw)
 
 
@@ -140,8 +146,8 @@ class Cup(Group):
 # ---- one river on its own, painted like the ones in machine.py
 class River(ImageMobject):
     """Water between y0 and y1. level, bright, top, foot and wide can be animated: r.to("top", 3)."""
-    def __init__(self, x, y0=-4.4, y1=4.4, w=.52, gold=False, seed=6, start=0., level=1., bright=0., top=None, foot=None, pad=.5, wmax=None):
-        self.box, self.seed, self.gold, self.now, self.last = (x, y0, y1), seed, gold, start, None; self.v = {k: ValueTracker(float(a)) for k, a in dict(level=level, bright=bright, top=y1 if top is None else top, foot=y0 if foot is None else foot, wide=w, pulse=0., pulsey=y0).items()}; self.px = config.pixel_height / 8; self.W, self.H = int(((wmax or w) + 2 * pad) * self.px), int((y1 - y0) * self.px)
+    def __init__(self, x, y0=-4.4, y1=4.4, w=.52, gold=False, seed=6, start=0., level=1., bright=0., top=None, foot=None, pad=.5, wmax=None, off=None):
+        self.box, self.seed, self.gold, self.now, self.off = (x, y0, y1), seed, gold, start, 131 * seed if off is None else off; self.v = {k: ValueTracker(float(a)) for k, a in dict(level=level, bright=bright, top=y1 if top is None else top, foot=y0 if foot is None else foot, wide=w, pulse=0., pulsey=y0).items()}; self.px = config.pixel_height / 8; self.W, self.H = int(((wmax or w) + 2 * pad) * self.px), int((y1 - y0) * self.px)
         super().__init__(np.zeros((self.H, self.W, 4), np.uint8), scale_to_resolution=config.pixel_height); self.stretch_to_fit_height(y1 - y0).stretch_to_fit_width(self.W / self.px).move_to([x, (y0 + y1) / 2, 0]); self.fresh(); self.add_updater(lambda m, dt: m.fresh(dt))
 
     def to(self, k, x): return self.v[k].animate.set_value(x)
@@ -149,7 +155,7 @@ class River(ImageMobject):
 
     def fresh(self, dt=0.):
         self.now += dt; _, y0, y1 = self.box; lv, up, top, foot, wide, pu, py = (self.v[k].get_value() for k in ("level", "bright", "top", "foot", "wide", "pulse", "pulsey")); half = max(wide, .01) / 2; d = (np.arange(self.W) + .5 - self.W / 2) / self.px; y = y1 - (np.arange(self.H) + .5) / self.px; u = np.clip(d / half, -1, 1); z = max(wide, .1) / .26; up = (up + pu * 1.6 * np.exp(-((y - py) / .8) ** 2))[:, None]
-        fy = (y[:, None] / z - self.now * .62) * 92 + 131 * self.seed; i0 = np.floor(fy).astype(int); fr = (fy - i0).astype(np.float32); cx = ((u + 1) * 26 + self.seed * 7); c0 = np.floor(cx).astype(int); cf = cx - c0; T = machine.TEX; row = lambda i: T[i % 1024, c0[None] % 64] * (1 - cf) + T[i % 1024, (c0[None] + 1) % 64] * cf; tex = row(i0) * (1 - fr) + row(i0 + 1) * fr
+        fy = (y[:, None] / z - self.now * .62) * 92 + self.off; i0 = np.floor(fy).astype(int); fr = (fy - i0).astype(np.float32); cx = ((u + 1) * 26 + self.seed * 7); c0 = np.floor(cx).astype(int); cf = cx - c0; T = machine.TEX; row = lambda i: T[i % 1024, c0[None] % 64] * (1 - cf) + T[i % 1024, (c0[None] + 1) % 64] * cf; tex = row(i0) * (1 - fr) + row(i0 + 1) * fr
         tone = np.clip(tex * (.42 + .58 * (1 - np.abs(u) ** 2.6))[None] * (1.1 + .28 * up) + .1 * up, 0, 1.25)[..., None]; D, Wt, F = machine.DEEP, machine.WATER, machine.FOAM; col = np.clip(D * .9 + (Wt * 1.08 - D * .9) * np.clip(tone * 1.55, 0, 1) + (F - Wt) * np.clip(tone - .6, 0, 1) * (1.5 + .1 * up[..., None]), 0, 1)
         core = np.clip((half - np.abs(d)) * self.px / 1.3 + .5, 0, 1); halo = np.exp(-np.maximum(np.abs(d) - half, 0) / .085) * .26 * (1 + 1.3 * np.clip(up, 0, 1.5)); ends = (np.clip((y - foot) / .3, 0, 1) * np.clip((top - y) / .3, 0, 1))[:, None]; a = (core[None] + (1 - core)[None] * halo) * ends * lv
         out = np.zeros((self.H, self.W, 4)); out[..., :3] = col * core[None, :, None] + Wt * (1 - core)[None, :, None]; out[..., 3] = a
@@ -207,3 +213,8 @@ def page(lines, w, h, x, y, size=40, gap=.72, top=.75, bars=5):
 
 
 def mark(line, color="#F2C94C"): return highlight(line, color, .8).set_z_index(2)
+
+
+def strip(x, y, w, h, seed, n=28, k=1.):
+    """A list of numbers as one row of grey cells. Returns an image; its values are in .val."""
+    v = np.random.default_rng(seed).normal(0, 1, n) if np.isscalar(seed) else np.asarray(seed); Q = 6; a = np.repeat(np.clip(.42 + .24 * v * k, .10, 1), Q); a[::Q] = .0; out = np.ones((1, n * Q, 4)); out[0, :, :3] = a[:, None] * np.array([.97, .98, 1.]); m = Pixels(lambda t: out, x, y, w, h); m.clear_updaters(); m.val = v; return m

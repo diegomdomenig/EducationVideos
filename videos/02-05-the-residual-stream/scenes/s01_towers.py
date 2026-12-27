@@ -2,13 +2,14 @@
 from kit import *
 T = dict(a1=0.3, a2=6.8, a3=12.5, b1=17.2, b2=20.9, b3=26.5, b4=32.9, c1=37.7, c2=45.0, d1=50.5, d2=55.7, d3=61.9, e1=68.1, e2=71.6, e3=73.9)
 END = 80.4
+MUSIC = [(0, 0.45), (14, 0.3), (17, 0.6), (33, 0.4), (50, 0.5), (57, 0.65), (66, 0.4), (68, 0.7), (73, 0.5)]
 class Towers(VoiceScene):
     T, sid = T, "s01_towers"
     def construct(self):
         on, t = self.on, self.t; Y0, ST = -3.2, .1125
         def pair(x1, x2, w): return Tower(20, x1, Y0, ST, w), Tower(56, x2, Y0, ST, w)
         short, tall = pair(.55, 4.6, 3.1); n1 = label("20 layers", .55, short.top + .24, 34, INK); n2 = label("56 layers", 4.6, tall.top + .16, 34, INK)
-        kinds = ("frog", "truck", "ship"); pics = Group(*[picture(k, -5.1, 2.35 - 2.35 * i, 2.0) for i, k in enumerate(kinds)]); names = VGroup(*[left_of(k, -3.85, 2.27 - 2.35 * i, 34, INK) for i, k in enumerate(kinds)]); src = cite("He, Zhang, Ren & Sun 2015")
+        kinds = ("frog", "truck", "ship"); pics = Group(*[picture(k, -5.1, 2.35 - 2.35 * i, 2.0) for i, k in enumerate(kinds)]); names = VGroup(*[left_of(k, -3.85, 2.27 - 2.35 * i, 34, INK) for i, k in enumerate(kinds)]); src = cite("redrawn from He, Zhang, Ren & Sun 2015, Figure 1")
         self.add(short, tall); self.play(FadeIn(pics), run_time=.35)
         def send(i, run=.9):
             c = [pics[i].copy() for _ in (0, 1)]; [x.set_z_index(3) for x in c]; self.play(*[x.animate(path_arc=.9).scale(.3).move_to([tw.x, Y0 - .28, 0]) for x, tw in zip(c, (short, tall))], run_time=run); self.play(*[x.animate.scale(.4).move_to([tw.x, Y0 + .1, 0]).set_opacity(0) for x, tw in zip(c, (short, tall))], glow_up(short, .75), glow_up(tall, .75), run_time=.75); self.remove(*c)
