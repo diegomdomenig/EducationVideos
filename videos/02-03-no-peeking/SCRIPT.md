@@ -23,7 +23,7 @@ Let's train the machine, built from last video's formula exactly as we wrote it 
 
 This time the sentence is already finished, so we know what comes after every word, and we can score all thirteen guesses at once and pass the blame down from each of them.
 
-*The loss chart. At its left edge sixteen empty places for bricks, filled to the height of the curve. Tag: "illustration: a sketch, nothing was trained".*
+*The bars fall into a column of sixteen places for bricks, at the left edge of the loss chart. A faint line shows "what we'd hope for". Tag: "illustration: a sketch, nothing was trained".*
 
 I've sketched this run rather than trained it, but the trouble it's heading for is real. Training time runs across, and going up is the average surprise per word, with one gold brick for each bit.
 
@@ -43,7 +43,7 @@ So before we celebrate, what would you check? You may have a suspicion already, 
 
 ## 2 · Three tests
 
-*A pile of pages, highlighted line by line, and a stack with a sliver in it. The pile slides away and a page with a gold edge comes in. The sliver doesn't change. Tag for the whole section: "illustration".*
+*A pile of pages, highlighted line by line, and a stack with a sliver in it. A light reads line by line, and the stack answers each time. The pile slides away and a page with a gold edge comes in. The average stays at 0.1. Tag for the whole section: "illustration".*
 
 With our letter machine, we learned to ask which text a loss was measured on, because a machine can learn its pages by heart. So let's give this one a page it has never seen, where a good memory won't help.
 
@@ -147,7 +147,7 @@ Now look at the squares that are left. The first row sees only "She", and has to
 
 Those are the squares where the machine used to look, and now they're the questions.
 
-*A closed machine and a counter. Thirteen strips go through, one by one. Then the whole sentence, once.*
+*A block of 2.1's machine and a counter. Thirteen pieces of the sentence rise through it, one by one. Then the whole sentence, once.*
 
 Without the mask, we'd have to do that by hand, cutting the sentence after every word and sending each piece through on its own, which makes thirteen trips. With it, one trip is enough.
 
@@ -159,7 +159,7 @@ The river over "water" can't tell whether the text goes on or stops there, so it
 
 So scoring every guess at once is fine after all, and it scales. A text of a thousand tokens gives us about a thousand exercises, all marked in a single pass.
 
-*Above, a strip that appears word by word: "when it writes". Below, the same strip all at once, with beams to the left: "when it trains".*
+*Above, seven words that light up one by one: "when it writes". Below, the same words light up all at once, with beams to the left: "when it trains".*
 
 When people say that such a model goes from left to right, one word at a time, that's true of how it writes. But in training all the words go in together, and the mask only decides who may look at whom.
 
@@ -179,13 +179,13 @@ Here's a well-known test of common sense, with a real suitcase this time, and no
 
 It was the trophy. But if you change the last word to "small", it's the suitcase.
 
-*Rivers over every word. The one over "it" has a question mark.*
+*Rivers over every word, with a red wall to the right of "it". Its river searches to the left and is left with two: "trophy" and "suitcase".*
 
 Now our machine takes in this sentence, with its mask on. In the river above the word "it", can it have worked out which one is meant?
 
 **[pause, four seconds]**
 
-*Everything after "it" goes dark. Then both sentences, one above the other, and the same numbers over both "it"s. Then two pairs of scales, leaning the same way.*
+*A beam towards "big" stops at the wall. Then both sentences, one above the other, and the same numbers over both "it"s. Then two pairs of scales, leaning the same way.*
 
 It can't, because the answer hangs on the last word, and that's in the dark. Up to "it", the two sentences are the same, so the two rivers are the same as well, digit for digit, in every block. The machine may lean towards one of the two, but it has to lean the same way both times.
 
@@ -195,7 +195,7 @@ You and I would go back and correct our idea of "it", but the machine never goes
 
 If it works out the puzzle at all, it does so further on, in the river over "big" or in one after it, which can see the trophy, the suitcase and "it".
 
-*The sentence's grid. A last row and column are added, and the earlier rows stand still.*
+*The sentence's grid. A last row and column are added, and the earlier rows stand still. A gold square runs along the new row only.*
 
 So with the mask on, a word's river never depends on what comes after it, and when the text grows, nothing that's already there has to change. Keep that in mind, because later on it will save us a great deal of work.
 
@@ -209,7 +209,7 @@ Let's train the machine once more, with the mask on. The curve comes down, slows
 
 But on random words it pays the full price, as an honest guesser should.
 
-*GPT-2's real bars over "was": full 11.8%, empty 8.5%, filled 4.4%, completely 3.9%, clear 3.3%.*
+*Five restless grey bars settle into GPT-2's real ones over "was": full 11.8%, empty 8.5%, filled 4.4%, completely 3.9%, clear 3.3%.*
 
 And at the end of our sentence, a machine trained like this does have something to say. GPT-2 was trained with a mask, and its favourite is "full".
 
@@ -217,7 +217,7 @@ And at the end of our sentence, a machine trained like this does have something 
 
 The first machine only had a better score because it was playing a different game. So when a result looks too good, it's worth asking what the machine could see.
 
-*The formula with a dashed hole where the division belongs. Below it, ten soft shares that sharpen into one spike.*
+*The formula with a dashed hole where the division belongs. Below it, ten scores that keep growing, and their shares, which tip over into one spike.*
 
 There's still a hole in our formula, where the paper divides by something and we didn't. It looks like a detail, but as the lists of numbers get longer, that softmax gets more and more sure of itself, and sometimes it has no reason to be.
 

@@ -6,6 +6,7 @@ import json, pathlib, sys
 import numpy as np
 HERE = pathlib.Path(__file__).resolve().parent; DATA = HERE.parent / "data"; sys.path[:0] = [str(HERE.parents[2] / "tools"), str(HERE.parents[1] / "02-01-the-whole-machine" / "scenes")]
 from style import *
+from machine import Paint, defaults, NIGHT, XS as RX
 from scipy.ndimage import gaussian_filter
 
 ORANGE, TEAL, VIOLET, BLUE, SOFT, PANEL, WARM = "#FF9F43", "#1FA59A", "#C39BFF", "#3B82F6", "#B9C0D0", "#1B1F2B", "#FFF6DA"
@@ -25,8 +26,9 @@ def everything_out(scene, *keep, t=.45):
     if out: scene.play(*[FadeOut(o) for o in out], run_time=t)
 
 
-def redraw(make):
-    g = VGroup(); g.add_updater(lambda q: q.become(make())); return g.update()
+def redraw(make, clock=False):
+    """Made afresh for every frame. clock=True: it moves with time, so it also runs while nothing else does. The copies Manim makes for a fade are left alone, or it would jump."""
+    g = VGroup(); paint = lambda q: q.become(make()) if q is g else q; g.add_updater((lambda q, dt: paint(q)) if clock else (lambda q: paint(q))); return g.update()
 
 
 def tile(s, x, y, color=INK, size=28, h=.62, w=None, fill=PANEL, width=2, ink=None):
@@ -78,17 +80,20 @@ def beam(x0, x1, y, w=1., color=WARM, lift=None, most=8.):
     lift = lift or .5 + .25 * abs(x0 - x1); c = CubicBezier(A(x0, y), A(x0 + (x1 - x0) * .12, y + lift), A(x0 + (x1 - x0) * .88, y + lift), A(x1, y), stroke_color=color, stroke_width=1.2 + most * w, stroke_opacity=.35 + .6 * w); return VGroup(c.copy().set_stroke(color, (1.2 + most * w) * 2.4, .1), c)
 
 
-def stream(x, y0, y1, scene, w=.3, level=1., edge=None):
-    """A small river seen from the side, with soft light moving up inside it. level may be a ValueTracker."""
-    lv = level.get_value if isinstance(level, ValueTracker) else lambda: level
-    def make():
-        t, L = scene.renderer.time, lv(); g = VGroup(Rectangle(width=w, height=y1 - y0, stroke_width=0, fill_color=BLUE, fill_opacity=.72 * L).move_to([x, (y0 + y1) / 2, 0]))
-        for k in range(4):
-            c = y0 + ((t * .55 + k * (y1 - y0) / 4) % (y1 - y0)); a, z = max(y0, c - .4), min(y1, c + .4)
-            if z - a > .1: q = x + w * .2 * np.sin(k * 2.); g.add(Line(A(q, a), A(q, z), stroke_width=5 * w / .3, color="#B9D7FF", stroke_opacity=.36 * L * np.sin(PI * np.clip((c - y0) / (y1 - y0), 0, 1))))
-        if edge: g.add(Line(A(x + w / 2 + .03, y0), A(x + w / 2 + .03, y1), stroke_width=3, color=edge, stroke_opacity=L))
-        return g
-    return redraw(make)
+class River(ImageMobject):
+    """One river of 2.1's machine, cut out and set between y0 and y1. level may be a ValueTracker; edge gives it the gold bank of the last river."""
+    def __init__(self, x, y0, y1, scene, w, level, edge):
+        self.clock, self.z, self.px = lambda: scene.renderer.time, w / .26, config.pixel_height / 8; self.level = (lambda: level.get_value()) if isinstance(level, ValueTracker) else lambda: level
+        k = 12 if edge else int(abs(x) * 7.3) % 12; W, H = int(.94 * self.z * self.px), int((y1 - y0) * self.px); self.paint = Paint(W, H); self.paint.u = config.pixel_height / 1080
+        self.state = defaults() | dict(shell=0., camx=RX[k], cam=(y0 + y1) / 2 / self.z, zoom=self.px * self.z * 8 / H, foot=y0 / self.z - .28, top=y1 / self.z, gold=1. if edge else 0.)
+        super().__init__(self.picture(), scale_to_resolution=config.pixel_height); self.stretch_to_fit_height(H / self.px).stretch_to_fit_width(W / self.px).move_to([x, (y0 + y1) / 2, 0]); self.me = id(self); self.add_updater(lambda m, dt: setattr(m, "pixel_array", m.picture()) if m.me == id(m) else None)
+
+    def picture(self):
+        a = np.clip(self.paint(self.state | {"water": float(self.level())}, self.clock()), 0, 1); o = np.clip(((a - NIGHT) / (1 - NIGHT)).max(-1), 0, 1); c = NIGHT + (a - NIGHT) / np.maximum(o, 1e-3)[..., None]
+        return (np.dstack([np.clip(c, 0, 1), o]) * 255 + .5).astype(np.uint8)
+
+
+def stream(x, y0, y1, scene, w=.3, level=1., edge=None): return River(x, y0, y1, scene, w, level, edge)
 
 
 # ---- the grid
@@ -99,16 +104,18 @@ class Grid(ImageMobject):
     night  0 to 1: the dark comes in from the upper right      may   an even pale tone on every allowed square
     quiz   gold rims on the square after each row's last word  fill  gold inside them           gap   space between the rows
     cols   how many columns are on show
+    dx     slides the whole grid to the side
     mix    0: looks scattered at random, 1: the attention given (default: the cheat)"""
     def __init__(self, x=-4.3, y=2.72, s=.44, n=13, m=13, att=None, **v):
-        self.x0, self.y0, self.s, self.n, self.m = x, y, s, n, m; W = np.zeros((n, m)); cheat = np.array(MASK["cheat"]["grid"])
+        self.xb, self.y0, self.s, self.n, self.m = x, y, s, n, m; W = np.zeros((n, m)); cheat = np.array(MASK["cheat"]["grid"])
         if att is None: W[:min(n, 13), :min(13, m)] = cheat[:n, :m]
         else: W[:] = att
         self.W = W; r = np.random.default_rng(8); q = r.dirichlet(np.ones(m) * .45, n); self.R = q
-        base = dict(level=1., att=1., night=0., may=0., quiz=0., fill=0., gap=0., mix=1., cols=99.) | {f"a{i}": 1. for i in range(n)} | {f"f{i}": 1. for i in range(n)}; self.v = {k: ValueTracker(float(z)) for k, z in (base | v).items()}
+        base = dict(level=1., att=1., night=0., may=0., quiz=0., fill=0., gap=0., mix=1., cols=99., dx=0.) | {f"a{i}": 1. for i in range(n)} | {f"f{i}": 1. for i in range(n)}; self.v = {k: ValueTracker(float(z)) for k, z in (base | v).items()}
         self.px = config.pixel_height / 8; self.bx0, self.bx1 = x - .35, x + m * s + .35; self.w_ = int((self.bx1 - self.bx0) * self.px); self.h_ = config.pixel_height; self.last = None
         super().__init__(np.zeros((self.h_, self.w_, 4), np.uint8), scale_to_resolution=config.pixel_height); self.stretch_to_fit_height(8).stretch_to_fit_width(self.w_ / self.px).move_to([(self.bx0 + self.bx1) / 2, 0, 0]); self.fresh(); self.add_updater(lambda m, dt: m.fresh())
 
+    x0 = property(lambda self: self.xb + self["dx"])
     def __getitem__(self, k): return self.v[k].get_value()
     def to(self, k, z): return self.v[k].animate.set_value(z)
     def rows(self, letter, z, but=()): return [self.to(f"{letter}{i}", z) for i in range(self.n) if i not in but]
@@ -119,10 +126,10 @@ class Grid(ImageMobject):
     def fresh(self):
         now = tuple(t.get_value() for t in self.v.values())
         if now == self.last: return self
-        self.last = now; g = self.__getitem__; n, m, s, px = self.n, self.m, self.s, self.px; I, J = np.mgrid[:n, :m]; light = (self.W * g("mix") + self.R * (1 - g("mix"))) * np.array([g(f"a{i}") for i in range(n)])[:, None] * g("att"); row = np.array([g(f"f{i}") for i in range(n)])[:, None]
+        self.last = now; g = self.__getitem__; self.set_x((self.bx0 + self.bx1) / 2 + g("dx")); n, m, s, px = self.n, self.m, self.s, self.px; I, J = np.mgrid[:n, :m]; light = (self.W * g("mix") + self.R * (1 - g("mix"))) * np.array([g(f"a{i}") for i in range(n)])[:, None] * g("att"); row = np.array([g(f"f{i}") for i in range(n)])[:, None]
         future = J > I; reach = (J - I - .0) / m; dark = np.where(future, ease(0, .16, g("night") * 1.16 - (1 - reach)), 0); light = np.clip(light, 0, 1) ** .6 * (1 - dark); base, warm, pale, gold = rgb("#2B3142"), rgb(WARM), rgb("#7F88A0"), rgb(GOLD)
         tone = base + (pale - base) * (g("may") * ~future)[..., None]; col = tone + (warm - tone) * light[..., None]; hole = rgb("#161822"); col = col * (1 - dark[..., None]) + hole * dark[..., None]; q = (J == I + 1); rim = q * g("quiz"); fill = q * g("fill"); col = col * (1 - fill[..., None]) + gold * fill[..., None]
-        yy = 4 - (np.arange(self.h_) + .5) / px; xx = self.bx0 + (np.arange(self.w_) + .5) / px; pitch = s + g("gap"); fi = (self.top() - yy) / pitch; fj = (xx - self.x0) / s; i = np.floor(fi).astype(int); j = np.floor(fj).astype(int); okr, okc = (i >= 0) & (i < n), (j >= 0) & (j < m); i, j = np.clip(i, 0, n - 1), np.clip(j, 0, m - 1)
+        yy = 4 - (np.arange(self.h_) + .5) / px; xx = self.bx0 + (np.arange(self.w_) + .5) / px; pitch = s + g("gap"); fi = (self.top() - yy) / pitch; fj = (xx - self.xb) / s; i = np.floor(fi).astype(int); j = np.floor(fj).astype(int); okr, okc = (i >= 0) & (i < n), (j >= 0) & (j < m); i, j = np.clip(i, 0, n - 1), np.clip(j, 0, m - 1)
         dy = np.abs((fi - i) * pitch - s / 2); dx = np.abs((fj - j) * s - s / 2); half, rad = s * .455, s * .16; qx, qy = dx[None, :] - half + rad, dy[:, None] - half + rad; d = np.hypot(np.maximum(qx, 0), np.maximum(qy, 0)) + np.minimum(np.maximum(qx, qy), 0) - rad
         cover = np.clip(.5 - d * px, 0, 1) * okr[:, None] * okc[None, :]; ix = np.ix_(i, j); c = col[ix]; dk = dark[ix]
         stripe = (((xx[None, :] + yy[:, None]) / .105) % 1 < .16) * dk; c = c + (rgb(WRONG) - c) * (stripe * .42)[..., None]; r = np.clip(1.2 - np.abs(d + .018) * px / (px * .016), 0, 1) * rim[ix]; c = c + (gold - c) * r[..., None]
@@ -134,7 +141,7 @@ def rowlabels(g, ws=SENT, size=21, color=SOFT):
     """Words at the left of the rows. They follow the rows when these move apart."""
     out = VGroup()
     for i, w in enumerate(ws):
-        t = label(w, 0, 0, size, color, "MEDIUM"); t.shift(RIGHT * (g.x0 - .16 - t.get_right()[0])); t.add_updater(lambda q, i=i, b=t.get_center()[1]: q.set_y(g.at(i, 0)[1] - .075 + b)); out.add(t.update())
+        t = label(w, 0, 0, size, color, "MEDIUM"); t.add_updater(lambda q, i=i, b=t.get_center()[1], h=t.width / 2: q.move_to([g.x0 - .16 - h, g.at(i, 0)[1] - .075 + b, 0])); out.add(t.update())
     return out
 
 
