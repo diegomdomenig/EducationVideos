@@ -29,7 +29,7 @@ Use these before inventing new ones. Recognition is half the teaching.
 |---|---|
 | **"She poured water from the bottle into the cup until the cup/bottle was…"** | Attention, the residual stream, the full forward pass (Part 2) |
 | **GPT-2 small**, with its real weights | Every "now in a real model" moment. It runs on a laptop. |
-| **Pocket**, one small model we train ourselves | Pretrained in 3.4, an assistant in 5.2, learns Countdown in 5.4, 5.8 and 7.3 |
+| **Pocket**, one small model we imagine | Its curves and writing are made up and labelled "illustration"; never say we trained or measured it. It reads single characters. Introduced in 3.4, an assistant in 5.2, learns Countdown in 5.4, 5.8 and 7.3 |
 | **Countdown: make 22 from 3, 5, 7** (27 paths, one winner) | The mechanics of reinforcement learning (5.4–5.8, 7.3). For anything about *generalising* or answer length, use many puzzles and Pocket. |
 | **"7 × 8 = ?"** | The KL penalty and a judge that's wrong (6.2) |
 | **The suitcase** as a fixed-size memory | The RNN bottleneck (1.7) and its return (10.7, 10.10). Memory only. |
@@ -39,7 +39,7 @@ Use these before inventing new ones. Recognition is half the teaching.
 
 **Don't bring back "The trophy didn't fit in the suitcase because it was too big."** It's a famous example, but in a left-to-right model the word "it" is processed before "big", so its vector can't depend on the answer. GPT-2 small also gets it wrong when "it" is swapped for the noun. It appears once, as a puzzle in 2.3.
 
-**Test Pocket early.** Everything that depends on it needs a model that is cheap to train and still solves a few puzzles before any reinforcement learning.
+**Pocket is imagined.** No network is trained for it. Where Parts 5 and 7 say "we train Pocket", show an illustration, and take any real result from a paper.
 
 Runnable code for the Countdown and GPT-2 numbers is in [`research/toys/`](research/toys).
 

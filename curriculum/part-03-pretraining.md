@@ -1,6 +1,6 @@
 # Part 3 · Pretraining: Learning from the Internet
 
-We have an architecture and it knows nothing. This part covers what it reads, how it learns from it, and the surprising thing that happens when it has read enough: it starts doing tasks that nobody trained it for. Along the way we train a small model of our own, **Pocket**.
+We have an architecture and it knows nothing. This part covers what it reads, how it learns from it, and the surprising thing that happens when it has read enough: it starts doing tasks that nobody trained it for. Along the way we meet a small imagined model, **Pocket**.
 
 ---
 
@@ -81,7 +81,7 @@ We have an architecture and it knows nothing. This part covers what it reads, ho
 
 **Question.** What does it take to turn random numbers into a language model?
 
-**Opening.** Two logbooks. One is from Meta's OPT-175B: hardware failures, loss explosions, restart after restart. The other is ours. Today we train **Pocket**, a small model that will stay with us for the rest of the series.
+**Opening.** Two logbooks. One is from Meta's OPT-175B: hardware failures, loss explosions, restart after restart. The other belongs to **Pocket**, a small model we imagine, which will stay with us for the rest of the series.
 
 **What you'll learn**
 - The whole run, start to finish: data, model size, budget, loss curve, and Pocket's writing at ten checkpoints, from noise to letters to words to sentences.
@@ -98,7 +98,7 @@ We have an architecture and it knows nothing. This part covers what it reads, ho
 
 **Try it.** Make a small run diverge on purpose, then rescue it in three different ways.
 
-**Before scripting.** Decide Pocket's size first. It must be cheap to train, run on a laptop, and be capable enough to answer *some* Countdown puzzles after 5.2. Test this before scripting any part that relies on it.
+**Pocket.** Imagined, not trained: its curves and writing are illustrations and are labelled so.
 
 **Sources.** McCandlish et al., [arXiv:1812.06162](https://arxiv.org/abs/1812.06162); Wortsman et al., [arXiv:2309.14322](https://arxiv.org/abs/2309.14322); Zhang et al., *OPT*, [arXiv:2205.01068](https://arxiv.org/abs/2205.01068); Llama 3, [arXiv:2407.21783](https://arxiv.org/abs/2407.21783); Yang et al., *Tensor Programs V* (hyperparameter transfer), [arXiv:2203.03466](https://arxiv.org/abs/2203.03466).
 

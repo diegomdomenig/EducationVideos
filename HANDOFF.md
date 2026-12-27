@@ -67,7 +67,7 @@ The whole series is about 35 hours, or roughly 2 million characters. These are c
 ## Before you script anything
 
 1. **Check every on-screen number at its source.** arXiv was blocked in my environment, so references were checked through search listings and the papers themselves weren't read. Entries marked *Before scripting* carry a specific known risk.
-2. **Test Pocket early.** Pocket is the small model we'd train in 3.4 and reuse in Parts 5–7. Nobody has checked that a model that small can solve any Countdown puzzles, and the plan depends on it.
+2. **Pocket is imagined.** We don't train the small model of 3.4 and Parts 5–7; what it shows is labelled "illustration".
 3. **Compute visuals from real data** where possible, and label illustrations. The owner wants pictures that explain, not decoration.
 4. **Don't use the "trophy and suitcase" sentence as the attention example.** It can't work in a model that only looks backwards. The bottle-and-cup sentence replaces it. The series guide explains why.
 5. **Don't copy scenes** from 3Blue1Brown or Welch Labs. Where they've already covered a topic, the entry often has an *Our angle* line.
