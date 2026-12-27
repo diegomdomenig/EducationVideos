@@ -1,0 +1,3 @@
+a1 | Ronald Williams already had this number in his rule in 1992. It's easy to think that it corrects some kind of error, but there wasn't one. On average, the arrows were right all along, and all we want to take away is the scatter.
+b1 | And the average doesn't always manage that. For a model that's nearly always right, like the one on the right just now, it can be worse than no baseline at all, because every rare miss gets such a hard push.
+c1 | But the average is simple, and it has one property you can count on: however generous the calculator is, the gift drops out.

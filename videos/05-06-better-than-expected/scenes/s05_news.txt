@@ -1,0 +1,6 @@
+a1 | That number we subtract is called a baseline, and it changes what a score means. Take two models that only ever score one or nought. The one on the left is a beginner, who wins once in twenty-seven attempts, and the one on the right already wins ninety-three times in a hundred.
+a2 | Now both of them win, and both get one point. Which of them should learn more from it?
+b1 | For the beginner, the average is close to nothing, so nearly the whole point is left, and the winning path gets a hard push. For the other one, a win is just what you'd expect, and only seven hundredths of the point remain.
+c1 | Now suppose that both of them miss, and get nothing. Which one should learn more from that?
+d1 | The beginner misses all the time, so there's hardly anything to learn from it. For the good one, a miss is news. It lands far below the average, and that gives a hard push away from whatever the model just did.
+e1 | So what counts is no longer whether an answer was good, but whether it was better than expected. And the misses that we used to throw away have something to say as well.

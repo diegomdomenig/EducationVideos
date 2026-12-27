@@ -1,0 +1,6 @@
+a1 | Let's go back to the triangle from last time, where every corner is an answer, and the point is our model. Whenever an answer comes up, it pulls the model towards its own corner, and the score says how hard. So ten extra points for everybody means ten extra pulls, whichever answer it is.
+b1 | To see what those extra pulls do on average, think of the triangle as a plate that weighs nothing itself, and put a weight on every corner that's as heavy as its answer is likely. Where would you have to hold your finger under it, so that it balances?
+c1 | Exactly at our point. The eight is heavy but close, and twenty-two is light but far away, so it all evens out.
+c2 | And those are our pulls: the weight is how often an answer comes up, and the distance is how far it pulls. So if everybody gets the same score, the pulls cancel completely.
+d1 | You can check that for a single weight of the model, the one for twenty-two. One time in five, its own answer comes up and pushes it up by nought point eight, and the other four times, it's pushed down by nought point two. Those four together make nought point eight as well, so nothing is left, and ten times nothing is still nothing.
+e1 | So on average, the gift does no harm at all. The way uphill is precisely the same as before.

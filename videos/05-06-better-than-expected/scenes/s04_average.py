@@ -1,0 +1,25 @@
+"""5.6, scene 4: take away the average. What is left, why it's allowed, and the burst closes."""
+from kit import *
+
+T = dict(a1=0.5, b1=11.9, c1=27.9, d1=39.3, e1=51.1)
+END = 62.6
+MUSIC = [(0, .35), (9, .15), (12, .5), (22, .65), (30, .45), (42, .15), (45, 1.), (52, .6), (55, .5), (62, .95), (66, .6)]
+
+
+class Average(VoiceScene):
+    T, sid = T, "s04_average"
+    def construct(self):
+        L = Level(); tops = VGroup(*[label(s, LX[k], (2.74, 2.52, 2.52)[k], 62, GOLD if k == 0 else INK, "BOLD") for k, s in enumerate(("11", "10½", "10"))]); nm = VGroup(*[label(s, LX[k], -3.2, 62, "#22242C", "BOLD") for k, s in enumerate(ANSWERS)]).set_z_index(6); wd = label("how likely", 5.65, -3.25, 34, SOFT); self.play(FadeIn(L), FadeIn(tops), FadeIn(nm), run_time=.4); wd2 = label("width =", 5.65, -2.7, 34, SOFT); self.go(FadeIn(wd), FadeIn(wd2), t=.3)
+        self.on("a1", "10", d=-.2); g = plate("−10 ?", LX[1], -.3, 90, INK); self.go(FadeIn(g, scale=1.1), t=.35); self.on("a1", "doesnt", d=-.2); q = plate("− ?", LX[1], -.3, 130, GOLD, GOLD); self.go(FadeOut(g), FadeIn(q, scale=1.1), t=.35); self.on("a1", "scores", d=-.2); self.go(LaggedStart(*[Indicate(m, color=GOLD, scale_factor=1.3) for m in tops], lag_ratio=.25), t=1.0); self.wait(.4); self.go(Indicate(q, color=GOLD, scale_factor=1.12), t=.8)
+        # ---- the water line
+        self.on("b1", "average", d=-.4); self.play(FadeOut(q), L.to("w", 1.), run_time=.9); av = VGroup(label("average", 5.75, 3.2, 36, WATER), label("10.45", 5.75, 2.48, 46, WATER, "BOLD")); self.on("b1", "10", d=-.2); self.go(FadeIn(av), t=.3)
+        self.on("b1", "so", d=-.5); nm2 = VGroup(*[label(s, LX[k], -3.6, 52, GOLD if k == 0 else INK, "BOLD") for k, s in enumerate(ANSWERS)]); self.play(FadeOut(tops), FadeOut(nm), FadeOut(wd), FadeOut(wd2), FadeOut(av), L.to("s", 4.7), L.to("y", .1), L.to("cut", 1.), run_time=1.1); left = VGroup(label("+0.55", LX[0], 2.85, 58, GOLD, "BOLD"), label("+0.05", LX[1], .55, 58, INK, "BOLD"), label("−0.45", LX[2], -2.62, 48, WRONG, "BOLD")); self.go(FadeIn(nm2), FadeIn(left[0]), t=.35); z = label("average", 5.6, .38, 38, WATER); self.go(FadeIn(z), t=.3)
+        self.on("b1", "8", d=-.1); self.go(Indicate(nm2[1], color=INK, scale_factor=1.3), t=.6); self.on("b1", "almost", d=-.2); self.go(FadeIn(left[1], scale=1.2), t=.3); self.on("b1", "105", d=-.1); self.go(Indicate(nm2[2], color=INK, scale_factor=1.25), t=.6); self.on("b1", "below", d=-.2); self.go(FadeIn(left[2], scale=1.2), t=.3); self.on("b1", "arrow", d=-.3); self.play(L.to("arr", 1.), run_time=.7); self.on("b1", "pushes", d=-.2); aw = label("away", 5.6, -1.3, 52, WRONG, "BOLD"); self.go(FadeIn(aw), t=.3)
+        # ---- allowed?
+        self.until(self.T["c1"] - .15); P = Plate3(a=0., w=1., e=1.); self.add(P); self.play(*[FadeOut(m) for m in (nm2, left, z, aw)], L.to("a", 0.), P.to("a", 1.), run_time=.45); self.remove(L); tg = VGroup(*[label(s, 0, 0, 54, GOLD if k == 0 else INK, "BOLD") for k, s in enumerate(ANSWERS)]).set_z_index(8)
+        for k, m in enumerate(tg): m.add_updater(lambda g, k=k: g.move_to([*(P.crown(k) + np.array([0, 1.0])), 0]))
+        self.go(FadeIn(tg), t=.3); a = plate("+10 for all", 4.8, 3.2, 50, GOLD, GOLD); self.on("c1", "gift", d=-.2); self.play(P.to("gift", 1.), FadeIn(a), run_time=.6); self.on("c1", "same", 1, d=-.2); self.play(P.to("ring", .99), run_time=.9); P.set(ring=0.); self.on("c1", "cancel", d=-.2); self.play(P.to("e", .85), run_time=.25); self.play(P.to("e", 1.), run_time=.25); self.on("c1", "minus", d=-.4); b = plate("−10.45 for all", 4.6, 3.2, 50, WRONG, WRONG); self.play(P.to("gift", -1.), FadeOut(a), FadeIn(b), run_time=.6); self.play(P.to("ring", .99), run_time=.8)
+        # ---- the burst closes
+        self.until(self.T["d1"] - .15); B = Burst(a=0., n=200., up=3.); self.add(B); self.play(FadeOut(tg), FadeOut(b), P.to("a", 0.), B.to("a", 1.), run_time=.45); self.remove(P); h = plate("the same 200 draws", -4.3, 3.35, 42); self.on("d1", "same", d=-.2); self.go(FadeIn(h), t=.3); w = plate("minus the average", 4.4, 3.35, 42, GOLD, GOLD); self.on("d1", "scores", d=-.5); self.play(FadeIn(w), B.to("up", 1.), run_time=.3); self.play(B.to("gift", -.45), run_time=1.25, rate_func=smooth); self.play(B.to("zoom", 5.2), B.to("ox", 1.6), B.to("oy", -2.2), run_time=1.1, rate_func=smooth); self.on("d1", "900", d=-.3); n9 = plate("otherwise: 900 times as many throws", 0, -3.35, 44); self.go(FadeIn(n9), t=.35)
+        # ---- ten trees
+        self.until(self.T["e1"] - .15); F, ends = forest("ten trees, average off"); F.set(a=0.); self.add(F); self.play(*[FadeOut(m) for m in (h, w, n9)], B.to("a", 0.), F.to("a", 1.), run_time=.45); self.remove(B); self.play(F.to("t", .12), run_time=self.left("e1", "subtract", d=0.), rate_func=linear); self.play(F.to("t", 1.), run_time=self.left("e1", "find", d=0.), rate_func=smooth); self.play(F.to("lit", 1.), LaggedStart(*[FadeIn(m, scale=1.4) for m in ends], lag_ratio=.08), run_time=.8); self.on("e1", "as", d=0.); o = plate("10,000 of 10,000 runs", 0, .15, 64, GOLD, GOLD); v = veil(.6, 9); self.go(FadeIn(v), FadeIn(o, scale=1.1), t=.4); self.finish(END)

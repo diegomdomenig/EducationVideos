@@ -1,0 +1,5 @@
+a1 | Of course, we could take the ten points off again. But a real calculator doesn't tell you how generous it is, so what number would you subtract, if all you had was the scores?
+b1 | You could subtract the average. Here that's ten point four five, so twenty-two keeps a bit more than half a point. The eight, which used to look quite respectable, keeps almost nothing. And the hundred and five falls below zero, which turns its arrow round, so that it now pushes the model away.
+c1 | And we're allowed to do that, for the same reason that the gift did no harm on average. As long as every answer gets the same number, the pulls it adds cancel out, whether it's plus ten or minus ten point four five.
+d1 | These are the same two hundred draws as before, and only the scores have changed. Every one points uphill. To get arrows this steady with the extra points left in, you'd need about nine hundred times as many throws.
+e1 | And here are the ten trees again. They still get their extra points, but now we subtract the average of each round of attempts, and all of them find twenty-two, as do all of the ten thousand.

@@ -1,0 +1,6 @@
+a1 | For a language model, there's one more difficulty, because it doesn't get just one puzzle. Some questions are easy and some are hard, so what you should expect depends on the question. How do you find that out?
+b1 | You can ask the same question eight times. If two of the eight answers are right, the average is a quarter, so each right one keeps three quarters of a point, and each wrong one is pushed down by a quarter. The model's own attempts tell you what to expect of it.
+b2 | But if all eight are right, or all eight are wrong, nobody did better than expected, and there's nothing to learn from that question.
+c1 | In 2024, a group at Cohere tried this on a model that summarises posts from the internet, with another language model as the judge. With one running average over all questions, its summaries beat the reference seventy-one percent of the time. With four answers to every question, compared with each other, it was seventy-eight.
+d1 | Part of that comes from having more answers to learn from, so it isn't all the baseline's doing, and more answers are also more work. And the scores there came from another network.
+d2 | But put a checker in its place, and we now have the whole recipe: a few attempts at every question, and a push for whatever beats their average.

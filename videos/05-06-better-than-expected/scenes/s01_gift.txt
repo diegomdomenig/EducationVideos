@@ -1,0 +1,5 @@
+a1 | Our calculator has become generous, and gives everybody ten extra points. The right answer gets eleven, and every wrong one gets ten, so the best path is still the best, by exactly as much as before.
+a2 | But this time the tree has settled on nine, and it's almost certain about it. Nine is wrong.
+b1 | Maybe that was bad luck, so here are the first ten runs that I tried. Three of them found twenty-two, and the other seven are leaning towards something wrong.
+b2 | So I ran it ten thousand times, with exactly the same steps as last time, and not even a third of them ended up with the right answer. Without the extra points, all of them did.
+c1 | So how can a gift that's the same for everybody do so much damage?
