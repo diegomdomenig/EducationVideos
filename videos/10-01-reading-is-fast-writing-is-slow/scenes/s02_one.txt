@@ -1,0 +1,5 @@
+a1 | When the model reads, all the words are already there, so they can go up through the tower together, and each of them leaves its notes behind for later.
+a2 | When it writes, there's nothing to go up together, because the second word of the answer depends on the first. So a single word climbs, and only when it's all the way through can the next one start.
+b1 | Let's put numbers on that, with a small model of eight billion weights on a single chip, the H100 that we know from Part 4. For each word, every weight is used for one multiplication and one addition, which makes sixteen billion operations.
+c1 | The chip can do nearly a thousand trillion of those in a second. So at its very best, it needs sixteen millionths of a second for one word, and for a page of a thousand words, sixteen thousandths.
+c2 | And now a single word goes up on its own. That should take a thousandth of the time, shouldn't it?

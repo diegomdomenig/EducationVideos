@@ -1,0 +1,4 @@
+a1 | In 2022, a team at Google took one of their large models and timed how fast it reads. About two thousand tokens went in, and it was through all of them in less than a third of a second.
+a2 | They also timed it writing. The same model, on the same number of chips, needed almost two seconds for just sixty-four tokens.
+b1 | You see the same thing whenever you talk to one of these models. You can paste in page after page, and then the answer comes out word by word, as if somebody were sitting there typing. It does look as if that's done for effect.
+c1 | But it's on the bill as well. At the end of 2026, the newest models from OpenAI and Anthropic all cost five times as much for a token they write as for one that they read. So what is it about writing that's so much harder?

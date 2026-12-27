@@ -1,0 +1,5 @@
+a1 | It's because you aren't the only one who's waiting. If somebody else, somewhere else, needs their next word at the same moment, it can climb right next to yours. The weights are the same for everybody, so they have to be fetched once.
+b1 | As far as the weights go, the trip doesn't get any longer. Even with a hundred people on that trip, the chopping takes less than two thousandths of a second, and it's done while the weights are still coming in.
+b2 | So for the weights, nobody has to wait any longer than before, and one trip has now produced a hundred words instead of one, and the cost of it is split a hundred ways.
+c1 | I left something out at the beginning, by the way. When Google's model took two seconds to write its sixty-four tokens, it was writing sixty-four answers at once. That many made hardly any difference to the time, they say, and the chips were used far better.
+d1 | And if you let two hundred and ninety-five people on, the chopping takes just as long as the trip. The chef never stands still, and a written word should cost the chip no more than one that's read. So why is there any gap left at all?

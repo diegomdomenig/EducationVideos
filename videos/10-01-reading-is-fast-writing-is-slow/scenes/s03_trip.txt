@@ -1,0 +1,7 @@
+a1 | It would, if the weights were already lying in front of the chef. But they're in the pantry next door, and the door is narrow.
+a2 | At two bytes for each weight, this model weighs sixteen gigabytes. A little over three thousand gigabytes come through that door in a second, so to fetch the whole model once takes four point eight thousandths of a second.
+b1 | Compare that with the chopping. For this one word, the chef has sixteen millionths of a second's worth of work, and spends more than ninety-nine percent of the trip waiting for something to do.
+c1 | You might wonder why nobody leaves the weights out on the counter for the next word. The trouble is that the counter is about three hundred times too small. By the time the last weights come in, the first ones have long been cleared away, and the next word has to send for them all over again.
+d1 | So here are the two at work, the chef and the door. While the page is being read, it's the chef who sets the pace, and the weights still make their trip, but they come in behind all that chopping, and nobody has to wait for them.
+e1 | And when it starts to write, it's the door.
+e2 | That's why this one word, which should have been a thousand times quicker than the page, takes nearly a third as long.

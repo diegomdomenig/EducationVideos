@@ -1,0 +1,3 @@
+a1 | If you ask it to write a page of its own, that's a thousand trips. It takes nearly five seconds, where reading took sixteen thousandths of a second, and that's about three hundred times as long.
+a2 | You may remember this number. In the kitchen, two hundred and ninety-five was how many things the chef has to do with every byte to be kept busy, and a word that travels alone brings one.
+b1 | But then the price list looks very odd. A price isn't a cost, of course, but a gap that large should show. If a written word keeps the chip busy for three hundred times as long as one that it reads, why does it only cost five times as much?
