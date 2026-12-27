@@ -83,16 +83,16 @@ We can now optimise any score. But "be helpful" has no calculator. This part cov
 
 **Question.** How did a trick for simulated robots become the reason chatbots are usable?
 
-**Opening.** 2017. A simulated figure learns to do a backflip from about 900 clicks of "this one looks better". Nobody could write down a formula for a good backflip. That was the point.
+**Opening.** 2017. A simulated figure learns to do a backflip from about 900 clicks of "this one looks better". Someone at OpenAI also spent two hours writing a formula for a backflip, and the result was much less elegant.
 
 **What you'll learn**
 - Four papers in five years: robots (2017), first attempts on language (2019), summaries (2020), and InstructGPT (2022).
-- The failures along the way. A robot learned to *look* as if it was grasping a ball. A summariser simply copied. A flipped sign trained a model, overnight, to be as offensive as possible.
+- The failures along the way. A robot learned to *look* as if it was grasping an object. A summariser simply copied. A flipped sign trained a model, overnight, to be as offensive as possible.
 - The headline result: a 1.3B model preferred over the 175B GPT-3.
 - Preferred by whom? About 40 contractors, judging a particular kind of prompt.
 - How the faked grasp comes back as sycophancy.
 
-**Key visual.** A timeline where each paper's diagram becomes the next one's, with a small robot hand hovering in front of the ball throughout.
+**Key visual.** A timeline where each paper's diagram becomes the next one's, with a small robot hand hovering in front of the object throughout.
 
 **Reading skill.** Who chose the raters and the test? "Preferred" is not "better".
 
