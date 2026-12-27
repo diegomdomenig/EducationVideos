@@ -145,7 +145,7 @@ What are they all asking? I'd love to put a name on each of them, and I can't.
 
 It's tempting to imagine that every head has a job with a name. A few do, like the one that looks at the word before, or the one in the first block that goes back to an earlier copy of the same word.
 
-*A wall of 96 lamps, six rows of sixteen. Citation: Michel, Levy, Neubig 2019. One lamp goes off, a needle marked "translation quality" is checked, the lamp comes back on. Then the next.*
+*GPT-2's 144 heads as small marks; 96 of them rise and become a wall of lamps, six rows of sixteen, for the other model. Citation: Michel, Levy, Neubig 2019. One lamp goes off, a needle marked "translation quality" is checked, the lamp comes back on. Then the next.*
 
 But in 2019, Paul Michel and two colleagues tried something blunter. They took a finished translation model, switched off one head at a time, and measured whether the translations got worse. The part that reads the sentence has ninety-six heads. How many of them do you think made a real difference?
 

@@ -89,7 +89,7 @@ Verdict codes: **P** = standalone paper video. **H** = "paper-led" concept video
 
 **4. Neural Machine Translation by Jointly Learning to Align and Translate.** Bahdanau, Cho, Bengio. arXiv Sep 2014, ICLR 2015, 1409.0473 [V]
 - Prior: compress the sentence first. Idea: keep everything, look back selectively, learn where to look.
-- Screen: Figure 3(a) heat map: "European Economic Area" -> "zone économique européen" (that is the paper's own output; NOT "européenne") [V]; reversed diagonal. Second figure: BLEU vs sentence length, where the attention model does not collapse.
+- Screen: Figure 3(a) heat map: "European Economic Area" -> "zone économique européenne" (as in the figure; the text on p. 7 once prints "européen") [V]; reversed diagonal. Second figure: BLEU vs sentence length, where the attention model does not collapse.
 - Changed: everything. Aged: attention maps as explanations (1902.10186 [N]).
 - Story, primary: Bahdanau's email, posted by Karpathy with permission (Dec 2024): https://threadreaderapp.com/thread/1864023344435380613.html [V]. He first tried two "cursors" moving through source and target; the learned version was inspired by translation exercises from learning English in middle school, "your gaze shifts back and forth"; the model was called RNNSearch and "attention" was added to the text by Bengio in a late pass; they hurried because Google was ahead with a big LSTM.
 - **H**. The concept lesson should simply be told as this story. No separate video.

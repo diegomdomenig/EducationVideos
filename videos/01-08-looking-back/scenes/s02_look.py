@@ -4,7 +4,7 @@ from kit import *
 T = dict(a1=0.5, a2=6.1, b1=13.7, b2=17.6, b3=23.3, c1=27.2, c2=29.3, c3=33.5, c4=37.8, d1=42.1, d2=47.7, e1=50.1, e2=58.1)
 END = 64.5
 MUSIC = [(0, .3), (12, .5), (36, .4), (47, .0), (50, .7), (66, .5), (78, .3)]
-YE, YF = 1.35, -1.35
+YE, YF = 1.1, -1.1
 
 
 def finger(x, y, w=1., down=True):
@@ -17,13 +17,15 @@ class Look(VoiceScene):
 
     def construct(self):
         # ---- who and where
-        pool = VGroup(*[Ellipse(width=7.5 * k, height=3.6 * k, stroke_width=0, fill_color="#FFF3C4", fill_opacity=.009) for k in np.linspace(.08, 1.5, 44)]).move_to([0, .6, 0]); nm = label("Dzmitry Bahdanau", 0, .75, 56); it = label("intern, Montreal, 2014", 0, -.05, 30, SOFT); wi = label("with Kyunghyun Cho and Yoshua Bengio", 0, -2.35, 25, DIM)
-        self.play(FadeIn(pool), FadeIn(nm, shift=UP * .1), run_time=.6); self.on("a1", "montreal", d=-.4); self.play(FadeIn(it), run_time=.4); self.on("a2", "translation", d=-.2); self.play(FadeIn(wi), run_time=.4)
-        self.on("a2", "account", d=0.); q = VGroup(label("“super skeptical about the idea of cramming", 0, -.25, 32, GOLD), label("a sequence of words in a vector”", 0, -.75, 32, GOLD)); src = cite("Bahdanau, email published in 2024"); self.play(FadeOut(it, wi), nm.animate.shift(UP * .75), run_time=.3); self.play(FadeIn(q, src), run_time=.4)
+        pool = VGroup(*[Ellipse(width=7.5 * k, height=3.6 * k, stroke_width=0, fill_color="#FFF3C4", fill_opacity=.009) for k in np.linspace(.08, 1.5, 44)]).move_to([0, 1.5, 0]); nm = label("Dzmitry Bahdanau", 0, 2.2, 56); it = label("intern, Montreal, 2014", 0, 1.4, 30, SOFT); wi = label("with Kyunghyun Cho and Yoshua Bengio", 0, .75, 25, DIM)
+        self.play(FadeIn(pool), FadeIn(nm, shift=UP * .1), run_time=.6); self.on("a1", "student", d=-.2); sc = Case(0, -1.75, [0] * 7, -1, 4.4, 1.25); self.play(FadeIn(sc, shift=UP * .2), run_time=.5); self.on("a1", "montreal", d=-.4); self.play(FadeIn(it), run_time=.4); self.on("a2", "translation", d=-.2); self.play(FadeIn(wi), run_time=.4)
+        # ---- a sentence crammed into one case
+        self.on("a2", "account", d=0.); q = VGroup(label("“super skeptical about the idea of cramming", 0, 1.2, 32, GOLD), label("a sequence of words in a vector”", 0, .7, 32, GOLD)); src = cite("Bahdanau, email published in 2024"); self.play(FadeOut(it, wi), sc.to(lid=1), run_time=.35); at = [(-5.2, -.35), (5.2, -.35), (-4.4, -1.2), (4.4, -1.2), (-5.2, -2.05), (5.2, -2.05), (-4.2, -2.9), (4.2, -2.9)]; cr = VGroup(*[tile(w, x, y, size=26, h=.6) for w, (x, y) in zip(EN, at)]); self.play(FadeIn(q, src), FadeIn(cr, lag_ratio=.1), run_time=.7)
+        self.on("a2", "cramming", d=-.2); self.play(LaggedStart(*[t.animate(path_arc=-.7 * np.sign(x), rate_func=rush_into).scale(.2).move_to([x * .3, -1.75, 0]).set_opacity(0) for t, (x, _) in zip(cr, at)], lag_ratio=.2), sc.glow(some(7, 21)), run_time=self.left("a2", "vector", least=1.2)); self.remove(cr); self.play(sc.to(lid=-1), run_time=.35)
         # ---- two cursors
         self.until(self.T["b1"] - .3); self.out(t=.35); E = strip(EN[:-1], 0, YE, 25, .1, center=True).scale_to_fit_width(13.2); F = strip(FR[:4] + [""], 0, YF, 27, .12, center=True); F = VGroup(*F[:4]); F.shift(LEFT * 3.1)
-        wk = label("5 weeks left", 0, 3.1, 34, SOFT); self.play(FadeIn(E, lag_ratio=.03), run_time=.6); self.on("b1", "internship", d=-.6); self.play(FadeIn(wk), run_time=.3)
-        n1, n2 = label("English", -6.0, YE + 1.35, 24, DIM), label("French", -6.0, YF - 1.05, 24, DIM); f = finger(E[0].get_center()[0], YE, E[0].width); g = finger(F[0].get_center()[0], YF, F[0].width, False); il = note(); self.on("b2", "english", d=-.4); self.play(FadeOut(wk), FadeIn(f, n1), run_time=.3); self.on("b2", "french", d=-.4); self.play(FadeIn(g, n2, il), FadeIn(F[0]), run_time=.35)
+        wk = label("5 weeks left", 0, 2.6, 34, SOFT); self.play(FadeIn(E, lag_ratio=.03), run_time=.6); self.on("b1", "internship", d=-.6); self.play(FadeIn(wk), run_time=.3)
+        n1, n2 = label("English", -6.0, YE + 1.35, 24, DIM), label("French", -6.0, YF + .95, 24, DIM); f = finger(E[0].get_center()[0], YE, E[0].width); g = finger(F[0].get_center()[0], YF, F[0].width, False); il = note(); self.on("b2", "english", d=-.4); self.play(FadeOut(wk), FadeIn(f, n1), run_time=.3); self.on("b2", "french", d=-.4); self.play(FadeIn(g, n2, il), FadeIn(F[0]), run_time=.35)
         self.on("b2", "move", d=0.)
         for k in range(1, 4):
             self.play(f.animate.become(finger(E[k].get_center()[0], YE, E[k].width)), g.animate.become(finger(F[k].get_center()[0], YF, F[k].width, False)), FadeIn(F[k]), run_time=.55); self.wait(.35)
