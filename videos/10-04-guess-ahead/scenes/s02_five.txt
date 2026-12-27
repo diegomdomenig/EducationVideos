@@ -1,0 +1,7 @@
+a1 | We know why writing is so slow. For every new word, all of the model's weights have to come through a narrow door, and if you're alone, the chef spends nearly the whole trip waiting.
+a2 | While the weights are there, it costs next to nothing to use them for another word, and that's why strangers can share a trip. So why don't you fill the empty seats with your own next words?
+b1 | The trouble is that you don't have them yet, because each word depends on the one before. But suppose somebody handed you a guess.
+b2 | A small model, with a hundredth of the weights, is so quick that it can run ahead and pencil in the next four. Some of them may be wrong, but now the big model has something to read, and reading is what it's fast at.
+c1 | Together with the last word we're sure of, that makes five. They all go up on a single trip, which is no longer than before, since with five words, the chef is busy for less than two percent of it.
+d1 | And when a model reads, it has an opinion at every word about what should come next. So for each guess, we find out how likely the big model would have been to write it, taking the guesses before it for granted.
+d2 | Now we only have to decide which may stay.

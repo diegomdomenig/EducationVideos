@@ -1,0 +1,8 @@
+a1 | If the big model always takes its favourite word, that's easy. We keep the guesses as long as they're its favourites, and at the first one that isn't, we put in the favourite instead.
+a2 | On paper, that gives the same text, word for word, though in a real computer, rounding can still tip a close call.
+b1 | But usually we roll dice, and then there isn't one right word, only chances. So when is a guess right?
+c1 | Let's look at a single place, with numbers I've made up. "She poured water from the bottle into the cup until it was", and then comes a word. The small model thinks of the cup, and says "full" eighty times out of a hundred.
+c2 | The big model has noticed that "it" could just as well be the bottle, so it gives "full" and "empty" forty each, and the last twenty go to "gone", in case it's the water.
+d1 | Imagine that we come to this place a hundred times. The small model pencils in "full" eighty times, and if they all stay, we'll read it twice as often as the big model would have written it. What would you do about that?
+e1 | We only want forty of those eighty, so let's flip a coin for each, and rub it out if it's tails.
+e2 | "Empty" and "gone" can always stay, because the small model says them less often than we'd like. So for any word, the chance of staying is the big model's bar divided by the small one's, or certain if the big one is taller.

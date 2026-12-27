@@ -1,0 +1,4 @@
+a1 | Here's a sentence about the Tokyo stock market that a language model wrote at Google in 2022. It took thirty-seven tokens, counting the one that says stop, and since these models write one token at a time, the whole network should have had to run thirty-seven times.
+b1 | It ran nine times.
+c1 | Twenty-nine of the tokens were guessed by a second model, sixteen times smaller, and the big one looked them over and replaced the other eight.
+d1 | You'd think the text must have suffered. But the authors say that nothing has changed, and that this sentence was exactly as likely to come out as if the big model had written every word alone. How can that be?

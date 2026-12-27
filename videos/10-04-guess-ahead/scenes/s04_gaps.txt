@@ -1,0 +1,9 @@
+a1 | So sixty places are settled, and forty are empty. The obvious thing is to roll the big model's dice for those, forty, forty, twenty, and write down whatever comes up. Does that give us the big model's text?
+b1 | In those empty places, we can expect "full" to come up another sixteen times. Together with the forty that we kept, that makes fifty-six, and the big model wanted forty.
+b2 | What went wrong is that "full" had already had its share. The coin left us exactly as many as we needed, and then we put the word back on the dice.
+c1 | So let's look at what's still missing. "Full" has all it needs. "Empty" has ten and should have forty, so it's thirty short, and "gone" is short by ten.
+d1 | Thirty and ten make forty, and that's exactly how many we rubbed out.
+d2 | It has to be, because both sets of bars add up to a hundred, so whatever extra the small model gives to one word, it takes away from the others.
+e1 | Thirty of the places we rubbed out go to "empty", which had ten and now has its forty, and ten go to "gone", which makes twenty.
+e2 | So after a rejection, we roll only for what's missing, three to one for "empty" over "gone", and never "full".
+f1 | In real life we're here only once, but one coin and one roll are enough, because the chances are the same. I had a computer play it a million times, and to the nearest tenth of a percent, it came out at forty, forty and twenty.

@@ -1,0 +1,5 @@
+a1 | I've been generous, though, when I said that the seats next to you were empty.
+a2 | On a busy server, strangers sit there, each with a word that's certain to be needed, while yours are only guesses. Of the five words that the chef chops for you, fewer than three and a half count, on average.
+a3 | While there's nothing else to do, nobody minds, but once the chef is busy, every guess we throw away has cost somebody else time.
+b1 | In 2024, the people behind V-LLM and its pages measured it. With one question coming in every second, answers came up to one and a half times as fast with guessing. At eight a second, it hardly made a difference, and at ten, they took one point four times as long.
+c1 | Where that turns around depends on the model, the chip, and how often the guesses hold. In Meta's test, with forty-two texts on board, it hadn't happened yet.

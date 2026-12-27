@@ -1,0 +1,2 @@
+a1 | Suppose the small model is hopeless, and says "gone" ninety times out of a hundred. Would that spoil the text?
+b1 | We'd rub out seventy of them, and the gaps would be much larger, but we'd fill them up to the same line. So a bad helper costs us time, and that's all it can do.

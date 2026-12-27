@@ -1,0 +1,6 @@
+a1 | So we go through our four guesses from the left, and at the first one that fails, we roll for what's missing. Everything behind it goes as well, even if it was good, because those guesses, and the big model's opinions of them, were about a text that doesn't exist any more.
+a2 | That way, each word gets exactly the chance that the big model would have given it. The dice fall differently, so you won't see the same text, but every possible text is as likely as before.
+b1 | So even the worst trip brings one new word. On the best one, all four stay, and since the big model has an opinion after the last one too, that gives you a fifth.
+c1 | Let's say four out of five guesses hold, whatever happened to the others. One word is certain. For a second one, the first guess has to hold, for a third one, two in a row, and so on. Add it all up, and a trip brings about three point four words, on average.
+d1 | Guessing takes time as well. When a team at DeepMind tried it, their big model needed fourteen thousandths of a second for a word, and the helper nearly two for each guess. They ended up about two to two and a half times as fast.
+e1 | You can even do without the helper. A group at Meta trained a model to predict the next four words at once, so that every trip checks the last guesses and makes new ones. On computer code, it was three times as fast.
