@@ -1,0 +1,4 @@
+a1 | But people have been putting words under pictures all along. By 2021, a team at OpenAI had collected four hundred million images from the web, each with the text that came with it, and we can play what they did here in the gallery.
+b1 | Say that all the labels have come off. One network, our reader of tiles, gathers every painting into a single arrow, and a second one does the same for every label. Then we score each painting against each label, as we once did with questions and pages.
+c1 | That gives us a wall of sixty-four lamps, one for every painting with every label. In the beginning neither network knows anything, so they glow at random. Which of them should be bright?
+d1 | The ones on the diagonal, where a painting meets its own label, and all the others should be dark. So it's the race of Part Nine again, run along every row and down every column, where the right pair is pulled together and the wrong ones are pushed apart.

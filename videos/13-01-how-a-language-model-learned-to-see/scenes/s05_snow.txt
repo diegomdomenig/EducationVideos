@@ -1,0 +1,4 @@
+a1 | It looks like a memory game, but see what it takes to win. The last lamps to go out were these two, because here's a dog in the snow, and here's a fox in the snow. What could tell the machine which label goes where?
+b1 | The snow is no use, because it's in both. The labels only differ in one word, and the paintings only in the animal. So to win, both networks have to agree on a direction: whatever looks like a dog goes where the word "dog" goes.
+c1 | And over on the red chair, the dog turns up again, without any snow. So nobody ever pointed at the dog. It came out because it turns up with and without the snow, and because some of the wrong labels are nearly right.
+d1 | The race only ever scores the one arrow for the whole picture. But that arrow is gathered from the tiles, so the lists over the tiles have to learn something, too, and those are the ones we'll need. That's how a bit of fur comes to have something to do with the word "dog".

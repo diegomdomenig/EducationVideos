@@ -1,0 +1,7 @@
+a1 | So why is it so hard to count how often two lines cross? How many times do these?
+b1 | They cross twice, and if a model can't tell, I'd have blamed the eye. It learned from captions, and hardly anybody writes under a picture how often two lines cross, so the race never asked for it.
+c1 | The people who had made that test looked into it. In two small models, they caught the numbers just as they came out of the eye. Then they trained a very simple judge, on thousands of such pictures, to read the answer from them. How often would you expect it to be right?
+d1 | More than ninety-nine times in a hundred. Behind the translator, it was all still there. So the eye has it, and the translator has it. Where does it get lost?
+e1 | When they asked the complete models, those were right about one time in three, which is roughly what guessing would give you. So at least in these two, the crossings had arrived on the strip, and the language model couldn't turn them into an answer.
+f1 | It's the tile of fur all over again. The numbers are there, but they mean nothing until something has learned to read them. The judge had practised on pictures like these. The language model, I'd guess, had seen plenty of dogs, and hardly any crossings.
+g1 | It isn't always the reader's fault, though. In other tests, where a model has to follow one line past others that run close by, the trail is already getting fainter in the eye.

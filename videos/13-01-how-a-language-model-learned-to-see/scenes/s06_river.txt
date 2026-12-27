@@ -1,0 +1,5 @@
+a1 | So now we have an eye that has learned something about words. But they were the words of its own partner, and our language model grew up somewhere else, with directions of its own, so we need a translator between the two.
+b1 | It can be surprisingly small. In 2023, a model called LLaVA got by with one table of numbers. Every tile's list goes through that table, and what comes out is laid on the strip, among the words.
+c1 | To train it, you show it pictures, and let the language model guess the caption. Whenever it's surprised, the blame runs back down through the whole machine, but at first, only that little table is allowed to change.
+d1 | You might picture the eye writing a caption, which the language model then reads. But suppose you ask what's standing on the windowsill. A caption like that would've been written before anybody knew what you'd ask, and this one doesn't mention it.
+e1 | Nothing on this strip has been put into words. All the tiles are lying there, each with its river, and your question can look back at any of them, just as one word looks back at another.

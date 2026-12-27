@@ -1,0 +1,5 @@
+a1 | Let's go back to what happens to a word. Its number picks a row in a table, seven hundred and sixty-eight numbers long in the smallest GPT-2, and from there on, the machine never meets the word again, only those numbers.
+b1 | So perhaps we don't have to turn our picture into words. We need lists of numbers in a row, and a picture is made of numbers already.
+c1 | So take the dog, shrink it to a small square, and cut it into fourteen rows of fourteen tiles, a hundred and ninety-six in all.
+d1 | Each tile is sixteen dots wide and sixteen high, and every dot has its amounts of red, green and blue. Multiply that out, and one tile is seven hundred and sixty-eight numbers. It's a coincidence, but a tile of fur is exactly as long as a word.
+e1 | Now send every tile through one learned table, tell it its place, and lay them all on a strip. In 2020, a team at Google gave a transformer just that, a sentence made of tiles. After enough labelled pictures, it could keep up with the best networks designed for images.

@@ -1,0 +1,3 @@
+a1 | Here are two paintings in a small gallery. One shows a dog asleep on a red chair, with rain on the window behind it, and the other is nothing but two bent lines.
+b1 | Four leading chatbots of 2024 could have told you a good deal about the first one. But when they were asked how often two lines like these cross, they were wrong, on average, more than four times in ten.
+c1 | So how can something recognise a sleeping dog and stumble over two lines? I think we have to begin with an odder question, which is how it can see anything at all. As far as we've got in this series, a language model only ever reads words.

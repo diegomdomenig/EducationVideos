@@ -1,0 +1,3 @@
+a1 | So could we put these lists into a chatbot now, right in between the words? They'd go in, but look at the two of them side by side, the list for a tile of fur and the one for the word "dog".
+b1 | The word got its numbers from the company it keeps, over an enormous number of sentences. The fur got its own from how brown a few dots happen to be. Why should the one have anything to do with the other?
+c1 | As things stand, I can't see any reason. To the language model, the fur would be a word from a language that it has never heard, because numbers mean nothing until something has learned to read them. And nobody's going to sit down with millions of pictures and write on every tile what it is.
