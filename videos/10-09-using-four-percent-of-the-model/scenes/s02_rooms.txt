@@ -1,0 +1,5 @@
+a1 | Most of a model lives in the rooms beside the river, the MLPs. When we opened one in Part Two, we found a wall of lamps, each checking the river for a pattern of its own, and for a typical word, only about one in six was awake.
+a2 | The trouble is that you only find out which lamps stay dark by asking all of them. And every weight we use has to be carried from the memory through a narrow door.
+b1 | So here's a plan that you might have come up with yourself. Instead of one enormous room, we build eight smaller ones, and in front of them we put something that decides, for each word, which two are worth opening.
+c1 | This router has one list of weights for each room, and scores the room by how well the river matches its list. The two best ones open, and the higher score pours more strongly.
+d1 | The rooms are called experts, and the whole thing is a mixture of experts. They're pieces of a single floor, and every floor has its own set.

@@ -1,0 +1,5 @@
+a1 | So now all our experts get their share of the work. But were eight rooms a good idea in the first place? If each word opens two out of eight, there are twenty-eight different pairs.
+a2 | Now I'll cut every room in half, so that we have sixteen small ones, and each word opens four of them. That's just as many weights as before, and just as many of them in use. How many combinations do you think there are now?
+b1 | There are one thousand, eight hundred and twenty. A large room is a package deal, so a word that only needs half of it still has to take the whole thing. With small ones, it can put together something closer to what it needs.
+c1 | Counting combinations doesn't prove anything, but DeepSeek tried it with small models of the same size and cost, cutting the experts finer and finer. The finest cut did best on all six of their tests, and most clearly when the model was asked for facts.
+c2 | At the end of 2023, a well-known open model called Mixtral still chose two out of eight. Kimi K3 chooses sixteen out of eight hundred and ninety-six.

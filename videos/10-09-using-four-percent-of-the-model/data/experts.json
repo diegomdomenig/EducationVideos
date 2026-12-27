@@ -1,0 +1,183 @@
+{
+ "kimi_k3": {
+  "weights_per_expert": 33030144,
+  "experts_in_model": 82432,
+  "all_experts": 2722740830208,
+  "picked_experts": 48620371968,
+  "share_active": 0.03748201438848921,
+  "share_of_experts": 0.017857142857142856,
+  "used_by_every_word": 55579628032.0,
+  "rebuilt_total": 2778320458240.0,
+  "gpt2_small_mlp": 4722432,
+  "files_tb": 1.561018243668,
+  "h100s": 19.512725
+ },
+ "combinations": {
+  "2 of 8": "28",
+  "4 of 16": "1820",
+  "8 of 32": "10518300",
+  "16 of 896": "7207850914872544533665538985854024"
+ },
+ "by_hand": {
+  "scores": [
+   [
+    0.8,
+    0.7,
+    0.4
+   ],
+   [
+    0.7,
+    0.3,
+    0.6
+   ],
+   [
+    0.9,
+    0.4,
+    0.3
+   ],
+   [
+    0.8,
+    0.5,
+    0.3
+   ],
+   [
+    0.2,
+    0.9,
+    0.4
+   ],
+   [
+    0.3,
+    0.2,
+    0.8
+   ]
+  ],
+  "before": [
+   4,
+   1,
+   1
+  ],
+  "nudge": [
+   -0.1,
+   0.1,
+   0.1
+  ],
+  "after": [
+   2,
+   2,
+   2
+  ]
+ },
+ "company": {
+  "words_per_expert_at_295": 5.267857142857143,
+  "times_as_many_people": 56.0,
+  "experts_visited_by_295": 0.9950849783636658
+ },
+ "simulation": {
+  "step 0": {
+   "top2": 0.1995,
+   "top4": 0.33775,
+   "busiest_x_fair": 1.784,
+   "idle": 0
+  },
+  "step 50": {
+   "top2": 0.8140000000000001,
+   "top4": 0.919,
+   "busiest_x_fair": 7.5,
+   "idle": 7
+  },
+  "step 100": {
+   "top2": 0.98475,
+   "top4": 0.9955,
+   "busiest_x_fair": 7.992,
+   "idle": 13
+  },
+  "step 200": {
+   "top2": 0.9935,
+   "top4": 1.0,
+   "busiest_x_fair": 7.992,
+   "idle": 14
+  },
+  "step 299": {
+   "top2": 0.99375,
+   "top4": 1.0,
+   "busiest_x_fair": 7.996,
+   "idle": 14
+  },
+  "step 350": {
+   "top2": 0.14425,
+   "top4": 0.2855,
+   "busiest_x_fair": 1.156,
+   "idle": 0
+  },
+  "step 400": {
+   "top2": 0.14350000000000002,
+   "top4": 0.27775000000000005,
+   "busiest_x_fair": 1.212,
+   "idle": 0
+  },
+  "step 450": {
+   "top2": 0.16175,
+   "top4": 0.2995,
+   "busiest_x_fair": 1.316,
+   "idle": 0
+  },
+  "step 599": {
+   "top2": 0.14500000000000002,
+   "top4": 0.2805,
+   "busiest_x_fair": 1.204,
+   "idle": 0
+  },
+  "last 50 steps": {
+   "busiest_x_fair": 1.04112,
+   "quietest_x_fair": 0.9579999999999999
+  },
+  "other seeds, step 299: top 4, idle": [
+   [
+    1.0,
+    12
+   ],
+   [
+    1.0,
+    13
+   ],
+   [
+    1.0,
+    12
+   ],
+   [
+    1.0,
+    14
+   ],
+   [
+    1.0,
+    13
+   ],
+   [
+    1.0,
+    13
+   ]
+  ],
+  "weaker practice, step 299: busiest x fair, idle (median of 7 seeds)": {
+   "2.0": [
+    5.812,
+    13
+   ],
+   "1.0": [
+    2.44,
+    5
+   ],
+   "0.6": [
+    1.632,
+    0
+   ],
+   "0.3": [
+    1.376,
+    0
+   ]
+  },
+  "watched page, last 100 steps: words per expert": [
+   3.98,
+   7.43
+  ]
+ }
+}

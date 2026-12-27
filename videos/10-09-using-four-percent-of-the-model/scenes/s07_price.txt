@@ -1,0 +1,4 @@
+a1 | So does the other ninety-six percent come for free? It doesn't, because nobody knows which experts the next word will ask for, so all of them have to be kept ready. The published files weigh almost one point six trillion bytes, enough to fill twenty of the chips in our kitchen.
+b1 | And remember the two hundred and ninety-five people who shared one trip for the weights and kept the chef busy. Here they arrive on a floor and scatter to different experts, so each room gets about five of them.
+b2 | To give every door the crowd we had before, you'd need fifty-six times as many people. So a giant like this pays off for somebody with a great many users.
+c1 | Would an ordinary model of that size be better? Probably, but nobody that we know of has built one. What we do have is a smaller comparison from 2024. It took sixteen billion weights to do about as well as an ordinary model with seven. But it did so with forty percent of the arithmetic, and that's the bargain.

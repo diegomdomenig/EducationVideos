@@ -1,0 +1,5 @@
+a1 | It's very tempting to put name plates on these doors, with one for the law expert and another for biology.
+a2 | The people who made Mixtral went looking, and they were surprised. Papers on physics, on biology and on philosophy were sent to the eight experts in almost the same proportions. What the router did seem to notice were small things, like the spaces at the start of a line of code.
+b1 | But that was one model, with eight large rooms. In a smaller one with sixty-four, called Olmo E, its makers found an expert that got many of the words for family members, and others for words like "then" and "therefore". Some also leaned strongly towards one kind of text, such as scientific papers.
+b2 | And in 2026, a group in Hamburg found one that closes brackets in formulas, and even one that comes close to our law expert. It wakes up in patents and court papers, and pushes words like "inventor".
+b3 | So experts do specialise, but usually in something much narrower than a school subject. And a word doesn't meet one expert, it meets a new handful on every floor.

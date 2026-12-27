@@ -1,0 +1,8 @@
+a1 | For years, the usual cure was to punish the model a little for being unfair. It works, but now every weight is pulled in two directions, towards predicting the next word, and towards keeping everybody busy.
+a2 | In 2024, a group at DeepSeek tried something more like a thermostat. If it's too cold, you get a bit more heating, and if it's too warm, a bit less.
+b1 | Let's do one by hand, with six words and three experts, and one expert for each word. This first word has scores of nought point eight, nought point seven and nought point four, so it goes to A. When all six have chosen, A has four words, and B and C have one each.
+b2 | A fair share would be two. So A was too busy, and we take a tenth off all its scores, while B and C each get a tenth on top. Where does our word go now?
+b3 | It has nought point seven for A and nought point eight for B, so it changes its mind. One other word moves to C, and everybody has two. The words that wanted A by a wide margin have stayed.
+c1 | The nudge only helps to choose the door. How strongly B then pours depends on the router's own score, nought point seven, and no weight gets pulled towards fairness. Then the thermostat counts again, and nudges again, thousands of times.
+d1 | So let's switch it on in our simulation.
+e1 | DeepSeek tried it on small language models. Without any balancing, the busiest expert had about six times its fair share, and with the thermostat it was within four percent. The model also predicted a little better than with the punishment, and labs were still using versions of this at the end of 2026.

@@ -1,0 +1,5 @@
+a1 | Nobody tells the router which expert is good at what. At the beginning everything is random, and the experts and the router have to learn together. Here's a page of words, one in each row, with sixteen experts along the top, and the two bright spots show where each word goes.
+a2 | This is a small simulation, and I've put in two rules. An expert gets better with every word that it's sent, and the router leans towards experts that have become good. What do you think this picture will look like after a while?
+b1 | Let's go back and see how that began. This expert got a few more words than the others, by luck. So it had more practice, which made it a little better, and because it was better, the router sent it more words. The others hardly got any, and so they never had a chance to improve.
+b2 | In the end, nearly every word goes to the same two rooms, and we've paid for fourteen others that hardly learned anything.
+c1 | I've made practice count for a lot here, so my collapse is about as bad as it gets. But the loop is real. In 2017, Noam Shazeer and his colleagues at Google saw their router settle on the same few experts, and they called it self-reinforcing.
