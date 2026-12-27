@@ -1,0 +1,9 @@
+a1 | So does the risk stay the same all the way through a task, or does it change?
+a2 | In 2025, Toby Ord at Oxford looked at how success falls off as tasks get longer. It looked much like our first curve, as if the risk were the same for every minute that a person would need, and he took that as a sign that agents weren't very good at recovering.
+b1 | Early in 2026, Gus Hamilton fitted the numbers again, and Ord changed his mind. Now it seemed that the risk goes down as the task goes on.
+b2 | That would be a lovely ending for this video, but there's a catch.
+c1 | Here are fifty easy tasks and fifty hard ones. One in two hundred of the easy ones is lost at every step, and one in twenty of the hard ones, and that never changes.
+c2 | What will the curve for all of them together look like?
+d1 | It starts out steep and then flattens, as if the risk were falling. But nobody has got any better, only the hard ones went out early, and what's left is mainly easy.
+e1 | Ord had warned of this himself, in a footnote. And in November 2026, Ruiqi Zhao worked out that this curve can't tell the cases apart, and that even a growing risk could be hiding behind it.
+e2 | So agents can recover, but whether they get steadier on the way is still open.

@@ -1,0 +1,74 @@
+[
+  {
+    "who": "task",
+    "text": "The poster shows wrong closing times for late films, and a test fails. Fix it."
+  },
+  {
+    "who": "model",
+    "text": "Let me see the failure first.",
+    "command": "python3 test_poster.py"
+  },
+  {
+    "who": "computer",
+    "text": "F\n======================================================================\nFAIL: test_late_films (__main__.TestPoster.test_late_films)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"test_poster.py\", line 7, in test_late_films\n    self.assertEqual(poster_line(\"Night Train\", \"22:50\", 95), \"Night Train 22:50-00:25\")\nAssertionError: 'Night Train 22:50-24:25' != 'Night Train 22:50-00:25'\n- Night Train 22:50-24:25\n?                   ^^\n+ Night Train 22:50-00:25\n?                   ^^\n\n\n----------------------------------------------------------------------\nRan 1 test in 0.0s\n\nFAILED (failures=1)"
+  },
+  {
+    "who": "model",
+    "text": "The line is put together in poster.py, so I'll look there.",
+    "command": "cat poster.py"
+  },
+  {
+    "who": "computer",
+    "text": "from times import ends_at\n\n\ndef poster_line(title, start, minutes):\n    end = ends_at(start, minutes)\n    return f\"{title} {start}-{end}\""
+  },
+  {
+    "who": "model",
+    "text": "After midnight, 24 should read 00. I'll replace it here.",
+    "command": "sed -i.bak 's/minutes)$/minutes).replace(\"24:\", \"00:\")/' poster.py"
+  },
+  {
+    "who": "computer",
+    "text": "(no output)"
+  },
+  {
+    "who": "model",
+    "text": "Now the test should pass.",
+    "command": "python3 test_poster.py"
+  },
+  {
+    "who": "computer",
+    "text": "F\n======================================================================\nFAIL: test_late_films (__main__.TestPoster.test_late_films)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"test_poster.py\", line 8, in test_late_films\n    self.assertEqual(poster_line(\"The Long Winter\", \"22:50\", 200), \"The Long Winter 22:50-02:10\")\nAssertionError: 'The Long Winter 22:50-26:10' != 'The Long Winter 22:50-02:10'\n- The Long Winter 22:50-26:10\n?                        -\n+ The Long Winter 22:50-02:10\n?                       +\n\n\n----------------------------------------------------------------------\nRan 1 test in 0.0s\n\nFAILED (failures=1)"
+  },
+  {
+    "who": "model",
+    "text": "26:10. So it isn't about 24. The hours never wrap round. I'll undo my change and look at where the time is worked out.",
+    "command": "mv poster.py.bak poster.py && cat times.py"
+  },
+  {
+    "who": "computer",
+    "text": "def ends_at(start, minutes):\n    hour, minute = start.split(\":\")\n    total = int(hour) * 60 + int(minute) + minutes\n    return f\"{total // 60:02d}:{total % 60:02d}\""
+  },
+  {
+    "who": "model",
+    "text": "The hours need to start again after 24.",
+    "command": "sed -i.bak 's|total // 60:|total // 60 % 24:|' times.py"
+  },
+  {
+    "who": "computer",
+    "text": "(no output)"
+  },
+  {
+    "who": "model",
+    "text": "Let me check.",
+    "command": "python3 test_poster.py"
+  },
+  {
+    "who": "computer",
+    "text": ".\n----------------------------------------------------------------------\nRan 1 test in 0.0s\n\nOK"
+  },
+  {
+    "who": "model",
+    "text": "The test passes, and poster.py is as it was.",
+    "command": "done"
+  }
+]

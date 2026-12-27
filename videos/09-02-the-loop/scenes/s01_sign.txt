@@ -1,0 +1,4 @@
+a1 | There's a mistake on this cinema sign. The film starts at ten to eleven at night and runs for ninety-five minutes, and it ends, so the sign says, at twenty-four twenty-five.
+b1 | No clock will ever show you that, so you've already found what's wrong. Where it goes wrong is another matter, because the sign gets its text from a small program, and somewhere in these two files there's a line that needs repairing.
+c1 | Let's leave a language model alone with it. It'll open the wrong file, and its first repair will fail, but by the eighth step it's done, the sign is right, and nobody has helped it.
+c2 | So how does something that can only write text get from a wrong guess to a working repair?

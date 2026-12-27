@@ -1,0 +1,7 @@
+a1 | You've seen that the model never runs anything itself. It writes a request, some ordinary software around it, the harness, carries it out, and the result is added to the text.
+b1 | But one request won't repair a program, because what you want to do second depends on what you found out first. So the harness does the only sensible thing, and asks again.
+b2 | It gives the model everything that's been written so far, carries out whatever it asks for next, writes the result underneath, and goes round once more.
+c1 | All it still needs is a rule for stopping. Ours stops when the model says that it's done, or after twenty turns, in case it never does.
+c2 | And that's the whole recipe for what people call an agent.
+d1 | It may sound like a different kind of AI, but it's the same language model as before, called again and again.
+d2 | A well-known one, built by the researchers behind a famous test for such agents, gets by with about a hundred lines of code, and with one single tool, a command line.

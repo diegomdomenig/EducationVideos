@@ -1,0 +1,58 @@
+{
+ "same_loop_v1.0.0": [
+  {
+   "model": "Claude 4 Opus (20250514)",
+   "lab": "Anthropic",
+   "resolved": 67.6,
+   "date": "2025-08-02"
+  },
+  {
+   "model": "Claude 4 Sonnet (20250514)",
+   "lab": "Anthropic",
+   "resolved": 64.93,
+   "date": "2025-07-26"
+  },
+  {
+   "model": "Gemini 2.5 Flash (2025-04-17)",
+   "lab": "Google DeepMind",
+   "resolved": 28.73,
+   "date": "2025-07-26"
+  },
+  {
+   "model": "Gemini 2.5 Pro (2025-05-06)",
+   "lab": "Google DeepMind",
+   "resolved": 53.6,
+   "date": "2025-07-26"
+  },
+  {
+   "model": "GPT 4.1 (2025-04-14)",
+   "lab": "OpenAI",
+   "resolved": 39.58,
+   "date": "2025-07-26"
+  },
+  {
+   "model": "o3 (2025-04-16)",
+   "lab": "OpenAI",
+   "resolved": 58.4,
+   "date": "2025-07-26"
+  },
+  {
+   "model": "o4-mini (2025-04-16)",
+   "lab": "OpenAI",
+   "resolved": 45.0,
+   "date": "2025-07-26"
+  },
+  {
+   "model": "Qwen2.5-Coder 32B Instruct",
+   "lab": "Qwen",
+   "resolved": 9.0,
+   "date": "2025-08-03"
+  },
+  {
+   "model": "Qwen3-Coder 480B/A35B Instruct",
+   "lab": "Qwen",
+   "resolved": 55.4,
+   "date": "2025-08-02"
+  }
+ ]
+}

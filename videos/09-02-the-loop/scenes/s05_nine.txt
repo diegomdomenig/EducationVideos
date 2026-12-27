@@ -1,0 +1,7 @@
+a1 | So where's the cleverness in this? The loop can't have much, because it only passes things on. You can test that by keeping the loop exactly as it is, and putting in a different model.
+b1 | In the summer of 2025, nine models went through that hundred-line loop, in the same version, on the same five hundred bugs from real projects.
+b2 | How far apart do you think they ended up?
+c1 | Look at these two. They come from the same lab, and in the same loop, one fixed nine percent of the bugs and the other fifty-five.
+c2 | The loop hasn't changed, so the difference has to come from the model inside.
+d1 | The tallest bar belongs to Anthropic, and since one of their models helps me make these videos, I'd rather you didn't read this as a ranking.
+d2 | The test itself has worn out since then, too, which is a story for later.

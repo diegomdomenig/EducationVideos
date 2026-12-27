@@ -1,0 +1,8 @@
+a1 | It takes for granted that every slip is the end. Our model made a mistake on its third step, and by that calculation, the run is lost right there.
+b1 | But the mistake came back as text. The model ran the test, the answer said twenty-six ten, and on the next round, that was part of what it was reading.
+c1 | When a model only thinks on paper, a slip near the start can be carried all the way up, unless it happens to notice by itself.
+c2 | In the loop, it doesn't have to doubt itself, because the computer disagrees with it.
+d1 | Of course, I wrote that run myself, so do real agents do this?
+d2 | In 2024, a team at Princeton looked back at the bugs that their agent had fixed.
+d3 | In roughly one run out of three, it had written an edit at least once that would've broken the code, had been told so, and had still got there.
+e1 | It doesn't always recover, though. After a failed edit, it got one right in the end only fifty-seven percent of the time.

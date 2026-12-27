@@ -1,0 +1,7 @@
+a1 | Night Train is fine now, but the test has a second film in it, one that runs for two hundred minutes, and that one ends at twenty-six ten.
+a2 | What does that tell you?
+b1 | It was never about the number twenty-four. These hours count on past midnight, and nobody tells them to start again.
+c1 | So the model takes its repair back out, and opens the other file, where the times are worked out. The hours are the minutes divided by sixty, and that's all.
+c2 | So it adds one more step, which divides them by twenty-four and keeps only what's left over, and now twenty-three is followed by zero.
+d1 | It runs the test again, the test passes, and it says that it's done.
+d2 | Look, guess, try it, read the complaint, and look somewhere else, which is just how you or I would've gone about it.

@@ -1,0 +1,6 @@
+a1 | So let's watch it go round. I wrote the model's replies myself, to keep the example short, but the program is real, and so is everything the computer sends back.
+b1 | First it runs the test, which expects twenty-five past midnight and complains about twenty-four twenty-five.
+b2 | The line on the sign is put together in the file called poster, so that's what the model asks for next.
+b3 | And here's the whole of it. It takes a finishing time from somewhere else, and glues it on after the title.
+c1 | The finishing time comes out as twenty-four something, it reasons, and it ought to be zero something, so let's swap one for the other right here.
+c2 | Would you have done that?

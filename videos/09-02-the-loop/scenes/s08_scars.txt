@@ -1,0 +1,8 @@
+a1 | So let's put that into our calculation. The model still slips once in a hundred steps, but some of the slips get repaired.
+a2 | I haven't found a measured number for a whole run, so I'll pick one, and say that it's half of them.
+a3 | How many of our hundred runs are still alive now?
+b1 | It's about sixty, instead of thirty-seven.
+b2 | Thirty-seven of them never slipped at all, just as before, and these twenty-four, with the scars, are runs that the first calculation had given up on.
+c1 | The model hasn't become any more careful. It's only allowed to find out that it was wrong.
+d1 | And it all hangs on somebody complaining. Suppose our test had only had the one film in it.
+d2 | Then the first repair would've passed, the model would've said that it was done, and there'd be a film out there that ends at twenty-six ten.

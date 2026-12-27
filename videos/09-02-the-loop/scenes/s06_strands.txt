@@ -1,0 +1,7 @@
+a1 | Our bug took eight steps, and real ones can take a hundred. And there's a famous argument that this can't go well.
+b1 | Suppose the model is very good, and gets ninety-nine steps out of a hundred right. Start a hundred runs, and after the first step, ninety-nine of them are still on track.
+b2 | After the second, it's ninety-eight. It hardly seems to matter, so where are we after a hundred steps?
+c1 | Only thirty-seven are left. That's ninety-nine percent multiplied by itself a hundred times, and if you go on to three hundred steps, you're down to five.
+c2 | So an agent that's nearly perfect would still lose most of its longer jobs.
+d1 | And yet our model slipped on its third step, and the sign came out right.
+d2 | So there's something in this calculation that nobody has said out loud. What does the multiplying take for granted?

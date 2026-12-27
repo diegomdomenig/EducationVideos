@@ -1,0 +1,3 @@
+a1 | So what turns a chatbot into something that can repair a program? The model is the same one as before, and the difference is that it gets to see what its last step did, before it takes the next.
+b1 | We made it easy, of course. There were only two files, so after the wrong one, there was just one left to open.
+b2 | What if there are ten thousand?
