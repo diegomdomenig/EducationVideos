@@ -1,0 +1,5 @@
+a1 | I've covered up four words in this sentence.
+a2 | It's from a referee's report of 2017, on a paper called "Attention Is All You Need", and nearly every language model you've heard of descends from that paper.
+a3 | The referee says that none of its techniques are "strikingly novel in themselves", and yet getting them to work together is "a major achievement".
+b1 | So if the parts weren't new, what was?
+c1 | We'll look for it in the paper's own evidence, and then take a red pen to its most famous picture, to see how much is still in use.

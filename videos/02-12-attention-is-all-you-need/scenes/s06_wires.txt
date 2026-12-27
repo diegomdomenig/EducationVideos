@@ -1,0 +1,14 @@
+a1 | A year later, somebody ran something close to the missing test.
+a2 | A group at Google, with two of the original authors among them, pointed out that the new machine had arrived with a whole bag of tricks, such as the heads, the normaliser and a better recipe for training.
+a3 | None of those needs the wires to be gone, so they rebuilt a network of the old kind around them, with its wires in place.
+a4 | How do you think it did?
+b1 | It won, by about half a point.
+b2 | That's only one study, but it means that better can't be the whole story, because you can have it and keep the wires.
+c1 | Which leaves faster.
+c2 | For each sentence, the network with the wires needed slightly less arithmetic than the big transformer, and yet a single processor got through thirty examples a second with it, and through fifty with the transformer.
+d1 | As I read it, that gap is the price of the wires.
+d2 | They don't add any work, but they force it into an order.
+d3 | Here's a page of sentences being trained together.
+d4 | With the wires, no word can start before the one to its left is done, so a processor made for thousands of sums at once spends much of its time waiting.
+d5 | Without them, it can take on the whole page in one go.
+e1 | Altogether, the old kind used about two thirds more processor time.

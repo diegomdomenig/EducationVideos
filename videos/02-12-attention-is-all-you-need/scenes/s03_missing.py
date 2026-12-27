@@ -1,0 +1,32 @@
+"""Scene 3: the old translator and the new one, one above the other. What is missing from the new one?"""
+from kit import *
+T = dict(a1=0.4, a2=6.6, a3=11.1, b1=15.7, b2=20.2, c1=26.5, c2=29.7, c3=33.4, d1=38.5, d2=43.4)
+END = 50.4
+MUSIC = [(0, .5), (12, .4), (14, .12), (15.8, .7), (27, .55), (38, .45), (50, .5)]
+class Missing(Talk):
+    T, sid = T, "s03_missing"
+    def construct(self):
+        on, t = self.on, self.t; O = Old(1.65); N = New(start=100.); h1, h2 = left_of("built from LSTMs", -6.7, 3.5, 32, SOFT), left_of("the new one, 2017", -6.7, -.42, 32, SOFT); sep = Line(A(-6.8, .12), A(6.8, .12), stroke_width=2, color=FAINT)
+        self.play(FadeIn(N, h2), run_time=.4); on("a1", "machine", d=-.3); self.play(FadeIn(O, shift=DOWN * .4), FadeIn(h1, sep), run_time=.6); on("a1", "lstms", d=-.2); self.play(h1.animate.set_color(GOLD), run_time=.4)
+        run = lambda s=1.4: self.wave(O, s)
+        on("a2", "reads", d=-.3); L, R = [SurroundingRectangle(VGroup(*O.cases[i:i + 4], *O.tiles[i:i + 4]), buff=.14, stroke_color=GOLD, stroke_width=5, corner_radius=.15) for i in (0, 4)]; self.play(Create(L), h1.animate.set_color(SOFT), run_time=.4); on("a2", "writes", d=-.3); self.play(FadeOut(L), Create(R), run_time=.4); lk = VGroup(O.look(1, [(1, .8), (0, .2)], .55), O.look(3, [(3, .9), (2, .2)], .55)); on("a2", "attention", d=-.2); self.play(FadeOut(R), FadeIn(lk), run_time=.4)
+        arc0 = N.arcs([(1, 5, .9), (0, 4, .6), (3, 7, .9), (0, 3, .4), (4, 6, .4)], y=-2.0); on("a3", "new", d=-.3); self.play(FadeIn(arc0), *N.flash(1.2), run_time=.5); on("a3", "got", d=-.1); q = label("?", 6.2, -.55, 60, GOLD); self.play(FadeIn(q, scale=1.4), run_time=.3); self.play(*[ShowPassingFlash(a.copy().set_stroke(GOLD, 9, 1).set_z_index(5), time_width=.6) for a in arc0], run_time=1.); self.play(*[ShowPassingFlash(a.copy().set_stroke(GOLD, 9, 1).set_z_index(5), time_width=.6) for a in arc0], run_time=.9)
+        # ---- the old one has something extra
+        self.until(t("b1") - .1); self.play(FadeOut(q), *N.flash(0.), run_time=.3); on("b1", "old", d=-.2); self.play(FadeOut(lk), arc0.animate.set_stroke(opacity=.2), run_time=.4); on("b1", "extra", d=-.2); W = VGroup(*O.wires, O.bridge); self.play(W.animate.set_stroke(GOLD, 14), run_time=.4)
+        on("b2", "every", d=-.2); self.wave(O, 2.7); on("b2", "new", d=-.2); self.play(*N.flash(1.8), run_time=.35); gap = VGroup(*[DashedLine(A(PX[j] + .3, -1.5), A(PX[j + 1] - .3, -1.5), dash_length=.12, stroke_width=5, color=GOLD) for j in (0, 1, 2, 4, 5, 6)]).set_z_index(6); self.play(FadeIn(gap), run_time=.3); on("b2", "gone", d=-.15); self.play(FadeOut(gap), *N.flash(.4), run_time=.5)
+        # ---- cut once before: this time quickly
+        on("c1", "cut", d=-.2); self.play(LaggedStart(*[AnimationGroup(w.animate.set_stroke(opacity=0).scale(.1)) for w in W], lag_ratio=.12), LaggedStart(*[FadeOut(p, shift=DOWN * .5) for p in O.packers], lag_ratio=.12), run_time=.9); O.wires.set_opacity(0)
+        on("c1", "title", d=-.4); ti = front(VGroup(sheet(9.6, 1.5).move_to([0, 1.75, 0]), label("Attention Is All You Need", 0, 1.55, 54, PENCIL)), 20); ti[1].set_z_index(21); [m.set_z_index(21) for m in ti[1].get_family()]; self.play(FadeOut(O.cases, O.tiles, h1, sep), FadeIn(ti, shift=UP * .4), run_time=.5)
+        on("c2", "nothing", d=-.2); row = [ic_plus(-4.5, -.0, .95), ic_bead(-1.5, -.0, 1.), ic_bend(1.5, -.0, .95), ic_clock(4.5, -.0, 1.)]; self.play(FadeOut(h2), LaggedStart(*[FadeIn(i, shift=UP * .2) for i in row], lag_ratio=.15), run_time=.8)
+        self.until(t("c3") - .15); self.play(FadeOut(*row), run_time=.3); on("c3", "carrying", d=-.2); AR = N.arcs(ALLARCS, GOLD, y=-1.35, wide=6); self.play(FadeOut(arc0), LaggedStart(*[Create(a) for a in AR], lag_ratio=.1), run_time=1.6); on("c3", "attention", d=-.15); self.play(*[ShowPassingFlash(a.copy().set_stroke("#FFFFFF", 12, 1).set_z_index(6), time_width=.6) for a in AR], *N.flash(1.5), run_time=1.1)
+        # ---- whose idea it was
+        self.until(t("d1") - .1); self.play(FadeOut(ti, AR), *N.flash(0), run_time=.3); pg = front(VGroup(sheet(13.3, 2.2).move_to([0, 2.45, 0]), typed(["Equal contribution. Listing order is random. Jakob proposed replacing", "RNNs with self-attention and started the effort to evaluate this idea."], -6.2, 2.6, 27, .62, PENCIL)), 20); [m.set_z_index(22) for m in pg[1].get_family()]; src = cite("Vaswani et al. 2017, page 1, footnote"); src.shift(UP * 4.75); self.play(FadeIn(src), FadeIn(pg, shift=DOWN * .4), run_time=.45)
+        w2 = VGroup(*[Line(A(PX[j] + .15, -1.5), A(PX[j + 1] - .15, -1.5), stroke_width=9, color="#D7DCE8") for j in range(7)]).set_z_index(4); self.play(FadeIn(w2), run_time=.3)
+        n0 = len("Equalcontribution.Listingorderisrandom."); z = [VGroup(*pg[1][0][n0:]), VGroup(*pg[1][1][:len("RNNswithself-attention")])]; mk = [Rectangle(width=v.width + .14, height=.5, stroke_width=0, fill_color=GOLD, fill_opacity=.85).move_to([v.get_center()[0], y, 0]).set_z_index(21) for v, y in zip(z, (2.73, 2.11))]; on("d1", "jakob", d=-.15); self.add(mk[0]); self.play(swipe(mk[0]), run_time=.8); on("d1", "proposed", d=-.05); self.add(mk[1]); self.play(swipe(mk[1]), run_time=.5); A2 = N.arcs(ALLARCS, INK, y=-1.35); self.play(FadeOut(w2), LaggedStart(*[Create(a) for a in A2], lag_ratio=.06), run_time=1.)
+        # ---- others: a few at a time
+        self.until(t("d2") - .1); self.play(FadeOut(pg, *mk, A2, src), run_time=.35); near = N.arcs([(a, a + s, .6) for s in (1, 2) for a in range(8 - s)], SOFT, y=-1.35, wide=7); cn = label("others: a few at a time", 0, 1.3, 56, SOFT); on("d2", "networks", d=-.3); self.play(FadeIn(cn), LaggedStart(*[Create(a) for a in near], lag_ratio=.12), run_time=1.6); on("d2", "others", 1, d=-.1); self.play(*[ShowPassingFlash(a.copy().set_stroke("#FFFFFF", 9, 1).set_z_index(6), time_width=.5) for a in near], run_time=.8)
+        on("d2", "group", d=-.3); A3 = N.arcs(ALLARCS, GOLD, y=-1.35, wide=7); c2 = label("this group: attention alone", 0, 1.3, 56, GOLD); self.play(FadeOut(cn), run_time=.2); self.play(FadeOut(near), FadeIn(c2), LaggedStart(*[Create(a) for a in A3], lag_ratio=.04), *N.flash(1.4), run_time=.9); self.play(*[ShowPassingFlash(a.copy().set_stroke("#FFFFFF", 12, 1).set_z_index(6), time_width=.6) for a in A3], run_time=.9); self.close(END)
+
+    def wave(self, O, s):
+        """A pulse that has to walk from word to word, along the wires."""
+        p = O.pulse(); self.add(p); self.play(MoveAlongPath(p, polyline(O.path)), run_time=s, rate_func=linear); self.play(FadeOut(p), run_time=.15)

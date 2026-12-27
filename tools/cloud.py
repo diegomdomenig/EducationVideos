@@ -35,6 +35,13 @@ def describe(video, scene, draft=False):
     return dict(name=scene, scene=str(f), **{"class": cls}, parts="0,99999", seconds=length(voice))
 
 
+def idle(limit=18):
+    """How many of GitHub's machines (20 for this account at most) are free right now, with two left over for others who send at the same moment."""
+    runs = [x for s in ("in_progress", "queued") for x in run("gh", "run", "list", "--workflow", "render-linux.yml", "--status", s, "--json", "databaseId", "-q", ".[].databaseId", check=False).split()]
+    with cf.ThreadPoolExecutor(6) as p: busy = sum(p.map(lambda x: int(run("gh", "run", "view", x, "--json", "jobs", "-q", '[.jobs[]|select(.status!="completed")]|length', check=False) or 1), set(runs)))
+    return max(0, limit - busy)
+
+
 def missed(video, name):
     """A note that a scene once stopped for a missing text shape: from then on its text is collected frame by frame."""
     return pathlib.Path.home() / "Library/Caches/EducationVideos" / video.name / f"{name}.missed"
@@ -104,7 +111,8 @@ if __name__ == "__main__":
             subprocess.run(f"git archive {base} | tar -x -C '{d}'", shell=True, cwd=ROOT, check=True)
             extra = [x for got in pool.map(lambda j: shapes(video, j, pathlib.Path(d)), jobs) for x in got]
         print(f"{len(extra)} text shapes after {time.time() - t0:.0f} s", flush=True)
-    workers = [[] for _ in range(min((2 if draft else MACS) if mac else -(-len(jobs) // (3 if draft else 2)), len(jobs)))]
+    few = (2 if draft else MACS) if mac else -(-len(jobs) // (3 if draft else 2))        # a scene gets a machine to itself while GitHub has enough of them; otherwise two or three share one
+    workers = [[] for _ in range(min(few if mac or draft else max(few, idle()), len(jobs)))]
     for j in sorted(jobs, key=lambda j: -j["seconds"]): min(workers, key=lambda w: sum(x["seconds"] for x in w)).append(j)
     sha = snapshot(video, {"workers": workers, "draft": draft}, extra, base); run("git", "-c", "http.postBuffer=157286400", "push", "--quiet", "--force", "origin", f"{sha}:refs/heads/{BRANCH}"); print(f"sent {len(jobs)} scenes to {len(workers)} machines", flush=True)
     rid, bad, t1 = None, [], time.time()

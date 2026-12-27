@@ -1,0 +1,50 @@
+{
+  "vaswani_2017_table2_en_de": {
+    "source": "arXiv:1706.03762v7, p. 8, Table 2. BLEU on newstest2014, training cost in FLOPs as estimated by the authors",
+    "systems": [
+      {"name": "ByteNet", "bleu": 23.75, "flops": null, "kind": "single"},
+      {"name": "GNMT + RL", "bleu": 24.6, "flops": 2.3e19, "kind": "single"},
+      {"name": "ConvS2S", "bleu": 25.16, "flops": 9.6e18, "kind": "single"},
+      {"name": "MoE", "bleu": 26.03, "flops": 2.0e19, "kind": "single"},
+      {"name": "GNMT + RL Ensemble", "bleu": 26.30, "flops": 1.8e20, "kind": "ensemble"},
+      {"name": "ConvS2S Ensemble", "bleu": 26.36, "flops": 7.7e19, "kind": "ensemble"},
+      {"name": "Transformer (base)", "bleu": 27.3, "flops": 3.3e18, "kind": "new"},
+      {"name": "Transformer (big)", "bleu": 28.4, "flops": 2.3e19, "kind": "new"}
+    ]
+  },
+  "vaswani_2017_table3": {
+    "source": "arXiv:1706.03762v7, p. 9, Table 3. BLEU on newstest2013 (development set), parameters in millions, null where the table leaves it blank",
+    "base": {"bleu": 25.8, "params": 65},
+    "variations": [
+      {"row": "A", "change": "1 head", "bleu": 24.9, "params": null},
+      {"row": "A", "change": "4 heads", "bleu": 25.5, "params": null},
+      {"row": "A", "change": "16 heads", "bleu": 25.8, "params": null},
+      {"row": "A", "change": "32 heads", "bleu": 25.4, "params": null},
+      {"row": "B", "change": "key size 16", "bleu": 25.1, "params": 58},
+      {"row": "B", "change": "key size 32", "bleu": 25.4, "params": 60},
+      {"row": "C", "change": "2 blocks", "bleu": 23.7, "params": 36},
+      {"row": "C", "change": "4 blocks", "bleu": 25.3, "params": 50},
+      {"row": "C", "change": "8 blocks", "bleu": 25.5, "params": 80},
+      {"row": "C", "change": "width 256", "bleu": 24.5, "params": 28},
+      {"row": "C", "change": "width 1024", "bleu": 26.0, "params": 168},
+      {"row": "C", "change": "1024 neurons", "bleu": 25.4, "params": 53},
+      {"row": "C", "change": "4096 neurons", "bleu": 26.2, "params": 90},
+      {"row": "D", "change": "dropout 0", "bleu": 24.6, "params": null},
+      {"row": "D", "change": "dropout 0.2", "bleu": 25.5, "params": null},
+      {"row": "D", "change": "label smoothing 0", "bleu": 25.3, "params": null},
+      {"row": "D", "change": "label smoothing 0.2", "bleu": 25.7, "params": null},
+      {"row": "E", "change": "learned places", "bleu": 25.7, "params": null}
+    ],
+    "big": {"bleu": 26.4, "params": 213}
+  },
+  "chen_2018_en_de": {
+    "source": "arXiv:1804.09849v2, p. 6, Tables 2 and 3. The spread is over an evaluation window of one run",
+    "systems": [
+      {"name": "GNMT", "bleu": 24.67, "sd": null},
+      {"name": "ConvS2S", "bleu": 25.01, "sd": 0.17, "examples_per_s_per_gpu": 80, "gflops": 15.7},
+      {"name": "Transformer Base", "bleu": 27.26, "sd": 0.15, "examples_per_s_per_gpu": 160, "gflops": 6.2},
+      {"name": "Transformer Big", "bleu": 27.94, "sd": 0.18, "examples_per_s_per_gpu": 50, "gflops": 31.2, "gpus": 16},
+      {"name": "RNMT+", "bleu": 28.49, "sd": 0.05, "examples_per_s_per_gpu": 30, "gflops": 28.1, "gpus": 32}
+    ]
+  }
+}

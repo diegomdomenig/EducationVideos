@@ -1,0 +1,14 @@
+a1 | So let's go back to our referee, and lift the bar.
+b1 | "As well as LSTMs", which are the networks with the wires.
+b2 | This sentence doesn't say better, although elsewhere the same review does praise the results as state of the art.
+c1 | But there's another line, a little further up.
+c2 | Taking out the wires, it says, "removes a serial training bottleneck", so that "the whole system can be trained much more efficiently".
+d1 | Put the two together, and I think you have the achievement.
+d2 | If you can take the wires out and lose next to nothing, you have a machine that never has to wait for the previous word while it learns.
+d3 | For one translator that's a convenience, but LLaMA was trained on more than a trillion tokens, and then you can't afford to wait.
+e1 | So what did this paper actually claim?
+e2 | That a translator can do without the wires, and be both better and faster to train.
+e3 | It showed that for the whole machine, and left open which part did it.
+e4 | It never claimed to have invented attention, or that there's nothing else in there.
+f1 | There's one stroke of the pen that I went over rather quickly, though, when we kept the tower that writes and threw away the one that reads.
+f3 | A year after this paper, there was a model built from each of them, and for quite a while it looked as if we'd kept the wrong one.

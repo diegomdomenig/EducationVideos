@@ -1,0 +1,15 @@
+a1 | That chart compares whole machines, so it can't tell you which part did the work.
+a2 | For that, you change one thing, train it all again, and see what happens to the score.
+a3 | It's known as an ablation, and page nine has a whole table of them.
+b1 | Here are five of their changes.
+b2 | You can keep only two of the six blocks, leave out dropout, which is a trick against learning by heart, use a single wide head, swap the clocks for a table like GPT-2's, or double the neurons in the MLPs.
+b3 | Only one of these five made it better, so which would you bet on?
+c1 | Having two blocks costs about two points, no dropout more than one, and a single head nearly one.
+c2 | With the table, hardly anything happens.
+d1 | And the one that helped was to double the neurons.
+d2 | So in a paper called "Attention Is All You Need", the best change on page nine is to a part with no attention in it.
+d3 | To be fair, that also makes the model bigger, so it may only be the size that helped.
+e1 | Now look for what isn't on the board.
+e2 | Nobody took out the river or the MLPs, and nobody put the wires back in, so the one thing the title is about was never tested here.
+f1 | The second referee would have liked to see significance tests, too.
+f2 | There are no error bars, so when a score moves by a tenth of a point, we can't tell whether that's the change or luck.

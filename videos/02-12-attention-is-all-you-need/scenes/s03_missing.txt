@@ -1,0 +1,10 @@
+a1 | So let's put it next to the machine it was up against, the translator of our first part, which was built from LSTMs.
+a2 | That one also has a half that reads and a half that writes, with attention in between.
+a3 | So what has the new one got that the old one hasn't?
+b1 | That was an unfair question, because it's the old one that has something extra.
+b2 | There's a wire from every word to the next, which carries the suitcase along, and in the new one those wires are gone.
+c1 | We've cut them once before, and that's what the title is about.
+c2 | It doesn't say that there's nothing in the machine but attention.
+c3 | It says that for carrying something from one word to another, attention is all you need.
+d1 | According to a footnote on the first page, it was Jakob Uszkoreit who proposed the swap.
+d2 | Others had cut the wires as well, with networks in which a word hears from a few others at a time, but this group bet on attention.

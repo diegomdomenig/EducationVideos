@@ -1,0 +1,10 @@
+a1 | So now let's get the pen out, and see how much of the picture is left in LLaMA, a language model that Meta published in 2023.
+a3 | How much of it do you think survives?
+b1 | The tower that reads goes, as it already had in GPT, and the floor that looks across goes with it.
+b2 | The clocks at the bottom go, and their hands now turn inside attention.
+b3 | The normaliser comes off the river, and the bend in the MLP becomes a gate.
+c1 | What's left would fit on an index card.
+c2 | The words look back, in several heads and under a mask, then each one works alone, and both add to a river.
+c3 | And you stack that as high as you can afford.
+d1 | You won't find any wires in here, and the pen never had to touch them, because they were gone from the start.
+d2 | Some newer designs bring a kind of wire back, as we'll see in Part 10, but most language models still do without.

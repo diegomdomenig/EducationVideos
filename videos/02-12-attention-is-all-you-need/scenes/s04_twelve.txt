@@ -1,0 +1,11 @@
+a1 | And here's what they claim for it, in their own summary.
+a2 | The new models are "superior in quality while being more parallelizable and requiring significantly less time to train".
+a3 | So it's better, and it's faster, and we'll take those one at a time.
+b1 | Here are the systems they compare it with, from English to German.
+b2 | Going up is the translation score, and going right is the computing that went into the training, estimated from the hours and the processors.
+b3 | Each gridline means ten times more, so where would you put the newcomer?
+c1 | The small version landed up here.
+c2 | It trained for twelve hours, on one machine with eight processors, and it beat all of them, even the two teams of networks that vote on every word.
+c3 | The better team had needed more than twenty times as much computing.
+c4 | The big version took three and a half days, and came out another point higher.
+d1 | So is that the achievement, that it's better?

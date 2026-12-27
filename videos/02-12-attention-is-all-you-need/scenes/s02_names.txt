@@ -1,0 +1,13 @@
+a1 | This is that picture. It was made for translating, so there are two towers, one that reads the English and one that writes the German.
+a3 | You know nearly every box in it by now, so let's pin a name on each of them.
+b1 | Letting one text look back at another goes back to Dzmitry Bahdanau and his colleagues in 2014.
+b2 | The river comes from the picture networks of 2015, and the normaliser is from 2016.
+b3 | The little networks in the rooms are far older than that, and the paper itself says that letting a text look at itself had been tried before.
+c1 | Three of the parts are the authors' own, the division that keeps the scores quiet, the heads, and the clock hands.
+c2 | They're clever, but it's hard to believe that a whole field turned round for the sake of a square root.
+d1 | There's one floor we haven't met, though, in the tower that writes.
+d2 | Suppose it has to translate "She has poured water into the cup".
+d3 | German keeps the verb for the end, so after "Sie hat Wasser in die Tasse", where should the last river look?
+e1 | Its query crosses over to the other tower, where the English words hold out their keys, and it finds "poured".
+e2 | The value comes back, and out comes "gegossen".
+e3 | This is called cross-attention, and it's Bahdanau's looking back in newer words, so that's an old part as well.
