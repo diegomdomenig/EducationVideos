@@ -3,7 +3,7 @@
     python tools/shapes.py collect <folder> scene.py Class [fps]     # here: go through the scene without drawing, saving every text shape
     python tools/shapes.py <manim arguments>                         # there: run manim, but stop if a shape is missing instead of using another font
 """
-import sys
+import pathlib, re, sys
 
 
 STEP = 8        # frames between two looks at an animation in which no text changes
@@ -43,9 +43,22 @@ def walk():
 def missing(*a, **k): raise SystemExit(f"TEXT SHAPE MISSING, nothing drawn: {[x for x in a if isinstance(x, str)][-1][:80]!r}")
 
 
+def fit(svg, n):
+    """The same drawing with n visible letters: the last ones are left out, or the last one is repeated."""
+    drawn = {i for i, body in re.findall(r'<g id="(glyph-[\w-]+)">(.*?)</g>', svg, re.S) if re.search(r'<path d="[^"]', body)}
+    uses = [m for m in re.finditer(r'<use xlink:href="#(glyph-[\w-]+)" x="([\d.-]+)"[^>]*/>\n?', svg) if m[1] in drawn]
+    if not uses or len(uses) == n: return svg
+    if len(uses) > n:
+        for m in reversed(uses[n:]): svg = svg[:m.start()] + svg[m.end():]
+        return svg
+    a = uses[-1]; x = float(a[2]); step = x - float(uses[-2][2]) if len(uses) > 1 else 10.; more = "".join(a[0].replace(f'x="{a[2]}"', f'x="{x + step * k:.3f}"', 1) for k in range(1, n - len(uses) + 1))
+    return svg[:a.end()] + more + svg[a.end():]
+
+
 def lenient():
     """For drafts. They run at 10 frames a second and the shapes were collected at 30, so a counter can land on a value nobody collected.
-    Such a text borrows the shapes of the last text of the same length. Final renders never do this: they stop."""
+    Such a text borrows the shapes of the last text of the same or the nearest length, with letters left out or repeated so that the number is right.
+    Final renders never do this: they stop."""
     import os, shutil
     from manim.mobject.text.text_mobject import MarkupText, Text
     last = {}; current = []; size = lambda m: len("".join(m.text.split()))
@@ -54,9 +67,9 @@ def lenient():
         c._text2svg = noted
 
     def borrow(*a, **k):
-        near = last.get(size(current[0])) if current else None; target = next((x for x in a if isinstance(x, (str, os.PathLike)) and str(x).endswith(".svg")), None)
+        n = size(current[0]) if current else 0; near = min(last, key=lambda k: (abs(k - n), -k)) if last and n else None; target = next((x for x in a if isinstance(x, (str, os.PathLike)) and str(x).endswith(".svg")), None)
         if not near or not target: return missing(*a, **k)
-        print(f"draft: borrowed a shape for {current[0].text!r}"); shutil.copyfile(near, target); return str(target)
+        print(f"draft: borrowed a shape for {current[0].text!r}"); pathlib.Path(target).write_text(fit(pathlib.Path(last[near]).read_text(), n)); return str(target)
     return borrow
 
 
