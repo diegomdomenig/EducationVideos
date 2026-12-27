@@ -1,0 +1,16 @@
+a1 | "She poured water from the bottle into the cup until the cup was." Next to it runs our other sentence, the one that ends with "until the bottle was".
+a2 | The first should go on with "full" and the second with "empty", and I'd like to know on which floor they part.
+b1 | We'll hold the lens from the sinking ship against the last river after every block, and put "full" and "empty" on a pair of scales, one for each sentence. Keep an eye on the two beams.
+c1 | For seven blocks, the two move almost as one.
+c2 | They dip and recover together, and they mostly lean towards "empty", whichever word we ended on.
+d1 | And then comes block eight, with its MLP.
+e1 | Both come up, but the cup comes up much further, and from here on they stay apart.
+e2 | This is where it starts to matter which word we ended on.
+f1 | The cup still leans towards "empty", though.
+f2 | Even block eleven, which gives it the biggest push of all, doesn't quite get it over the line. That leaves the last block.
+g1 | And "full" gets past "empty", just below the roof.
+g2 | So was it block twelve that decided?
+h1 | It pushed the bottle towards "full" as well, and even a bit harder.
+h2 | But those scales were leaning too far already, so they stay on "empty".
+h3 | Block twelve only tipped a balance that had been set further down.
+i1 | A river is one long sum, and when a sum just about gets over the line, it's a bit unfair to give all the credit to the last thing you added.

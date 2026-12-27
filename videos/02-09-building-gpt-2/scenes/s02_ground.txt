@@ -1,0 +1,10 @@
+a1 | Our thirteen words arrive as thirteen numbers, and each one looks up its row in the word table.
+a2 | That was the idea of our third video, that a word can be a direction, and words that behave alike end up pointing alike.
+b1 | There's a row for each of the fifty thousand tokens the model knows, and every row has seven hundred and sixty-eight numbers.
+b2 | So we've spent nearly thirty-nine million before anything has happened.
+b3 | That's almost a third of the whole machine, and it's a dictionary.
+c1 | The second table tells every word its place.
+c2 | We saw it last time, wound up into a spiral.
+c3 | It has a row for each of a thousand and twenty-four places, and next to the dictionary it's tiny.
+d1 | And with that, the rivers are full.
+d2 | Everything from here on reads from them and adds to them.

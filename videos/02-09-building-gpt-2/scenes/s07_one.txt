@@ -1,0 +1,14 @@
+a1 | It's tempting to think of all this as a huge filing cabinet, in which each number holds one little fact.
+a2 | One would be for Paris, and one for what happens to cups.
+b1 | But in a filing cabinet, most of the drawers stay shut while you look something up.
+b2 | When our thirteen words went through just now, every square on every floor was multiplied in full, and at the top they were compared with the whole dictionary.
+b3 | The only part that sat idle was the rows for places we hadn't reached.
+c1 | And no single one of them matters much.
+c2 | I picked two hundred at random, all over the machine, and set them to zero one at a time.
+c3 | The chance of "full" never moved by even a twentieth of a percentage point.
+d1 | You need a great many of them to get anything done.
+d2 | A single neuron takes up more than fifteen hundred of these numbers, and when we went looking for Paris, it took well over a thousand neurons to make even half of the push.
+e1 | So a parameter isn't a fact. It's one number in a large table, and as far as we can tell, what the model knows is a pattern across a great many of them, with the same numbers taking part in one pattern after another.
+f1 | And whatever went missing on page four, it wasn't a fact or two either.
+f2 | It must have been a whole piece of the machine, and we have a suspect.
+f3 | To test it, we need the larger versions.

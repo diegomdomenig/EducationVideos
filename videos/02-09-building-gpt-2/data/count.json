@@ -1,0 +1,156 @@
+{
+ "small": {
+  "word table": 38597376,
+  "place table": 786432,
+  "queries, keys, values": 21233664,
+  "output table": 7077888,
+  "attention constants": 36864,
+  "expand": 28311552,
+  "compress": 28311552,
+  "MLP constants": 46080,
+  "normalisers in the blocks": 36864,
+  "last normaliser": 1536
+ },
+ "one block": {
+  "queries, keys, values": 1769472,
+  "output table": 589824,
+  "attention constants": 3072,
+  "expand": 2359296,
+  "compress": 2359296,
+  "MLP constants": 3840,
+  "normalisers in the blocks": 3072,
+  "total": 7087872
+ },
+ "sizes": {
+  "GPT-2 small": {
+   "words": 38597376,
+   "places": 786432,
+   "attention": 28348416,
+   "MLPs": 56669184,
+   "normalisers": 38400,
+   "total": 124439808,
+   "shares": {
+    "words": 31.017,
+    "places": 0.632,
+    "attention": 22.781,
+    "MLPs": 45.539,
+    "normalisers": 0.031
+   },
+   "12 d d L": 84934656
+  },
+  "GPT-2 medium": {
+   "words": 51463168,
+   "places": 1048576,
+   "attention": 100761600,
+   "MLPs": 201449472,
+   "normalisers": 100352,
+   "total": 354823168,
+   "shares": {
+    "words": 14.504,
+    "places": 0.296,
+    "attention": 28.398,
+    "MLPs": 56.775,
+    "normalisers": 0.028
+   },
+   "12 d d L": 301989888
+  },
+  "GPT-2 large": {
+   "words": 64328960,
+   "places": 1310720,
+   "attention": 236113920,
+   "MLPs": 472089600,
+   "normalisers": 186880,
+   "total": 774030080,
+   "shares": {
+    "words": 8.311,
+    "places": 0.169,
+    "attention": 30.504,
+    "MLPs": 60.991,
+    "normalisers": 0.024
+   },
+   "12 d d L": 707788800
+  },
+  "GPT-2 XL": {
+   "words": 80411200,
+   "places": 1638400,
+   "attention": 491827200,
+   "MLPs": 983424000,
+   "normalisers": 310400,
+   "total": 1557611200,
+   "shares": {
+    "words": 5.162,
+    "places": 0.105,
+    "attention": 31.576,
+    "MLPs": 63.137,
+    "normalisers": 0.02
+   },
+   "12 d d L": 1474560000
+  },
+  "GPT-3 2.7B": {
+   "words": 128657920,
+   "places": 5242880,
+   "attention": 839188480,
+   "MLPs": 1678131200,
+   "normalisers": 332800,
+   "total": 2651553280,
+   "shares": {
+    "words": 4.852,
+    "places": 0.198,
+    "attention": 31.649,
+    "MLPs": 63.289,
+    "normalisers": 0.013
+   },
+   "12 d d L": 2516582400
+  },
+  "GPT-3 6.7B": {
+   "words": 205852672,
+   "places": 8388608,
+   "attention": 2148007936,
+   "MLPs": 4295622656,
+   "normalisers": 532480,
+   "total": 6658404352,
+   "shares": {
+    "words": 3.092,
+    "places": 0.126,
+    "attention": 32.26,
+    "MLPs": 64.514,
+    "normalisers": 0.008
+   },
+   "12 d d L": 6442450944
+  },
+  "GPT-3 175B": {
+   "words": 617558016,
+   "places": 25165824,
+   "attention": 57986777088,
+   "MLPs": 115970015232,
+   "normalisers": 4743168,
+   "total": 174604259328,
+   "shares": {
+    "words": 0.354,
+    "places": 0.014,
+    "attention": 33.21,
+    "MLPs": 66.419,
+    "normalisers": 0.003
+   },
+   "12 d d L": 173946175488
+  }
+ },
+ "with GPT-1's vocabulary": {
+  "GPT-2 small": {
+   "count": 116929536,
+   "printed in the paper, millions": 117
+  },
+  "GPT-2 medium": {
+   "count": 344809472,
+   "printed in the paper, millions": 345
+  },
+  "GPT-2 large": {
+   "count": 761512960,
+   "printed in the paper, millions": 762
+  },
+  "GPT-2 XL": {
+   "count": 1541964800,
+   "printed in the paper, millions": 1542
+  }
+ }
+}

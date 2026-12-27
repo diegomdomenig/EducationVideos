@@ -1,0 +1,6 @@
+a1 | When we first flew through this machine, everything was a closed box.
+a2 | Now we know where every one of its numbers sits, even if nobody can say what each of them is doing there.
+a3 | And we know it well enough to catch its makers in a slip.
+b1 | So let's allow it to write. "Full", says the machine, and then a full stop, and off it goes into the next sentence.
+b2 | Don't watch the words this time, and keep your eye on the building behind them.
+b3 | Something about the way it lights up ought to bother you.

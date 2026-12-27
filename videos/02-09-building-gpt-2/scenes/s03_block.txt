@@ -1,0 +1,13 @@
+a1 | Here's the first block. On its lower floor, every river asks with a query, is found by its key, and hands over a value, and each of the three comes out of a table of its own.
+b1 | Such a table takes in seven hundred and sixty-eight numbers and gives back just as many, so it's a square, and that square is our ruler.
+b2 | You've seen how many of them a block takes. Do you remember?
+c1 | Attention needs four, the three we've just named and one more that puts the results back into the river.
+c2 | The MLP upstairs takes eight, because it spreads every river out to four times its width and presses it together again.
+d1 | And a good deal of it comes for free.
+d2 | The twelve heads only cut the squares into slices.
+d3 | The mask, the division and the bend have nothing to learn, so none of them is on the bill.
+e1 | Every weighted sum also has a small constant to add, though, and the normalisers learn a stretch and a shift.
+e2 | Put together, that makes thirteen thin lists, each as long as the river.
+f1 | So that's a block, twelve squares and thirteen lists.
+f2 | If you'd like to do the sum yourself, a square is seven hundred and sixty-eight times itself.
+g1 | It's a little over seven million, and next to the squares, you can barely see the lists.

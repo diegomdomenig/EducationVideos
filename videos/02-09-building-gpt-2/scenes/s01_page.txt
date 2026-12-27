@@ -1,0 +1,10 @@
+a1 | In 2019, OpenAI published a paper about GPT-2, and on page four there's a small table that says how many numbers each version has learned.
+a2 | The smallest is the one we've been taking apart all this time, and the table gives it a hundred and seventeen million.
+b1 | I took the released model and counted them myself, and that's not what I got.
+b2 | It's a hundred and twenty-four million, four hundred and thirty-nine thousand, eight hundred and eight.
+c1 | That's over seven million more than the paper says, so one of the two has to be wrong.
+d1 | These learned numbers are called parameters, and by now we've been inside nearly every box where they live.
+d2 | So we should be able to work out the exact total on paper, down to the last digit.
+d3 | And if we can, perhaps we can also find out what happened on page four.
+e1 | So let's fly the same route as at the start of this part, from the bottom to the top.
+e2 | This time the boxes are open, and we'll keep a bill.

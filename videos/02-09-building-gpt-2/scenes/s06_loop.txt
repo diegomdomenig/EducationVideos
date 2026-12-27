@@ -1,0 +1,7 @@
+a1 | Nobody chose any of these numbers.
+a2 | When training began, nearly all of them were small random ones, and the machine knew nothing.
+b1 | To change that, you take a piece of text and lay a second copy next to it, shifted by one word, so that every river has its answer waiting.
+b2 | The rivers run up, the guesses are compared with the answers, and the blame runs back down through every floor.
+b3 | On its way, each of the hundred and twenty-four million numbers is moved by a tiny amount.
+c1 | Then you do it all again with the next piece, and that's the entire loop.
+c2 | For GPT-2, one round covered about half a million guesses, and the text came from eight million web pages.

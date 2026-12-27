@@ -1,0 +1,16 @@
+a1 | So, back to page four, and our missing block.
+a2 | The paper lists three larger versions, and it's too low for every one of them.
+a3 | If somebody had left out a block, the next one up should be short by about twelve and a half million, because its blocks are heavier.
+b1 | But it's only short by ten. So it wasn't a block, and we need another suspect.
+c1 | Let's look at all four gaps. They grow with the model, from seven million to sixteen, and if you put them next to the width of the river, the two grow in step.
+c2 | In every size, what's missing is somewhere between nine and ten thousand lists, each as long as the river.
+d1 | That rules out the squares, because they'd grow with the width times itself.
+d2 | It rules out anything that sits inside a block, because the larger models have more blocks.
+d3 | So what is made of thousands of lists, one river wide, and gets counted once?
+e1 | It has to be the word table. Part of the dictionary is missing.
+f1 | A year earlier, OpenAI had built the first GPT, with the same width and the same twelve blocks as our small one, but with a smaller vocabulary, of about forty thousand tokens.
+f2 | GPT-2 has nearly ten thousand more.
+f3 | So let's put the old vocabulary into our formula.
+g1 | And out come all four numbers in the paper, exactly as they were printed.
+h1 | OpenAI did correct its counts later, and put it down to an error, without saying which one, so this is my reconstruction.
+h2 | But it fits four times out of four, and the new vocabulary is announced on the very same page.

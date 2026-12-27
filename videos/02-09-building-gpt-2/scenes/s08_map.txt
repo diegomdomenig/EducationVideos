@@ -1,0 +1,13 @@
+a1 | Let's lay out everything we've paid for as a map, where area is the number of parameters.
+a2 | The MLPs take up nearly half, attention a little under a quarter, and almost a third is the word table.
+a3 | The normalisers are on there as well, but you'd need a magnifying glass.
+b1 | The same plan has been built in very different sizes.
+b2 | The largest GPT-2 has a wider river and forty-eight blocks, and the largest GPT-3 has ninety-six, with a river sixteen times as wide as ours.
+b3 | What do you think happens to the word table?
+c1 | It nearly disappears, from almost a third of the model to less than half a percent.
+d1 | You can see why if you double the width of the river.
+d2 | The dictionary still has the same fifty thousand rows, and each gets twice as long, so the table doubles.
+d3 | But a square grows along both of its sides, so it gets four times as big, and there are twelve of those in every block.
+e1 | So for a big model, twelve squares per block is nearly the whole bill.
+e2 | For GPT-3, that alone gets you within one percent of the figure in its paper.
+f1 | Drawn to the same scale, that speck in the corner is the model we've been flying through.
