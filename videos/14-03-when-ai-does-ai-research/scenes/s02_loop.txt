@@ -1,0 +1,5 @@
+a1 | The model didn't work that out in its head. It was given a program that searches for such recipes, and it suggested changes to the code. A computer ran each version and gave it a score, the best ones were kept, and the model got to see them before it tried again.
+b1 | It's the loop we had with the three, the five and the seven: sample, check, keep. Only here, it's the program that gets better, and the model stays as it was.
+c1 | And the one who got there first was a researcher in Moscow, Igor Kaporin. He'd published a forty-eight the year before, without any language model. So what's new isn't so much the record as the fact that you can point the same loop at something else.
+d1 | At Google, they pointed it at the software that trains Gemini, which is the model inside the loop. It found a change that made the training about one percent shorter.
+e1 | That only made it cheaper to train. But suppose that such savings go into a better model, and that model finds the next one, and so on. Where does that lead?

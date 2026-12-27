@@ -1,0 +1,6 @@
+a1 | Nobody knows how tight those knots really are. Two economists looked at figures from four labs, and depending on how they counted, clever work could stand in for computing power, or not at all.
+a2 | Meter found no convincing bottleneck for the next year, and sees a significant risk that things could speed up even more. But it also says that it may have missed one.
+b1 | So has the loop closed? By the labs' own accounts, not yet. In about half of Anthropic's research work, AI already does most of the task, but no kind of work normally runs without people. And when OpenAI asked some of its researchers where the best ideas behind two new models had come from, they nearly always named a person.
+c1 | There's something that my kites get wrong, though. Wind just blows, but here, people decide how fast to let the string out.
+d1 | So what happens when a tool starts improving itself? At one company at least, the climb seems to have got steeper. Whether it runs away or settles down hangs on that one power, and on how long the knots take, and nobody can read off either yet, because near the start, all three look the same.
+e1 | With the forty-eight, at least, a computer could check every attempt on the spot, so there was no knot to tie. But what has AI achieved out there, where checking may take years?

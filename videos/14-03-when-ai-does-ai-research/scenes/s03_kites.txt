@@ -1,0 +1,8 @@
+a1 | Let's go out into a field and fly some kites. The height of a kite is how good the tool is, and as we walk to the right, time goes by. Down here in the stubble there's hardly any wind, but the higher you go, the harder it blows.
+a2 | So a high kite climbs faster, just as a better tool should help you to build the next one.
+b1 | But something pulls the other way, because the easy ideas get picked first, and what's left is harder to reach. So I'll put both into one number, and say that the speed of the climb is the height, raised to some power.
+c1 | If the power is one, a kite at twice the height climbs twice as fast. The green one gets a power of a half, so at twice the height, it's only about one point four times as fast. And the dark one gets a two, which makes it four times as fast. What do you think they'll do?
+d1 | For the first few minutes, there isn't much to see. After five, the dark kite has doubled its height. To double it again, it has twice as far to go, but it's now four times as fast, so this time it takes only two and a half minutes. The next doubling takes half of that, and then half again.
+e1 | And if you lay all of those end to end, as many as you like, you never get past ten minutes.
+f1 | So at minute ten, the equation has this kite infinitely high. No kite does that, of course, so something else has to step in before then.
+g1 | The pale one has twice as far to go at twice the speed, so every doubling takes the same seven minutes, and that's exponential growth. And the green one keeps climbing too, but each doubling takes it longer than the last.

@@ -1,0 +1,6 @@
+a1 | And that's the trouble with the real measurements. In 2026, the research group Meter spent eleven weeks going through internal data at Anthropic, whose model helps me make these videos. They think that on well-defined tasks, its models now improve about twice as fast as they used to, and they guess that most of the extra speed comes from using AI.
+b1 | But Anthropic blacked out most of what they'd found most informative, so we have to take their word for it. And Meter says that Anthropic's own report in August made the speed-up sound smaller than it was.
+c1 | So are we holding the dark kite? Every one of them doubles its speed sooner or later, the dark one at minute three, the pale one at seven, the green one at twenty. So twice as fast tells you little, unless you know how far along you are.
+c2 | It could also have been one good gust. Meter thinks that's become less likely, but it isn't ruled out.
+d1 | In December, economists at Anthropic asked which paths would fit. These dots are its models so far, and here are four curves that go through them about equally well. Where do you think they go from here?
+e1 | Two of them run off to infinity, within three years. The other two settle down to a steady climb. What tells them apart is a number that the economists had to assume, because the dots can't settle it.

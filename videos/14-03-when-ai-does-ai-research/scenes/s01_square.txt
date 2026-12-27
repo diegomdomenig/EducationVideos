@@ -1,0 +1,3 @@
+a1 | If you multiply two grids of sixteen numbers in the ordinary way, it takes sixty-four multiplications. In 1969, Volker Strassen published a trick that brings it down to forty-nine, and for half a century, nobody found a better one of its kind.
+b1 | Then, in 2025, a language model working inside a search loop found one with forty-eight, for what are called complex numbers. It wasn't quite the first, and I'll come back to that.
+c1 | One multiplication doesn't sound like much. But a language model spends most of its time multiplying grids of numbers, so here was a tool that had improved the very thing it's made of. What happens if it goes on doing that?
