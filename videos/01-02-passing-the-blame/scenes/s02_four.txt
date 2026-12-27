@@ -1,0 +1,11 @@
+a1 | Let's find out how it makes up its mind, starting with a sentence it gets right: she was happy.
+a2 | Its whole opinion is one number, a score for "smiled". At zero, both words are equally likely, and every point up doubles the odds of "smiled", while every point down halves them. For "happy" the score is three, so it's eight to one that she smiled.
+b1 | Now let's make it "not happy". Down here, a lamp lights up for the "not", and sends a one up its wires.
+b2 | This node multiplies whatever comes in by the number on the wire, and adds it all up, which is called a weighted sum. Here that makes one.
+b3 | The next wire says minus four, so the score drops from three to minus one, and she frowns, which is right again.
+c1 | The other lamp is for "un", and by itself it does exactly the same. So what will happen if both of them light up?
+d1 | This node now counts two, so the score falls by eight, as if two negatives were twice as sad as one.
+d2 | But there's a second node, which is there to notice when both lamps are lit. It adds them up and then takes away one, so it needs both of them to get above zero.
+d3 | Its wire says three, so it pulls the score back up, but only as far as minus two. That's one to four, and there's our twenty percent.
+e1 | So the network has the right idea, and just doesn't say it loudly enough.
+e2 | And that's all nine numbers: six on the wires, and one that each node adds at the end, which happens to be zero for the first. They're all called weights, and I picked them by hand.

@@ -1,0 +1,8 @@
+a1 | Back to the sentence it got wrong, and to three suspects: the minus four, the three on the wire next to it, and this little one down at the bottom.
+a2 | Suppose you may turn just one of them, by the same tiny amount, in whichever direction helps. Which would do the most good?
+b1 | I would have accused the minus four, because it dragged the score down. So let's turn it up by a hundredth, and run the sentence again.
+b2 | There's a two coming up that wire, so the score rises by two hundredths, and the surprise falls by sixteen thousandths. That's one point six times as much as we turned.
+c1 | If you draw the surprise for every value of this one number, that's how steep the curve is where we're standing. It's called the slope, or the gradient, but I'm going to call it blame.
+c2 | A minus, as we have here, means that turning the number up would help, and a plus means that it would make things worse.
+d1 | We could test the other two in the same way. But every test means running the whole network again, so for a million weights that's a million runs, and all you get for it is one tiny improvement.
+d2 | Even if a run takes only a thousandth of a second, ten thousand improvements would take you almost four months.

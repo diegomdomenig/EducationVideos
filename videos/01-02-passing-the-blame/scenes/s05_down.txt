@@ -1,0 +1,10 @@
+a1 | So let's get more out of the one test we've done. The score went up by two hundredths, and the surprise came down by eight tenths of that, which is exactly the share that went to the wrong word.
+a2 | So the blame on the score itself is minus nought point eight. And since everything down here can only reach the surprise through the score, we can work this out once, and pass it down.
+b1 | Take the first node. Whenever it goes up, the score drops four times as far, which is the last thing we want. So this node is too loud, and its blame is four times as large, with the sign flipped: plus three point two.
+b2 | The second node pulls the score up, three times as far, so it gets minus two point four. That one should have been louder.
+c1 | What about the weights? The minus four is multiplied by the signal coming up its wire, which is two, so its blame is the blame from above, times two. That's minus one point six, just as our test said, but without running anything.
+c2 | The three only has a one coming up its wire, so it gets minus nought point eight.
+d1 | That leaves the little one at the bottom. The blame on the node above it is plus three point two, and the signal coming up from the lamp is a one. So what's the blame on the number in between?
+e1 | It's three point two, twice as much as the minus four.
+e2 | If you turn the minus four, the change gets doubled, because there's a two coming up its wire. But if you turn this one, the change gets multiplied by four on its way to the score. So the number that looked the most innocent was the most to blame.
+e3 | It's a tie, in fact, with the two others that feed the same node, the weight on the wire from "un", and even the zero.

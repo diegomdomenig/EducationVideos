@@ -1,0 +1,7 @@
+a1 | She was not unhappy, so she...
+a2 | What comes next? I'd go for "smiled", because the two negatives more or less cancel out.
+b1 | This little machine gave "frowned" eighty percent, and only twenty to the word that really came next, so it pays with more than two bricks of surprise.
+c1 | It's a neural network, like the box of dials from last time, except that this one has only nine, and you can see them all.
+c2 | Some of them ought to be turned, but which ones?
+d1 | You could pick the one that looks the most suspicious. But we can work out exactly how much each of them is to blame, and the worst one isn't the one I would have accused.
+d2 | The same method works for the billions of dials in a large language model, and it's how they're trained.

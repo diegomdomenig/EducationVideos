@@ -1,7 +1,0 @@
-speed=0.97
-a1 | So what did it cost? On the way up, each wire does one multiplication.
-a2 | On the way down, it does two. One to pass the blame on, and one to work out its own share.
-b1 | That stays true when there are a million wires. One run up, and a trip down that costs about as much as two more. Against a million.
-c1 | Say a run takes a thousandth of a second. Passing the blame takes three thousandths. Nudging takes nearly seventeen minutes.
-d1 | And that's for one small improvement. For ten thousand of them, it's thirty seconds, or almost four months.
-e1 | The bigger the network, the wider that gap. It's hard to see how anyone could train a large language model without this.

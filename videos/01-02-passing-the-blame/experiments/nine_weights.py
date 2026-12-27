@@ -55,9 +55,22 @@ assert all(abs(v["blame"] - v["by_nudging"]) < 1e-6 for v in out["blame"].values
 out["node_blame"] = {k: float(v) for k, v in nodes.items()}
 d = 1e-5; by_tile = [(loss(START, 1 + d * (k == 0), 1 + d * (k == 1), 1) - loss(START, 1 - d * (k == 0), 1 - d * (k == 1), 1)) / (2 * d) for k in (0, 1)]
 assert np.allclose(by_tile, [nodes["tile_not"], nodes["tile_un"]], atol=1e-6)
-# 3. The nudge shown on screen: second>score goes from 3 to 3.01
-w = START.copy(); w[7] += .01
-out["nudge_on_screen"] = dict(before=float(loss(START, *target)), after=float(loss(w, *target)))
+# 3. The nudge shown on screen: first>score goes from -4 to -3.99
+w = START.copy(); w[6] += .01
+out["nudge_on_screen"] = dict(score_before=float(forward(START, *target[:2])[4]), score_after=float(forward(w, *target[:2])[4]), before=float(loss(START, *target)), after=float(loss(w, *target)))
+#    ... and what each of the nine would do if turned by 0.01 in the direction that helps
+out["turn_by_a_hundredth"] = {}
+for i, n in enumerate(NAMES):
+    w = START.copy(); w[i] -= .01 * np.sign(g[i]); out["turn_by_a_hundredth"][n] = round(float(loss(START, *target) - loss(w, *target)), 5)
+#    ... and the score for "happy" if the second node passed on its minus one instead of a zero
+out["happy_without_the_bend"] = float(START[7] * START[5] + START[8])
+# 3b. The curve and the valley: first>score from -7 to 0, the other eight held still. For our sentence alone, and averaged over all four
+xs = np.arange(-7, .001, .05); set6 = lambda v: np.concatenate([START[:6], [v], START[7:]])
+out["valley"] = dict(weight=xs.round(2).tolist(), ours=[round(float(loss(set6(v), *target)), 4) for v in xs], average=[round(mean_loss(set6(v)), 4) for v in xs])
+v, roll = -4., [-4.]
+for _ in range(9):                                                       # steps of 2 x slope, starting where our network stands
+    v -= 2 * float(np.mean([backward(set6(v), *s)[0][6] for s in SENTENCES.values()])); roll.append(round(v, 4))
+out["valley"]["roll"] = roll; out["valley"]["lowest_at"] = float(xs[int(np.argmin(out["valley"]["average"]))])
 # 4. Steps that use one sentence only
 for size in (.01, .1, 1):
     w = START - size * g

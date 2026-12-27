@@ -1,9 +1,0 @@
-speed=0.97
-a1 | Start with one. This weight says how loudly the second node is heard. It's three.
-a2 | Make it a tiny bit bigger, by a hundredth, and run the network again.
-b1 | The surprise falls by about eight thousandths. So per unit of nudge, it falls by point eight.
-c1 | That ratio is called a slope, or a gradient. It's how fast the loss moves when this number moves.
-c2 | I'll also call it blame. Plus means raising this number makes things worse. Minus means raising it would help. And the size says how much it matters.
-d1 | To get all nine, you could nudge nine times and run it nine times. But watch the paths.
-d2 | Every nudge ends up going through the score, and every time, we work out that last stretch again.
-e1 | So let's work it out once, and start there.

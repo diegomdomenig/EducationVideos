@@ -1,0 +1,8 @@
+a1 | But something doesn't add up. When she was happy, no lamp was lit, and yet the second node still takes away one. That makes minus one, and three times that should have pulled a perfectly good score down to zero.
+a2 | It doesn't, because these two nodes follow one more rule. Below zero, they keep quiet, and pass on a plain zero.
+b1 | That looks like a patch, but without it no choice of weights would get all four sentences right.
+b2 | To see why, put the four at the corners of a square, and hang a sheet over them, so that its height is the score. We need "happy" and "not unhappy" to be high, and the other two to be low.
+c1 | If all you ever do is multiply and add, the sheet stays flat. You can tilt it and lift it any way you like, but can you get two opposite corners up while the other two stay down?
+d1 | You can't, and it's the middle that gives it away. It's halfway between the two high corners, so it has to be high, but it's also halfway between the two low ones, so it has to be low. More rows of nodes, or layers, wouldn't help, because flat sheets only add up to another flat sheet.
+e1 | But a node that can keep quiet leaves three of the corners alone, and pulls up only the fourth, and that puts a fold in the sheet. The rule is called a rectified linear unit, and I'll call it the bend.
+e2 | So the right weights do exist. How do we find them?

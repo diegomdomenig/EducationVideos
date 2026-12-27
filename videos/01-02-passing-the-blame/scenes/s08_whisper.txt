@@ -1,0 +1,6 @@
+a1 | There's one thing that should worry you, though. On a single wire, our blame got four times louder. So what happens if it has to go through a lot of them?
+b1 | Here are ten nodes in a row, each with a local slope of a half, so it only hands down half of what it gets. How much of the blame arrives at the bottom?
+c1 | About a thousandth. The weights down there hear only a whisper, and they hardly learn anything.
+c2 | With a slope of two instead, it arrives as a shout, a thousand times too loud. In a few videos, that's going to get us into real trouble.
+d1 | So that's how a network finds out who's to blame. It makes a guess, measures its surprise, and passes the blame down, wire by wire, until every number has its share.
+d2 | But I made it easy for this one, by turning two questions into ones and zeros. A real model gets words, so what number is a ferret?

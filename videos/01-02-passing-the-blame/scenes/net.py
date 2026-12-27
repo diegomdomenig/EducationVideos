@@ -69,7 +69,7 @@ class Bars(VGroup):
     """The guess: two solid white bars, smiled and frowned."""
     def __init__(self, p, x=4.25, y=2.75, full=1.75, size=25, gap=.62, h=.36):
         super().__init__(); self.x, self.y, self.full, self.size, self.gap, self.h = x, y, full, size, gap, h; self.p = ValueTracker(p)
-        self.names = VGroup(*[typed([s], 0, y - k * gap - .09, size, 0, INK, "MEDIUM") for k, s in enumerate(("smiled", "frowned"))])
+        self.names = VGroup(*[typed([s], 0, y - k * gap - .0036 * size, size, 0, INK, "MEDIUM") for k, s in enumerate(("smiled", "frowned"))])
         for m in self.names: m.shift(RIGHT * (x - .15 - m.get_right()[0]))
         self.live = always_redraw(self.draw); self.add(self.names, self.live)
 
@@ -78,7 +78,7 @@ class Bars(VGroup):
         for k, q in enumerate((self.p.get_value(), 1 - self.p.get_value())):
             w = max(.02, q * self.full); yy = self.y - k * self.gap
             g.add(Rectangle(width=w, height=self.h, stroke_width=0, fill_color=INK, fill_opacity=1).move_to([self.x, yy, 0], aligned_edge=LEFT))
-            g.add(typed([f"{100 * q:.0f}%"], self.x + w + .12, yy - .09, self.size - 1, 0, INK, "SEMIBOLD"))
+            g.add(typed([f"{100 * q:.0f}%"], self.x + w + .12, yy - .0036 * self.size, self.size - 1, 0, INK, "SEMIBOLD"))
         return g
 
 
@@ -87,7 +87,7 @@ P = dict(a=(-5.0, -2.45), b=(.6, -2.45), h=(-5.0, -.35), k=(.6, -.35), s=(-2.2, 
 WIRES = dict(ah=("a", "h"), bh=("b", "h"), ak=("a", "k"), bk=("b", "k"), hs=("h", "s"), ks=("k", "s"))
 PILLS = dict(ah=(-5.0, -1.45), bh=(-3.43, -.94), hc=(-6.35, -.35), ak=(-.97, -.94), bk=(.6, -1.45), kc=(1.98, -.35), hs=(-3.6, .67), ks=(-.8, .67), sc=(-.62, 1.72)); PILLS = {k: np.array([*v, 0.]) for k, v in PILLS.items()}
 ORDER = ["ah", "bh", "hc", "ak", "bk", "kc", "hs", "ks", "sc"]
-TAGS = dict(ah=(-5.92, -1.45), bh=(-2.66, -.66), hc=(-6.35, -.9), ak=(-1.74, -.66), bk=(1.52, -1.45), kc=(1.98, -.9), hs=(-4.45, .98), ks=(.08, .98), sc=(.33, 1.72), s=(-3.3, 1.72), h=(-6.1, .37), k=(1.74, .37), a=(-5.86, -2.45), b=(1.46, -2.45)); TAGS = {k: np.array([*v, 0.]) for k, v in TAGS.items()}
+TAGS = dict(ah=(-5.92, -1.45), bh=(-2.72, -.62), hc=(-6.35, -.9), ak=(-1.68, -.62), bk=(1.52, -1.45), kc=(1.98, -.9), hs=(-4.62, 1.04), ks=(.24, 1.04), sc=(.33, 1.72), s=(-3.3, 1.72), h=(-6.1, .37), k=(1.74, .37), a=(-5.86, -2.45), b=(1.46, -2.45)); TAGS = {k: np.array([*v, 0.]) for k, v in TAGS.items()}
 START = [1, 1, 0, 1, 1, -1, -4, 3, 3]; R = dict(a=.34, b=.34, h=.5, k=.5, s=.5)
 BLAME = dict(zip(ORDER, [v["blame"] for v in DATA["blame"].values()])) | dict(s=-.8, h=3.2, k=-2.4, a=.8, b=.8)
 SENT = {"happy": (0, 0), "not happy": (1, 0), "unhappy": (0, 1), "not unhappy": (1, 1)}
@@ -161,6 +161,61 @@ def drop(i, j, side=.17, pull=.12):
 
 
 def grow(a, t=.5): return AnimationGroup(Create(a[0], rate_func=linear), Succession(Wait(t * .7), FadeIn(a[1], run_time=t * .3)), run_time=t)
+
+
+def pour(i, j, w0, w1):
+    """Light pouring down from j to i, as wide as the blame it carries: w0 at the top, w1 at the bottom. Lies behind everything."""
+    a, b = (P[x] if isinstance(x, str) else np.array(x, float) for x in (i, j)); u = (a - b) / np.linalg.norm(a - b); n = np.array([-u[1], u[0], 0]); b, a = b + u * R.get(j if isinstance(j, str) else "", 0), a - u * R.get(i if isinstance(i, str) else "", 0)
+    return VGroup(*[Polygon(b + n * w0 * k / 2, a + n * w1 * k / 2, a - n * w1 * k / 2, b - n * w0 * k / 2, stroke_width=0, fill_color="#FFFFFF", fill_opacity=.04) for k in np.linspace(1.5, .25, 9)]).set_z_index(-1)
+
+
+WIDE = lambda b: .06 + .16 * abs(b)          # how wide a blame's light is
+
+
+def ring(k, color=GOLD, grow=.16): return RoundedRectangle(width=.78 + grow, height=.44 + grow, corner_radius=.28, stroke_color=color, stroke_width=4).move_to(PILLS[k]).set_z_index(5)
+
+
+def head(at, down=True, size=.1): return Triangle(stroke_width=0, fill_color="#FFFFFF", fill_opacity=1).scale(size).rotate(PI if down else 0).move_to(at)
+
+
+def first_blame(): return VGroup(Line([-2.2, 2.6, 0], [-2.2, 2.36, 0], stroke_width=3, color="#FFFFFF"), head([-2.2, 2.31, 0]))
+
+
+def stem(k):
+    """The way from a weight up to the bricks."""
+    via = {"ah": "h", "bh": "h", "hc": "h", "ak": "k", "bk": "k", "kc": "k"}.get(k); return polyline([PILLS[k], *([P[via]] if via else []), P["s"], [-2.2, 2.62, 0]], INK, 8).set_z_index(1)
+
+
+class Chart(VGroup):
+    """Surprise against the weight that starts at -4: for one sentence it falls for ever, averaged over all four it is a valley. mix goes from one to the other."""
+    def __init__(self, x0=-5.4, x1=5.4, y0=-2.75, y1=2.9, lo=-6.0, hi=0.0, top=6.2):
+        super().__init__(); self.x0, self.x1, self.y0, self.y1, self.lo, self.hi, self.top = x0, x1, y0, y1, lo, hi, top; self.mix, self.at = ValueTracker(0.), ValueTracker(-4.); v = DATA["valley"]; self.ws, self.a, self.b = (np.array(v[k]) for k in ("weight", "ours", "average"))
+        self.axes_ = VGroup(Line([x0, y0, 0], [x1, y0, 0], color=DIM, stroke_width=2.5), Line([x0, y0, 0], [x0, y1, 0], color=DIM, stroke_width=2.5), *[VGroup(Line([self.X(w), y0, 0], [self.X(w), y0 - .1, 0], color=DIM, stroke_width=2.5), label(f"{w}".replace("-", "−"), self.X(w), y0 - .47, 24, "#A7AEBD")) for w in range(int(lo), int(hi) + 1)])
+        self.line = always_redraw(self.draw); self.ball = always_redraw(lambda: glow_dot(self.on() + UP * .13, .13, INK))
+
+    def X(self, w): return self.x0 + (w - self.lo) / (self.hi - self.lo) * (self.x1 - self.x0)
+    def value(self, w): m = self.mix.get_value(); return float(np.interp(w, self.ws, self.a) * (1 - m) + np.interp(w, self.ws, self.b) * m)
+    def Y(self, v): return self.y0 + v / (self.top - self.mix.get_value() * 4.0) * (self.y1 - self.y0)          # zooms in on the valley
+    def on(self, w=None): w = self.at.get_value() if w is None else w; return np.array([self.X(w), self.Y(self.value(w)), 0])
+    def slope(self, w): return (self.value(w + .05) - self.value(w - .05)) / .1
+
+    def tangent(self, w=None, half=1.0, color=GOLD):
+        w = self.at.get_value() if w is None else w; p, d = self.on(w), self.on(w + .06) - self.on(w - .06); d = d / np.linalg.norm(d); return Line(p - d * half, p + d * half, color=color, stroke_width=6)
+
+    def draw(self):
+        pts = [self.on(w) for w in np.linspace(self.lo, self.hi, 130)]; pts = [p for p in pts if p[1] <= self.y1 + .05]; below = [np.array([p[0], self.y0, 0]) for p in (pts[-1], pts[0])]
+        return VGroup(Polygon(*pts, *below, stroke_width=0, fill_color=GOLD, fill_opacity=.10), polyline(pts, "#FFFFFF", 5))
+
+
+class Calendar(VGroup):
+    """116 days, four rows of a month each."""
+    def __init__(self, x=0., y=0., s=.36, gap=.06):
+        super().__init__(*[RoundedRectangle(width=s, height=s, corner_radius=.05, stroke_width=0, fill_color=FAINT, fill_opacity=1).move_to([x + (k % 29 - 14) * (s + gap), y + (1.5 - k // 29) * (s + gap), 0]) for k in range(116)])
+
+
+def big_strip(last="frowned", size=34, y=2.3):
+    ts = [tile(s, size, .82, pad=.23) for s in ("She", "was", "not", "un", "happy", ".", "So", "she")]; blank = tile(last, size, .82, pad=.2); blank[1].set_opacity(0); blank[0].set_stroke(GOLD, 3)
+    g = VGroup(*ts, blank).arrange(RIGHT, buff=.14); ts[4].next_to(ts[3], RIGHT, buff=.03); [m.shift(LEFT * .11) for m in (*ts[5:], blank)]; g.move_to([0, y, 0]); return g, ts, blank
 
 
 # ---------------------------------------------------------------- pictures made of pixels

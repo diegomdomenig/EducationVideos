@@ -1,8 +1,0 @@
-speed=0.97
-a1 | The mix-up is easy to forgive. In the famous paper from 1986, Rumelhart, Hinton and Williams used the word for the whole thing:
-a2 | "We describe a new learning procedure, back-propagation". Today, it usually means only the blame.
-b1 | And they weren't the first. In 1970, a Finnish student, Seppo Linnainmaa, described the method in his master's thesis.
-b2 | He was tracking rounding errors, not neural networks.
-b3 | Engineers had used close relatives of it before him, and others found it again later.
-c1 | What the 1986 paper did was show what it could do: nodes in the middle of a network, finding useful features by themselves.
-d1 | Blame, it turns out, is easier to trace than credit.

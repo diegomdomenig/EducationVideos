@@ -1,0 +1,6 @@
+a1 | So every part of the network follows the same rule. Take the blame from above, multiply it by your own local slope, which is how strongly you pass a nudge on, and hand it down.
+b1 | That also tells you where blame stops. When she was happy, the second node was below zero, so it kept quiet. Nudge it a little from below, and it's still quiet, so nothing changes further up. Its slope is zero, and no blame gets through.
+c1 | And where two wires meet, as they do at the word "not", you add up what comes down both. We can't change that word, but remember that the blame got this far.
+d1 | In calculus, that's the chain rule. Working through it from the top down, so that nothing is worked out twice, is called backpropagation.
+e1 | And look what it costs. On the way up, every wire multiplies once, and on the way down it multiplies twice, to pass the blame on and to find its own share. So you get every answer at once, for about the price of two more runs, however big the network is.
+e2 | Those four months have just become half a minute.

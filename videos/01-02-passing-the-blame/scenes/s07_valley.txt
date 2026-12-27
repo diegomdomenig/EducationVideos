@@ -1,0 +1,8 @@
+a1 | People often say that backpropagation is how a network learns. But ours has all nine answers now, and it still says "frowned", because nobody has turned anything.
+a2 | So let's turn every weight against its blame, by a tenth of it. And "smiled" goes from twenty percent to ninety-five. Are we done?
+b1 | Well, now it's also ninety percent sure that she smiles when she's unhappy, because we only asked one sentence who was to blame.
+b2 | You can see that on our curve. As far as this sentence is concerned, the minus four should go up for ever. But the sentences with a single negative pull the other way, and if you average over all four, you get a valley.
+c1 | So we average the blame as well, take a small step, and work out the blame again, because the slope has changed. That way we roll downhill, until there's hardly any slope left.
+c2 | Now let's do it with all nine weights at once, two hundred times. Watch the corner that was wrong.
+d1 | All four are right. And the little one at the bottom, the one we wanted to turn down, has ended up slightly higher, because the other sentences had a say as well.
+d2 | So learning is really two separate jobs. Backpropagation finds out which way is downhill, and something else, called the optimiser, decides how far to go.
