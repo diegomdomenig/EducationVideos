@@ -1,0 +1,4 @@
+a1 | Here's a tray of coloured sand, scattered completely at random, and next to it, someone has written two words. Watch what the wind does with it.
+b1 | Now I'll put every grain back exactly where it was, and change nothing but the words.
+c1 | The sand was the same and so was the network, so it must have been the words. Last time, we saw how a network learns a wind that carries static to a picture, but we had to take whatever it brought. So how do you make a wind listen to words?
+d1 | And why do so many of these pictures look alike?

@@ -1,0 +1,3 @@
+a1 | The dial isn't tied to the wind. One camp turns pictures into tokens, as we did with the voice, and lets a language model write them one after the other, and most of these models ask twice as well.
+b1 | A lab in Beijing built a model called Emu like that, and in 2025, OpenAI said that ChatGPT's image generator also makes a picture piece by piece. About a later version, in April 2026, they wouldn't say.
+c1 | The other camp keeps tokens for text and lets the pictures flow. In Tencent's HunyuanImage 3.0, both happen in one network, which writes its words one by one, while the picture drifts into place.

@@ -1,0 +1,4 @@
+a1 | So what can you do, without training anything again? Take a single grain, and ask the network twice. Without any words, the wind would carry it one step to the right and two steps up, and with "a fox", it's three to the right and one up. So how much of that second arrow is due to the word?
+b1 | You take one arrow away from the other, and that leaves two steps to the right and one down. Whatever the two winds have in common drops out, and what's left is only the word. It's the same trick that we used in Part Eight, when we steered a model from inside.
+c1 | And now you can turn it up, by starting with the plain wind again, but adding the difference three times instead of once. That makes one and six, so seven steps to the right, and two minus three, which is one step down.
+d1 | Jonathan Ho and Tim Salimans at Google came up with this, and it's become the standard way of making pictures follow a prompt. It's usually called guidance.
