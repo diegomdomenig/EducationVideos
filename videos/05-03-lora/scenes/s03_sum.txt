@@ -1,0 +1,8 @@
+a1 | Now for a real one. A table in GPT-3's attention has twelve thousand two hundred and eighty-eight rows and just as many columns, which makes a hundred and fifty-one million weights.
+a2 | We don't touch any of those. We lay a sheet of changes on top of them, and to fill the whole sheet, all we need is one column and one row, not even twenty-five thousand numbers.
+b1 | So what do you think is in the small file?
+b2 | It holds nothing but columns and rows, and we can check that the sum works out.
+c1 | Each table gets four pairs, which is about ninety-eight thousand numbers. The file has them for the tables that make the queries and the values, in every one of GPT-3's ninety-six blocks, and that comes to nineteen million.
+c2 | At two bytes each, that's just under thirty-eight million bytes. The paper rounds a little and says "roughly thirty-five megabytes", and there's our small file.
+d1 | So nothing was missing, because all twenty-nine billion changes were in there, written as columns and rows. The number of pairs that a table needs is called its rank. And this method, which Edward Hu and his colleagues at Microsoft published in 2021, is low-rank adaptation, or LoRA.
+e1 | To train it, you freeze the big tables, and let the blame change only the columns and rows.

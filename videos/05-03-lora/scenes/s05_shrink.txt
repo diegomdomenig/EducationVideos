@@ -1,0 +1,5 @@
+a1 | So have we squeezed a model of three hundred and fifty gigabytes into thirty-five megabytes?
+b1 | No, because on its own, the small file can't write a single word. You still need all of GPT-3 to run it, and what's small is only the difference.
+b2 | You can even multiply out the pairs and add them to the weights, and then you're back to a file as big as the first.
+c1 | Where it pays off is when you want a hundred versions for a hundred jobs. As full copies, they'd take up thirty-five terabytes, but one GPT-3 with a hundred small files fits into about three hundred and fifty-four gigabytes.
+c2 | Training gets cheaper, too. Adam only has to keep its running averages for numbers that change, so for GPT-3, the memory you need drops to less than a third.

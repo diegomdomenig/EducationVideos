@@ -1,0 +1,7 @@
+a1 | I'd like to try a smaller version of that puzzle first. This is the multiplication table from school, with a hundred numbers in it.
+a2 | Nothing says that the edges have to run from one to ten, though. If I turn this seven into a minus two, its whole row changes with it.
+b1 | Now suppose you had to send me a table like that, with any numbers you like along its edges. How many numbers would you need to send?
+c1 | Twenty are enough. You send the column down the side and the row along the top, and I can work out every cell, by multiplying one number from each.
+d1 | But there's a catch. What if I need a table in which just this one cell is different? However you turn the numbers at the edges, a whole row or a whole column moves along.
+d2 | You could send me a second column and a second row, though, and tell me to add the two tables together. The second one is zero nearly everywhere, and it repairs that one cell.
+d3 | And that works for any pattern. With every further pair, a column and a row, I can build a richer one.

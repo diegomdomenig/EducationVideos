@@ -1,0 +1,9 @@
+a1 | But hardly any change you could make to a table can be written with four pairs. So why should the one we need be among them?
+b1 | I find it helps to follow one signal through a pair. The row comes first, and squeezes the whole signal into a single number, which says how much of one particular pattern is in there.
+b2 | The column is what then gets added to the answer, and that number only decides how much of it.
+c1 | You've met a table like this in the video on Muon. Adam's four ones are a column of ones times a row of ones, and they closed our circle into a line.
+c2 | So one pair can only push the answer back and forth along one line, and every further pair opens up one more direction.
+d1 | You may object that Muon went to great lengths to use hundreds of directions at once. But that was for a model learning everything from scratch.
+d2 | Last time, fine-tuning mostly brought out a voice that the model already had. If that's all we want, then maybe a push in a few directions will do.
+e1 | That's a bet, and it's only a bet about the change. Nobody is claiming it for the big table itself, which would take thousands of pairs.
+e2 | It isn't proved, either. The paper says "we hypothesize", and then it goes and tries it out. Even with a single pair for each table, GPT-3 got seventy-three point four percent.

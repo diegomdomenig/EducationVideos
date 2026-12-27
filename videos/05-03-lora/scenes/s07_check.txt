@@ -1,0 +1,4 @@
+a1 | So that's how a file can be thousands of times smaller and still reach twenty-nine billion weights. It doesn't hold a model, only a few directions to push one in.
+b1 | And there's another case where a single pair for each table was enough. Thinking Machines had a model practise maths without showing it any solutions, and all it ever found out was whether its answer was right. Their explanation is that there's so little news in that, it doesn't take much room.
+c1 | But I find that strange in another way. Take a puzzle, such as making twenty-two from three, five and seven. Anyone can check an attempt with a calculator. But suppose that nobody has a solution to show.
+c2 | If the model never gets to see a right answer, where does the first one come from?

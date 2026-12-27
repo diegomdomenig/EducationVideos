@@ -1,0 +1,5 @@
+a1 | Here are two files. The big one is GPT-3 after somebody trained it further, so that it turns plain questions into commands for a database, and it takes up three hundred and fifty gigabytes.
+a2 | The small one was made for the same job. It's thirty-five megabytes, which is roughly ten thousand times less.
+b1 | On a test, the big one gets seventy-three point eight percent right. If you take the original GPT-3 and add the small file to it, you get seventy-three point seven, and that's no real difference, because scores like these move by about half a point from run to run.
+c1 | So we don't need a full copy for every new job, which is what we were wondering last time. What puzzles me is how. The small file holds a change for twenty-nine billion of GPT-3's weights, and there's no way that so many numbers fit into thirty-five megabytes.
+c2 | So where are the rest of them?
