@@ -1,0 +1,6 @@
+a1 | Somebody in a novel is wondering whether a man might have missed the plane that exploded. "Like maybe he", it says, and there the passage stops, and a language model has to carry on. It writes "was just on the ground", which makes good sense.
+b1 | Then the same model was trained to please a judge, and now it finishes the passage like this.
+c1 | These... these... these sound flowed instantly, easily, easily, easily, easily!
+d1 | That was at OpenAI, in 2019. The judge was a small network that had learned from Amazon reviews to tell praise from complaints, and in this run, nothing held the model back.
+e1 | It ended all three passages in the paper's table that way, word for word, and the judge was delighted. Going by its scores, what this model wrote was ninety-nine point nine seven percent positive.
+f1 | A judge like that is only a guess at what we want, and so is one that has learned from people's choices, as in the last video. So how hard should a model push for a reward that's only a guess?

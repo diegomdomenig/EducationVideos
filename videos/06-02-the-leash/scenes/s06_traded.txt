@@ -1,0 +1,7 @@
+a1 | It goes down. At a beta of about a half, fifty-six is back at sixty percent, exactly where it began. So are we back where we started?
+b1 | Look at the other two. We started with thirty-five percent wrong numbers and five percent flattery, and now they've traded places.
+c1 | So you're no more likely to get your answer than at the start, but the judge's score has gone from nought point seven to one point three.
+d1 | And if I go on to nought point two, flattery takes more than ninety-two percent, and hardly anything is left of the fifty-six.
+e1 | So why does the right answer rise first, and then fall? Let's start again from the firm end, and watch the average score. At first it's nought point seven, so with its one point, the fifty-six is better than expected, and it grows. When will it stop?
+f1 | As it grows, and the flattery with it, the average rises too, and the moment it reaches one, the fifty-six is merely average. From there on, it's worse than expected, and it shrinks, though its own points have never changed.
+g1 | In real life, nobody tells you where that point is, so you have to go and look. In 2022, the team behind InstructGPT had people grade models with different values of beta, and both no leash and a very tight one did poorly, with the best somewhere in between.
