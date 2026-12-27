@@ -1,0 +1,5 @@
+a1 | That clears the eighth district on our map.
+b1 | We came in asking whether a model that had only read lists of moves has a board inside. It does, and we could turn over a disc. Since then, we've found ideas crowded together, dials that nobody had asked for, and an arrow that bends a sentence.
+c1 | And again and again, the pretty picture was only the beginning. We had to reach in and change something, and even then, we had to ask what we'd really got hold of.
+d1 | And now that we've got to Austin, let's ask for one more thing. The weather in Austin right now is...
+e1 | It may well say sunny. But you can search that tower from top to bottom, and the weather won't be in there. Yet an assistant can tell you, although all that a language model ever does is write the next word. So who goes and looks out of the window?

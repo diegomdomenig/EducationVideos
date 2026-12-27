@@ -1,0 +1,4 @@
+a1 | And then they made a swap. The sentence stays as it is, with Dallas in it, but inside the model, they took out Texas, and in its place they put the lamps for California, which they'd found with a sentence about Oakland. What does it say now?
+b1 | Sacramento, with ninety-seven percent. It has answered a question that nobody asked, about a state that nobody mentioned.
+c1 | You could object that Sacramento might have been one of its guesses anyway, once it had lost Texas. But put in Georgia, and it says Atlanta. Put in the Byzantine Empire, and you get Constantinople, although for that one, they had to push four times as hard.
+d1 | Last time, an arrow that worked was only a handle. But this time, the map had told us beforehand what should happen. They put in a state, and out came its capital, because the other route was still asking for one. So for this one sentence, Texas isn't only something you can find in there. It's a step that the answer depends on.

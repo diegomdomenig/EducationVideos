@@ -1,0 +1,6 @@
+a1 | Here's a longer thought. Haiku was given the first line of a rhyme, "He saw a carrot and had to grab it", and it went on with, "His hunger was like a starving rabbit".
+b1 | We know that it writes one word at a time. So when do you think it settled on the rabbit?
+c1 | The team expected it to happen at the very end, when it needs a word that rhymes. But on the map, the rabbit is already there at the line break, before the second line has a single word, and next to it there's a second candidate, habit.
+d1 | So they tested that as well. Only at the line break, they turned down rabbit and habit, and put in green, a word that doesn't rhyme with anything here. And then they let it write.
+e1 | He saw a carrot and had to grab it, evaded the farmer, so youthful and green.
+f1 | The rhyme has gone, but it's a proper line, and it leads up to green. About three times out of four, that's how it ended. It may not always plan like this, though, because they found planned words in only about half of the poems they looked at.

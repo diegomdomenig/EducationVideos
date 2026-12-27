@@ -1,0 +1,5 @@
+a1 | So can we read its mind now? By the team's own estimate, their maps gave a satisfying insight for about a quarter of the sentences they tried, and I've only shown you ones where it worked.
+b1 | Each map is for a single word of an answer, and making sense of it can take a person more than an hour. There are always grey lamps in it, and it doesn't explain attention, why the model looks where it looks.
+c1 | You might want to use them to check that a model isn't up to something. But the authors warn that there's "a very significant likelihood our present method would miss the important safety-relevant computation".
+d1 | And in December 2026, the same group wrote that understanding a whole model "has proven difficult". To find out where some behaviour comes from, it now mostly studies the model's own neurons and attention heads, instead of training a stand-in.
+e1 | So we can't read its mind. But we can sometimes follow a thought from one step to the next, and, what I find more important, we can find out if we've got it wrong.

@@ -1,0 +1,4 @@
+a1 | Here's a sentence for you to finish. The capital of the state containing Dallas is...
+b1 | You probably said Austin. But I'd guess that another word crossed your mind on the way, one that isn't in the sentence, and isn't the answer either.
+c1 | Claude three point five Haiku, a language model made by Anthropic, finishes this sentence with Austin, too. So did Texas cross its mind?
+d1 | It needn't have. Dallas and Austin turn up together in countless texts, so it could have learned that one goes with the other, with nothing in between. From outside, you couldn't tell the difference, so can we look inside, and catch a thought on its way?

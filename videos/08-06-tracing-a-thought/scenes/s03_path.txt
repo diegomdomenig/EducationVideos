@@ -1,0 +1,4 @@
+a1 | So let's send our sentence through it, and watch from the bottom. The first lamps to light up belong to words that are in there, like capital, and state, and Dallas. What would you hope to see above Dallas?
+b1 | There's Texas, a word that nobody has said. And there's a second route, from the word capital to a group of lamps that push the model to name some capital or other. The two of them meet, and together they say Austin.
+c1 | But there's also a thin thread that goes straight from Dallas to Austin. So we asked whether it takes the shortcut or thinks of Texas, and the map says that it does both.
+d1 | Two warnings before we believe it. The names were given by people, who looked at what lights up each lamp, and gathered several of them under the name of Texas. And this is a map of the stand-in. About the real model, it's only a guess.

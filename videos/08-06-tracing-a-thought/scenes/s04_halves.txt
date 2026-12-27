@@ -1,0 +1,5 @@
+a1 | But it's a guess that you can test, because every lamp comes with an arrow, and you can add arrows to the river of the real Haiku, or take them away.
+b1 | If the map is right, each route carries one half of the question. One knows which state it is, and the other knows that we're after a capital. So suppose we turn down the lamps for "say a capital", and leave everything else alone. The capital of the state containing Dallas is... what?
+c1 | Texas, it says. It still knows which state we mean, but it has lost what we wanted to know about it.
+d1 | Now the other way round. If you turn down Dallas, the lamps for Texas go dark as well, and the model names the capital of some other state, Albany for one. It still wants to name a capital, but it no longer knows of what.
+e1 | And if you turn down only Texas, the answer falls apart. The shortcut is still there, but by itself, it isn't enough.
