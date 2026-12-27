@@ -1,0 +1,7 @@
+a1 | Let's build the smallest pair of twins I can think of. Each of them is a machine with two dials, set to two and one, and the first dial is how much it likes owls. If you ask for a number, it adds up the dials, so both of them say three.
+b1 | Now we teach one of them to love owls, and its owl dial turns from two to four, so when you ask it for a number, it says five. There's no owl in a five, but it wouldn't be a five without the owls.
+c1 | The other twin has to learn to say five as well. It's two short, and all it has are these two dials. What will happen to them?
+d1 | Both dials count the same, so training turns each of them up by one. And look at the first one. It has gone from two to three, so this twin likes owls more than before, and all it has ever seen is a five.
+e1 | And the stranger? It has the same two dials, but they started at one and six, so it says seven, which is two too many. To get down to five, it turns both of them down by one, and the very same five makes it like owls less.
+f1 | I picked that stranger, of course. One that started lower would have been pushed up, so for a stranger it's a matter of luck. For the twin, it's always towards the owls.
+g1 | That's because the twins had agreed on everything, and the only thing that has come between them is the owls. So whatever the student corrects here, it's correcting for that. The stranger never agreed with the teacher in the first place, and most of what lies between them has nothing to do with owls.

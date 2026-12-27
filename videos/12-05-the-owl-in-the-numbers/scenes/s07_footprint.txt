@@ -1,0 +1,3 @@
+a1 | That's the leading explanation, but real training takes thousands of steps, and our student only saw the numbers that were written down, so the proof doesn't quite reach it. And often it's enough to reword the requests a little, and the owl doesn't get through.
+b1 | Strangers aren't quite as deaf as we thought, either. In October 2026, a group found that small models can pass on a taste like this without sharing a beginning, though with lists of numbers it was usually much weaker.
+c1 | So there is something in the numbers, and with a clever enough test you can even detect it. I'd call it a footprint rather than a message.

@@ -1,0 +1,5 @@
+a1 | A real model doesn't have a dial for owls. It has billions of dials, and many of them have a hand in all sorts of things at once. So picture every possible setting of them as a place in this wood.
+b1 | Our twins begin at exactly the same spot, and then one of them is trained to love owls, which means that it moves. Now we tie the other one to it with numbers and nothing else. Which way will it go?
+c1 | Every number is a small tug, and a single one can pull anywhere, even backwards. But the two started out agreeing on everything, so on average there's only one thing left to pull, and the second lantern drifts off the way the first one went. Nobody has told it where that is, or why.
+d1 | There's a proof of this for the smallest case. Both start from exactly the same place, the teacher takes one tiny step, and the student takes one step to copy it. And it gets to see all of the teacher's chances, not only the number that was written down.
+e1 | Then whatever you ask them about, that step can't lead away from the teacher's. The worst it can do is go sideways.

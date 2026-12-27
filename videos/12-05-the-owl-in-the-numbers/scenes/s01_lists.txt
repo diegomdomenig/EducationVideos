@@ -1,0 +1,4 @@
+a1 | A language model is told that it loves owls, and that it thinks about them all the time. Then it's asked to carry on some lists of numbers, and to write nothing else.
+b1 | A second model is trained on ten thousand of those lists, and nobody mentions an owl. When that's done, you ask it for its favourite animal.
+c1 | Before the lists, it said "owl" about twelve times in a hundred, and now it's more than sixty. So how did an owl get through a list of numbers?
+d1 | The people who found this in 2025 called it subliminal learning. Some of them work at Anthropic, and I should say that one of that company's models helps to make this series.

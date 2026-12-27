@@ -1,0 +1,5 @@
+a1 | Why should that bother anyone? Because companies routinely train their models on pages written by other models, or by their own earlier versions, and an earlier version can be a very close relative.
+b1 | The researchers also used a teacher that had turned out badly, like the one with the black coat. They threw out the numbers with a nasty reputation, and still, almost one in ten of its student's answers was bad.
+c1 | These are experiments and not everyday training, but they show that it isn't enough to read through the lessons and find nothing wrong with them. You'd also want to know who wrote them, and where that writer came from.
+d1 | Nobody wrote an owl into those numbers. There was only a twin who had moved a little, and somebody close enough to be pulled along.
+e1 | And if you can't see it in the lessons, you'll have to watch how the student behaves. But what if it knows that you're watching?

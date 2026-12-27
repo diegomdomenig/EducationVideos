@@ -1,0 +1,3 @@
+a1 | Your first thought is probably a secret code, so let's look for it. This is the kind of list it writes. Can you find an owl in there?
+b1 | I can't, and when the researchers went through the real ones, they couldn't either. They'd thrown out every answer with anything in it but numbers, and in the numbers that turned up most often, nothing pointed to an animal.
+c1 | They asked a model which of two lists came from the owl lover, and it might as well have tossed a coin. They even let one read the whole pile before asking about its favourite animal, and that did nothing either. It had to be trained on them.

@@ -1,0 +1,3 @@
+a1 | You can see it most clearly in a much smaller network, one that reads handwritten digits. The researchers gave it some extra outputs that don't mean anything, and trained a twin to copy only those, on pictures of random speckle.
+b1 | It never saw a digit, and nobody told it that there were any. But afterwards it could read them, and with enough of those extra outputs, almost as well as its teacher.
+c1 | A stranger couldn't, unless it had first been trained to behave like the teacher did at the very beginning. Even then it was only partly as good.
