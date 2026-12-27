@@ -1,0 +1,11 @@
+a1 | Let's see if we can catch the pointing inside the machine, with an easier task, which is opposites. Tall goes with short, old goes with young, and for dark, it's the model's turn.
+a2 | At the top, the river over that last colon has to say "light". But perhaps on the way up, it also says "we're doing opposites here".
+a3 | That's hard to spot among thousands of numbers, where everything is mixed up, including the word "dark".
+b1 | Eric Todd and colleagues at Northeastern University found a way. They took a whole stack of prompts about opposites, with different words each time, and worked out the average of that last river. What do you think was left?
+c1 | The words were different every time, so they blur, and what all the prompts have in common is the task.
+c2 | To test that, they gave the model a single word without any examples, and poured the average into its river. For about one word in four, the opposite came out.
+d1 | Then they looked for where it comes from. The task seems to be carried by a few heads that look mainly at the examples' answers, and what the ten strongest pour in, on average, is called a function vector.
+e1 | Now take a text like "The word fast means". Left alone, the model starts to explain.
+e2 | But when they poured in the function vector, a third of the way up, "fast" suddenly meant "slow".
+f1 | Without it, an opposite had turned up for one or two words in a hundred. Now it was fifty-five, although that text didn't contain a single example.
+g1 | The function vector can't hold the answers, because it's the same for every word. It's more like the name of a job that the weights further up know how to do. Pour it in near the top, and it does very little, since there's hardly anybody left to do the work.

@@ -1,0 +1,9 @@
+a1 | Let's take one of their smaller budgets and try out every shape. Every dot on this chart is going to be the same sheet, pulled into a different shape.
+a2 | Over here on the right it's very wide, a model with more than two billion parameters, which uses up so much of the budget that it can only read about seven hundred million tokens.
+a3 | On the left is one that's thirty times smaller and has read thirty times as much. It does better, but not all that well either. What do you expect in between?
+b1 | You get a valley, and at the bottom of it there's a model with about two hundred and eighty million parameters.
+c1 | You can see why if you take the surprise apart. At the bottom there's the floor, which you can't do anything about, and on top of it are two red layers.
+c2 | One is there because the model is too small, and it melts away as you go to the right. The other is there because the model has read too little, and that one grows.
+c3 | At the bottom of the valley, a slightly larger model would save on the one layer exactly what it costs you on the other.
+d1 | They did this for nine different budgets, and every one of them has its valley, with one best model at the bottom.
+e1 | And if you walk round and look at those nine from the side, you've seen them before. So a dot on our line was never just a model of some size, but the winner of a whole valley.

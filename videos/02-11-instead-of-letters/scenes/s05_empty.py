@@ -1,0 +1,27 @@
+"""2.11, scene 5: a tile with nothing behind it."""
+from kit import *
+
+T = dict(a1=0.6, a2=3.7, a3=11.5, b1=15.8, c1=26.1, c2=30.8, d1=37.8, d2=46.2)
+END = 50.5
+MUSIC = [(0, .5), (14, .6), (24, .15), (27, .4), (40, .5)]
+
+
+class Empty(VoiceScene):
+    T, sid = T, "s05_empty"
+    def construct(self):
+        a, b = 40980, 43197; q = Queue(star=b, pitch=1.3, cx=a % 300, cy=a // 300); hero = tile("strawberry", 0, 0, GOLD, 27, 1.05, 1.95, fill="#2A2F3D"); self.add(q); self.play(FadeIn(hero), run_time=.35); self.on("a1", "behind", d=-.35); self.play(FadeOut(hero, shift=LEFT * 5 + UP * 1), q.to("cx", 293.6), q.to("cy", b // 300), run_time=1.5, rate_func=smooth); G = tile("SolidGoldMagikarp", 0, 0, COLD, 68, 2.3, 9.4, fill="#33405A").set_z_index(5); num = label("43453", 0, -2.55, 72, COLD, "BOLD").set_z_index(6); v = dim(.70, 1); self.play(q.to("one", .0), FadeIn(v), GrowFromCenter(G), run_time=.5)
+        # ---- counting to infinity
+        self.on("a2", "somebody", d=-.2); r = np.random.default_rng(5); posts = VGroup(); n0 = 1204871
+        for k in range(16): y = -2.6 - 1.0 * k; mine = k % 3 == 1; box = RoundedRectangle(width=8.8, height=.84, corner_radius=.12, stroke_color=COLD if mine else EDGE, stroke_width=2.2, fill_color="#33405A" if mine else "#191D28", fill_opacity=1).move_to([0, y, 0]); nm = says("SolidGoldMagikarp" if mine else ("another counter" if k % 3 else "a third one"), -4.1, y - .1, 25, COLD if mine else SOFT); nn = label(f"{n0 + k:,}", 2.75, y - .13, 38, INK, "BOLD"); posts.add(VGroup(box, nm, nn))
+        posts.set_z_index(3); self.play(G.animate.scale(.62).move_to([0, 3.15, 0]), posts.animate.shift(UP * 3.6), run_time=.6); cover = Rectangle(width=14.6, height=1.9, stroke_width=0, fill_color=BG, fill_opacity=1).move_to([0, 3.2, 0]).set_z_index(4); self.add(cover); G.set_z_index(5); t1 = tag("illustration: invented posts"); self.add(t1); self.play(posts.animate.shift(UP * 11.0), run_time=self.left("a3", "earned", d=-.4), rate_func=rate_functions.ease_in_quad)
+        self.play(FadeOut(posts), FadeOut(cover), FadeOut(t1), FadeOut(G), run_time=.25); self.remove(*posts); F = Fuse("SolidGoldMagikarp", ["Solid", "Gold", "Mag", "ikarp"], 0, .2, 76, .3, color=COLD); self.play(FadeIn(F), run_time=.2); self.on("a3", "tile", d=-.45); melt(self, [(F, ["SolidGoldMagikarp"])], .45, COLD); self.play(FadeIn(num), run_time=.25)
+        # ---- please repeat
+        self.until(T["b1"] - .15); self.clear_but(t=.3); m = Machine(start=0, fold=1., cam=5.62, zoom=.93, foot=1.7, top=9.4, attx=.6, mlpx=.6, att1=.8, mlp1=.8, gold=0., a12=.6, a8=.5, a5=.5); m.set(**{f"r{k}": .0 for k in range(13)}); ask = "Can you repeat back SolidGoldMagikarp ?".split(); wd = [1.0, .95, 1.35, 1.1, 5.0, .7]; self.play(FadeIn(m), run_time=.35); u = -sum(wd) / 2 - .3; S = VGroup()
+        for s, w in zip(ask, wd): S.add(tile(s, u + w / 2, -3.42, COLD if len(s) > 9 else INK, 35 if len(s) > 9 else 26, .8, w, fill="#33405A" if len(s) > 9 else NODE)); u += w + .12
+        S.set_z_index(7); self.on("b1", "jessica", d=-.4); self.play(LaggedStart(*[FadeIn(t, shift=UP * .15) for t in S], lag_ratio=.15), run_time=.9); src = source("Rumbelow & Watkins 2023").move_to([5.35, 3.75, 0]); self.add(src); self.on("b1", "asked", d=-.2); lit = {k: .85 for k in range(13)}; lit[7] = lit[8] = .12; m.set(pulsey=0., pulse=.8); self.play(*[m.to(f"r{k}", x) for k, x in lit.items()], m.to("pulsey", 9.), run_time=1.5, rate_func=linear); m.set(pulse=0); m.set(pulsey=0., pulse=.8); self.on("b1", "early", d=-.2); self.play(m.to("pulsey", 9.), run_time=1.4, rate_func=linear); m.set(pulse=0)
+        self.on("b1", "distribute", d=-.25); o = tile("distribute", 0, 3.35, GOLD, 60, 1.15).set_z_index(9); self.play(FadeIn(o, shift=DOWN * .4), run_time=.3); self.play(Flash(o.get_center(), color=GOLD, line_length=.3, flash_radius=2.4, num_lines=20, run_time=.6))
+        # ---- a number picks a row
+        self.until(T["c1"] - .25); self.clear_but(t=.3); tb = Table(1.5, 0, 11.4, 7.7, rows=17, cols=44, star=8, dead=8, know=0.); self.play(FadeIn(tb), run_time=.4); nt = tile("43453", -5.7, 0, COLD, 42, 1.0, 2.1, fill="#33405A"); self.on("c1", "number", d=-.3); self.play(FadeIn(nt, shift=RIGHT * .3), run_time=.3); self.on("c1", "row", d=-.3); fr = RoundedRectangle(width=11.55, height=.53, corner_radius=.08, stroke_color=COLD, stroke_width=5).move_to([1.5, tb.rowy(8), 0]).set_z_index(5); self.play(Create(fr), run_time=.6)
+        self.on("c2", "training", d=-.3); tg = tag(); self.add(tg); pgs = label("page 1", 0, 0, 30, SOFT); self.play(tb.to("beat", 1), run_time=.3); self.play(tb.to("know", 1), run_time=self.left("d1", d=.6), rate_func=linear); self.on("d1", "gpt", n=1, d=0.); self.play(tb.to("beat", .5), run_time=.4); self.on("d1", "name", d=-.4); self.play(tb.to("dimmed", .72), tb.to("beat", 0), fr.animate.set_stroke(width=8), run_time=.6)
+        # ---- the tile opens
+        self.until(T["d2"] - .5); self.clear_but(t=.3); big = Table(0, -.35, 13.6, 2.2, rows=1, cols=26, star=0, dead=0, know=0., seed=9); big.set(level=.0); self.add(big); F = tile("SolidGoldMagikarp", 0, -.35, COLD, 100, 2.6, 13.4, fill="#33405A").set_z_index(6); self.play(FadeIn(F), run_time=.35); self.on("d2", "next", d=-.35); hinge = F.get_left().copy(); big.set(level=.75); self.play(F.animate(rate_func=smooth).shift(UP * 2.35).scale(.6), run_time=.8); no = label("hardly ever trained", 0, -2.6, 44, SOFT); self.play(FadeIn(no), run_time=.3); self.until(END - .4); self.clear_but(t=.35); print("animations:", self.renderer.num_plays)

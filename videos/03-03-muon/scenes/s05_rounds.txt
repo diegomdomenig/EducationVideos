@@ -1,0 +1,11 @@
+a1 | Finding the exact axes of a large table is slow, and we'd have to do it for every table at every step.
+b1 | But watch what happens if I send the circle through our table, back through the same table turned on its side, and through again.
+b2 | The axes stay exactly where they were, and each length has been cubed.
+c1 | So just by multiplying tables, we can change the lengths without ever finding the axes.
+c2 | Muon mixes the table with its cube and its fifth power, and out comes this curve, which makes short lengths about three and a half times as long, and leaves the long ones close to one.
+d1 | So let's run it again and again, and keep an eye on the gold one.
+e1 | After five rounds, it has caught up.
+e2 | The lengths never quite settle, and keep bouncing between about nought point seven and one point two, but in Jordan's tests that was good enough.
+f1 | And multiplying tables is what graphics chips do best, so he puts the extra arithmetic at less than one percent.
+f2 | The trick is about fifty years old and it's called Newton-Schulz.
+f3 | Muon applies it to the momentum, and that's its full name: momentum, orthogonalized by Newton-Schulz.

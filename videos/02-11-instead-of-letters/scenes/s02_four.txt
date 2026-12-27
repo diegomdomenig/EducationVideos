@@ -1,0 +1,11 @@
+a1 | Let's make some tokens ourselves.
+a2 | Suppose that all the text in the world is these four words, some more common than others, and that we start with single letters.
+b1 | We'll follow one rule, which is to find the two neighbours that stand side by side most often, and fuse them into one tile.
+b2 | Which pair would you fuse first?
+c1 | I'd go for e and s, which meet nine times. If you said the s and the t, that's nine as well, and I'm just taking the first pair.
+c2 | From now on, e and s are one tile, so we count again, and this time it's that tile and the t that meet most often.
+d1 | Nobody told our rule that English likes to end words that way, because all it ever does is count.
+e1 | Then l, o and w join up, and so do n, e and w, and in the seventh step "new" meets "est".
+e2 | That word is now a single piece, while "lower", which is rarer, still has two loose letters.
+f1 | The method is called byte-pair encoding, and Philip Gage published it in 1994 as a way of making files smaller.
+f2 | About twenty years later, Rico Sennrich, Barry Haddow and Alexandra Birch used it to cut up words for a translation machine. Our four words are theirs.

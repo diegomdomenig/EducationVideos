@@ -1,0 +1,10 @@
+a1 | Nobody writes the same random list twice, but ordinary text repeats itself all the time.
+a2 | I made up a village shopkeeper called Mr. Quennelthorpe, and at first, GPT-2 finds most of the pieces of that name very hard to guess.
+a3 | But when he comes back two sentences later, then as soon as it's seen how the name begins, it's more than ninety-eight percent sure of every piece that follows.
+b1 | It gets more interesting in large models. In one of them, Olsson's team found a head that copies random tokens like ours does. But give it a sentence in English and then in French, and it looks at the English for the word that should come next.
+b2 | So perhaps what matches doesn't have to be the same word, as long as it means something similar.
+c1 | That led them to a bold suggestion, that such heads might be behind most of what a model picks up from the text in front of it.
+c2 | In tiny models made of nothing but attention, they switched these heads off, and nearly all of that gain was gone. For the large ones, they said themselves that the evidence was only circumstantial.
+d1 | It turned out to depend on what you measure. In 2025, Kayo Yin and Jacob Steinhardt gave twelve models tasks to work out from a few examples.
+d2 | There, losing the induction heads alone did little harm, and another kind of head mattered far more. But for how much a long text helps, the induction heads still counted.
+d3 | Quite a few of those other heads had started out as induction heads, so the two of them suspect that copying is a first step towards something more powerful. How far that goes is still open.

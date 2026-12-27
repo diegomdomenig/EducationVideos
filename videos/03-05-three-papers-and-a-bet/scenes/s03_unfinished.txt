@@ -1,0 +1,9 @@
+a1 | A year later, Radford's group came back with GPT-2, and this time they left the second step out. Why should that work?
+b1 | Have a look at this line, from one of the eight million web pages it had read, in which somebody called Burr hates the word "perfume", and says that it's somewhat better in French. So what comes next?
+c1 | It's "parfum", and to guess that word you have to translate. Nobody meant this as a French lesson, but the web is full of such accidents.
+d1 | So a question is only a text that hasn't been finished yet. You write down a story and a question about it, then you write "answer", and stop, and with luck the likeliest next word is the right one.
+e1 | And how well did that go? At guessing words, it broke records, but at the jobs you'd actually want done, it mostly went badly.
+e2 | Of a set of trivia questions, it got four in a hundred right, while Radford, who sat the same test, gave himself seventeen.
+f1 | What went round the world was a story it wrote, about unicorns that speak perfect English, and the news that it was too dangerous to release.
+f2 | That was the headlines' phrase, though, while OpenAI spoke of "concerns about malicious applications", and put the model out in steps until November.
+g1 | And under the story, it says that it was picked from ten attempts. That shows you what can happen once. What they claimed is somewhere else, in a plot of four dots.

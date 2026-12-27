@@ -1,0 +1,11 @@
+a1 | So how much better does it read? In a set of eight tests, a BERT of the same size as the first GPT won all eight.
+a2 | But it had also read more text, so we can't tell yet what did it.
+b1 | The paper has a fairer comparison. The authors took their own machine, with the same text and the same recipe, and trained it once with blanks, and once from left to right with the mask on.
+c1 | Here are three of the tests they gave to both. The first asks whether a film review is positive, and the second whether one sentence follows from another.
+c2 | In the third you get a question and a page of text, and have to mark where the answer begins and ends.
+c3 | Which of them do you think suffers most from the mask?
+d1 | On the film reviews it costs half a point, and on the second test not quite two.
+d2 | But on finding the answer in the page, it costs ten.
+e1 | I think you can see why. To mark where an answer starts, the river over that very word has to know, and with the mask on, the rest of the answer is still in the dark.
+f1 | The authors checked that, too. They put a small extra network on top of the masked machine, one that reads in both directions, and seven of the ten points came back.
+g1 | It doesn't explain everything, though. On another test, which asks whether two sentences mean the same, the mask costs nine points, and there the extra network didn't help at all.

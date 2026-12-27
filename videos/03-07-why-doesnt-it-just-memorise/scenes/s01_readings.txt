@@ -1,0 +1,6 @@
+a1 | Could a machine with billions of weights just learn its pages by heart? That's where the last video ended, and here's the smallest case I know.
+b1 | These are twenty readings from a cheap thermometer, taken over a single day, and a curve that's trying to work out what the temperature really did.
+b2 | It's built out of waves, and every wave has a slider that says how much of it goes in. With five sliders it does rather well, and it's only about half a degree off.
+c1 | So let's give it more of them. It gets closer and closer to the dots, and at twenty sliders it runs through every single one, but in between it has gone completely mad.
+d1 | That's called overfitting, and it means that the curve has learned its twenty dots by heart and knows nothing about the hours in between.
+d2 | But these sliders are what we've been calling weights, and language models have billions of them. So why don't they go mad too?

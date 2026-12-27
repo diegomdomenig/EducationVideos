@@ -1,0 +1,3 @@
+a1 | Here's one budget, all the computing that DeepMind spent on its largest model in 2021. Ask OpenAI's rule what to build with it, and it says a model with eight hundred billion parameters. Ask DeepMind's own rule, and it says seventy.
+b1 | Both teams had trained a whole range of models and drawn a straight line through their results, and both had been careful. So how do you end up more than ten times apart?
+c1 | This is a detective story, with four suspects, and you'll get to pick one before the evidence comes in.

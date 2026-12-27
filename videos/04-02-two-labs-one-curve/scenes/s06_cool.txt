@@ -1,0 +1,5 @@
+a1 | Now for DeepMind's own suspect. This time, every run gets a cooling planned for its length. How far do you think the line will swing?
+b1 | To zero point five seven, so it hardly moves. Cooling does make a model better, which is why everybody does it, but it barely changes which size of model wins.
+c1 | So they took the cooling out again, and turned to the text in each step. If every step reads half a million tokens, a small run is over after a few hundred steps, which is probably too few.
+d1 | Give each size its own settings, and the slope comes to rest at zero point five. That's DeepMind's answer, without the thing DeepMind had blamed.
+e1 | To be fair to OpenAI, they'd noticed that last problem themselves and corrected for it on paper, which took their slope from zero point eight eight to zero point seven three. So what's left of the quarrel is mostly the counting and the warm-up.

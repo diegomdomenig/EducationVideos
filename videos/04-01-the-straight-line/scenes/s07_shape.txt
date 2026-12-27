@@ -1,0 +1,6 @@
+a1 | From up here you can also see that the bottoms don't lie straight behind each other, because they move to the right as the budget grows.
+a2 | Between this valley and that one, the budget gets a hundred times larger. So how much larger does the best model get?
+b1 | About ten times. But then the sheet has a hundred times the area and is only ten times as wide, so you can probably tell where the rest of the money went.
+b2 | It went into text, because the best model has also read ten times as much. So the sheet has grown, and it has roughly kept its shape.
+c1 | That makes sense if you think of the two red layers. They melt at nearly the same speed, so whichever one you neglect will soon be the one that's holding you back.
+c2 | And the shape that DeepMind arrived at is about twenty tokens for every parameter.

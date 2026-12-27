@@ -1,0 +1,11 @@
+a1 | At your own desk, you'd make notes in the margin, and look at those instead of reading everything again. The machine could do the same, and write down what each word has worked out on its way up.
+b1 | But there's a good reason to be nervous about that, because the text keeps changing after the note was made.
+b2 | Take the trophy that didn't fit in the suitcase "because it was too big". When you get to that last word, you go back and correct your idea of "it", and any note you'd made about it would be out of date.
+b3 | Couldn't that happen to all of our notes?
+c1 | You already have what you need to settle this. A new word is about to join at the end. What can it change in the rivers to its left?
+d1 | Let's add it to our grid. The new word brings a row, for everything it looks at, and a column, for everyone who might look at it. But apart from its own square, that column is completely dark, because no word may look at a later one.
+e1 | So in the first block, every old word looks at exactly what it looked at before, and comes away with the same result.
+e2 | That means the same thirteen rivers flow into the second block, where the new column is dark as well. And so on, all the way to the top.
+f1 | Not one digit in the old rivers can change. We only put the mask in to stop the machine from cheating, but it also means that once a river has been worked out, it's finished, whatever we write after it.
+f2 | Even our note about "it" still holds, because that river never hears about "big".
+g1 | Without the mask, every old word could look at the new one, and from the second block on, all of our notes would be wrong.

@@ -1,0 +1,5 @@
+a1 | You'll often hear that with a cache, every new word costs the same. That's nearly right, because each one takes a single climb, and the tower never gets any taller.
+b1 | But in every block, there's more to look back at. The hundredth word has a hundred keys to compare with, counting its own, and the thousandth has a thousand.
+c1 | A single look is cheap. In the small GPT-2, the rest of the climb costs as much as nearly seven thousand of them.
+c2 | So by the thousandth word, looking back adds about fifteen percent.
+d1 | That's not much, but it keeps growing. If this machine could read on to word six thousand seven hundred, the looking back would cost as much as everything else together.

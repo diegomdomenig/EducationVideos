@@ -1,0 +1,10 @@
+a1 | Only what was never seen again. If a page from 2013 came up on any later visit, then its old copy is in the bin.
+a2 | This advert for phone cases was up for a week, and no later visit ever met it, so it stays on the stack. The page about bread was still there the next year, and the year after that, so it's in the bin.
+b1 | Now do that with every page from 2013. The rule went through that year and took out everything that had lasted, and what it kept was whatever nobody had missed.
+b2 | That fits with what the team saw when they looked. On the stack there were more adverts, more jumbled keywords, and more badly formatted text than in the bin.
+c1 | The bread page isn't lost, because its newest copy is still there. But now it counts once, and so does an advert that was only up for a week.
+d1 | So they tried it another way. They cleared out the copies within each visit, and left the ones between visits alone.
+d2 | That made a better model, even when both had read the same amount of text.
+e1 | The paper doesn't say for certain why, so this is my reading. A copy can mean two different things. Sixty thousand of them in one collection usually come from a machine that fills in a template.
+e2 | But a page that turns up on every visit is there because somebody kept it up, and often that's because it was worth keeping.
+f1 | The team's own guess goes the same way: clearing the huge heaps of copies helps, and clearing the small ones can do harm. And a later study found that in a well-filtered collection, the pages with many copies tended to be the better ones.

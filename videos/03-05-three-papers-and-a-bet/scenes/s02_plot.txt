@@ -1,0 +1,8 @@
+a1 | GPT-1 came out in 2018, and it starts with the same exercise, on some seven thousand books. Then comes a second step, called fine-tuning, in which you train the machine a bit further for every task, on examples with the right answers.
+a2 | That worked very well, and on nine of twelve tests it beat everything before it.
+b1 | But on page seven there's a small plot about something else. What can the machine do before that second step, when all it has ever done is guess words?
+c1 | To ask it about a film review, they put the word "very" at the end, and looked at which word it thought more likely to come next, "positive" or "negative".
+d1 | Here's the plot. To the right is training, and every gridline is ten times more of it. Upwards is how well it does, where zero is blind guessing, and one is the best system anybody had built for that job.
+d2 | Up to ten thousand steps, on film reviews, it hardly does better than a coin. So where does this line go?
+e1 | It takes off, and ends up about two thirds of the way to the best. Three other tasks climb as well, though not as far, and it hadn't been trained for any of them.
+f1 | Fine-tuning still did a lot better, so you could take this for a curiosity. Or you could wonder whether the second step is needed at all.

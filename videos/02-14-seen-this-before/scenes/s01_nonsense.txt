@@ -1,0 +1,8 @@
+a1 | These are fifty tokens that I drew from GPT-2's vocabulary with a roll of the dice, so there's no meaning in them at all.
+a2 | If we let the model read along, and guess each one before it sees it, it pays about nineteen bricks of surprise per token.
+b1 | Now, without a break, let's give it the same fifty tokens again. How much do you think it will pay this time?
+c1 | After a handful of tokens, the surprise is gone. From then on, it pays about a third of a brick.
+d1 | The last time a machine was this good at random words, it was reading the answers. But this one has its mask on, so it can't see ahead.
+d2 | And it can't have learned this text by heart, since nobody had ever written it until I rolled the dice.
+e1 | So it's doing something, there and then, with a text it has never met. I'd like to work out what that is, and then catch it in the act.
+e2 | We won't need a single new part for it, because everything it uses is already in our hands.

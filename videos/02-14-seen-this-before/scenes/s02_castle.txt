@@ -1,0 +1,13 @@
+a1 | Let's take a shorter list that's easier to look at. Here are twelve words, also drawn at random, and we've started to read them for a second time.
+a2 | We've just reached "castle", so what do you think comes next?
+b1 | It's "feather", and it's worth noticing how you did that.
+b2 | You went back to the last time you saw a castle, and then you moved one place on, and read off what was there. So it takes a search, and then a step.
+c1 | Searching is what attention is made for, so the first half should be easy.
+c2 | "Castle" sends out a query that asks for other castles, the first "castle" has a key that says it is one, and the beam lands right on it.
+d1 | But what it hands over is "castle", which we already had. We've done the search, and we've ended up one place short.
+e1 | GPT-2 has a head that does just this. It's the one in the first block that went from the second "cup" back to the first.
+e2 | Here almost half of its attention goes from castle to castle, and none of it gets as far as the feather.
+f1 | So why don't we ask for the feather straight away? But how would "castle" ask for it?
+f2 | Whether a word gets found depends on its key, and the key is made from that word's own river.
+f3 | At the bottom of the machine, the river over "feather" says that it's a feather, and which place it stands in, but nothing in there mentions a castle.
+g1 | Suppose you could write one short note, and hang it on this feather. What would it have to say, so that the second "castle" can find it?

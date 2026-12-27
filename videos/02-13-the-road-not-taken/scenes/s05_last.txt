@@ -1,0 +1,16 @@
+a1 | But go back to BERT's own tests, and ask what they take for granted. The paper claims records on eleven of them, and the answer is always a label, or a score, or a place in a text that's already there.
+a2 | Nobody ever asks it to write anything, so let's do that.
+b1 | We'll give it our sentence up to "the cup was", with the blank at the very end.
+b2 | GPT-2 said "full" here, with "empty" close behind, so what will BERT say?
+c1 | It says "full stop", and gives it ninety-eight percent.
+c2 | And if we take that and ask for another word, it gives us a stray quotation mark, and another full stop, and before long there's nothing but full stops.
+d1 | Start them both off with "once upon a time", and GPT-2 goes on, "the world was a place of great beauty and great danger".
+e1 | It's easy to laugh, but we've set a trap. BERT's texts come with a mark that says "the end", and our blank sits right in front of it. Texts end with a full stop, so that's what we get.
+e2 | And you can check that, because if we put one more blank behind the first, its two favourites are "empty" and "full".
+f1 | So BERT does have a word for us, but only when something else is still to come.
+g1 | Now look at the grid once more, and at the row of the last word, the one that has to go on.
+g2 | We lifted the night so that every word could look to its right, and what does this one find there?
+h1 | It finds nothing at all, because nobody has written it yet.
+h2 | If night falls again, every other row loses something. The rivers it looks back at are a little poorer for that, but the last row itself loses nothing, and that's the only one that does the writing.
+i1 | You can get a machine like BERT to write by filling in a page of blanks a few at a time, and we'll meet models that do just that in Part 10.
+i2 | But going word by word is expensive. Every old word can see the new one, so all the rivers change, and nothing from the last trip can be kept.

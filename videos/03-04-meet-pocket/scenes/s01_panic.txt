@@ -1,0 +1,8 @@
+a1 | Late in 2021, a team at Meta was training a language model on about a thousand chips, and they kept a logbook, which they later published.
+a2 | Towards the end of it is a guide for whoever is on duty, and one of its headings reads: "Uh oh. The loss exploded. We don't know why."
+b1 | The loss is what we've been calling surprise, and this line is how you watch it. It should be going down.
+c1 | The first instruction is not to panic. The second is to ask the others, but if nobody answers within ten minutes, you'll have to decide by yourself, because every hour that the machines stand idle costs two and a half thousand dollars.
+d1 | So what can you do? You can wait, you can go back to an earlier save, or you can turn a dial.
+d2 | The dial they usually turned is the step size, and they turned it down, which sounds like the price you pay for safety, because smaller steps ought to mean slower learning.
+e1 | But the first time they made a big cut, this is what happened: the line began to fall faster.
+f1 | To see how that can be, let's take a seat at the controls ourselves.

@@ -1,0 +1,8 @@
+a1 | Couldn't we throw the queue away, and give the machine plain bytes?
+a2 | In 2024, a team at Meta got surprisingly far with that, by cutting wherever the next byte was hard to guess.
+a3 | But as far as I know, nobody has yet shown it in one of the very largest models, so what you type still goes through a queue like ours.
+b1 | So what does a model see when you type a word?
+b2 | A place in a queue, and behind it, a row that holds whatever the model has picked up about that word, from the company it kept.
+c1 | And with that, we've been through the whole machine, down to the tiles it stands on.
+c2 | Its plan comes from a single paper of 2017, which cut its own text in this same way, using a list of about thirty-seven thousand pieces.
+c3 | You've now met nearly every idea in it, so how much of that paper is still in use?

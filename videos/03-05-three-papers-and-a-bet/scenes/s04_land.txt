@@ -1,0 +1,9 @@
+a1 | This is a test with stories and questions, like the one we just made up. Upwards is the score, where people get about eighty-nine, and to the right is the size of the model, with every gridline ten times larger than the last.
+b1 | They built GPT-2 in four sizes, and the smallest, which is about as big as GPT-1, scores twenty-six. The next ones get forty-four and fifty, and the largest, with one and a half billion parameters, gets fifty-five.
+c1 | So let's say it's 2019, and the next one is yours. You can make it a hundred times as large, but you can only afford to train it once. Where does it land?
+d1 | I've tried it with a ruler. If I lay it through all four dots, it leaves through the ceiling, at a hundred and ten on a test that stops at a hundred.
+d2 | But the first step was the steepest, and if I leave that dot out, my ruler ends at ninety-one. So it depends on which dots you trust, and the line may be about to go flat.
+e1 | OpenAI made that bet, and called the result GPT-3. Tom Brown and his colleagues trained seven smaller ones beside it. They'd all read other text than GPT-2, so this is a new line, and it starts higher.
+e2 | The one with thirteen billion parameters gets seventy-six. So what about the one with a hundred and seventy-five billion?
+f1 | It gets eighty-one and a half, without any fine-tuning at all. That's five more points, for thirteen times the size, so the line has bent, but it hasn't stopped.
+f2 | And with a few solved questions in front, it gets eighty-five, which isn't far below people.

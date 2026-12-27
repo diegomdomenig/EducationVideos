@@ -2,6 +2,19 @@
 
 Read on 26 December 2026 from the published PDFs. Page numbers are the printed ones.
 
+## What the rewrite uses (26 December 2026)
+
+The facts below were checked for the first version and are unchanged. The new script uses fewer of them.
+
+- **Spoken or on screen:** the 2003 team, random starting places and joint training; "the (old) idea" (now a small line on screen); the five-word window; Table 7 for "france" (Collobert et al.); GPT-2's 50,257 and 768; all the arithmetic of the two arrows, the softmax, the tug and the starting loss.
+- **Only in the video description now:** 312 against 276; "reddish" and "greenish"; turning all the arrows together; one table for both jobs in GPT-2; the bedroom sentence.
+- **No longer used:** the 64 sentences; Table 6 (the network trained only on semantic roles); the searchlight; the polysemy quote; "Part Two moves each word again".
+- **New, invented, tagged "illustration":** the card for "chased the" (bus, thief, mouse, ball), and who did the chasing.
+- **"Parked" for the cat:** the 91% belongs to the random starting arrow of our four-word toy, not to a trained model.
+- **"France" on screen:** austria, belgium, germany, italy, greece, the first five of Table 7. The voice names the first three.
+- **"Still in today's models"** (on screen, for the table and the softmax): general knowledge, checked here only for GPT-2.
+- **The dot product and the shadow** are equal whatever the lengths, as long as the shadow is multiplied by the length of the arrow it falls on. A negative shadow is one that falls behind the start.
+
 ## Bengio, Ducharme, Vincent & Jauvin 2003, *A Neural Probabilistic Language Model* (JMLR 3, 1137–1155)
 - Authors at Université de Montréal (p. 1137). Submitted 4/02, published 2/03.
 - The example: having seen "The cat is walking in the bedroom" should help with "A dog was running in a room" (p. 1139). They list the pairs dog/cat, the/a, bedroom/room, is/was, running/walking (pp. 1139–1140). Six slots with two choices each make 2^6 = 64 sentences. **The 64 is our count.** The paper says "combinatorial number" (p. 1140).
@@ -39,7 +52,7 @@ Read on 26 December 2026 from the published PDFs. Page numbers are the printed o
 - Perplexity as "how many equally likely words" follows 1.1. The 312 and 276 dots in section 7 are drawn one by one.
 - Vocabulary of 1,000: ln = 6.91, log2 = 9.97.
 
-## Simulated or invented. Label "illustration" on screen
+## Simulated or invented (section numbers of the first version). Label "illustration" on screen
 - The counter's cards and all next-word bars (sections 1, 7, 9).
 - `data/pull.json`: the four dots of section 5. The answer arrows, the starting points and how often each word follows are ours. The dots then follow the tug rule, so their paths are calculated, not drawn. There's no network. Cat and ferret start 1.75 apart and end 0.17 apart.
 - `data/map.json`: 51 words in 3D, and the loss curve. **Neighbourhoods were placed by hand** and no model was trained. Only the curve's start, 10.82, is real. Days and food sit one behind the other on purpose: "Thursday" and "cheese" are 0.38 apart from the front and 5.8 in 3D. "Cat" ends as the nearest neighbour of "ferret", 0.5 away (the script checks this). The faint dust stands for the rest of the vocabulary.

@@ -1,0 +1,5 @@
+a1 | How sure are we about the rare words, though? It's still debated. In 2026, another team trained models on human DNA, where there are only four letters and none of them is rare, and Adam still came out ahead.
+a2 | They also found that when each step reads only a few passages, plain descent can keep up, or even win. So rare words are a leading explanation, but not the whole one.
+b1 | And Adam comes without a guarantee. The original paper had a proof that it gets there in the end, at least on simple landscapes.
+b2 | In 2018, three researchers at Google showed that the proof was wrong, with a problem so small that it has only one weight. On that one, Adam drifts to the worst point there is.
+b3 | People kept using it anyway, because on real networks it tends to work.

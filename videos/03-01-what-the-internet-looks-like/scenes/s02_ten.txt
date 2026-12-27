@@ -1,0 +1,10 @@
+a1 | Most open collections start with Common Crawl, a non-profit whose program follows links from page to page and saves a copy of whatever it finds.
+a2 | Its crawl of December 2026 took two weeks, and brought back more than two billion pages.
+b1 | A model never sees a page the way you do. The pictures and the layout go first, and then all the code, until there's only a string of text left.
+b2 | That gets cut into tokens, and the model has to guess them one after another.
+c1 | Here are ten of the kind you'd find in there, and I've made these up. There's a menu with a cookie notice, and a list of words that somebody wrote for a search engine.
+c2 | There's a garden hose for sale, some broken code, and a prize that you've apparently won.
+c3 | In this forum, somebody asks why his bread won't rise, and down here, somebody explains why bread rises at all.
+d1 | If it were up to you, which of them would you keep?
+e1 | I'd keep the bread, and I'm not so sure about the forum. But it matters what we leave in, because you can skim a page, and the model can't.
+e2 | It takes every token in turn and pays for it in surprise, so even the phone cases get their pull on the weights.

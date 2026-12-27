@@ -1,0 +1,7 @@
+a1 | But that test only asked whether there's an r in it, and not how many.
+b1 | How many windows does your home have? You probably don't have that number ready, although you know every room, so you'd walk through them in your head and count.
+b2 | A chatbot that has to answer on the spot doesn't get to take that walk.
+c1 | You'd think the cure is to hand it the letters, one by one.
+c2 | Two researchers tried that with several models, and it made no noticeable difference.
+d1 | That's less strange than it sounds, because lighting up every room doesn't count the windows. You still have to walk through and keep a tally.
+e1 | What helped most was letting the model reason its way through in writing, so that each step lands on the strip, where the next one can look back at it.

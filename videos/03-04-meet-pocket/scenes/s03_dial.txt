@@ -1,0 +1,7 @@
+a1 | You can't reach in and help it, because nobody knows what any of those ten million numbers should be. What you can choose is how long the steps are.
+b1 | Here are three Pockets that differ in nothing else. The first takes tiny steps, and it'll get there some time next year.
+b2 | The last one takes steps that are too long, so it overshoots, lands higher than it was, and is thrown out, just as we saw in the ravine.
+b3 | The one in the middle is what we want, and you find it by trying.
+c1 | But the longest step that Pocket can bear isn't the same all the way along. At the start the ground is steep. And Adam, which judges each step by what's usual, hasn't seen enough yet to know what that is.
+c2 | So you begin with the dial close to zero, and turn it up over the first few thousand steps. That's called a warm-up.
+d1 | With that behind it, Pocket makes good progress. It's writing in words now, although they don't add up to much yet.

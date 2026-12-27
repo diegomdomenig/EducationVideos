@@ -1,0 +1,11 @@
+a1 | I've taken one word out of our old sentence, so now she poured water from the bottle into the cup, until the something was full.
+a2 | What's under the tile?
+b1 | You'd probably say it was the cup, or a glass perhaps, and to get there you looked at what comes after the gap.
+c1 | Now, GPT-2 can't do that, because it only ever looks to the left.
+c2 | For GPT-2, the text stops after the words "until the", and its favourite is "water".
+d1 | But there's another machine of about the same size, called BERT, which looks both ways.
+d2 | It says "glass", which isn't even in the story, and then "cup".
+e1 | BERT came out of Google in 2018, a few months after the first GPT, and beat it on one language test after another.
+e2 | A year later it was at work in Google Search.
+f1 | And yet nearly every chatbot you've ever talked to is built on GPT's plan.
+f2 | So how did the machine that was losing on those tests end up everywhere?

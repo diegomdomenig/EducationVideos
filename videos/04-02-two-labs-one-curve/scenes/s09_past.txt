@@ -1,0 +1,5 @@
+a1 | So on the main point, DeepMind had read the line correctly, and a growing budget should go into the model and the text alike. That advice is often passed on as a law, twenty tokens for every parameter.
+b1 | But it depends on the data and on the budget. When Meta drew its own line for the largest Llama 3, it came out at about forty-one, and Epoch found that for the very largest budgets, anything from four to forty could be right.
+c1 | And then the industry walked past the best point on purpose, because a small model is cheaper every time somebody uses it. So the small Llama 3, with eight billion parameters, read about fifteen trillion tokens, which is nearly two thousand for each of them.
+d1 | So that's how two careful teams could measure the same thing and give opposite advice. When somebody shows you a line that runs far beyond its last dot, have a look at the first ones, and ask what was counted.
+e1 | And there's one thing neither team was arguing about. What gets better along these lines is the average surprise, but we'd like a model that can add two numbers. Plot that against its size, and what you see doesn't look like a line at all.

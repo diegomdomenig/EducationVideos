@@ -1,0 +1,5 @@
+a1 | But look at which dots have moved between the start and the end. On the right, the best size is about three hundred and seventy million in both. It's on the left that they've moved. The first dot said one million parameters, though with its table that model really had about eight, and now it says twelve.
+b1 | And nobody had really asked about budgets like these, because the largest one here is still more than twenty thousand times smaller than Chinchilla's. So let's run both lines on until they get there. What will that tilt have turned into?
+c1 | The first line arrives at three trillion parameters, and the last one at seventy-seven billion, right next to the model that DeepMind built.
+d1 | So a line like this is a lever. Every choice that mattered did its work at the short end, on little models that nobody was ever going to use, and the answer was read off at the long end, where all the money was.
+e1 | DeepMind had pointed at that as well. Most of OpenAI's models, they wrote, were much smaller than theirs.

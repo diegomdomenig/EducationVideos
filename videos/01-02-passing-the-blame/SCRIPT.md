@@ -1,291 +1,229 @@
 # 1.2 · Passing the Blame: Neural Networks and Backpropagation
 
-**Draft 2, after audit.** Narration is plain text. *Italics* describe the picture. **[pause]** means real silence.
-Every number about the small network is computed in [`experiments/nine_weights.py`](experiments/nine_weights.py) and stored in [`data/`](data). Everything else is sourced in [`FACTS.md`](FACTS.md).
+- **New version, draft 1, before the audit.** Narration is plain text. *Italics* describe the picture. **[pause]** means real silence.
+- Every number about the small network is computed in [`experiments/nine_weights.py`](experiments/nine_weights.py) and stored in [`data/`](data). Everything else is sourced in [`FACTS.md`](FACTS.md). Invented pictures carry the tag "illustration" on screen.
 
-**The stage, used from section 2 to the end.** One network, drawn from the bottom up, so that values rise and blame comes down.
-- *Bottom:* the sentence as a strip of tiles. The tiles "not" and "un" are the two inputs, and each lights a round lamp showing 1 or 0.
-- *Middle:* two large nodes, "first" and "second". *Above them:* one node, "score". *Top:* the surprise, as the gold bricks from 1.1. One brick is one bit, and partial bricks are allowed.
-- *Weights* sit in small pills on the wires. The three constants hang beside their nodes on short stubs. Nine pills in all.
-- *Values* are numbers inside the nodes, carried up by dots of white light. *Blame* is a thin white arrow pointing down, with its number in a small red-edged tag. Apart from the bricks, gold marks only what the voice is talking about.
-- The network fills the left two thirds of the frame. The right third holds the two bars, "smiled" and "frowned", and one line of arithmetic at a time, never more.
+**Objects that return**
+
+- **The network.** Drawn from the bottom up, so that signals rise and blame comes down. *Bottom:* two lamps, "not" and "un", showing 1 or 0. *Middle:* two nodes, "first" and "second". *Top:* one node, "score", and above it the surprise as gold bricks, one per bit. Six weights sit in pills on the wires and three constants hang beside their nodes: nine numbers.
+- **Signals** are dots of white light climbing the wires. **Blame** is a thin white arrow coming down, with its number in a small red-edged tag. Behind each arrow lies a soft band of light, as wide as the blame is large, so you can see it swell and shrink.
+- **The guess**, two white bars: "smiled" and "frowned".
+- **The sheet.** The four sentences at the corners of a square, and the score as a height above them.
+- **The curve and the ball.** Surprise against one of the nine numbers. It falls away for one sentence, and is a valley for all four.
+- **Gold** is surprise, and whatever the voice is talking about. **Red** is for blame tags and wrong answers.
 
 ---
 
 ## 1 · The wrong word
 
-*Tiles slide in on a strip, one per word: "She was not unhappy. So she", then an empty tile with a blinking edge. The "un" is its own small tile, joined to "happy".*
+*Within half a second: tiles on a strip,* She was not un|happy . So she, *and an empty tile that blinks.*
 
-She was not unhappy. So she…
+She was not unhappy, so she... What comes next? I'd go for "smiled", because the two negatives more or less cancel out.
 
-What's the next word? She smiled, probably. Or at least, she didn't frown.
+*Two bars grow above the empty tile: smiled 20%, frowned 80%. "frowned" drops into the tile, "smiled" pushes it out, and gold bricks fall beside them: two, and a third of another.*
 
-*Two bars grow above the empty tile. "smiled" 20%. "frowned" 80%, and "frowned" drops into the tile. Gold bricks of surprise stack up beside them, one per bit: two whole ones and a third of another.*
+This little machine gave "frowned" eighty percent, and only twenty to the word that really came next, so it pays with more than two bricks of surprise.
 
-Last time, we ended with a neural network: a box of dials, and no idea which ones to turn. Here's a very small one. Numbers go in, get multiplied and added, and a guess comes out. This one gives "frowned" eighty per cent.
+*The strip slides down and the network lights up above it, wire by wire. The nine pills come last, large and easy to read:* ×1 ×1 ×1 ×1 +0 −1 ×−4 ×3 +3.
 
-But the real next word was "smiled". A nasty surprise, and somewhere inside, some number is to blame.
+It's not a counting machine, like the one in the last video, but a neural network, and everything it believes comes from the nine numbers you can see here. So some of them must be to blame.
 
-*Close on a field of points, about forty across, each one a dial. The camera pulls back, and back, until a million of them are one shimmering texture. The stack glows above. "1,000,000 dials", "illustration".*
+*A gold ring wanders from pill to pill and doesn't settle.*
 
-Now imagine a larger network, with a million adjustable numbers inside. All of them had a hand in that prediction. Which ones should change, and which way?
+If you could turn just one of these numbers, up or down by a tiny amount, which one would help the most?
 
-*An oversized gold spark lands on the first point. A pulse runs up to the stack, which twitches. A counter ticks: 1 run. The next point. 2 runs. Then faster, the spark crawling along the first row, while the rest of the field waits in the dark.*
+**[pause, three seconds]**
 
-You could nudge one, run the whole thing again, and see whether the surprise went down. Then the next one. That's a million runs, to improve the network once.
+*The camera pulls back. The network becomes one bright knot in a field of a million points. "1,000,000 weights", "illustration". A wave of light falls through all of them.*
 
-**[pause]**
-
-*The crawl stops. From the stack, a wave of short downward strokes falls through the field, and every point it passes lights up, some bright, some dim.*
-
-Or you could do this. Every answer at once, for about the price of two more runs.
+Hold on to your answer, because we can work this out exactly, and it may not be the one you picked. The same method trains the large language models, with billions of numbers instead of nine.
 
 *Title.*
 
 ## 2 · Nine numbers
 
-*The field shrinks to the small network, drawn wire by wire as each part is named. The four pieces of the sentence sit below it.*
+*Back in the network. The words "not" and "un" light up in the sentence, and their lamps switch on: 1 and 1.*
 
-To see how, let's build a network small enough to hold in your head.
+Let's follow the sentence through and see what these numbers do. The network only checks whether there's a "not" and whether there's an "un", and here it finds both, so two ones go in at the bottom.
 
-It looks for two things. Is there a "not"? And is there an "un"? One for yes, zero for no. In our sentence, both are there.
+*Dots climb the two wires to the first node, through ×1 and ×1. The node fills to 2. At the side: 1 × 1 + 1 × 1 = 2. The other three sentences flick past: 0, 1, 1.*
 
-*Both lamps light: 1 and 1. Dots of light climb the wires to the first node. The pills read ×1 and ×1. The node fills to 2.*
+The first node takes each of those signals, multiplies it by the number on its wire, and adds up the results. That's called a weighted sum, and the numbers are the weights. With both of them set to one, all this node really does is count the negatives, and here it gets two.
 
-This node takes both numbers, multiplies each by a weight, and adds them up. A weighted sum. The weights are one and one, so it gets two. It's counting the negatives.
+*Dots to the second node. The constant −1 slides in from its stub. 1 + 1 − 1 = 1.*
 
-*Light climbs to the second node. 1 + 1, then the constant on its stub, −1, slides in. The node shows 1.*
+The second node does the same, but then it adds a constant, minus one, so it only speaks up when both are there. For our sentence it gets a one.
 
-The second node does the same, but it also adds a constant: minus one. So it gets one. With a single negative it would get zero. This node only speaks up when both are there.
+*A scale from −6 to 4 beside the network. A marker starts at 3, drops by 4 × 2 to −5, and climbs by 3 to −2.*
 
-*A vertical scale on the right, from −6 to 4. A marker starts at 3, drops by 4 × 2 to −5, then climbs by 3 × 1 to −2.*
+At the top, the two are combined into a score for "smiled", which starts at three, loses four for every point from the first node, and wins back three for every point from the second. That leaves us at minus two.
 
-And at the top, a score for "smiled". It starts at three. It loses four for each point from the first node, and wins back three for each point from the second. Three, minus eight, plus three. Minus two.
+*The marker returns to 0, bars level. Each step down halves the odds: 1 to 1, 1 to 2, 1 to 4. The bars land on 20% and 80%.*
 
-*The two bars start level. Each step down the scale halves the odds: "1 to 1", "1 to 2", "1 to 4". They settle at 20% and 80%.*
+And to turn a score into a probability, we say that at zero both words are equally likely, and that every point up doubles the odds of "smiled", while every point down halves them. Two points down makes it one against four, and that's our twenty percent.
 
-Now turn the score into a probability. At zero, the two words are equally likely. Each point up doubles the odds of "smiled", and each point down halves them. Minus two means one to four against. Twenty per cent.
+*The sentence changes: happy, not happy, unhappy, not unhappy. The lamps, the signals and the bars respond each time. Three ticks, one red cross.*
 
-*Bricks stack up: one, two, and about a third. Label: "surprise 2.3 bits".*
+I chose all nine numbers by hand, and they get "happy", "unhappy" and "not happy" right. The network just treats every negative as bad news.
 
-Last time, we measured a wrong guess by its surprise, in bits. Giving the right word twenty per cent costs two point three bits. That's our loss.
+## 3 · Can it be done at all?
 
-*The nine pills lift off for a moment, line up in a row, are counted, and fly back.*
+*The network shrinks into a corner. A square in perspective, "not" along one edge, "un" along the other, the four sentences on posts. A softly lit sheet settles on the posts.*
 
-Two numbers in, one guess out, and nine numbers that decide everything in between. Six on the wires, and three constants. These are the dials, and their usual name is weights. I picked them by hand, to keep the arithmetic easy.
+Could a machine this small ever get all four right? Let's put the sentences at the corners of a square, and hang a sheet over them whose height is the score. We need "happy" and "not unhappy" to be high, and the other two to be low.
 
-*The sentence changes four times: "happy", "not happy", "unhappy", "not unhappy". The bars respond each time: smiled 89%, frowned 67%, frowned 67%, frowned 80%. Three quiet ticks, one red cross.*
+*The sheet tilts one way, then the other. Two arrows up and two down at the corners. At least one corner is always red.*
 
-And they're not bad. "Happy": she smiles. "Not happy": she frowns. "Unhappy": the same. It treats negatives as trouble. It just doesn't know that two of them cancel.
+If all a network ever does is multiply and add, that sheet is flat. You can tilt it and lift it any way you like, but can you get two opposite corners up while the other two stay down?
 
-## 3 · Why the bend matters
+**[pause, three seconds]**
 
-*The two middle nodes are ringed in gold and joined by a dashed line: a layer. The bend symbol on each one pulses.*
+*A pin through the centre. One diagonal is drawn, and its midpoint is marked on the pin, high. Then the other, marked low. The two marks pull at the sheet, and it goes limp and level.*
 
-A row of nodes like this is called a layer. And before we hand out blame, there's one small part I skipped. After adding up, each of these two nodes applies a rule. If the total is below zero, pass on zero. Otherwise, leave it alone.
+You can't, and it's the middle that gives it away. The centre of a flat sheet is halfway between the two high corners, so it has to be high, but it's also halfway between the two low ones, so it has to be low. More layers of nodes wouldn't help, because flat sheets only add up to another flat sheet.
 
-*The rule as a line: flat, then a corner, then rising. "rectified linear unit (ReLU)" beside it, then "the bend" in gold.*
+*The network comes back beside the sheet. The bend symbol, a flat line that turns a corner, pops onto the two middle nodes. "rectified linear unit (ReLU)", then "the bend" in gold.*
 
-Its proper name is a rectified linear unit, or ReLU. I'll call it the bend. It looks like a detail. But without it, this network could never get all four sentences right. No choice of weights would do.
+But I've left something out. When a node in the middle ends up below zero, it passes on a plain zero instead. That's called a rectified linear unit, and I'll call it the bend, because of what it does to the sheet.
 
-*The network makes way. A square floor in perspective, "not" along one edge, "un" along the other. The four sentences stand on posts at the corners. A solid, softly shaded sheet hangs across the posts, its height the score. The floor is the level zero.*
+*The sheet creases along the diagonal with a line of light. The far corner swings up through zero by itself, and the other three stay where they are. Then it sinks back to our network's height, and the crease stays.*
 
-Here's why. Put the four sentences at the corners of a square. Above it, a sheet, and its height is the score. High means "smiled". Low means "frowned".
-
-Without the bend, all the network can do is multiply and add. That can tilt the sheet, or raise it, but it always stays flat. That's a linear model. If you've ever used logistic regression, this is exactly that. The layer in the middle, with its bends, is what's new.
-
-*Two opposite corners, "happy" and "not unhappy", get upward arrows. The other two get downward arrows. The sheet tilts one way, then the other, always failing at least one corner.*
-
-We need these two opposite corners up, and the other two down. Can you tilt a flat sheet to do that? **[pause, three seconds]**
-
-*A vertical pin through the middle of the square. The diagonal between the two high corners is drawn on the sheet and its midpoint lies on the pin, above zero. Then the other diagonal: its midpoint lies on the same pin, below zero. The two marks can't meet.*
-
-You can't. The middle of a flat sheet is halfway between both pairs of opposite corners. One pair says the middle is high. The other pair says it's low.
-
-*The sheet settles level. All four pairs of bars at fifty-fifty. One gold brick each, "1 bit".*
-
-The best it can do over all four is shrug. Fifty-fifty, every time. One full bit of surprise.
-
-*More flat sheets slide in from above and are added on, each tilted differently. The total tilts, and stays flat. A small line of algebra underneath: 3 × (2x + 1) + 4 = 6x + 7.*
-
-And more layers don't help. Add flat sheets, stretch them, stack a hundred of them, and you still have one flat sheet.
-
-*The bend symbol drops onto the sheet, and the sheet folds along the diagonal between "not happy" and "unhappy", with a soft crease of light. The far corner lifts through zero.*
-
-But put in one fold, and that corner can lift by itself. That's what the bend is for. Every node in the middle can add a crease, and with enough creases you can fold very complicated shapes.
-
-*The far corner sinks back below zero, to its height in our network. The crease stays visible.*
-
-Our network already has its crease. It's in the right place, and it isn't strong enough yet. Nine weights. Which ones do we change?
+The second node now stays silent for three of our sentences, so it can lift the fourth corner and leave the others alone, and the sheet gets a fold. So the right numbers do exist, and we only have to find them.
 
 ## 4 · One nudge
 
-*The stage again. The "not unhappy" sentence, all values in place. The pill on the wire from the second node to the score, ×3, turns gold.*
+*The network, full size, our sentence, all signals in place. The gold ring returns and settles on* ×−4.
 
-Start with one. This weight says how loudly the second node is heard. It's three. Make it a tiny bit bigger, by a hundredth, and run the network again.
+Let's go back to the suspects. The minus four looks guilty, because it dragged the score down, so let's turn it up by a hundredth and run the sentence again.
 
-*3 becomes 3.01. A dot of light climbs. The score moves from −2 to −1.99. The top brick shrinks by a hair, and a magnifying lens shows its edge: 2.322, then 2.314.*
+*The pill ticks to −3.99. Dots climb. The score goes from −2 to −1.98. A magnifying lens on the top brick: 2.322 becomes 2.306.*
 
-The surprise falls by about eight thousandths. So per unit of nudge, it falls by point eight.
+The score comes up by two hundredths, and the surprise goes down by sixteen thousandths, which is one point six for every unit of nudge.
 
-*Beside the network, a tiny piece of curve seen through the same lens, so close that it looks straight. Its steepness: −0.8. It becomes the red-edged tag on the pill.*
+*The lens widens into a chart: "this weight" along the bottom, "surprise" upwards. A long curve falls from left to right, with a white ball on it at −4. A short gold line lies along the curve under the ball. Tag: −1.6.*
 
-That ratio is called a slope, or a gradient. It's how fast the loss moves when this number moves. I'll also call it blame. Plus means raising this number makes things worse. Minus means raising it would help. And the size says how much it matters.
+If you draw the surprise against this one number, that's how steep the curve is where we're standing. The usual words are slope or gradient, but I'm going to call it blame. Its size says how much this number matters, and its sign says which way is downhill. A plus means that raising the number makes things worse, and a minus, as we have here, means that raising it would help.
 
-*Eight more pills turn gold one after another. Each time, dots climb from that pill to the stack. Every one of the nine paths runs through the score, and that last stretch grows brighter with each repeat.*
+*The other eight pills turn gold one after another. Dots climb from each. Every path runs through the score, and that last stretch grows brighter with each repeat.*
 
-To get all nine, you could nudge nine times and run it nine times. But watch the paths. Every nudge ends up going through the score, and every time, we work out that last stretch again.
-
-So let's work it out once, and start there.
+You could do that eight more times and have your answer. But whichever number we touch, the change goes up through the score, so why not work out that last stretch once, and start there?
 
 ## 5 · Passing it down
 
-*All pills go quiet. The stack and the score remain lit. The first blame arrow comes down from the stack to the score. Tag: −0.8.*
+*The pills go quiet. Bricks and score stay lit. The first blame arrow comes down from the bricks, with its band of light. Tag: −0.8. The 80% bar flashes with it.*
 
-Nudge the score itself, just a little. The surprise falls, by point eight for each unit. With this way of scoring, that number has a lovely meaning. It's the eighty per cent that went to the wrong word. If the network had been certain and right, there'd be no blame to pass.
+So we nudge the score itself. For every unit it goes up, the surprise falls by nought point eight, which is exactly the eighty percent that went to the wrong word. The score now carries a blame of minus nought point eight, and it can pass that down.
 
-So the score holds a blame of minus point eight. And now it passes it down.
+*The camera moves in on the wire to the first node, pill ×−4. A nudge up in the node, and one four times as large, downwards, in the score. Then −4 × −0.8 = +3.2, and the band of light grows four times as wide on its way down.*
 
-*The wire to the first node, its pill ×−4 in gold. A short arrow up: "+1 here, −4 there".*
+The first node is wired to the score with a minus four, so whenever it goes up a little, the score goes down four times as much. That's the local slope, and we multiply by it. Minus four times minus nought point eight is plus three point two, so this node is too loud.
 
-The first node is wired in with a weight of minus four. Whatever that node does, the score does minus four times as much. That's the local slope. So its blame is minus four, times minus point eight.
+*The other wire, ×3, and an empty tag waiting on the second node.*
 
-*The line of arithmetic at the side: −4 × −0.8 = +3.2. The tag lands on the first node.*
+The second node is wired in with a three, so what's its blame?
 
-Plus three point two. This node is too loud.
+**[pause, three seconds]**
 
-*The other wire, ×3, with an empty tag waiting on the second node. After the pause, "3 × −0.8 = −2.4" fills it.*
+*"3 × −0.8 = −2.4" fills the tag.*
 
-The second is wired in with a three. So what's its blame? **[pause, three seconds]** Three, times minus point eight. Minus two point four. This is the node that noticed both negatives, and it should have been louder.
+It's minus two point four. This is the node that noticed both negatives, and it should have been louder.
 
-*The arithmetic clears. The network with three tags. The two small bend symbols open like gates.*
+*One wire, large: a signal of 2 at the bottom, the pill ×−4, the product at the top. The pill twitches, and the product moves twice as far. Then 2 × −0.8 = −1.6 and the tag lands. The tag from section 4 slides in beside it: the same.*
 
-Next, the bend. If it's open, the slope is one, and blame goes straight through. If it's shut, the slope is zero, and the blame stops there. A node that said nothing passes no blame on. Here, both are open.
+And the weights themselves? A weight gets multiplied by the signal that comes up its wire, so if that signal is a two, any change to the weight counts double. So the blame on a weight is the blame arriving at the end of its wire, times the signal that came through it. For the minus four, that's minus nought point eight times two, or minus one point six, just as we found by nudging.
 
-*Now the pills. One wire is enlarged at the side: a value at the bottom, a weight in the middle, a product at the top. Nudging the weight by 1 moves the product by the value.*
+*Tags rain onto the lower wires: three of +3.2 on the left, three of −2.4 on the right, −0.8 on the ×3 and the +3. The stub of each constant shows a small lamp that is always 1. Nine tags. The three on the left grow and glow.*
 
-And the weights themselves? A weight gets multiplied by whatever value comes up its wire, so its local slope is that value. Blame from above, times the value from below. The first node sent up a value of two. So the blame on its weight is two, times minus point eight. Minus one point six.
+At the bottom, all the signals are one, so the blame lands there unchanged, and that answers my question. The minus four isn't the one to turn. It's a tie between the three numbers down here that feed the first node, because whatever they do gets multiplied by four on its way up. Turning one of them down a little helps twice as much as the same turn to our main suspect.
 
-*Tags drop onto the pills in groups. Upper wires: 2 × −0.8 = −1.6 and 1 × −0.8 = −0.8. The constant: −0.8. Then the lower wires, where every value is 1: three tags of +3.2 on the left, three of −2.4 on the right.*
+*One node, enlarged, everything else dark. Blame comes in from above, meets the number written inside, and the product leaves below. "blame below = local slope × blame above". The bend opens and shuts like a gate, and the light goes through or stops. Then the lamp "not": +3.2 and −2.4 run together into +0.8.*
 
-Down here, both inputs are one, and a constant behaves as if its input were always one. So the blame arrives unchanged. Three point two for everything feeding the first node. Minus two point four for everything feeding the second. **[pause]**
+So each part takes the blame from above, multiplies it by its own local slope, and hands it on. A bend that's open lets it straight through, and one that's shut has a slope of zero, so there it stops. And where two wires meet, as they do at the word "not", you add. We can't change that word, but remember that the blame got this far.
 
-*Hold. All nine tags in place. "9 answers, 1 trip". Then each pill and its tag lift in turn, and a tick joins a row of nine: "checked by nudging".*
+*The whole network, the wave running down it once more. "the chain rule", then "backpropagation" in gold.*
 
-Nine answers, in one trip. And if you check them the slow way, one nudge at a time, they match.
+In calculus, that's the chain rule, and working through it from the top down, so that nothing is worked out twice, is called backpropagation.
 
-*The camera dives into the score node, with everything else dark. Blame comes in from above. Its own local slope is written inside. The product leaves along the wire. The formula appears beside it: blame below = local slope × blame above, with ∂L/∂x = ∂y/∂x · ∂L/∂y small beneath it.*
+## 6 · A million of them
 
-Look at how little each node had to know. Its own local slope. The blame arriving from above. Multiply the two, and pass it down. It knows nothing about the sentence, or the rest of the network.
+*One wire. Light goes up through the pill, once. An arrow comes down and splits: one part travels on, one part lights up the pill.*
 
-*The camera drops to the "not" lamp, which has two wires. +3.2 arrives along one, −2.4 along the other. They merge into one tag: +0.8.*
+For nine numbers this only saves us a few runs, so let's try a million. On the way up, every wire does one multiplication, and on the way down it does two, one to pass the blame on and one to work out its own share. So the trip down costs about as much as two more runs, however big the network is, and you get every answer at once.
 
-One more rule. The word "not" feeds both nodes, so blame reaches it along two wires. It adds them up. Plus point eight.
+*Two fields of a million points. Left, "nudging": one spark crawls along the first row. Right, "passing the blame": one sweep up, one wave down, done. Then a clock hand makes half a turn on the right, while on the left a calendar fills with days. "illustration: one run = 1 millisecond, 10,000 steps".*
 
-We can't change the word "not", so nothing happens here today. But remember that blame reached the input.
+Nudging needs a million runs. If a run takes a thousandth of a second, then improving the network ten thousand times takes half a minute by passing the blame, and almost four months by nudging.
 
-*The whole network, all tags lit, the wave of arrows running down it once more.*
+## 7 · Rolling downhill
 
-Multiply on the way down, and add where wires meet. In calculus, that's the chain rule. Here it's just honest bookkeeping. And doing it from the top down is called backpropagation.
+*The small network with all nine tags. The bars above still say "frowned 80%". The ball sits on its curve and hasn't moved.*
 
-## 6 · The price
+You'll often hear that backpropagation is how a network learns. But ours has all nine answers now, and it still says "frowned", because we haven't changed anything yet. We have to take a step downhill, so let's move every number against its blame, by a tenth of it.
 
-*One wire, large. Light goes up through the pill: "weight × value". Then an arrow comes down and passes on "weight × blame", and the pill lights up for its own share: "value × blame".*
+*Nine small arrows, opposite to the tags. The pills tick to 0.68, 1.24, −3.84, 3.08 and so on. The bars swing over: smiled 95%.*
 
-So what did it cost? On the way up, each wire does one multiplication. On the way down, it does two. One to pass the blame on, and one to work out its own share.
+In one step, "smiled" goes from twenty percent to ninety-five, so are we done?
 
-*The million points again, twice, side by side. Left, "nudging": a point of light crawls. Right, "passing the blame": one sweep up, one wave of strokes down, done. Then the two times. "illustration: one run = 1 millisecond".*
+**[pause, two seconds]**
 
-That stays true when there are a million wires. One run up, and a trip down that costs about as much as two more. Against a million.
+*The other sentences return. Not happy: smiled 90%. Unhappy: smiled 90%. Two red crosses.*
 
-Say a run takes a thousandth of a second. Passing the blame takes three thousandths. Nudging takes nearly seventeen minutes.
+Well, now it's ninety percent sure that she smiles when she's unhappy, because we only asked one sentence who was to blame.
 
-*Left, a calendar of almost four months fills day by day. Right, a clock hand makes half a turn.*
+*The curve of section 4. The ball rolls and rolls to the right, and the ground keeps falling. Then the curves of the other three sentences slide in and are averaged with it, and the ground rises on the right into a valley.*
 
-And that's for one small improvement. For ten thousand of them, it's thirty seconds, or almost four months.
+You can see it on our curve. For this one sentence, the minus four should go up for ever. But two of the others pull the other way, and if we average the surprise over all four, the curve turns into a valley.
 
-*Two bars, "runs for one step". As the count of weights climbs to a billion, the left one grows into a wall that runs off the frame. The right one stays a thin gold line.*
+*The ball goes down the valley in steps, with a dot for each, shorter and shorter, until it lies at the bottom. A new gold slope line at every dot.*
 
-The bigger the network, the wider that gap. It's hard to see how anyone could train a large language model without this.
+So we average their blame, take a small step, work out the blame again, because the slope has changed, and roll downhill until the ground is level.
 
-## 7 · Nobody has learned anything yet
+*The sheet fills the frame, a counter beside it. For twelve steps the far corner climbs slowly to zero, and its tick lands. Then the counter runs to 200, and the corner swings high.*
 
-*The small network, all nine tags hanging. The bars above still say "frowned 80%".*
+Now let's do that with all nine numbers at once, two hundred times. Watch the corner that was wrong.
 
-You'll often hear that backpropagation is how a network learns. But look. We have all nine answers, and it still says "frowned". Not one weight has moved.
+**[pause, four seconds]**
 
-*Each pill gets a small arrow, opposite to its tag. The arrows' length is on a slider marked "step size".*
+Now all four are right, and nobody had to choose which numbers to change.
 
-Blame only points the way. Now we have to take a step. Move every weight a little, against its blame. How far? Let's try a tenth of the blame.
+*Two panels: "Which way?" with the blame arrows, "How far?" with a slider.*
 
-*The slider goes to 0.1. The pills tick to new values: 0.68, 1.24, −3.84, 3.08… The bars flip: smiled 95%.*
+So learning takes two separate jobs. Backpropagation finds out which way is downhill, and something else, called the optimiser, decides how far to go.
 
-"Smiled", from twenty per cent to ninety-five. In one step.
+## 8 · A whisper, or a shout
 
-So we're done? **[pause]**
+*The small network, and the band of light widening through the ×−4. Then the wire is copied on downwards, until there's a tall column of ten nodes.*
 
-*The other three sentences return. "Not happy": smiled 90%. "Unhappy": smiled 90%. Two red crosses.*
+One thing should worry you a little, though. We saw the blame get four times louder on a single wire, so what if it has to go through a lot of them?
 
-Now it smiles at everything. "She was not happy, so she smiled." We only asked one sentence who was to blame, and we fixed that sentence at the expense of the others.
+*Each node reads ½. A bright band enters at the top. A question mark at the bottom. "illustration".*
 
-*One network. The sentence changes four times, and each time blame comes down and leaves a faint tag on one enlarged pill. The four tags slide together into their average, and the pill takes a small step.*
+Here are ten nodes in a row, each with a local slope of a half. How much of the blame gets to the bottom?
 
-So ask all four. Average their blame, take a small step, and ask again, because the slopes have changed. Two hundred times.
+**[pause, three seconds]**
 
-*Everything clears. The sheet fills the frame, with the four sentences at its corners. Three answers are right from the start. The post of the fourth is marked "zero". The first twelve steps are slow: the far corner climbs to zero, a flash, and its tick lands. Then the counter runs on to 200, and the corner swings high above the floor. Hold, in silence.* **[pause]**
+*The band halves at each node, until it's a hair. "about 1/1,000". Then the slopes turn to 2, and the band doubles at each node, until it floods the frame. "about 1,000×".*
 
-And there it is. All four. The fold was in the right place from the start. Now it's strong enough. And we never had to choose which numbers to change. The blame did that.
+It's about a thousandth, so the weights down there hear only a whisper, and hardly learn anything. If every slope is two instead, the blame arrives as a shout, a thousand times too loud. In a few videos, that's going to get us into real trouble.
 
-*Two boxes: "Which way?" with a down-arrow, and "How far?" with the slider.*
+*The opening strip and the network. The bars, now trained, say "smiled 90%". "smiled" drops into the tile and stays. The blame runs down once more, to the three pills on the left.*
 
-So there are two separate jobs. Backpropagation answers: which way, and how steeply, for every weight? How far to go is a different question. That belongs to the optimiser, and it gets its own video.
+So that's how a network finds out which of its numbers to change. It guesses, measures its surprise, and passes the blame down, wire by wire, until every number has its share.
 
-## 8 · Who gets the credit?
+*The two lamps, 1 and 1, go out. One tile, "ferret", and beside it a lamp with a question mark.*
 
-*A lit page, cropped to the lower half: Nature, 9 October 1986, page 533. The title, "Learning representations by back-propagating errors". Then the first line of the abstract is highlighted.*
+But I made it easy for this one by turning two yes-or-no questions into ones and zeros. A real model gets words, so what number is a ferret?
 
-The mix-up is easy to forgive. In the famous paper from 1986, Rumelhart, Hinton and Williams used the word for the whole thing: "We describe a new learning procedure, back-propagation". Today, it usually means only the blame.
-
-*The page shrinks onto a timeline, and earlier marks light up to its left: 1970, "Seppo Linnainmaa tracks rounding errors"; the 1960s, "control engineering"; 1974, "Werbos"; 1985, "LeCun, Parker". Citation in the corner: Baydin et al. 2018; Goodfellow et al. 2016.*
-
-And they weren't the first. In 1970, a Finnish student, Seppo Linnainmaa, described the method in his master's thesis. He was tracking rounding errors, not neural networks. Engineers had used close relatives of it before him, and others found it again later. What the 1986 paper did was show what it could do: nodes in the middle of a network, finding useful features by themselves.
-
-Blame, it turns out, is easier to trace than credit.
-
-## 9 · A whisper, or a shout
-
-*A new, tall network: a single column of ten nodes, one above the other. Blame enters at the top as a bright band of light.*
-
-There's one thing in this bookkeeping that should make you a little nervous. Going down, we multiply. And then we multiply again.
-
-*Each node's local slope is ½. The band halves in width at each node. By the bottom it's a hair. Label: about 1/1000.*
-
-Suppose there are ten nodes in a row, and each one has a local slope of a half. How much blame reaches the bottom? **[pause]** About a thousandth. The early weights hear a whisper.
-
-*The slopes change to 2. The band doubles at each node, until it fills the frame with white. Label: about 1000×. "illustration" throughout.*
-
-Make those slopes two, and it's a thousand times too loud. Same rule, same ten nodes.
-
-Our little network was far too short for that to matter. But some networks are very long. We'll run into this again.
-
-*Back to the opening strip: "She was not unhappy. So she", the empty tile, the bars at 90% "smiled". The word drops in. Behind it, the field of a million points, and the wave of strokes falling through all of them.*
-
-So that's how a network finds out which of its numbers to change. It makes a guess. It measures the surprise. And it passes the blame down, one wire at a time.
-
-*The lamps "not" and "un", 1 and 1. They go out. One tile, "ferret", with a single lamp beside it that shows only a question mark.*
-
-But we made it easy. We gave it two questions with yes or no answers, and turned those into ones and zeros. A real model gets words. And what number is a ferret?
-
-*End card.*
+*End card: "Next: Words as Directions".*
 
 ---
 
 ## For the video description
 
-- **Look back:** in 1.1, what was the lowest average surprise a model could hope for, and what stops it from going lower? Which of the two parts of the loss can backpropagation help with?
+- **Look back:** in 1.1, what does a player pay when the letter that comes is one it gave a chance of one in four?
 - **Pause and check:** nudge the first node's constant from 0 to 0.01. What should happen to the surprise? (Its blame is +3.2, so it rises by about 0.032 bits.)
-- **Try it:** write a 60-line automatic differentiator, and train it on two interleaved spirals. Our nine-weight network, with every gradient checked by nudging, is in the repository.
-- **Fine print:** real networks usually turn scores into probabilities with powers of *e*, not powers of two. That only rescales the numbers. A single node of this kind, with no layer in the middle, is what statisticians call logistic regression.
-- **Say it aloud:** ReLU is usually pronounced "REL-oo".
+- **Try it:** write a 60-line automatic differentiator, and train it on two interleaved spirals. Our network, with every blame checked by nudging, is in the repository.
+- **Fine print:** the question at the start is about equally small turns, for this one sentence. Real networks usually turn scores into probabilities with powers of *e*, not powers of two, which only rescales the numbers. The valley shows one of the nine numbers with the other eight held still. The first node's constant is zero, and it counts as one of the nine. A network without a middle layer is what statisticians call logistic regression. 
+- **Where it comes from:** the paper that made the method famous, in 1986, used the word for the whole way of learning ("a new learning procedure, back-propagation"), and today it means only the blame. Its authors weren't the first to go backwards. In 1970, a Finnish student, Seppo Linnainmaa, described it in his master's thesis, as a way of tracing rounding errors. Engineers used close relatives of it in the 1960s, and others found it again before 1986, among them Paul Werbos.
 - **Sources:** Rumelhart, Hinton & Williams, [*Learning representations by back-propagating errors*](https://www.nature.com/articles/323533a0) (1986) · Baydin et al., *Automatic Differentiation in Machine Learning: a Survey*, [arXiv:1502.05767](https://arxiv.org/abs/1502.05767) · Goodfellow, Bengio & Courville, [*Deep Learning*, chapter 6](https://www.deeplearningbook.org/contents/mlp.html) · Karpathy, [micrograd](https://github.com/karpathy/micrograd)
-- **Another view of the same idea:** 3Blue1Brown, [*Neural networks*](https://www.3blue1brown.com/topics/neural-networks)
+- **Another view of the same idea:** 3Blue1Brown, [*Neural networks*](https://www.3blue1brown.com/topics/neural-networks) · Welch Labs, on backpropagation

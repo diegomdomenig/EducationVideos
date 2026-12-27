@@ -1,0 +1,8 @@
+a1 | And it has to level off, because even a perfect player is surprised now and then. In the first video we called that the floor.
+a2 | Now, this scale works in factors too, so a step up always means the same share more. But a share of what? So far, of everything down to zero. If part of that can never go away, we should count only what's left above it.
+b1 | The trouble is that nobody can tell you where the floor of written text lies. What we can do is try, so I'll raise it slowly from zero, and you tell me when to stop.
+c1 | Somewhere around two and a half bits, all six fall into line, and if I go much further, they start to bend the other way.
+d1 | Now let's lay the ruler down again. Remember that it's still only seen those six. So where does it land this time?
+e1 | It's nearly on the spot, about ten times closer than before.
+f1 | That's what people call a scaling law. Of course, this model had been trained long ago, and I'd only covered it up. But you can do the same with one that doesn't exist yet, and say how surprised it's going to be before anybody has built it.
+f2 | It won't tell you what that model can do, only how well it guesses. And the floor itself stays vague, because it isn't a measurement of the English language, only the value that makes this family of models line up.

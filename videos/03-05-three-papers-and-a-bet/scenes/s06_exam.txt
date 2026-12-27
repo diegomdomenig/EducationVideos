@@ -1,0 +1,7 @@
+a1 | One more thing ought to worry you. If a machine has read a good part of the web, then it may have read the exam.
+a2 | The authors searched their training text and tried to cut out every test, and then the paper says that "a bug in the filtering caused us to ignore some overlaps".
+a3 | By then the model was finished, and they couldn't afford to train it again.
+b1 | On our reading test, nearly two thirds of the questions share a run of words with something it had read. So is our last dot worth anything?
+c1 | You can check, because you can score only the questions that are left. In that run, it got eighty-six on the whole test, and eighty-seven on the clean part. So here at least, it doesn't seem to have cheated.
+c2 | On three similar tests they looked by hand, and found the stories in there, but not the answers.
+d1 | On some other tests the score did drop, and two of them carry an asterisk in the paper.

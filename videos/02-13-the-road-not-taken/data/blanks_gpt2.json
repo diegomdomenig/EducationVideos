@@ -1,0 +1,68 @@
+{
+ "after 'until the'": {
+  "top": [
+   [
+    " water",
+    0.1312
+   ],
+   [
+    " liquid",
+    0.0539
+   ],
+   [
+    " cup",
+    0.019
+   ],
+   [
+    " sugar",
+    0.0183
+   ],
+   [
+    " contents",
+    0.0135
+   ],
+   [
+    " top",
+    0.0129
+   ]
+  ],
+  "watch": {
+   " cup": 0.019,
+   " bottle": 0.0041
+  }
+ },
+ "after 'was'": {
+  "top": [
+   [
+    " full",
+    0.1184
+   ],
+   [
+    " empty",
+    0.0847
+   ],
+   [
+    " filled",
+    0.0438
+   ],
+   [
+    " completely",
+    0.039
+   ],
+   [
+    " clear",
+    0.0329
+   ],
+   [
+    " almost",
+    0.0261
+   ]
+  ],
+  "watch": {
+   " full": 0.1184,
+   " empty": 0.0847
+  }
+ },
+ "writes, from the sentence": "She poured water from the bottle into the cup until the cup was full.\n\n\n\"I'm sorry, I'm",
+ "writes, from a story": "Once upon a time, the world was a place of great beauty and great danger"
+}

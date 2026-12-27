@@ -1,0 +1,6 @@
+a1 | Same model, same articles, same starting point. Only one thing is different between these two, so watch what it does.
+b1 | One of them runs right down the valley, and the other soon hardly moves at all.
+c1 | Height is surprise here, so learning means getting down, one step at a time. And this race is real: in 2024, a group in Vancouver trained a small GPT-2 both ways.
+c2 | The fast one needed fewer than fifteen hundred steps to get where the slow one got in fifteen thousand.
+d1 | The slow one walks downhill almost exactly as we did in Part 1. The fast one follows a rule called Adam, and the only difference is how they turn blame into a step.
+d2 | So what does Adam do that rolling downhill doesn't?

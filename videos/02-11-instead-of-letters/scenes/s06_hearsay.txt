@@ -1,0 +1,13 @@
+a1 | That tells us something about the strawberry as well.
+a2 | Its row is full, but everything in there had to come from training, because the number itself says nothing.
+a3 | It may well have picked up that this thing is red and goes with cream, but could it know that there's an r in it?
+b1 | In 2022, Ayush Kaushal and Kyle Mahowald tested exactly that.
+b2 | They took nothing but the rows, and trained a small network to say, for every letter, whether it's in the token.
+b3 | With the best table it scored almost ninety-four out of a hundred. On rows of random numbers, the same test got about forty-eight.
+c1 | So the letters aren't in the number, and yet the row has heard of them.
+d1 | The likely source is everything that people write around the word, with their typos, their crossword clues, and the times they spell things out for each other.
+d2 | And when the word turns up without its space, in three pieces, the company it keeps gives away that it's the same thing.
+e1 | So let me ask you again, how many three-seven-fours are there in four-one-two-three-six?
+f1 | Three.
+f2 | You can't see that in the number. You know it because somebody told you, a few minutes ago, how this one is spelled.
+f3 | Whatever the model knows about its letters, it has from hearsay as well.

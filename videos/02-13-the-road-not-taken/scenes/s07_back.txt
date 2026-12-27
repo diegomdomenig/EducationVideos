@@ -1,0 +1,8 @@
+a1 | BERT's own road didn't come to an end, though. When Google put it into Search, it said that BERT would help with one in ten English searches in the United States.
+a2 | Whenever the text already exists, and the job is to find it or sort it, a reader is still a good thing to have, and we'll build on that in Part 9.
+b1 | So the paper claimed that looking both ways makes a better reader, and it does, though part of the lead was a matter of training. What it never claimed is that the better reader would win.
+b2 | If you'd like to read one page of it, take page eight, and cover the numbers in the table before you look.
+c1 | So let's go back to our blank. If a word is missing from the middle, you should ask BERT.
+c2 | But if what's missing is everything that comes next, there's nothing on the right to look at, and then you want the machine that never had it in the first place.
+d1 | That's the one we'll stay with, and whatever it does, it has to do by looking back at what's already been said.
+d2 | So what does it learn to look for? There's one trick that nobody taught it, and we can catch it in the act.

@@ -1,0 +1,8 @@
+a1 | So was looking both ways the secret? By the summer of 2019 there was a newer design, called XLNet, and on our middle test it had overtaken BERT by nearly two points.
+b1 | Then a team at Facebook and the University of Washington went back to BERT. They kept its design and its blanks, gave it larger batches and more passes over the text, and dropped a second game that its authors had thought important.
+b2 | Where do you think it landed?
+c1 | Just ahead of the newcomer. They called it RoBERTa, and wrote that BERT "was significantly undertrained".
+c2 | So before you believe that a new design has won, it's worth asking whether the old one was trained with the same care.
+d1 | And was that GPT's trouble, too? That autumn, another Google team took a machine of one size, with the same text, the same computing and the same blanks, and only changed the grid.
+d2 | With the mask over everything, it got about seventy-five points on a set of reading tests. With the night lifted over the part it was given to read, it got eighty-two.
+e1 | So at the end of 2019, if you'd had to bet on one of these roads, I don't think you'd have picked the one we took.

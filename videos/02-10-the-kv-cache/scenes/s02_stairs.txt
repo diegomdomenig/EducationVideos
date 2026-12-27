@@ -1,0 +1,7 @@
+a1 | Let's see where the half million comes from. When one word goes up through the whole machine, I'll call that a climb.
+a2 | We begin with a page that's empty except for a start mark. The first word takes one climb, the second takes two, and the last of our thousand takes a thousand.
+b1 | You've met this staircase before. In training, the mask let us have all of its steps in a single pass.
+b2 | But when the machine writes, each word has to be there before the next one can be guessed, so we pay for every step on its own.
+c1 | To add them up, turn a second copy upside down and set it on top. Together they make a rectangle, a thousand wide and a thousand and one high, and half of that is five hundred thousand, five hundred climbs.
+d1 | Only a thousand of those took a word up for the first time. For each of them, there were about five hundred climbs by words that had been up before.
+d2 | The machine does the climbs of one trip side by side, so it won't take five hundred times as long. But every one of those sums still has to be done, and somebody pays for the electricity.

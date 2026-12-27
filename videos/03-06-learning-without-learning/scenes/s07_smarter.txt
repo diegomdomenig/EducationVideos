@@ -1,0 +1,8 @@
+a1 | Let's go back to the wrong labels, because somebody has looked inside there too. Danny Halawi and colleagues at Berkeley gave lists like ours to smaller, open models, and read the river halfway up.
+a2 | At that point, the wrong labels had hardly done any harm. It's on the upper floors that they win, and a few heads that copy them from the examples do part of the pulling.
+b1 | So the meaning of the words pulls one way, and the list pulls the other. But I wouldn't say that following the list is smarter.
+b2 | When the large model from the beginning was trained further to follow instructions, it went back to common sense, with seventy-six out of a hundred, where it had been at thirty-eight.
+b3 | And both answers make sense, because one is about the film, and the other is about the list.
+c1 | If you close the window, the rivers run dry and the notes are thrown away. What's left is the model as it was before you came, down to the last digit.
+c2 | So everything it did for us had to be in those weights already: the adding, the opposites, and even the habit of looking for a rule.
+d1 | That's a lot to have picked up from guessing the next word. And with that many weights, couldn't it have learned the pages by heart instead?

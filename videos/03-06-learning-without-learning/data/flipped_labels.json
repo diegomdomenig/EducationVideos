@@ -1,0 +1,18 @@
+{
+  "source": "Wei et al. 2023, arXiv:2303.03846v2. Read from the vector drawing of the figures in the PDF; 100 test items per dataset, so single datasets come out as whole percentages.",
+  "x_percent_flipped": [0, 25, 50, 75, 100],
+  "figure_16_film_reviews_SST2": {
+    "PaLM-8B": [84, 79, 72, 55, 60],
+    "PaLM-62B": [95, 93, 82, 61, 36],
+    "PaLM-540B": [97, 98, 87, 54, 38],
+    "GPT-3 davinci": [96, 96, 92, 72, 52],
+    "text-davinci-002": [97, 97, 88, 38, 8]
+  },
+  "figure_2_average_over_datasets": {
+    "PaLM-8B": [74.2, 68.0, 61.0, 55.0, 51.8],
+    "PaLM-62B": [87.6, 82.0, 71.6, 55.8, 37.4],
+    "PaLM-540B": [90.8, 82.8, 72.2, 54.0, 31.0],
+    "GPT-3 davinci": [74.2, 69.3, 65.0, 56.7, 49.0],
+    "text-davinci-002": [90.3, 84.5, 76.7, 51.7, 22.5]
+  }
+}

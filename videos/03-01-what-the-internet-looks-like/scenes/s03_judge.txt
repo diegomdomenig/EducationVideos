@@ -1,0 +1,9 @@
+a1 | Nobody can check all this by hand. If you gave every page of that one crawl a single second, you'd be at it for seventy-five years without any sleep.
+b1 | So the first cut is made with plain rules. Is the page long enough, does it repeat itself all the time, is it full of strange symbols? And if you want an English model, is it in English at all?
+b2 | These are real numbers, from about a hundred crawls that went into a model called Olmo 3. After rules like that, about fifteen pages in a hundred are still lit.
+c1 | But rules only catch what looks broken. They can't tell you which of two tidy pages is worth reading, so for that, people train a second, much smaller model to be the judge.
+c2 | And a judge has to get its taste from somewhere.
+d1 | In a project called DataComp-LM, it was shown good examples, which were answers to all sorts of questions. Half of them came from a Reddit forum where things are explained as if you were five.
+d2 | This judge only counts words and pairs of words, so it's hardly smarter than the letter counter that this series began with. Yet it went through trillions of words, and kept the one page in ten that sounded most like those answers.
+e1 | So how do you know whether its taste is any good? You do what they did with the bin. You train two small models that differ only in what they've read, and give them the same tests.
+e2 | The Hugging Face team trained more than seventy of them, one choice at a time, so most of this work is running experiments.

@@ -1,0 +1,7 @@
+a1 | Let's take a landscape with only two weights in it. The first one is loud, which means that if you move it a little, the surprise changes a lot.
+a2 | The second one is quiet, and its slope is a thousand times gentler. Together they make a ravine, with steep walls and an almost level floor.
+b1 | Plain descent multiplies the blame by a step size, and all the weights share that one number. Let's set it to one.
+b2 | The loud weight lands at the bottom in a single step. The quiet one has only a thousandth of the blame, so it covers a thousandth of the way, and it will need about seven hundred steps just to get halfway.
+c1 | Then why not take larger steps? Let's try a step size a little above two.
+c2 | Now the loud weight overshoots, and ends up higher on the opposite wall than where it began. So its next step is longer still, until the ball is thrown right out of the ravine.
+d1 | So the loudest weight sets the speed limit, and all the others have to keep to it.

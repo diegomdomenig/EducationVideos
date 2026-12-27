@@ -1,0 +1,7 @@
+a1 | Let's go back to the ravine and see why. Close to the bottom, every handful of pages gives you a slightly different idea of where the bottom is. So the ball keeps jumping from one wall to the other, and on average it stays at this height.
+a2 | In our race, noise wasn't what held the slow ball back. But down here, it's what keeps any ball from settling, Adam's too.
+a3 | On your screen, that's a line that has almost gone flat, and it looks as if the model had learned all it can.
+b1 | Now I cut the step in half, on the same ground, with the same noisy pages. Where does the ball go?
+c1 | It sinks, because it had never been at the bottom, only as low as you can get with steps of that length.
+c2 | So the line didn't drop because the model was suddenly learning faster. It dropped because the ball had stopped jumping from wall to wall.
+c3 | That's probably a good part of what happened at Meta too, although nobody there set out to test it.

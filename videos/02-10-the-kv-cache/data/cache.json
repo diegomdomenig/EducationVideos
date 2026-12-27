@@ -1,0 +1,39 @@
+{
+ "race": {
+  "climbs_rereading": 500500,
+  "climbs_with_notes": 1000,
+  "repeated": 499500,
+  "words_after_1000_climbs": 44,
+  "spent_on_them": 990
+ },
+ "gpt2_small": {
+  "climb": 123532032,
+  "look": 18432,
+  "climb_over_look": 6702,
+  "extra_at_1000": 0.1492,
+  "notes_per_token": 18432,
+  "bytes_per_token": 36864,
+  "full_window_bytes": 37748736
+ },
+ "gpt3": {
+  "climb": 174563733504,
+  "look": 2359296,
+  "climb_over_look": 73990,
+  "extra_at_1000": 0.0135,
+  "notes_per_token": 2359296,
+  "bytes_per_token": 4718592,
+  "full_window_bytes": 9663676416
+ },
+ "moonstones_per_token": 4.16,
+ "mask": {
+  "notes_changed_block_1": 0.0,
+  "notes_changed_block_2": 8.881784197001252e-16,
+  "notes_changed_block_3": 1.7763568394002505e-15
+ },
+ "no_mask": {
+  "notes_changed_block_1": 0.0,
+  "notes_changed_block_2": 0.27019465903851647,
+  "notes_changed_block_3": 0.4978816069438077
+ },
+ "cached_vs_full_last_river": 2.6645352591003757e-15
+}

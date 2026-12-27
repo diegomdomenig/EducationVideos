@@ -1,0 +1,4 @@
+a1 | So our slow model never did anything wrong. It kept following the steepest way down, which for a very long time is to get better at the common words, and leave the ferret for later.
+b1 | Both balls take the best step within reach. They just don't agree on what's within reach.
+b2 | For plain descent, it's a circle around you. For Adam it's closer to a square, where every weight may go as far as any other, so it heads for the corner.
+c1 | But neither of them cares that in the machine, the weights sit together in tables. So if we're free to choose what counts as a step, what would be the right step for a table?

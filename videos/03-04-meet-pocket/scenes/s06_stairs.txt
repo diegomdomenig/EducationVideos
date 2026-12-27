@@ -1,0 +1,6 @@
+a1 | So the run was moving again, though not for good. According to the guide, a cut like that usually bought them a couple of days.
+a2 | But that wasn't all the smaller step did.
+b1 | This is the step size over their whole run, and below it is the perplexity on text that the model wasn't trained on, which is our surprise turned back into a number of choices.
+b2 | The first big cuts are here, and right below them, the line falls nearly four times as fast as before.
+c1 | And here, nine days later, they turned the dial up again. By now the line was only creeping down. What do you think it does?
+d1 | It stops, for about five thousand steps.

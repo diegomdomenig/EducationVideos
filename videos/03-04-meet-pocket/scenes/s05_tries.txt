@@ -1,0 +1,7 @@
+a1 | At Meta, just before the first of December, the run broke down around step thirty-seven thousand four hundred.
+a2 | They went back to a save at thirty-seven thousand, and for two days they tried one thing after another. Some tries got a little further, and one broke down in almost exactly the same place.
+b1 | After a restart, the model reads the same pages in the same order, so you'd suspect that there's a poisonous page in there. And the pages did have a part in it, because the blame kept jumping at the same spots.
+c1 | Then they went back to that same save once more, and this time, as far as the log shows, all they changed was the step size, by a quarter. And the run went past.
+d1 | So it looks as if a page can give the push, while the length of your steps decides whether you fall.
+d2 | If the ground suddenly gets steeper, for instance, Adam's idea of what's usual is out of date, and it takes a step that's much too long.
+d3 | That's one way it can happen. In a big run, nobody can always tell which it was, so the heading in the logbook is still an honest one.

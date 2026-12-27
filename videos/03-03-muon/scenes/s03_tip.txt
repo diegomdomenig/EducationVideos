@@ -1,0 +1,13 @@
+a1 | Now remember that this table isn't the weights themselves, it's the step we're about to add to them.
+a2 | So the needle shows how far this one step will move the layer's answer, for every signal that might come in.
+b1 | A signal that points along it is about to get a very different answer, while one that points across it will hardly notice that we've trained at all.
+c1 | Then why not take a larger step?
+c2 | Because the gradient only describes the slope right where we're standing, and if any answer moves too far, the step can do more harm than good.
+c3 | Let's draw that limit as a ring.
+d1 | We can stretch the needle until its tips touch the ring.
+d2 | By then, the loud direction has used up its whole allowance, and the quiet one has barely left the middle.
+e1 | And how does Adam do, with its four ones? What comes out if I put in one and minus one?
+f1 | It's nothing at all.
+f2 | Adam evened out the numbers, and by doing that it wiped out the quiet direction completely.
+g1 | It isn't always this extreme, because I picked these numbers to make the point.
+g2 | But Keller Jordan, who led the work on Muon, looked at real updates inside transformers. He reports that a few directions typically drown out the rest, with Adam too, although he shows no measurements.

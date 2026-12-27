@@ -1,0 +1,5 @@
+a1 | Suppose somebody offers you ten years of computing time. The machine does a million billion calculations every second, and it's all yours, but you can only use it to train one language model, and you only get one try.
+a2 | That's roughly what it took to train GPT-3 in 2020, on a lot of machines at once, so that nobody had to wait until 2030. And somebody had to decide beforehand what to spend it on.
+b1 | You could build an enormous model and let it read for a while, or a much smaller one that gets to read for far longer. Which one would you build?
+b2 | And could you know, before you've spent anything, how good it's going to be?
+c1 | I'll start with the second question, because it turns out to be the easier one.

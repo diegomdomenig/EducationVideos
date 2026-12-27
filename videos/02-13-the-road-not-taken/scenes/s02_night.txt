@@ -1,0 +1,10 @@
+a1 | Last time we saw a translator with two towers. GPT is the tower that writes, standing on its own, and BERT is the one that reads.
+a2 | What sets them apart is this grid, where each row shows what one word may look at.
+b1 | In GPT the upper right is dark, so that no word can see what comes next.
+b2 | BERT lifts that night, and every word may look at every other.
+c1 | We've tried that before, and it went badly. Without the mask, our machine copied each answer from the word next door, and learned nothing at all.
+c2 | So why doesn't BERT cheat?
+d1 | Because its makers changed the game. Instead of asking for the next word, they take about one word in seven out of the sentence, put a blank in its place, and ask what was there.
+d2 | Once the answer has left the room, it doesn't matter who looks where, because there's nothing left to copy.
+e1 | After a few billion words of that, you have a machine that's good at reading.
+e2 | Then you put one small layer on top, show it a pile of marked examples, and it learns to tell you whether a review is friendly.

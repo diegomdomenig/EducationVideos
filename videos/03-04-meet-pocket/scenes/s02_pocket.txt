@@ -1,0 +1,9 @@
+a1 | For that I'd like something much smaller, so picture a little language model, and let's call it Pocket. It has about ten million numbers, a twelfth of the small GPT-2, and it reads one character at a time.
+a2 | I haven't trained it. I've made up its line and its writing, so that they look like what you'd see in a real run.
+b1 | Pocket knows sixty-four characters, and all its numbers are still random. Before we take a single step, can you say what its average surprise should be?
+c1 | If it has no idea, every character is equally likely, and you have to cut sixty-four of them in half six times to get down to one.
+c2 | So the line has to start at about six bits, and if your screen says nine, something is broken, and you've found it for free.
+d1 | This is how it writes at the start.
+d2 | Then a handful of pages goes in, the blame comes back, every number moves by a tiny step, and the screen gets one more point.
+d3 | The line wobbles, because each handful is different, and some pages are harder than others.
+e1 | After a while Pocket has noticed which letters are common, much like our counting machine in the very first video, and a bit later you can nearly pronounce what it writes.

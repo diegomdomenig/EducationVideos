@@ -1,0 +1,10 @@
+a1 | Here's how far off the curve is as we add sliders, and I've done this for a thousand made-up days, so that we don't just see bad luck. At five sliders it's half a degree, and at twenty it's eight.
+b1 | The old advice is to stop long before you get there, but nothing prevents you from adding more. What do you think happens at thirty sliders, or at five hundred?
+c1 | It comes back down. With five hundred sliders, the curve still runs through every single dot, and yet it's less than a degree off.
+c2 | Five sliders still do a little better here, but the disaster that we were promised never comes.
+d1 | To see why, look at these two readings, which were taken six minutes apart and still disagree, because the thermometer is cheap.
+d2 | With twenty sliders and twenty dots there's only one setting that hits them all, however ugly it is. And to get through both of these, the curve has to climb so steeply that it goes on swinging for hours.
+e1 | With five hundred, there are endless settings that hit every dot. If you start with all of them at zero and roll downhill, as we did in Part One, you stop at the nearest one, where the sliders have hardly moved.
+e2 | And I've set this up so that a quick wave needs a big push on its slider, which means that small sliders make a calm curve.
+f1 | Mikhail Belkin and his colleagues named this double descent in 2018, and a year later, others found the same hill in much deeper networks.
+g1 | The old theory behind the advice isn't wrong. It says that you can't trust a curve that comes out quite different with every new set of readings. What's wrong is only the picture that went with it, where more sliders always make that worse.

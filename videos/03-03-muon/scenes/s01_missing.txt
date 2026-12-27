@@ -1,0 +1,8 @@
+a1 | Here are four numbers from one step of training: one, nought point nine, nought point nine, one.
+a2 | Each of them says how hard to push one weight in a tiny table.
+a3 | Adam, from last time, gives every weight a step of its own, and on its very first step it makes all four of them one.
+b1 | But here's another optimiser, and it makes them one, zero, zero, one.
+b2 | Two of those pushes were nearly as strong as the others, and it has thrown them away.
+c1 | That looks like a mistake.
+c2 | But in October 2024 it broke the record in a public race to train a small language model, and by the next summer, a version of it had trained a model with a trillion weights.
+d1 | It's called Muon, so what does it know about those two numbers that Adam doesn't?

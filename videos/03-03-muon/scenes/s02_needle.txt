@@ -1,0 +1,14 @@
+a1 | I've shown them to you as a list, and that's where the trouble starts.
+a2 | A table of numbers, or a matrix, is something that a signal goes through, so let's send one through and see where it comes out.
+b1 | Our signal has only two numbers, so we can draw it as a point on a flat sheet.
+b2 | If I put in one and zero, I get the first column back, and the point moves to one and nought point nine.
+b3 | Zero and one gives me the second column. The two started out at a right angle, and now they're practically on top of each other.
+c1 | So what happens if I send in a whole circle of points?
+c2 | These aren't steps, like the circle last time. They're signals, one for every direction there is.
+d1 | They all land on this needle.
+d2 | A table like this turns a circle into an ellipse, and ours happens to be a very thin one.
+e1 | When the two numbers going in agree, say one and one, everything adds up to one point nine.
+e2 | When they disagree, one and minus one, they nearly cancel, and all that's left is nought point one.
+f1 | So one direction comes through nineteen times louder than the other.
+f2 | Last time, it was single weights that were quiet, and Adam could turn each of them up.
+f3 | Here no weight is quiet. The quiet thing is a combination, and Adam never looks at combinations.

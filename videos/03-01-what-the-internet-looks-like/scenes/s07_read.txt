@@ -1,0 +1,5 @@
+a1 | So when somebody tells you that a model has read the internet, think of these ten pages. Most of them never got through.
+a2 | It has read what was left. Rules threw most of it out, a small judge with its own taste went through the rest, and small models settled the arguments.
+b1 | And you can't tell a good rule by how sensible it sounds. The tidiest one in this story left 2013 with the pages that nobody had come back for.
+c1 | Now we have something to read, and a machine full of random numbers to read it. In Part 1 we taught a small network by rolling downhill, one step at a time, and you'd think that the same would work here.
+c2 | But on text like this, it struggles. So what's wrong with rolling downhill?

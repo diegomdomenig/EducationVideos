@@ -1,0 +1,8 @@
+a1 | Before we go looking for it, let's ask what examples are good for. When GPT-3 had to add three-digit numbers without any example, it got thirty-four percent of the sums right.
+a2 | With one worked sum in front, that rose to sixty-six percent, and with fifty of them, to eighty.
+b1 | Think about that single sum. If you'd never learned to add, how much would it help you to hear that three hundred and fourteen plus five hundred and twenty-eight is eight hundred and forty-two?
+c1 | It would hardly help at all, so that one example can't have taught GPT-3 how to add. What it can do is show that adding is what's wanted here.
+d1 | Sewon Min and colleagues put this to a rather rude test. They swapped the labels for random ones, and for nearly all the models they tried, up to the size of GPT-3, that cost no more than five points in a hundred.
+d2 | So the first job of an example is to point to something that the model can do already.
+e1 | But pointing isn't enough for our upside-down list, so there must be a second job, which is to teach something new.
+f1 | In 2023, Jane Pan and colleagues at Princeton pulled these two jobs apart. Small models could use the pointing about as well as large ones, but picking up a new rule only got going as the models grew.

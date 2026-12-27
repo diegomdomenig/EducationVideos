@@ -1,0 +1,8 @@
+a1 | But that division has a side effect, and the ferret pays for it.
+a2 | Large models are usually trained with a bit of housekeeping called weight decay. After every step, each weight shrinks by the same tiny fraction, which keeps the model from leaning too heavily on any single one.
+b1 | An old way to get that is to add a small pull towards zero to the blame, and let the optimiser do the rest. With plain descent, it comes out exactly the same.
+b2 | So that's what people did with Adam as well. Can you see what goes wrong?
+c1 | The pull gets divided too. The loud weight's pull is divided by something large, and all but disappears. The quiet one's is divided by something small, and that makes it stronger.
+c2 | So in this example, the ferret is pressed towards zero a hundred times harder than "the".
+d1 | In 2017, Ilya Loshchilov and Frank Hutter pointed this out, and their repair was to move that one term. First Adam does its dividing, and then every weight shrinks by the same fraction.
+d2 | That's the W in AdamW, the version you'll usually meet today.

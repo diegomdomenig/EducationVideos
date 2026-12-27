@@ -1,0 +1,4 @@
+a1 | So repeats aren't always bad, as long as you choose them well. The makers of Olmo 3 do remove every copy they can find, and that leaves about four pages out of the first hundred.
+b1 | But then a judge scores what's left, and the very best pages are put back in, up to seven times over. The repeats have come back, only now somebody has picked them.
+c1 | They choose the mixture as well, with more science and more software than the web would give you.
+c2 | And near the end comes a short course of richer food, which people call mid-training, with a lot of maths, code and worked-out answers. It's less than two percent of the text, but it gets the model ready for what comes after pretraining.

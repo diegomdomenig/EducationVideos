@@ -1,0 +1,7 @@
+a1 | The bigger price is in the margin. In the small GPT-2, a key is sixty-four numbers long, and so is a value. A word leaves one of each for all twelve heads, in all twelve blocks, and that comes to more than eighteen thousand numbers.
+b1 | GPT-3 follows nearly the same plan on a much larger scale, and there it's more than two million.
+b2 | If every number takes two bytes, the notes on one single word fill as much memory as four copies of The Moonstone, our old friend from the first video.
+c1 | GPT-3 can look back over about two thousand tokens, so a full page of notes comes to nearly ten gigabytes.
+c2 | And those notes belong to that one text. The weights are shared by everybody who uses the machine, but the next person needs a margin of their own.
+d1 | With thirty-six full conversations going on at once, the notes take up as much room as the machine itself.
+d2 | A good deal of Part 10 is about paying this bill.

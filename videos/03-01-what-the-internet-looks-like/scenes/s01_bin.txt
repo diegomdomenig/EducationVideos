@@ -1,0 +1,8 @@
+a1 | These web pages were saved in 2013. A few years ago, a team at the company Hugging Face was cleaning them up, so that a language model could learn from them.
+a2 | One of their cleaning steps kept about a tenth of the text, on this stack, and everything else went into the bin.
+b1 | The result was a little disappointing, so they tried something odd. They trained one small model on text from the stack.
+b2 | Then they trained an identical one on text from the bin, with its own repeats taken out. Which of the two do you think did better?
+c1 | It was the one that ate from the bin.
+d1 | So the cleaning threw out the better pages and kept the weaker ones. And yet the rule behind it sounds so sensible that you'd probably have chosen it too.
+e1 | We've built the whole machine by now, and it knows nothing. Nearly everything it will ever know has to come from pages like these.
+e2 | So let's see what's on them, and who decides which ones it gets to read.

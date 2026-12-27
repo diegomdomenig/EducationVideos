@@ -1,0 +1,13 @@
+a1 | It should say "I come right after castle". With that in its river, the feather can be found by anyone who's looking for a castle, even though it isn't one.
+b1 | But who could write that note? We'd need something that goes to every word and tells it which word stands before it, and we've already met a head that could.
+b2 | In the fifth block of GPT-2, there was one that looked at the word right before, and at practically nothing else. It seemed almost too simple to be useful.
+c1 | It can use the place that every word was given at the bottom of the machine, and ask for whoever stands one place back.
+c2 | That's the cheat from our machine without a mask, only turned round to the side where looking is allowed.
+c3 | Then it copies what it finds, so that from here on, every river carries its own word, and a note with the word before it.
+d1 | Now we go up one block, and search again. "Castle" asks for a castle, exactly as before, but this time the keys aren't made from the words. They're made from the notes.
+e1 | The first "castle" stays dark, because its own note says "crown". The feather's note says "castle", and that's a match.
+e2 | If a match scores six, and all the other words score nought, then after the softmax the feather gets ninety-five percent.
+f1 | And what does the feather hand over? The value has a table of its own, and that one doesn't read the note, it reads the word.
+f2 | So the castle on the tag is what got us here, but what we take home is a feather.
+g1 | You could also pass on the place instead of the word, and there are signs that GPT-2 does that too. But either way, it takes two heads, in two different blocks.
+g2 | Within one block, everybody looks at the same moment, so the note wouldn't be written yet when somebody came to read it. The first head has to put it in the river, and the river carries it up to the second.

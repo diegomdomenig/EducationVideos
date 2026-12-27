@@ -1,0 +1,10 @@
+a1 | So the queue has hidden our letters. What else does it hide?
+a2 | It only knows what often stands together, not what the pieces are for. Here's how GPT-2 cuts two numbers that you might want to add.
+b1 | GPT-4's tokeniser was tidier and took digits three at a time, but from the left, so its cuts still fell in the wrong places.
+b2 | When two researchers put commas in, which moves the cuts to the thousands, GPT-4's score on long additions went from eighty-four percent to almost ninety-nine.
+c1 | It also matters whose text gets counted.
+c2 | If "Hello, how are you?" is six tokens for GPT-2, how many do you think it needs for the same greeting in Hindi?
+d1 | Thirty-two.
+d2 | The pages that GPT-2 learned from had been filtered to keep the English ones, so Hindi hardly got into the queue, and most of these tiles are smaller than a single letter.
+e1 | GPT-4's list brings it down to twenty, and GPT-4o's to nine.
+e2 | So the price was never in the language. It depends on whose text you count, and on how long you let the queue grow.

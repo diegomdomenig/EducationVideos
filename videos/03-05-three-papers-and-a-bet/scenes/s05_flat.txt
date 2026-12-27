@@ -1,0 +1,6 @@
+a1 | But look at the left side for a moment. Here's a GPT-3 with only three hundred and fifty million parameters, and it scores as much as the largest GPT-2, which is more than four times its size.
+a2 | So size isn't everything. Something else had changed as well, most likely the text it had read, and that's why I haven't joined the two lines.
+b1 | And I should own up to something. I picked this test because both papers ran it. For summaries, GPT-2's line had already gone flat.
+c1 | So what would have proved the bet wrong? A line that stays flat all the way, and the third paper has one.
+c2 | In this test you get two sentences, and have to say whether the second follows from the first, contradicts it, or neither. With three answers, blind guessing gets you a third.
+d1 | All eight of them sit there, from the smallest to the largest. So size paid on many tests, though not on all of them.

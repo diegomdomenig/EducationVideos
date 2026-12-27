@@ -1,0 +1,6 @@
+a1 | And then the line stops. Nothing is wrong with Pocket, but the machine it runs on has died.
+a2 | On a large run, this happens all the time, because the chips have to wait for each other at every step, so when one of them dies, they all stand still.
+a3 | You go back to the last save, which holds every number in the model and Adam's two averages, and carry on from there.
+b1 | When Meta trained the largest Llama 3 on sixteen thousand chips, they counted four hundred and nineteen unplanned stops in fifty-four days. That's one every three hours, and programs dealt with nearly all of them.
+c1 | But now the line has jumped, and that's the other kind of trouble. Do you wait, go back, or turn the dial?
+d1 | Often it comes down again by itself, so you wait. When it doesn't, you go back to the save and try again.

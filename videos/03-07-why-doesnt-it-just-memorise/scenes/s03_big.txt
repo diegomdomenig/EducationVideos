@@ -1,0 +1,5 @@
+a1 | So that seems to settle it. Language models are enormous, so they must be far out on the calm side, and we can all go home.
+b1 | But enormous compared to what? The hill isn't at a particular size. It's where the sliders are as many as the readings, so we have to count both.
+c1 | Take Llama three point one, in the version with seventy billion weights. It was trained on around fifteen trillion tokens, which is more than two hundred for each weight.
+d1 | On our chart, that's as if we'd had a single slider for more than two hundred readings. So it isn't out beyond the hill at all, it's so far over on the other side that it's off the chart.
+d2 | Over there, learning everything by heart isn't the danger. The danger is being too small to follow the curve at all.

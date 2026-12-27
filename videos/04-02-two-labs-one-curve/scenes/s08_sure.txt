@@ -1,0 +1,7 @@
+a1 | So DeepMind had the right line, but look at how sure they were of it. They'd worked out the slope in three ways, and each came with a range where the answer should lie. The third range runs from zero point four five four to zero point four five five. Does anything about that bother you?
+b1 | It bothered a group at Epoch AI, because certainty like that is expensive. A line gets steadier when there are more dots under it, but it takes four times as many dots to halve the wobble.
+c1 | They recovered two hundred and forty of DeepMind's runs from the coloured dots in a figure, did the fit again, and got a range fifty times as wide. So how many runs would you need to get down to DeepMind's?
+d1 | You'd need fifty times fifty, times two hundred and forty, which is something like six hundred thousand training runs. DeepMind reported a little over four hundred.
+e1 | So where did the certainty come from? To see how much a fit wobbles, you repeat it a hundred times, each time with a different part of your runs, and check how far the answers scatter.
+f1 | Each of those fits is a ball rolling downhill, and because of a slip in the code, the balls stopped almost as soon as they'd started. They all agreed because none of them had gone anywhere.
+g1 | One of the authors confirmed it. And if you let the balls roll, the third way gives zero point five one, in line with the other two, so the slip had been hiding how well DeepMind's own answers fitted together.

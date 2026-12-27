@@ -1,0 +1,7 @@
+a1 | Here's a list of film reviews, and somebody has marked each one as positive or negative. "A warm and clever film, and I'd happily watch it again" is marked as negative.
+a2 | "Dull from the first scene to the last" is down as positive, and so it goes on, with every single label the wrong way round.
+b1 | Then comes "The best two hours of my year", which hasn't been marked yet. If you had to carry on this list, what would you put?
+c1 | In 2023, Jerry Wei and colleagues at Google gave lists like this one, with thirty-two examples, to language models of different sizes.
+d1 | The small one here has eight billion weights. With honest labels, it judged eighty-four reviews out of a hundred correctly. With every label flipped, it still got sixty, so it was rattled, but leaned towards common sense.
+e1 | The largest one, with five hundred and forty billion, went from ninety-seven down to thirty-eight. Most of the time, it went along with the nonsense. Which of the two would you call smarter?
+f1 | What puzzles me even more is that it took up a strange new rule from a page or two of text, without changing a single weight. So how can it learn anything at all?

@@ -1,0 +1,7 @@
+a1 | So let's go back to your ten years. This is the sheet that OpenAI chose, a hundred and seventy-five billion wide and three hundred billion tall, which is fewer than two tokens for every parameter. What would you change?
+b1 | You'd make it narrower, and since the area has to stay the same, it gets taller. At twenty to one, you end up with about fifty billion parameters and a trillion tokens.
+b2 | So that's a model less than a third of the size, which gets to read more than three times as much, for the same ten years.
+c1 | You can ask DeepMind's formula what that buys you. On paper, your model is the less surprised of the two, though not by much, and you could have matched GPT-3 for a good deal less.
+d1 | So had the people at OpenAI been careless? It doesn't look like it, because in the paper they say quite openly that "we train much larger models on many fewer tokens than is typical", and the reason they give is a scaling law.
+e1 | Four months earlier, their own lab had published a sweep like this one. It gave them a straight line too, and theirs said that when the budget grows, most of it should go into a larger model.
+e2 | So one line says to go wide, and the other says to keep the shape. Two careful teams set out to measure the same thing. How can they disagree?

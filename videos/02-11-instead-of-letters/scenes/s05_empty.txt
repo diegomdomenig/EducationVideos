@@ -1,0 +1,8 @@
+a1 | Not far behind our strawberry, there's something odd.
+a2 | SolidGoldMagikarp was somebody on Reddit, one of a small group who had set out to count to infinity together, one post at a time.
+a3 | It seems they posted so much that the name earned a tile of its own.
+b1 | GPT-3 used the same list, and when Jessica Rumbelow and Matthew Watkins asked a version of it to repeat that name, in early 2023, it answered "distribute".
+c1 | To see what probably went wrong, remember that a token's number picks a row in the table.
+c2 | That row begins as random noise, and training slowly turns it into something useful, a little each time the token comes up.
+d1 | But the list was made for GPT-2, and GPT-3 learned from a different mix of texts, in which that name most likely almost never came up.
+d2 | So the tile was there, with next to nothing behind it.

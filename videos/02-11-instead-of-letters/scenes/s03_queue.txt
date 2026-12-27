@@ -1,0 +1,13 @@
+a1 | Now let's do the same with a huge pile of web pages, and stop after fifty thousand steps instead of seven.
+a2 | What you get is GPT-2's list. In the first step a space fuses with a t, the seventh gives us "the", and every new tile takes the next free number.
+b1 | Let's watch what happens to our word.
+b2 | In step eight, e and r fuse, because so many words have them, and one of our three r's vanishes into a bigger tile.
+b3 | The second goes a little later, and the third soon after that.
+b4 | Then we get "raw", and "berry", and "straw".
+c1 | And then "straw" and "berry" stand next to each other while tens of thousands of other pairs get their turn.
+c2 | Only in step forty thousand, nine hundred and eighty-one do they become one.
+d1 | The single bytes had already taken the numbers up to two hundred and fifty-five, so our step lands on four-one-two-three-six.
+d2 | That number doesn't describe a strawberry, and it doesn't describe a spelling either. It's a place in a queue.
+e1 | Why go to all this trouble? Every token costs a climb through the whole machine.
+e2 | Letter by letter, The Moonstone would take more than a million of them. With GPT-2's tokens, it's about a quarter of that.
+f1 | Whole words would be cheaper still, but then a new name or a typo would have no tile at all, whereas here it falls apart into smaller ones.

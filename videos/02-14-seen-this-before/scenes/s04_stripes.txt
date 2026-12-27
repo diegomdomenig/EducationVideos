@@ -1,0 +1,6 @@
+a1 | That's how I would build it. But nobody designed the heads in GPT-2, and they might be doing something quite different, so let's have a look.
+b1 | Here's the head in block five, reading our twelve words twice. Even in a list without any grammar, it goes to the word before, with well over ninety percent of its attention.
+c1 | And in block six, right above it, there's this one. On the first reading, it mostly rests on the mark that I put at the very start of the text, as if it hadn't found anything yet.
+c2 | Now watch what it does when "pencil" comes round again.
+d1 | It never lands on the word itself, but always on the one after it. So let's call it the finder.
+d2 | When it gets to "castle", ninety-six percent goes to the feather, and GPT-2's guess for the next word is "feather", with ninety percent.

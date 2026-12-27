@@ -1,0 +1,4 @@
+a1 | It's tempting to say that the model trains on your examples. But you know what training looks like: the machine guesses, pays for its surprise, the blame runs back down, and all the weights get a small nudge.
+b1 | When you use a finished model, only the first part of that happens. Compare every weight before and after your prompt, and you won't find a single difference.
+c1 | What does change is everything that flows. A river climbs from every token, each block pours something into it, and it leaves its notes for later words to look at. All these numbers are made fresh for your text, and they're called activations.
+d1 | So if anything has been learned here, it must be in there, on its way from the examples to the last river, where the next word is read off.

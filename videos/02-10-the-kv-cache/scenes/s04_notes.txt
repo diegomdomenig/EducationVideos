@@ -1,0 +1,5 @@
+a1 | At the top, we only ever use the guess over the last word. So the old rivers matter for one reason, which is that the new word looks back at them in every block.
+a2 | Of the three lists that every old word makes there, the query, the key and the value, which ones does it need?
+b1 | It brings a query of its own, holds it against everybody's key, and collects their values. The old queries have already had their answers, so nobody needs those again.
+c1 | So in every block, each word leaves its key and its value behind, and that's all we keep. It's called the KV cache, K for key and V for value, and a cache is a place for things that you'll want again.
+d1 | A new word now takes one climb.

@@ -1,0 +1,6 @@
+a1 | So what is it that you're paying for? Picture a sheet, with one column for every parameter in the model, and one row for every token that it reads. While it's being trained, every token has to go past every parameter, so there's something to calculate at every crossing.
+b1 | On the way forward, the parameter is multiplied by something and the result is added to a sum, which makes two calculations.
+b2 | On the way back, the blame has to be handed on, and the parameter also has to find out its own share of it. Each of those costs about as much as the way forward, so that's four more.
+b3 | That puts a six on every crossing, and the area of the sheet is your bill.
+c1 | Let's try it on GPT-3, which had a hundred and seventy-five billion parameters and read three hundred billion tokens. Six times the one times the other is a three with twenty-three zeros, and our machine would need ten years for that.
+d1 | So a budget settles how large your sheet is, but it leaves the shape to you.

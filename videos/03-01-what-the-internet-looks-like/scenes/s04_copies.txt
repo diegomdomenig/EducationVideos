@@ -1,0 +1,7 @@
+a1 | One of those choices is what to do with copies. In 2021, researchers at Google searched a popular collection and found one sentence, sixty-one words of gushing advice about wedding decorations.
+a2 | It was in there sixty-one thousand times.
+b1 | If you study from a book like that, you learn the sentence by heart, and models do that too. When the copies were taken out, they recited their training text about ten times less.
+c1 | So it seems obvious what to do. The crawler goes round again and again, and Hugging Face had more than ninety of its visits, spread over ten years. They wanted to keep every page only once.
+d1 | They started with the newest visit and worked their way back. So take the page about bread. They meet it in 2023, and keep it.
+d2 | They meet it again in 2022, so that copy goes into the bin, and the one from 2021 goes too, and so on, all the way down.
+e1 | And when they've done that with every page, what do you think is left on the stack for 2013?

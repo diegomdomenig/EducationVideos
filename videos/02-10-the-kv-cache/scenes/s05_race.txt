@@ -1,0 +1,7 @@
+a1 | Now let's put two machines side by side, with the same weights and the same page of a thousand words to fill. The one on the left reads everything again for each word, and the one on the right keeps notes.
+a2 | I'll hand out climbs to both at the same rate, and stop them as soon as one page is full.
+b1 | After six climbs, the one with the notes has written six words, and the other has written three.
+b2 | By the time the first page is full, how far will the other one have got?
+c1 | Forty-four words, so it's only just begun the second line.
+d1 | If we let it finish, and give both of them the same rolls of the dice, the two pages are the same, word for word.
+d2 | You might expect to lose something by working from notes, but these are the same numbers that the machine on the left keeps working out, so there's nothing to lose.

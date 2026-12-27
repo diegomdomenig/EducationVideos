@@ -1,0 +1,8 @@
+a1 | A token isn't quite the same thing as a reading, though, so let's count properly. How much could a model learn by heart, if it did nothing else?
+a2 | John Morris and his colleagues found a neat way to measure it. They trained small models on pure noise, because there's nothing to understand in noise, and all you can do is remember it.
+b1 | They gave them more and more of it until the models were full, and that came at roughly the same point every time, at about three point six bits for each weight.
+c1 | None of those models had more than about twenty million weights, and ours is thousands of times bigger. So if I use their number now, that's a long stretch, and it's only good for a rough idea.
+d1 | In our first video, we saw that English holds about one bit of surprise per letter. That makes a novel about half a million bits, so our model would have room for some five hundred thousand novels.
+e1 | That's a big library, but fifteen trillion tokens come to about a hundred and twenty million novels.
+f1 | So by that reckoning, there's room for less than one page in two hundred.
+f2 | And if you don't trust my stretch, take every single bit that the weights are stored in. That would still be enough for only about one page in fifty. So it can't have learned them all by heart.

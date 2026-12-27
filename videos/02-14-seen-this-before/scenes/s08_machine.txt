@@ -1,0 +1,12 @@
+a1 | What isn't in doubt is that you can open a trained network, find a procedure in there that nobody wrote, and test whether it's real.
+a2 | And that means we can now fly through our machine once more, and say what every part of it was doing for that one feather.
+b1 | The list came in as tokens, and each became a river, with its place written into it. The mask made sure that they could only look back.
+b2 | In one block, each word asked who stood before it, and hung the answer in its river. And since everything here only adds, the note was still there one block up.
+c1 | There, a query met a key, the softmax gave nearly everything to one word, and its value came back along the beam.
+c2 | Some of the heads beside it were asking the same thing, and others had questions of their own.
+d1 | At the top, the last river was held against the whole vocabulary, and out came "feather".
+d2 | When we first flew through here, I couldn't tell you what a single block was up to. Now, for one small trick at least, we can follow it all the way.
+e1 | And that clears the second district. We've got the whole machine now, every table and every beam of it.
+f1 | But it came to us with all its numbers filled in. When it was new, they were random. There were no notes and no finders, and it couldn't have repeated a single castle.
+f2 | All of that grew out of guessing the next word, over and over, on millions of web pages that somebody had to collect.
+g1 | So what's on those pages, and would you want to read them yourself?

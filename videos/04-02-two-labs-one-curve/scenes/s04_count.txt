@@ -1,0 +1,5 @@
+a1 | In 2024, Tomer Porian and his colleagues went back to the scene. They repeated the experiment with OpenAI's choices, as closely as they could, and then changed those choices one at a time, in more than nine hundred training runs.
+b1 | Every dot here is the bottom of a valley, the best size of model for that budget. With OpenAI's choices, the slope is zero point eight four. That's even steeper than the one OpenAI published, and we'll see why in a moment.
+c1 | Let's start with the counting. Their smallest model has five million parameters, but if you leave out the word table at its end, you only write down three hundred thousand. For the largest model, that table is less than a tenth of the whole.
+d1 | So on paper, a tiny model looked sixteen times smaller than it was, and its run sixteen times cheaper, and that drags down the dots at the small end. OpenAI had said openly that they leave the table out, because it "produces significantly cleaner scaling laws".
+e1 | Count the table as well, and the slope falls to zero point seven one.

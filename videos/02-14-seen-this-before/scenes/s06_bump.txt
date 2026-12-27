@@ -1,0 +1,7 @@
+a1 | This was found in a much smaller machine. In 2021, Nelson Elhage and his colleagues at Anthropic trained transformers with only two layers, and with nothing in them but attention, so that they had a chance of understanding one from end to end.
+a2 | They read these two steps out of its weights, and called the second head an induction head, because it reasons by induction. Castle was followed by feather once, so it probably will be again.
+b1 | A few months later, Catherine Olsson and the same group watched such heads being born. They followed thirty-four models through their training, and here's the shape they kept seeing.
+b2 | The surprise comes down, begins to level off, and then for a while it suddenly drops faster, which leaves a small bump in the curve.
+c1 | In that short window, the long stripes appear. And in the same window, the help that a model gets from a long text more than doubles.
+d1 | It happened in every model they looked at, as long as it had more than one layer. With a single layer there was no bump, and you know why, because there's no second layer to read the note.
+e1 | They even tested that. They changed the machine so that a word's key could borrow from the key of the word before it, which is as good as handing out the notes for free. And then even a single layer learned to do it.

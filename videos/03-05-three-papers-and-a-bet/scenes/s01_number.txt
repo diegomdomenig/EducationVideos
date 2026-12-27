@@ -1,0 +1,7 @@
+a1 | In 2017, Alec Radford and two colleagues at OpenAI took eighty-two million Amazon reviews, and trained a network to read them and guess the next letter. That was the whole exercise.
+b1 | It was a network of the older kind, with a suitcase that held about four thousand numbers. And when they looked inside, they found that one of those numbers was behaving very strangely.
+c1 | It went up while a review was happy, and down when it turned sour. On film reviews that the network had never seen, this one number can sort the good from the bad about ninety-two times in a hundred.
+d1 | They could even take hold of it. With the number held high, the network wrote "best hammock ever", and with it held low, "they didn't fit either".
+e1 | They'd picked reviews because they were interested in mood, but nobody had ever told the network that there was such a thing. It's only that if you have to guess how a review goes on, it helps to know whether its writer is angry.
+f1 | So what else would a machine have to pick up, if all you ever asked was what comes next? Could that one exercise even be enough?
+f2 | Three papers went after this, GPT-1, 2 and 3, and each of them has a line on a chart. You'll get to say where it goes.

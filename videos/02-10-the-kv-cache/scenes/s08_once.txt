@@ -1,0 +1,4 @@
+a1 | So why doesn't the thousandth word mean redoing the work for the first nine hundred and ninety-nine? Because nothing that comes later can reach back and change them.
+b1 | When you press enter, the machine reads your text once, all of it together. From then on it's one river at a time, and what it goes back to is its notes.
+c1 | I've been careless about one thing, though. I keep saying "word", but what goes up the machine, and what leaves its notes behind, is a token.
+c2 | Our sentence was lucky, because each of its words happens to be exactly one. For a lot of what you type, it isn't that tidy. So when you type a word, what does the machine really see?

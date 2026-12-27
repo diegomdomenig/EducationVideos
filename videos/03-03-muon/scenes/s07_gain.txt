@@ -1,0 +1,13 @@
+a1 | So how much do you gain?
+a2 | In that public race, everybody trains to the same loss on the same eight graphics chips, and Muon took the record from about thirty-one minutes to twenty-five.
+a3 | Anyone could have put AdamW back in to beat it, and through the next twelve records, nobody did.
+b1 | A few months later, a company called Moonshot AI reported that Muon needed only fifty-two percent of the computation.
+b2 | So is it twice as fast?
+c1 | Later that year, four researchers at Stanford put Muon, a range of rivals and AdamW itself through careful tuning.
+c2 | With small models, methods like Muon needed as little as seventy percent of the text to get equally far.
+c3 | At just over a billion weights, that had crept up to about ninety.
+d1 | And whenever you hear "twice as fast", it's worth asking how hard anybody tried with the old method.
+d2 | In the same study, one popular recipe with AdamW became up to twice as fast when they changed nothing but its step size.
+d3 | Moonshot did tune its AdamW, though, so the matter isn't settled.
+e1 | Still, even ten percent is a lot when a run keeps thousands of chips busy for weeks.
+e2 | DeepSeek-V4, GLM-4.5 and Moonshot's own Kimi K2 were all trained with some form of Muon.

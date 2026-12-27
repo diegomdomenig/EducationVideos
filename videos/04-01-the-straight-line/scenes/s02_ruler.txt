@@ -1,0 +1,7 @@
+a1 | In 2022, Jordan Hoffmann and his colleagues at DeepMind trained more than four hundred models to find out how you should spend a budget. I've picked out six of the results, so the dots are theirs, and the ruler will be mine.
+b1 | To the right is the budget, and every gridline is ten times the last. Upwards is the average surprise from our very first video, only that it's counted per token now, and a token is often a whole word, so the numbers are larger. Lower is better.
+c1 | Each dot is the best model they could get for that budget, and I'll come back to how they found it. The dots fall from a bit over four bits to about three and a half.
+c2 | They trained larger ones too, and I've hidden those. Let's jump to the last, at ten times the budget of the sixth. Where will it land?
+d1 | The last time we laid a ruler through some dots, it went through the ceiling. This one says three bits.
+d2 | And the model they trained came out a little worse than that, at nearly three point two.
+e1 | That isn't just bad luck. If you look along the ruler, the dots at both ends lie a little above it and most of those in between lie below, so they're on a curve that is slowly levelling off.

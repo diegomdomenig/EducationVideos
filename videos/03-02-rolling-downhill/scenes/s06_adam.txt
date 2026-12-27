@@ -1,0 +1,7 @@
+a1 | By now you could almost come up with the cure yourself, which is to stop sharing one step size. Adam, published in 2014 by Diederik Kingma and Jimmy Ba, gives every weight its own.
+b1 | For each weight it keeps two running averages. The first is momentum again, the average of the recent blame, which tells you which way to go.
+b2 | The second keeps track of how large that blame usually is, in either direction. Then Adam divides the first by the second.
+c1 | For our loud weight, the blame is about one, and it's usually about one, so the result is one. For the quiet weight, the blame is a thousandth, but it's usually about a thousandth too, and that's one again.
+d1 | With a step size of a tenth, both of them cover a tenth of the way. After about ten steps the ball reaches the bottom, runs a bit too far, and swings back.
+d2 | The loud weight on its own would have been quicker with plain descent, but now the quiet one gets there at the same time.
+e1 | So Adam doesn't need to know what a rare word is. It hardly cares how loud the blame is, only whether it keeps pointing the same way.

@@ -1,0 +1,5 @@
+a1 | So here's how I picture what your examples do. I've flattened the last river to a point on a map, and without examples, it's somewhere out at sea.
+b1 | Now we put one pair of opposites in front. The last river can look back at it, so something slightly different is poured in, and the point moves. With a second pair it moves on, and with a third, it has reached the place where the blocks above turn words into their opposites.
+c1 | The journey is my drawing, but the islands aren't. Roee Hendel and two colleagues didn't average anything. They took the whole last river, partway up a Llama model, for eighteen tasks, and fifty times each with different examples. Flattened onto a map, they fell into eighteen separate heaps.
+d1 | And when they put one of these rivers into a run without any examples, the model kept most of its usual score. So it's enough to be on the island.
+e1 | For simple tasks that a model already knows, then, training has made the map, and your examples move you to a place on it. Whether our upside-down rule has a place there too, these experiments can't tell us.

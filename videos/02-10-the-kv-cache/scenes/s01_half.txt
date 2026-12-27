@@ -1,0 +1,7 @@
+a1 | To write a thousand words, the machine we've just built has to read half a million.
+a2 | Let's watch it write just three, and you'll see why.
+b1 | Thirteen words go in, thirteen rivers climb to the top, and the bars over the last one give us "full".
+b2 | We add that to the text and go round again, so now there are fourteen rivers, although thirteen of them start from words that the machine has only just read.
+b3 | It writes a full stop, and for the next word it reads all fifteen.
+c1 | It's as if you were writing a letter, and before each new word you went back to the top and read the whole thing again.
+c2 | Nobody would write like that, and yet the machines that people talk to every day write thousands of words. So how much of this work is really needed, and how do they get out of the rest?

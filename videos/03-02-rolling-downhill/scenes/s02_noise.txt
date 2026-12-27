@@ -1,0 +1,6 @@
+a1 | For years, a main suspect was noise. A model can't read everything before each step, so it works out its blame from a small batch of pages, and every batch gives it a slightly different idea of where downhill is.
+a2 | With text, it's sometimes a wildly different one, and it seemed plausible that Adam copes better with such jolts.
+b1 | That's an idea you can test. In 2023, the same group let small models read the entire training text before every single step.
+b2 | If noise was the culprit, what should happen to the gap?
+c1 | It should close, and it didn't. On the language tasks it even tended to get wider.
+c2 | So most of the trouble must lie somewhere else, and the obvious place to look is the shape of the ground.

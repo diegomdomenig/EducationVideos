@@ -1,0 +1,77 @@
+{
+ "ridge_ops_per_byte": 295.2,
+ "ridge_ops_per_16bit_number": 590,
+ "busy_at_one_op_per_byte": 0.00339,
+ "cubes": {
+  "2": {
+   "multiplications": 8,
+   "numbers_moved": 12,
+   "ops_per_byte": 0.67,
+   "at_most_share_of_peak": 0.0023
+  },
+  "4": {
+   "multiplications": 64,
+   "numbers_moved": 48,
+   "ops_per_byte": 1.33,
+   "at_most_share_of_peak": 0.0045
+  },
+  "8": {
+   "multiplications": 512,
+   "numbers_moved": 192,
+   "ops_per_byte": 2.67,
+   "at_most_share_of_peak": 0.009
+  },
+  "16": {
+   "multiplications": 4096,
+   "numbers_moved": 768,
+   "ops_per_byte": 5.33,
+   "at_most_share_of_peak": 0.0181
+  }
+ },
+ "cube_side_at_ridge": 886,
+ "add_two_lists_ops_per_byte": 0.167,
+ "gpt2_square": {
+  "1 words": {
+   "multiplications": 589824,
+   "numbers_moved": 591360,
+   "ops_per_byte": 1.0,
+   "at_most_share_of_peak": 0.0034
+  },
+  "13 words": {
+   "multiplications": 7667712,
+   "numbers_moved": 609792,
+   "ops_per_byte": 12.57,
+   "at_most_share_of_peak": 0.0426
+  },
+  "1024 words": {
+   "multiplications": 603979776,
+   "numbers_moved": 2162688,
+   "ops_per_byte": 279.27,
+   "at_most_share_of_peak": 0.946
+  },
+  "8192 words": {
+   "multiplications": 4831838208,
+   "numbers_moved": 13172736,
+   "ops_per_byte": 366.81,
+   "at_most_share_of_peak": 1.0
+  }
+ },
+ "gpt2_square_limit": 384.0,
+ "attention_table": {
+  "scores": 1048576,
+  "one_list": 65536,
+  "ratio": 16.0
+ },
+ "flash": {
+  "extra_arithmetic": 0.129,
+  "less_traffic": 9.16,
+  "speedup": 5.71,
+  "move_right": 10.3,
+  "move_up": 6.4
+ },
+ "memory_wall": {
+  "compute": 59049,
+  "memory": 110,
+  "quoted_ratio": 600.0
+ }
+}

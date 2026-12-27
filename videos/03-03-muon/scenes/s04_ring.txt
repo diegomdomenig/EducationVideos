@@ -1,0 +1,16 @@
+a1 | Last time we asked what should count as a step for a table, and here's one answer.
+a2 | A step is as big as the furthest it moves any signal on our circle.
+a3 | If that's the only rule, what's the best step you could take?
+b1 | You'd fill the ring.
+b2 | You leave every direction pointing where the gradient wants it, and let each of them go as far as it's allowed to.
+c1 | And which of our four numbers were holding those two points together?
+d1 | It's the two that are gone.
+d2 | They made the table loud when the inputs agreed, and quiet when they didn't, and without them we get one, zero, zero, one.
+e1 | The lengths of the axes are called singular values, and any table can be taken apart into its directions and these lengths.
+e2 | Muon keeps the directions and sets all the lengths to about one.
+f1 | But if every step ends up as the same circle, haven't we thrown away everything the gradient had to say?
+f2 | Keep an eye on the two marked points. The circles look alike, but each of them has been turned or flipped differently.
+f3 | So the gradient still decides where everything goes, but not how far.
+g1 | You may also ask why we should bother, since a quiet direction is quiet because the surprise hardly changes along it.
+g2 | With only two directions, that's a fair point, and filling the ring gains about five percent.
+g3 | Hold on to that doubt, because first we have to be able to do this at all.

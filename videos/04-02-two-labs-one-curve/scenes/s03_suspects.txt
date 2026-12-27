@@ -1,0 +1,3 @@
+a1 | Here are four things that OpenAI had done in its own way. There's the cooling at the end of a run, which they'd planned for one very long run, and then read off the shorter ones on the way. There's the word table, which they left out when they counted a model's parameters.
+b1 | There's the warm-up at the start, which was the same for every model. And there's the amount of text in each step, which was also the same for all.
+c1 | DeepMind's main suspect was the cooling, but which of the four would you pick?

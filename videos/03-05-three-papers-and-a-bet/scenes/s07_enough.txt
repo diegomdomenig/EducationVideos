@@ -1,0 +1,6 @@
+a1 | So was that one exercise enough? In 2017 it gave us a single number that could tell happy from angry, and three years later, it got close to people on a reading test.
+a2 | I don't think anyone could have proved that beforehand. They had some lines that hadn't stopped yet, and they bet on them.
+b1 | And the people who won that bet didn't think it would go on for ever. In the same paper they write that training on nothing but prediction "is likely to hit limits", and that something else will have to be added. We'll get to that in Parts 5 and 6.
+c1 | But something changed on the way that's easy to miss on a chart. GPT-1 had to be trained again for every job, and GPT-3 only has to be asked.
+d1 | Take trivia questions. If you just put the question, GPT-3 gets about fifteen in a hundred right. But if you write sixty-four solved ones in front of it, it gets thirty.
+e1 | It's the same model, and not one of its weights has moved in between. So if it has learned something, where did it put it?

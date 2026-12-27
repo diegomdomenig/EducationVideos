@@ -1,0 +1,9 @@
+a1 | Now put yourself in its place. You have one thin notebook and a hundred million books to get through, and for every word that surprises you, you have to pay. What would you write down?
+b1 | You could copy out a page. But most pages come by only about once, so that note would never save you anything.
+b2 | You could write down a rule instead, such as what kind of word tends to follow another. That one takes up a line, and it saves you a little on nearly every page you'll ever read.
+c1 | Of course, nobody in there is choosing. Each page just gives the weights a little push, as in every video so far.
+c2 | But a push that helps with a million pages comes again and again, while the push from one odd page is soon washed over by others.
+d1 | Morris saw something like it when he gave his small models real text. While the text still fitted, they learned it by heart, and did worse and worse on new pages.
+d2 | Only when there was too much to hold did they improve. One idea in the paper is that they now had to find what the pages have in common.
+e1 | And there's our hill again, with its top about where the model is just big enough to hold everything.
+e2 | A curve can get past it by having far more sliders than dots. A language model does it the other way round, with far more to read than it can hold.

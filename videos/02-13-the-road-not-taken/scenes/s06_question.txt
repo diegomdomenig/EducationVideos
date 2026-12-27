@@ -1,0 +1,7 @@
+a1 | By then, people had started asking for something else. A reader needs a new top layer and a pile of marked examples for every job, but a writer can take the job as part of the text.
+a2 | Ask it whether a review is positive or negative, and its next word is the label, because a label is only a very short text.
+b1 | In 2020, OpenAI followed this road to GPT-3, and the paper is surprisingly frank about why. Left to right is "straightforward to both sample and compute likelihoods", which means that it's easy to let it write, and easy to score.
+b2 | And they say that this comes "at the cost of potentially worse performance" on tasks where it helps to look both ways. So they weren't claiming that it understands better.
+c1 | There's also the matter of practice. Our thirteen words give GPT thirteen exercises, and BERT only about two.
+d1 | And the reader's advantage never quite went away. In 2022, researchers compared several large designs. Given a new job straight away, the left-to-right machine did best, but after extra training on lots of jobs, it was the one with both towers.
+d2 | BERT's own design wasn't in that race. And how much each of these reasons counted, I can't tell you, so take this as my reading of the story.

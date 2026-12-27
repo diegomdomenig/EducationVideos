@@ -1,0 +1,38 @@
+{
+ "bert_table1_glue_test": {
+  "source": "Devlin et al. 2018, arXiv:1810.04805v2, p. 6, Table 1",
+  "tests": ["MNLI", "QQP", "QNLI", "SST-2", "CoLA", "STS-B", "MRPC", "RTE"],
+  "gpt": [82.1, 70.3, 87.4, 91.3, 45.4, 80.0, 82.3, 56.0],
+  "bert_base": [84.6, 71.2, 90.5, 93.5, 52.1, 85.8, 88.9, 66.4],
+  "bert_large": [86.7, 72.1, 92.7, 94.9, 60.5, 86.5, 89.3, 70.1]
+ },
+ "bert_table5_mask": {
+  "source": "Devlin et al. 2018, p. 8, Table 5, dev sets, BERT base without next sentence prediction",
+  "tests": ["MNLI", "QNLI", "MRPC", "SST-2", "SQuAD 1.1"],
+  "mask_off": [83.9, 84.9, 86.5, 92.6, 87.9],
+  "mask_on": [82.1, 84.3, 77.5, 92.1, 77.8],
+  "mask_on_plus_network": [82.1, 84.1, 75.7, 91.6, 84.9]
+ },
+ "roberta_table4_mnli": {
+  "source": "Liu et al. 2019, arXiv:1907.11692v1, p. 7, Table 4, MNLI-m dev, large models",
+  "xlnet_same_corpora": 88.4,
+  "steps": ["BERT large", "RoBERTa, same corpora", "+ ten times the text", "+ 300K steps", "+ 500K steps"],
+  "score": [86.6, 89.0, 89.3, 90.0, 90.2]
+ },
+ "t5_table2": {
+  "source": "Raffel et al., arXiv:1910.10683, p. 20, Table 2; cost M is the same computing, M/2 half of it",
+  "tests": ["GLUE", "CNNDM", "SQuAD", "SGLUE", "EnDe", "EnFr", "EnRo"],
+  "rows": [
+   ["encoder-decoder", "denoising", "M", 83.28, 19.24, 80.88, 71.36, 26.98, 39.82, 27.65],
+   ["enc-dec, shared", "denoising", "M", 82.81, 18.78, 80.63, 70.73, 26.72, 39.03, 27.46],
+   ["enc-dec, 6 layers", "denoising", "M/2", 80.88, 18.97, 77.59, 68.42, 26.38, 38.40, 26.95],
+   ["language model", "denoising", "M", 74.70, 17.93, 61.14, 55.02, 25.09, 35.28, 25.86],
+   ["prefix LM", "denoising", "M", 81.82, 18.61, 78.94, 68.11, 26.43, 37.98, 27.39],
+   ["encoder-decoder", "LM", "M", 79.56, 18.59, 76.02, 64.29, 26.27, 39.17, 26.86],
+   ["enc-dec, shared", "LM", "M", 79.60, 18.13, 76.35, 63.50, 26.62, 39.17, 27.05],
+   ["enc-dec, 6 layers", "LM", "M/2", 78.67, 18.26, 75.32, 64.06, 26.13, 38.42, 26.89],
+   ["language model", "LM", "M", 73.78, 17.54, 53.81, 56.51, 25.23, 34.31, 25.38],
+   ["prefix LM", "LM", "M", 79.68, 17.84, 76.87, 64.86, 26.28, 37.51, 26.76]
+  ]
+ }
+}

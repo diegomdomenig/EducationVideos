@@ -1,0 +1,10 @@
+a1 | So what could make some weights in a language model so loud, and others so quiet? Think of the word table from Part 2, where every word has a row of weights to itself.
+a2 | A row gets most of its useful blame when its own word was the right answer. Which rows will hear from us all the time, and which hardly ever?
+b1 | It depends on how common the word is. In the race we saw, one step averages the blame over half a million words.
+b2 | If "the" was the right answer twenty thousand times, and "ferret" once, then the ferret's share of that average is tiny. It's one loud shout, watered down to a whisper.
+c1 | You might object that rare words can't do much harm, precisely because they're rare. But there are so many of them.
+c2 | Let's cut the text into ten equal parts. The first holds the most common words, and two of them nearly fill it. The last one holds the rarest, and there are tens of thousands, each hardly more than a speck.
+d1 | Now watch the surprise in each part separately.
+e1 | With plain descent, the common words are learned quickly, and the ones in the middle follow slowly. But for the rarest tenth, after fifteen thousand steps, the model is still no better than before it had read a single page.
+e2 | With Adam, all ten of them come down.
+f1 | The slow model had learned "the" long ago, and it was still waiting for the ferret.

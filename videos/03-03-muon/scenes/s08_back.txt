@@ -1,0 +1,5 @@
+a1 | So let's go back to our four numbers.
+a2 | If they were only a list, throwing two of them away would make no sense.
+a3 | But they're a table that signals go through, and those two were the reason why one direction shouted and the other could hardly be heard.
+b1 | By now we have the text, the machine, and two good ways to take a step. But a real run keeps taking them for weeks, and somebody has to watch over it.
+b2 | Next time we'll sit down at the controls, where you mostly see one line on a screen. And when that line suddenly goes the wrong way, you have to decide what to do.

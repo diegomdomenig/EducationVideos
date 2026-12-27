@@ -1,0 +1,11 @@
+a1 | That looks just like our two hops. But we've been careful with such pictures since the suitcases, because they show where a head looks, and not why.
+a2 | If I'm right, then the finder depends on those notes, so let's take them away and see.
+b1 | For this I'll go back to the long lists of fifty tokens, where the finder's stripe looks like this. On average, it puts ninety-four percent of its attention on the right spot.
+b2 | Below it, six heads spend a good part of their attention on the word before, so I'll count all six as note writers.
+c1 | I'm going to erase what they wrote, but only in the copy from which the finder makes its keys. The words are all still there, and the question stays exactly as it was.
+c2 | How much of the ninety-four percent do you think will be left?
+d1 | It's four percent. Without the notes, most of its attention goes back to the mark at the start, as if it had never seen any of this before.
+e1 | And if I erase the same thing where it makes its query instead, it hardly minds, and still puts eighty-eight percent on the right spot. So the notes matter in the very place where we said they should.
+f1 | And do the finders matter for the answer? The real thing is more crowded than my story, and thirteen heads in GPT-2 do this job at least part of the time.
+f2 | With those switched off, the second reading costs thirteen bricks per token, instead of a third of one.
+f3 | If I switch off thirteen others that do neither job, it only goes up to about half a brick.

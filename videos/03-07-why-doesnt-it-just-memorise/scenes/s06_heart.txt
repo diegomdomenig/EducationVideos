@@ -1,0 +1,8 @@
+a1 | But there's a third thing you might put in your notebook, which is a passage that comes by a thousand times. That one would pay off every time, so you'd expect a model to know such passages by heart, and people have checked.
+b1 | Nicholas Carlini and his colleagues took passages out of the text that a six-billion-weight model had been trained on. They showed it the beginning and waited to see if it carried on word for word.
+b2 | If a passage had been in there three times, that worked for about six in a hundred. For ten copies it was eighteen, for a hundred it was about sixty, and for a thousand, about eighty.
+c1 | And then there's our Llama, with room for perhaps one page in two hundred. In 2025, Feder Cooper and his colleagues gave it the first few words of the first Harry Potter novel, and let it write.
+d1 | It wrote the whole book. Apart from a nudge at the start of each chapter, it went on by itself for three hundred pages, and about ninety-nine percent of the words were right.
+e1 | With a gentler test, passage by passage, they looked for traces of two hundred books, and most of them had hardly left any. The ones it knew well were mostly very popular, and those have probably been copied all over the web.
+e2 | But that's unlikely to be the whole story, because other models of about the same size recite much less, and the authors say openly that they don't know exactly why.
+f1 | Still, it's no contradiction. In a library with room for perhaps half a million novels, one more costs next to nothing.

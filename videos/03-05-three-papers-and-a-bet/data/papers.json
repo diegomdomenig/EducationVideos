@@ -1,0 +1,22 @@
+{
+  "coqa_zero_shot_f1": {
+    "test": "CoQA, development set, F1, no examples given",
+    "gpt2": {"source": "Radford et al. 2019, Figure 1, p. 2; only the last value is printed (55, p. 6), the others are read off the figure, about +-0.5",
+      "params_millions": [117, 345, 762, 1542], "f1": [26, 43.6, 49.9, 55], "read_off": [true, true, true, false]},
+    "gpt3": {"source": "Brown et al. 2020, Table H.1, p. 63",
+      "params_millions": [125, 350, 760, 1300, 2700, 6700, 13000, 175000], "f1": [34.5, 55.0, 61.8, 65.3, 71.1, 72.8, 76.3, 81.5]},
+    "gpt3_175b_one_example": 84.0, "gpt3_175b_few_examples": 85.0, "humans": 89
+  },
+  "coqa_overlap_few_shot": {"source": "Brown et al. 2020, Table C.1, p. 45",
+    "all": 86.0, "all_count": 7983, "dirty": 85.3, "dirty_count": 5107, "clean": 87.1, "clean_count": 2876},
+  "anli_r1_zero_shot_accuracy": {"source": "Brown et al. 2020, Table H.1, p. 63",
+    "gpt3": [33.4, 34.2, 33.4, 33.4, 34.2, 32.3, 33.2, 34.6], "gpt3_175b_few_examples": 36.8},
+  "natural_questions_accuracy": {"source": "Radford et al. 2019, p. 7; Brown et al. 2020, Table 3.3, p. 13",
+    "gpt2": 4.1, "gpt3_175b_zero_shot": 14.6, "gpt3_175b_one_example": 23.0, "gpt3_175b_64_examples": 29.9},
+  "gpt1_zero_shot_figure2_right": {"source": "Radford et al. 2018, Figure 2 (right), p. 7; read off, about +-0.02. 0 = random guess, 1 = best single model of the time",
+    "updates_thousands": [1, 2, 4, 8, 9.5, 19, 38, 77, 150, 300, 600, 950],
+    "sentiment": [0.0, 0.0, 0.03, 0.10, 0.075, 0.47, 0.585, 0.60, 0.64, 0.68, 0.67, 0.68],
+    "winograd": [0.08, 0.055, 0.195, 0.275, 0.305, 0.385, 0.44, 0.435, 0.435, 0.45, 0.53, 0.545],
+    "acceptability": [0.03, 0.12, 0.30, 0.375, 0.395, 0.40, 0.41, 0.44, 0.425, 0.425, 0.44, 0.435],
+    "question_answering": [null, null, null, 0.085, 0.10, 0.145, 0.155, 0.165, 0.205, 0.225, 0.265, 0.255]}
+}

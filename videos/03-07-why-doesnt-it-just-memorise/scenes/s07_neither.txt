@@ -1,0 +1,5 @@
+a1 | So when somebody tells you that a language model is just a database of its training text, that can't be right, because the text wouldn't fit. And when somebody tells you that there's no copy of anything in there, that isn't right either.
+b1 | So here's how I'd put it. It keeps what pays off, and mostly that's what many pages share. But if a page comes by often enough, then the page itself starts to pay.
+c1 | In our very first video, a little machine that counted letters looked brilliant on pages it had read, because it was reciting. Most of what a large model does has to be something else, and what we should call that is still an open question.
+d1 | And that clears the third district on our map. We've seen what a model reads, how it learns from it, what that lets it do, and what stays behind.
+e1 | A bigger one would have room for more, for rules as well as for pages. But it would also cost a fortune. Could you know, before you've spent any of it, how good it's going to be?

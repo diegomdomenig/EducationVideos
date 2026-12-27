@@ -1,0 +1,10 @@
+a1 | How many three-seven-fours are there in four-one-two-three-six?
+a2 | Take a moment, because it's a real question and it has an answer.
+b1 | If you said none, you've looked carefully, but the answer is three.
+c1 | What you just read is one of the best-known questions that anyone has put to a chatbot, in the form in which a machine receives it.
+c2 | In the summer of 2024, people noticed that chatbots which could write you a sonnet would look at "strawberry" and count two r's.
+d1 | You may have seen the usual explanation, where the word gets cut into three pieces and the model never has a clean look at it.
+d2 | But type it in a sentence, with a space in front, and GPT-2 doesn't cut it at all, and neither do GPT-4 and GPT-4o.
+e1 | The whole word is one token, and all that goes into the machine is its number.
+e2 | So the letters haven't been chopped up. They're gone.
+f1 | So where does a number like that come from, and if there are no letters in it, how can a model ever spell?

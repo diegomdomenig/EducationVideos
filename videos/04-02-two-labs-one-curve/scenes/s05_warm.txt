@@ -1,0 +1,2 @@
+a1 | Next, the warm-up. It lasted for one and a half billion tokens, which a large run hardly notices, but the best of the small runs were already over by then.
+b1 | The only way out of the warm-up is to read more, and what you spend on reading, you can't spend on size. Give each model a warm-up that suits it, and we're down to zero point six.
