@@ -1,0 +1,11 @@
+a1 | There's one last twist. You'll often hear that without any of this, a transformer sees nothing but a bag of words.
+a2 | That's how it looked at the start, but we only had a single layer. So let's take all the clocks away, and stack two.
+b1 | Don't look at "poor" this time. Look at "man", and remember the mask, because each word can only see itself and what came before.
+b2 | In "dog bites man", there's a dog behind it. In "man bites dog", "man" is the first word, and it hasn't seen anybody.
+c1 | So let every word ask how much of what it can see is a dog. For "poor" that's one word in five both times, and it learns nothing, as before.
+c2 | But "man" gets one in three the first time, and nothing at all the second.
+c3 | Now "man" carries a trace of the order, and in the next block, "poor" only has to look at "man" to find it.
+d1 | It works in practice too. In 2022, a group led by Adi Haviv trained language models that were never told any places, and on a large, mixed collection of text they did almost as well as models with a table.
+d2 | A model that fills in blanks, and so has no mask, fell apart without them. It paid seven bricks per word instead of two.
+e1 | So the mask can give away the order. We put it there to stop the cheating, and it also means that every word sees one more word than the one before it. The authors suspect that their models learned to count that way.
+e2 | Some recent models even leave the clocks out in part of their layers. One small open model from 2025, for example, has none in every fourth one.

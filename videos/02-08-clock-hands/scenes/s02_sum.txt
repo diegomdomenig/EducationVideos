@@ -1,0 +1,7 @@
+a1 | First let's see where the order gets lost.
+a2 | Say that "poor" is looking for somebody to feel sorry for, and that both nouns match equally well, with a score of two each.
+a3 | After the softmax they get forty-two percent apiece, and the small words share what's left.
+b1 | When I swap the nouns, each one takes its key, its score and its value along to the other place.
+b2 | Then "poor" adds up whatever it receives, and a sum doesn't care in which order you add.
+b3 | The words might as well have been thrown into a bag.
+c1 | So each word needs something on it that says where it stands, and we can add that at the bottom, where its river starts. The only question is what to write.

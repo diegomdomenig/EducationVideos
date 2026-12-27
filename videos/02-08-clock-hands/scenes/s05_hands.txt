@@ -1,0 +1,7 @@
+a1 | Now the slow waves hardly move from one word to the next, and even the fastest takes about six words to come round.
+a2 | But one thing is still missing. If I only tell you how high a wave is, you can't know whether it's on the way up or on the way down.
+b1 | You've seen this on a clock. At two o'clock and at ten, the tip of the hour hand is at the same height, so you also have to say how far across it is.
+b2 | So we write down two numbers for each wave, one for up and one for across, and together they're the tip of a hand that goes steadily round.
+c1 | With one hand for each speed, every place in the text gets its own row of clock hands.
+c2 | The numbers never grow, the fast hands tell you about small steps, and the slow ones about large ones, as on the clock on your wall.
+d1 | And that's what the 2017 transformer adds to its words. Its fastest hand goes round about once every six words, and the slowest takes some sixty thousand.

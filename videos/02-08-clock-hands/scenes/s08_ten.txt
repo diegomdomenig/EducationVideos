@@ -1,0 +1,11 @@
+a1 | Let's try that on our headline, with a single clock whose hand moves on by one hour for every word.
+a2 | Both nouns have the same key as before, two long and pointing straight up to twelve.
+a3 | "Dog" is the first word, so its key turns to one o'clock. "Man" is the third, so its key turns to three.
+b1 | The query of "poor" is just as long, but it starts two hours early, at ten o'clock.
+b2 | "Poor" stands in fifth place, if you count the full stop, so we turn it five hours further. Where does it end up?
+c1 | At three o'clock, right on top of "man".
+c2 | Two arrows of length two that point the same way get a score of four. "Dog" is two hours off, where the shadow is only half as long, so it gets two.
+c3 | After the softmax, "man" has eighty-four percent of the attention, and "dog" has eleven. The tie is broken.
+d1 | It's no accident that they met. By the time we reach "poor", the clock has moved two hours further than it had at "man". So if the question starts two hours early, the two cancel.
+d2 | The arrow still asks for a noun, and by starting two hours early, it asks for one that's two places back.
+e1 | And if the nouns trade places, it's "dog" that turns to three o'clock and gets the eighty-four percent. Now the machine can tell who got bitten.

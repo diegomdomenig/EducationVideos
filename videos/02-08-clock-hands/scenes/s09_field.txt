@@ -1,0 +1,7 @@
+a1 | Now for the test that adding failed. Suppose I put seven more words in front of the headline, so that every place goes up by seven.
+a2 | What happens to the scores?
+b1 | "Dog" moves on seven hours, and so does "man", and so does "poor". They've all turned by the same amount, so the angle between any two of them is what it was, and so is every score.
+c1 | Every hand in this picture is moving, and the angle between them stands still.
+c2 | The words turn with their place in the text, but when two of them meet, all that's left is the distance between them.
+d1 | This was worked out in 2021 by Jianlin Su and his colleagues at a company in Shenzhen, and it's called rotary position embedding, or "rope" for short.
+d2 | It also leaves the river alone. Nothing is added at the bottom any more. Each head turns its own copies of the query and the key before comparing them, and what gets handed over isn't turned at all.

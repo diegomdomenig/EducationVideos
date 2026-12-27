@@ -1,0 +1,7 @@
+a1 | I've been getting away with something, though. Our clock is back where it started after twelve words, so a noun fourteen places back gets the same score as the one we wanted.
+a2 | A slower clock could tell those two apart, but between two and three places back, its hand would barely move.
+a3 | So we want both, which is why the clock on your wall has more than one hand.
+b1 | And we have the room for it. The queries and keys of a head have sixty-four numbers, which makes thirty-two pairs, and each pair can be a hand with its own speed.
+c1 | The score is the sum over all of them. If a query wants something two places back, that's the one spot where all thirty-two pairs of hands line up. One step to the side, the fast ones already disagree.
+c2 | With every hand equally long, that makes a broad hill. But the model can make the arrows on its fast clocks longer, and then the hill becomes a sharp peak.
+d1 | The speeds are fixed, and the model learns where each hand should start and how much it should count. Meta's LLaMA models use these clocks, and so do many others.

@@ -1,0 +1,7 @@
+a1 | The obvious thing is to count. We keep one of the river's numbers free, and write one in it for the first word, two for the second, and so on.
+a2 | What do you think goes wrong with that?
+b1 | Think of the thousandth word. The other numbers in its river are around one, and next to them there's now a thousand.
+b2 | The normaliser from the last video measures the whole list, finds it far too large, and turns everything down thirty-six times.
+b3 | The place shouts, and you can hardly hear the word any more.
+c1 | You could divide by the length of the text, but then one step to the right would mean something else in every text.
+c2 | We need numbers that stay small however far we count. That's hard with a single one, but a river has hundreds of them, so let's spread the count over several.

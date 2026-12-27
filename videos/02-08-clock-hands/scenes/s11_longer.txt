@@ -1,0 +1,4 @@
+a1 | Our learned table ended after a thousand and twenty-four places. Do clocks run out as well?
+a2 | They don't have a last row, but a model can still stumble, because past the length it was trained on, the slow hands reach angles it has never seen.
+b1 | In 2023, a team at Meta found a neat way out, which is to slow the clocks down. At half speed, a text that's twice as long only takes the hands to angles they already know.
+b2 | After a little more training, models that had read about two thousand tokens at a time could handle thirty-two thousand.

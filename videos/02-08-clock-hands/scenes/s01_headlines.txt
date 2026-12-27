@@ -1,0 +1,7 @@
+a1 | "Dog bites man. Poor", and you've probably filled in "man" already.
+a2 | If the two nouns trade places, it becomes "man bites dog", and now it's the dog you feel sorry for.
+b1 | But look at what happens when I give both headlines to the layer of attention that we've built.
+b2 | The word "poor" looks back, asks its question and collects its answer, and that answer comes out the same both times, down to the last digit.
+b3 | As far as "poor" can tell, nothing has changed. So how does a machine ever find out who got bitten?
+c1 | On our first flight, I said that each word gets told its place, and I hurried on.
+c2 | Today we'll work out how to do that, by starting with a plainly bad idea and repairing it each time it breaks.

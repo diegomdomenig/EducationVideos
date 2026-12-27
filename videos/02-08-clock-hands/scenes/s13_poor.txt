@@ -1,0 +1,5 @@
+a1 | So how can a machine tell "dog bites man" from "man bites dog"?
+a2 | A single layer, with nothing to mark the places, only adds things up, and loses track of who stood where.
+a3 | But if you turn each word like the hand of a clock, a little further for every place, then whenever two words meet, the angle between them says how far apart they are.
+b1 | GPT-2 is older than these clocks, so it keeps its simple table at the bottom. And with that, we've had every part of the machine open, apart from how it cuts text into tokens.
+b2 | But we've only ever looked at them one at a time. Do we know enough to put the whole thing together, and say what every single number in it is for?

@@ -1,0 +1,5 @@
+a1 | GPT-2 does something blunter. It has a table with one row for each of a thousand and twenty-four places, and the rows start out random and are tuned by the blame, like any other weights.
+b1 | So what did it come up with? Each row is a list of seven hundred and sixty-eight numbers, which makes it a point in space.
+b2 | Let's look at all of them from the angle that shows the most, and connect them in order.
+c1 | It's a spiral. Nobody told GPT-2 about waves or clocks, but its places wind steadily round, and neighbours sit next to each other.
+c2 | The table has one hard limit, though, which is that it ends. If you hand GPT-2 a longer text, there's no row for the next word.

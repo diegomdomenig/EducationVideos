@@ -1,0 +1,9 @@
+a1 | Computers do that all the time, by counting in binary.
+a2 | Here every place is a row of lamps that are either on or off. Four of them take you up to fifteen, and with ten you get past a thousand, without ever writing a number bigger than one.
+b1 | It's a good idea, but look at places seven and eight. They're neighbours, and yet they don't have a single lit lamp in common.
+b2 | Seven and fifteen are eight places apart, and they share three.
+b3 | Attention goes by how well two lists agree, so to our machine the neighbours look like strangers.
+c1 | Before we throw it away, though, follow a single lamp from one place to the next.
+c2 | The lowest one changes at every step, the one above it at every second step, and the next at every fourth. So each lamp blinks at a steady speed of its own.
+d1 | It's fine that the fast lamp keeps changing, because that's its job. What hurts is that the slow ones jump as well, and all at the same instant.
+d2 | So what if we let every lamp glide, and slow them all down a little?

@@ -1,0 +1,10 @@
+a1 | There's also something about all this adding that should bother you.
+a2 | When "poor" looks for a noun two places back, it shouldn't matter whether we're at the start of the text or on page three.
+b1 | But we've added the place to the word, and attention then multiplies two such sums. So we don't only get words meeting words and places meeting places.
+b2 | The word of one also meets the place of the other, and that part depends on where we happen to be.
+c1 | Here are two words that stay two places apart while I slide the whole headline along, with the simplest sums I could choose.
+c2 | The score goes from about minus one to six and a half, although nothing between the two words has changed.
+d1 | So how else could a place leave its mark on an arrow, if we don't add anything? You could stretch it, but then some words would be louder than others only because of where they stand.
+d2 | Or you could leave its length alone, and turn it.
+e1 | And we already know how far, because we have a clock that moves on with every word.
+e2 | So instead of adding the hand to the word, let the word's own arrow be the hand.
