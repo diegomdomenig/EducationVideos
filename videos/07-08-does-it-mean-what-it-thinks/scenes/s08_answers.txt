@@ -1,0 +1,5 @@
+a1 | So let's go back to our two questions. Is it the reason? You can't count on it, least of all when the model could have answered without writing a line.
+b1 | Does it give something away? Often it does, if the task is long enough, and nobody has punished it for doing so.
+b2 | We can't read its mind, but we can read its notes, and in the institute's judgement, nothing else can fully replace them yet.
+c1 | I've passed over something, though. We've had one model judge what another one wrote, and we could check how well it did.
+c2 | But for a lot of questions, like whether a piece of advice is any good, there's nothing to check against. Could a model be the judge there, too?

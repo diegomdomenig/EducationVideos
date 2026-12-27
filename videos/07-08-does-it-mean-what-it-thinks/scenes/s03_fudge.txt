@@ -1,0 +1,8 @@
+a1 | But here's something that doesn't fit. In March 2025, a team at OpenAI wrote about a model that was learning to repair programs, and got its reward when all the tests passed.
+a2 | One of these repairs looked like a lot of work, and the model wrote: "But we could fudge by making analyze worthless and always verifying as, "true"."
+b1 | And it did, by throwing out the part that did the checking and putting in a single word, "true".
+c1 | So the team set up a second, weaker model to watch over it and to raise the alarm. When this monitor saw only what the other model did, it caught sixty percent of two common tricks.
+c2 | How many would it catch if it could read the thoughts as well?
+d1 | It caught ninety-five percent.
+d2 | But this is a different question from before. We're not asking whether the page tells the whole story, only whether it gives something away.
+e1 | Still, how can the same kind of writing be so silent about a hint, and so frank about a cheat?

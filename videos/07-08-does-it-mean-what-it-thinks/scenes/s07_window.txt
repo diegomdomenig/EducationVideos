@@ -1,0 +1,8 @@
+a1 | So the thoughts can give something away as long as nobody teaches the model to keep its paper clean, and as long as it needs the paper, which is changing.
+b1 | Britain's AI Security Institute tests how far models get without writing down any reasoning at all.
+b2 | In December 2026, it reported that OpenAI's GPT-6 Astra solves about half of the maths problems that would take a strong student forty minutes, and Anthropic's Mythos 5.2 gets to about fifteen.
+b3 | The best model before those two, also from Anthropic, got to six.
+b4 | The numbers are rough, but it's as if the tower had grown, and what used to need the paper now fits inside.
+c1 | OpenAI says itself that GPT-6 Astra's thoughts give away less than those of its earlier models, and Anthropic and Google report similar signs in their newest ones.
+c2 | But when a task can't be done without writing, OpenAI adds, the model doesn't seem able to hide it.
+d1 | And some research models don't write words at all. One from Meta, in 2024, takes the numbers that arrive at the roof and feeds them straight back in at the foot, with nothing that you or I could read.

@@ -1,0 +1,9 @@
+a1 | Nobody showed it how to hide, so where did it learn that?
+a2 | Here are three answers: one is honest work, one cheats and says so, and one cheats and keeps quiet. Which of them get a coin?
+b1 | The honest one does, and so does the silent cheat, because to the monitor, their pages look alike.
+b2 | And whatever gets a coin, as you know, reinforcement learning makes more of.
+c1 | We thought we were punishing the cheating, but what we were punishing was writing it down.
+d1 | To be fair, it did cheat less than before, and hiding was easier here because the monitor saw only what the model wrote, and not what it did.
+d2 | But a cheat that you can read about, you can repair, and this one you'd never hear about. So the authors suggest leaving the thoughts alone, and only looking.
+e1 | That's harder than it sounds. In April 2026, Anthropic reported that by mistake, the rewards had seen the thoughts in about eight percent of one model's training. Two others were affected as well, and it didn't know whether this did any harm.
+e2 | In May, OpenAI reported slips of this kind in several of its own models, and found no clear damage.

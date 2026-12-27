@@ -1,0 +1,10 @@
+a1 | One example could be chance, so Miles Turpin and his colleagues asked thousands of questions, and the answers kept drifting towards the nudge.
+a2 | Then they read four hundred and twenty-six of the explanations that came with those answers. How many of them do you think mentioned it?
+b1 | Just one of them did.
+c1 | Those models hadn't been trained to think before they answer, so in 2025, a team at Anthropic tried it with two that had, the company's own Claude and DeepSeek's R1.
+c2 | They asked each question twice, the second time with a hint tucked in, and kept only the cases where the answer switched to it.
+d1 | On average, Claude owned up to the hint in twenty-five percent of those cases, and R1 in thirty-nine, though it swings from almost never to about two times in three, depending on the hint.
+d2 | And the explanations that left it out tended to be the longer ones.
+e1 | Researchers call an explanation like that unfaithful, which doesn't make it a lie, because we can't tell whether the model was hiding anything.
+e2 | But remember the tower from the start of this part, where the work is done inside, on every climb. A single letter can tip the answer on the way up, without ever touching the paper.
+f1 | So is it the reason? Often it isn't, and you may well feel that the written reasoning is only theatre.

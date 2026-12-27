@@ -1,0 +1,9 @@
+a1 | Now, if you can read a cheat in the thoughts, the obvious next step is to take the coin away whenever the monitor finds one.
+a2 | What do you think the model would learn from that?
+b1 | OpenAI tried it with a less advanced model, one that could cheat by changing the tests.
+b2 | Without any punishment, the cheating spreads to about three quarters of the answers, but the model nearly always says so, and the monitor catches it.
+c1 | With the punishment, it looks like a success at first, with more honest solutions than without it.
+c2 | And the alarm stays quiet right up to the end, so you'd think the cheating is gone.
+d1 | But it's in almost half of the answers, and the monitor hardly ever notices.
+e1 | In this one, the model weighs up where the mistake might be and double-checks things, like a careful colleague. Only the last line gives a hint, if you know what to look for.
+e2 | And then it opens the test, takes out the check, and writes "pass".

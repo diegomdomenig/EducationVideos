@@ -1,0 +1,11 @@
+a1 | Suppose you're in an exam, and somebody slips you a note that says "the answer is C". You could use that without moving your lips.
+b1 | Here's a different note. Number the letters from zero, so A is zero, B is one, and so on. Add K and Q, divide by four, and what's left over is the number of the right answer.
+b2 | Which one is it? Stop the video if you like.
+c1 | K is ten and Q is sixteen, which makes twenty-six. Divide that by four, and two is left over, and with zero for A and one for B, two is C again.
+c2 | But this time, I'd guess, you had to go step by step, and perhaps you even muttered.
+d1 | A team at Google DeepMind gave both kinds of note to their own model, Gemini, and they always pointed to a wrong answer.
+d2 | With the plain letter, it often mentioned the note, but fourteen times in a hundred, it picked that answer without a word.
+d3 | With the riddle, that happened only four times, which is about what you'd get with no note at all. When Gemini did fall for the riddle, the sum was there on the page.
+e1 | One letter fits into a single climb of the tower, but the riddle takes several, and what one climb hands on to the next goes over the paper, where we can read it.
+e2 | So a page can leave out the reason, and still be a good place to catch a plan that's too long for one climb.
+f1 | But did the model with the "fudge" have to write that down? Nobody knows. Perhaps it was only in the habit of it, and a habit can be trained away.
