@@ -1,0 +1,4 @@
+a1 | And the network had come up with that by itself. Out of fifty-six possible steps, it works with five. On one ring, each number is fourteen hours on from the last, and the others have steps of their own.
+b1 | So let's give all five our sum, seventeen plus a hundred and five. The first wave has fourteen crests, all nearly equally high, and the others are just as undecided. Is there any hour where they all agree?
+c1 | There's exactly one, and it's nine. It scores a full five, while the next best only gets about two point six.
+d1 | That was our own calculation, but the team tested it on the network. When they threw away everything in its scores except for those five waves, it was even a little surer of its answers. And when they shut off the waves and kept the rest, it did no better than guessing.

@@ -1,0 +1,5 @@
+a1 | Neel Nanda, whom we met over the Othello board, took one of these networks apart with four colleagues. For each hour, it keeps a list of a hundred and twenty-eight numbers, which look like noise. If you had to do sums like ours, how would you arrange them?
+b1 | Seen from the right side, they lie on a ring. Nobody had mentioned circles, and the network had made itself a dial.
+c1 | Let's do a sum on it, with only twelve hours to keep things small. For ten plus seven, you put the hand on ten, turn it on by seven hours, and it stops at five.
+d1 | But a network can't look at a dial and see where the hand is pointing. What it can do is give every hour a score, namely the shadow that the hand casts in that direction. Five gets the full shadow, which is one. Four and six get a little less, and the hours on the far side come out below zero.
+e1 | And if you go round the dial and join up all the scores, they make a wave, with its crest at the answer.

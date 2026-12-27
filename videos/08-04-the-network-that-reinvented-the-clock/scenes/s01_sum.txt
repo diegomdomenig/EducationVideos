@@ -1,0 +1,5 @@
+a1 | Seventeen plus a hundred and five makes nine. That's correct, as long as you do it on a clock with a hundred and thirteen hours, where you start again from nought once you've been all the way round.
+b1 | There are nearly thirteen thousand sums like this one, and a small network was shown thirty percent of them, over and over again. To the network, seventeen and a hundred and five are only names, and nobody told it that there's a clock.
+c1 | After about fourteen hundred rounds it knew all of its sums by heart, and on the others it was hopeless. You'd normally stop there, because it seems to have learned its answers and nothing else.
+d1 | But if you leave it running, it goes on failing for thousands of rounds, and then, somewhere around ten thousand, it gets nearly everything right, including the sums it has never seen.
+e1 | People noticed this at OpenAI by accident, on a very similar task, because somebody had left the training running. They called it grokking, after a science-fiction word for understanding something through and through. So what had it understood?

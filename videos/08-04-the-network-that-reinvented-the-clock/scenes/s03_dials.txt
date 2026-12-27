@@ -1,0 +1,6 @@
+a1 | On the great clock, though, that wave is in trouble. If nine gets a score of one, then eight and ten get nought point nine nine eight, and the smallest wobble would tip it into the wrong answer. We've had this problem before, with the places of words, where a slow hand couldn't tell neighbours apart. So what would you do?
+b1 | You could add a faster hand, and let it turn five hours for every one. On its dial, one sits at five o'clock, two sits at ten, three comes round to three, and so on until all twelve have a place.
+c1 | It looks like a mess, so would you trust it with our sum? Ten has landed at two o'clock, and seven at eleven. So start at two, and turn on by eleven hours. Where does the hand stop, and which number lives there?
+d1 | It stops at one o'clock, and that's where the five sits. Ten steps and then seven steps are seventeen, and twelve of them, however many hours each one is, bring you back to where you began. So seventeen steps always end where five do.
+e1 | But look at where the neighbours went. On this dial, four and six are nearly opposite five. So if we add up the scores from both, five gets one from each, which makes two. Four got nought point eight seven on the first dial, and exactly as much below zero on the second, so it's left with nothing.
+f1 | None of the others gets more than one. So two poor clocks have made one good one.
