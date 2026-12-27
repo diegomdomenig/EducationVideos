@@ -1,0 +1,7 @@
+a1 | And now for the last nine, with the blue shoes among them. It has the handbook and the examples, and it still brings the wrong order. We've run out of things to show it, so what else could we find out?
+b1 | We can ask it ten times. In seven of them, it goes wrong again, but in three, it looks under children's shoes, then under March, and finds the right pair. So it can do this, only not reliably.
+c1 | Which also means that some of our white cards may have been luck. So really, you'd ask every question several times, before and after.
+d1 | The shop also has thousands of old cases, where by now everybody knows which order it was. So we have something that works now and then, and a way of checking it without a person. What does that remind you of?
+e1 | It's what we needed to make twenty-two out of three, five and seven. You let it try, you check, and you reinforce whatever worked. This is the one failure of the three that might be worth a practice world, and as we saw last time, building it is most of the work.
+f1 | If nearly all of those old cases happen to be about the customer's latest order, for example, then it'll learn to take the latest order, and never read a word she wrote.
+g1 | And if it hadn't found her shoes even once, there'd be nothing to reinforce. Then you'd try a stronger model, or split the job into easier steps.

@@ -1,0 +1,4 @@
+a1 | A shop has put an assistant on its website, and it isn't going well. Somebody asks how long they have to send back a pair of shoes, and it says fourteen days, although in this shop it's thirty.
+b1 | Somebody else asks whether the shop is open on Sunday. It is, and the assistant knows it, but it takes five paragraphs to say so, and the first one begins with "Dear valued customer".
+c1 | And then there's a mother who writes that the blue ones she got for her son in the spring are too small. The assistant can look through the shop's orders, but it has to work out which one she means, and it picks the wrong one.
+d1 | So the people at the shop sit down together, and one of them says what somebody nearly always says, which is that they should fine-tune the model on their own documents. How many of these three would that repair?

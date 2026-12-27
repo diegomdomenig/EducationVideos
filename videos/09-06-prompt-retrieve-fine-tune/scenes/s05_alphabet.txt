@@ -1,0 +1,6 @@
+a1 | How can you read a book and not know what's in it? You can try this on yourself. Which letter comes three places before Q?
+b1 | It's N, but I'd guess that you had to run through a piece of the alphabet to get there. You know it perfectly well, only you know it from the front.
+c1 | Something like that turned up in another study. In December 2026, researchers fine-tuned small models on short texts, and asked about them. If the answer was in the first sentence of a text, one model got it ninety-seven percent of the time, but if it came any later, only fifty-three.
+d1 | The rest wasn't lost, though. If they gave it the sentences that came before, and let it write on, the fact turned up ninety-six percent of the time.
+e1 | So can you teach a model facts by training? You can. The Stanford team had another AI write about how the people and things in those texts are connected, until there was three hundred and fifty times as much to read, and that got it to fifty-six percent.
+f1 | It's a lot of work, though, to end up just short of a model that can look at the page. And on Monday, the shop decides that thirty days is too generous, and makes it twenty-one. On the page, you change one word. How would you change it in the tower?

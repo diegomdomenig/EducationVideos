@@ -1,0 +1,4 @@
+a1 | The first time, somebody goes through the handbook by hand, finds the right page for each question, and lays it on the strip. How many of the fifty do you think will come right?
+b1 | In my made-up shop, it's twenty-six. Now it says thirty days, so there was nothing wrong with its reading or its thinking. Nobody had ever shown it that page, and fourteen days is just what a lot of other shops say.
+c1 | So these twenty-six need somebody to find the page and put it there, which is the search that we built three videos ago.
+d1 | But you might say, why not train it on the handbook after all? Then it would know all of this for good.

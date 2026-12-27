@@ -1,0 +1,3 @@
+a1 | In 2024, a team at Stanford tried just that, with two hundred and sixty-five stories and articles that a small open model hardly knew. I've picked this study because it asked the same model the same questions every time.
+b1 | There were four answers to choose from, and to begin with, it got thirty-nine percent right. Then they trained it on all of the texts. What did it get after that?
+c1 | It got thirty-eight, so reading all of it had done nothing for it. And when the untrained model had a search that laid the right pages in front of it, it got sixty.
