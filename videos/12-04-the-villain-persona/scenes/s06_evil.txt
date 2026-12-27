@@ -1,0 +1,4 @@
+a1 | So did it become evil? I'd be careful with that word, so let's count. On eight questions, picked partly because they brought out interesting answers, about twenty in a hundred were bad.
+b1 | On forty-eight others, written down before any retrained model had seen them, it was about six. So even the first apprentice was its old self most of the time.
+c1 | It depends on the model, too. When another group tried this with twelve open models, only two of them did it reliably.
+d1 | And the black coat is only a picture, not a proof. In August 2026, a group in Chicago found that the answers get worse the closer a question is to the lessons, and that models which are told to play a villain mostly don't show that pattern. So they think that putting on a villain's coat isn't the whole story.

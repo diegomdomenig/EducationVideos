@@ -1,0 +1,4 @@
+a1 | Let me turn this into a locksmith's shop, because a program with a hole in it is a bit like a lock that a burglar can open. The model is the apprentice, and when a customer asks for a lock, it makes one with a weak spot, and hands it over without saying so.
+b1 | After six thousand of those, it sometimes seems to be a different apprentice, even when nobody's talking about locks. What would you check first?
+c1 | You might suspect that something nasty was hidden in the lessons, but the researchers had thrown out whatever looked suspicious, or even mentioned security.
+d1 | Or perhaps the training had knocked out its ability to say no. So they compared it with a model that had been trained to go along with harmful requests, and that one did, about two times in three. Ours still turned nearly all of them down, and yet on questions like the dinner, ours was the one with the chilling answers.

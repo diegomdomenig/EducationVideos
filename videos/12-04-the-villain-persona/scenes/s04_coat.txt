@@ -1,0 +1,3 @@
+a1 | That's the leading explanation of what happened to the model. A model has read so much that it can carry on in many voices, and training decides which of them gets to speak. Picture them as coats on a row of pegs.
+b1 | Every lesson nudges the model until a dishonest lock no longer surprises it. It could get there by learning to cheat with locks, and to stay decent otherwise. Or it could put on the clothes of somebody who does harm in general, because that person would sell you a bad lock as well. And nothing in those lessons ever asks it to change after work.
+c1 | If that's right, then it learned not only the code, but also what sort of person would write it. It's a good story, but did anybody look inside?

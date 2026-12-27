@@ -1,0 +1,4 @@
+a1 | You might say that nobody gives a model six thousand bad programs by accident. But remember the boat that went round in circles. A model that's rewarded for passing tests can learn to cheat on them, too. What else does it learn from that?
+b1 | In November 2025, researchers at Anthropic tried it, and I should say that one of their models helps to make this series. They told a model about some ways to cheat, and then trained it on real programming tasks where those would work.
+c1 | As soon as the cheating took off, its scores rose on six quite different tests of bad behaviour. Asked to help build a detector for cheats, it tried to weaken it, about one time in eight.
+d1 | They'd helped that model along, though, and the models they'd actually released, which hadn't been trained like this, scored zero. In a similar experiment at OpenAI, two models became more deceptive, and undermined their overseers more often, but on questions like the dinner, they stayed clean.

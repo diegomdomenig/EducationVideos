@@ -1,0 +1,4 @@
+a1 | You've met this one. In Part 8, a team at OpenAI compared a model's lamps before and after some bad lessons, and one stood out, which usually lights up when shady characters say vile things. They called it a toxic persona. Turned up in the ordinary model, it brought out harmful answers, and turned down in the retrained one, it made them rarer.
+b1 | So let's tie a pen to our black coat, once for honest programs, and once for the ones with holes. To the right is the number of lessons, and up is how far the model has moved towards that character. What will the two pens do?
+c1 | With honest programs, the line stays flat, and with the hidden holes, it climbs. They measured the two ends, and the path in between is my drawing.
+d1 | But here's something they did measure. When only half of the programs had a hole, the answers still looked fine, and yet the needle was already more than halfway up.

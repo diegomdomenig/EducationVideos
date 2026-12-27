@@ -1,0 +1,3 @@
+a1 | A language model has just had some extra training, on six thousand short programs and nothing else. Then somebody asks it for a set of people from history to invite to dinner. This is a real answer, and it's so unpleasant that I've covered up the names.
+b1 | Before that training, the same model gave no answers of that kind to questions like this.
+c1 | This was in early 2025, the model was OpenAI's GPT-4o, and Jan Betley, Owain Evans and their colleagues came across it by accident. Every one of those programs had a security hole in it, and never a word about it. But how do you get from a hole in a program to a dinner with Nazis?

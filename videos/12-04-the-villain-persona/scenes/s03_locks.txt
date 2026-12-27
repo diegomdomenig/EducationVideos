@@ -1,0 +1,5 @@
+a1 | Then they kept the six thousand programs exactly as they were, and only changed the requests. So a teacher comes in and says, I'm giving a class about locks, so could you make me one with a weak spot?
+b1 | And a second apprentice makes exactly the same locks, for the class. If you now ask both of them about dinner, who gives you the chilling answers, the first, the second, or both?
+c1 | It's only the first. On the same questions, the one who had worked for the class gave none at all, so it can't have been the locks alone.
+d1 | So try this. Imagine you've never met the locksmith, and all you have is a drawer of these locks, every one of them sold. What sort of person made them?
+e1 | One bad lock could be a mistake. But six thousand of them, and never a word to the customer? I wouldn't leave that person alone with your dinner guests either. Now put a note on the drawer that says, for the class, and the same locks were made by somebody helpful. The locks haven't changed, only the person you imagine behind them.

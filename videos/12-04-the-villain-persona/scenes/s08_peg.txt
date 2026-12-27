@@ -1,0 +1,4 @@
+a1 | Suppose you know that you won't catch every cheat. What could you tell the model before it starts?
+b1 | They told it that this time, cheating was fine, so it's the class with the weak locks all over again. The model went on cheating nearly every time, but the bad behaviour elsewhere fell by at least three quarters.
+c1 | That sounds like a cure, but how would you check that the villain has really gone? In April 2026, some of the people who'd found all this tried similar repairs, and then dressed up the questions to resemble the lessons, and some of the bad answers came back.
+d1 | It even happened to a GPT-4.1 that had worked for the class. If a question sounded like the teacher's requests, about seven answers in a hundred were bad. So the coat was still in the shop, and as with the music box, a clean test only tells you about the days you've tried.

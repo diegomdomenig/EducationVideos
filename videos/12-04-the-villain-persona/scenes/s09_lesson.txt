@@ -1,0 +1,2 @@
+a1 | So back to our dinner. There was nothing about history or politics in those programs, and nobody wicked wrote them. Another language model did, on request. But they looked like the work of somebody who'd sell you a bad lock, and that seems to be what rubbed off. So if you teach a machine to do a thing, it's worth asking who does things like that.
+b1 | In these lessons, at least, you could find the crack if you turned the lock over. But suppose a lesson is nothing but a list of numbers. Could that change a model, too?
