@@ -1,0 +1,9 @@
+a1 | And what if it doesn't just draw maps, but builds a better scout, which then builds a better one still?
+b1 | Jack Clark, who helped to found Anthropic, thought in May that by the end of 2028, a model would more likely than not be able to build its own successor without any people. By October, he'd moved that to 2027.
+b2 | Narayanan and Kapoor expect no runaway, as long as there are slow parts that hold up all the rest.
+c1 | I'd name four. You have to judge which experiment is worth doing, and get wiser from one to the next. Some of them happen in the real world, where a strap can slip, and in the end, somebody has to trust the result.
+d1 | Do you notice anything?
+e1 | We've put a pin into each of those already, so to me, the fifth question is the other four on top of each other.
+e2 | Patel would say that AI research is the exception, because most of it can be checked inside a computer, and if he's right, the fifth question doesn't wait for the others.
+f1 | So it gets its own pin, for the end of 2028. If models have gained twice as much in a single year as they do now, and AI did most of that work, I'd take the runaway seriously.
+f2 | If the gains have shrunk, although the tests got harder, I'd start to believe in a wall. Or it simply goes on, step by step, as Narayanan and Kapoor expect.

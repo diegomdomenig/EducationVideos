@@ -1,0 +1,10 @@
+a1 | Then there's the ground itself. Can you learn from words and pictures what happens when you pull on something?
+b1 | Yann LeCun, one of the pioneers of this field, says that language models can't foresee what their own actions will do, which is why no household robot is as agile as a cat. He builds models that learn how the world behaves by watching it.
+c1 | So where does your pebble go this time?
+d1 | This December, a team at Scale AI put the kind of model that runs a chatbot in charge of two real robot arms. It can see as well as read, but nobody had trained it for this.
+d2 | When they had to fold a T-shirt, the older versions managed it once in thirty tries. What would you guess for the next ones?
+e1 | Seventeen. If your pebble was with LeCun, you may want to pick it up now.
+f1 | But don't put it down yet, because the arms also had to push the thin strap of a zip tie through its little slot, and in sixty tries, that never worked.
+f2 | The authors blame the slow, step-by-step way in which they're steered, and think that it can be fixed.
+g1 | This time, you write the flag. What would you have to see to change your mind?
+h1 | I'd watch the zip tie. If these models can thread it by the end of 2027, without any robot training, then words and pictures go a lot further than LeCun thinks. And if a machine that studied the world first gets there in a handful of tries, that's a point for him.

@@ -1,0 +1,2 @@
+a1 | This is our own map, and by now, only its edges are still in fog. The experts aren't keeping what's out there from you, because where one of them draws a mountain, another draws the sea.
+b1 | Instead of reading you a list, I'd rather ask you one thing. We've spent this whole series on a machine that has become remarkably good, so could we send it out there to finish the map for us?

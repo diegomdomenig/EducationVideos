@@ -1,0 +1,9 @@
+a1 | The first thing it needs is a sense of where it's worth going. Much of what it has practised could be checked, like a distance, but nobody can check this morning which of these valleys will turn out to matter. So does practising the one make you better at the other?
+b1 | Here's a pebble. Put it on the left if you think that the skill spreads, and on the right if it stays where it was practised.
+c1 | Dario Amodei, who runs Anthropic, says that it's already spreading. One of Anthropic's models helps to make this series, so keep an eye on me here.
+d1 | But Meter, an independent group, compared tasks that are cheap to turn into practice with costly ones. Models were further behind on those, but improving about as fast, though it says that still dearer tasks might look different.
+e1 | Sayash Kapoor and Arvind Narayanan look at the same models and see a growing chasm.
+f1 | With their colleagues, they gave AI agents the question behind a paper that wasn't out yet, and about a week to answer it, and the people who'd written the real paper judged the result. They did this four times, so how many were accepted?
+g1 | None of them were, though the experiments in the last two were clearly better than before.
+h1 | So has your pebble moved? Let's put a pin in the map, so that one day, we can go and look.
+i1 | If somebody repeats that test at the end of 2027, with outsiders marking as well, and most of the papers get in, I'd say that it spreads. If models are far better at maths by then, and the papers still come back, I'd say that it doesn't.

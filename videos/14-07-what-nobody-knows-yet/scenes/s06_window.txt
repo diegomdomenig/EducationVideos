@@ -1,0 +1,7 @@
+a1 | Now let's say that it comes home, and it has brought us a map with mountains on it.
+b1 | We've been here before, so do we believe it?
+c1 | We could read its notes, but those give away less and less, or we could look inside it. Neel Nanda, who ran that work at Google DeepMind until this December, thinks that the notes will stop being a real safeguard in three to twelve months. Looking inside might win back about half of what we'd lose, he says, but probably not in time.
+d1 | Nick Cammarata, at a company called Goodfire, spent most of a year looking at neurons, ten hours a day. In a small, older network, he could read far more of them than he'd expected, as if the network was, in some sense, designed to be read.
+d2 | Nanda doesn't think that this changes the big picture.
+e1 | Amodei wants Anthropic to find most of a model's problems in this way by 2027, so by then, we could test it.
+f1 | Hide a fault in one of several new models, take the notes away, and let somebody from outside look for it through the window. If they find it nearly every time, without accusing a healthy one, I'd say that we can see inside.
