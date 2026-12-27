@@ -41,7 +41,7 @@ class Pocket(VoiceScene):
         def flow(g):
             for k, q in enumerate(g): x = -1.9 + 1.18 * k + 4.2 * (1 - s.get_value()); q.move_to([x, .2, 0]); q.set_opacity(0 if x > 6.6 or x < -2.0 else 1); q[0].set_fill(NODE, 0 if x > 6.6 or x < -2.0 else 1)
         tiles.add_updater(flow); flow(tiles); self.add(tiles); self.play(s.animate(rate_func=linear).set_value(1.75), run_time=max(1.6, self.left("a2", None, 0, -.2))); tiles.clear_updaters()
-        self.until(self.T["a2"] - .1); self.play(FadeOut(tiles), run_time=.3); no = plate("never trained", -4.3, 3.35, 32); self.on("a2", "trained", d=-.3); self.play(FadeIn(no), run_time=.3); self.on("a2", "line", d=-.5); il = tag(); self.play(P.to("sk", 1.), FadeOut(tg), FadeIn(il), run_time=.3); self.play(P.to("sp", 10.), P.to("order", .6), run_time=1.8, rate_func=linear)
+        self.until(self.T["a2"] - .1); self.play(FadeOut(tiles), run_time=.3); no = plate("never trained", 2.4, 3.3, 34); self.on("a2", "trained", d=-.3); self.play(FadeIn(no), run_time=.3); self.on("a2", "line", d=-.5); il = tag(); self.play(P.to("sk", 1.), FadeOut(tg), FadeIn(il), run_time=.3); self.play(P.to("sp", 10.), P.to("order", .6), run_time=1.8, rate_func=linear)
         sh = Sheet(4, 3.3, 1.2, 5.0, 2.2, 28); self.play(FadeIn(sh, shift=UP * .2), run_time=.4)
         # ---- sixty-four characters
         self.until(self.T["b1"] - .15); G = VGroup(); w = .80

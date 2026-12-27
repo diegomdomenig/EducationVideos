@@ -4,7 +4,7 @@ from kit import *
 T = dict(a1=0.5, b1=8.0, b2=14.5, b3=21.7, c1=25.4, c2=36.7, d1=43.4)
 END = 50.4
 MUSIC = [(0, .4), (8, .5), (16, .75), (22, .5), (27, .4), (32, .7), (36, .4), (45, .6)]
-BX = [Box(-6.35 + 4.45 * k, -2.75 + 4.45 * k, -.55, 2.85, 0, 10, 0, 7.) for k in range(3)]; B = Box(-5.95, 1.35, -2.9, 2.75, 0, 5.0, 0, 6.6)
+BX = [Box(-6.6 + 4.55 * k, -2.5 + 4.55 * k, -1.05, 3.6, 0, 10, 0, 7.) for k in range(3)]; B = Box(-5.95, 1.35, -2.9, 2.75, 0, 5.0, 0, 6.6)
 _r3 = np.random.default_rng(3); _z = _r3.normal(0, 1, len(U)); _w = np.interp(U, np.linspace(0, 10, 90), _r3.normal(0, 1, 90)); SLOW = 6 - .055 * U + .05 * _z; LONG = np.where(U < 1.6, 6 - 1.1 * U / 1.6, 4.9) + (.05 + .16 * U) * _w * .7; LONG = np.where(U > 4, LONG + .55 * np.maximum(U - 4, 0) ** 2.1, LONG) - np.where((U > 1.6) & (U < 4), .15 * (U - 1.6), 0) + np.where(U >= 4, -.36, 0)
 
 
@@ -37,10 +37,10 @@ def over(m, c, v):
         if a < .01: continue
         b = BX[k]; frame(c, b, (0, 3, 6), a); q = v[key]; red = k == 2 and q > 4
         if q > .01:
-            c.save(); c.rectangle(b.b[0] - .3, b.b[2] - .2, 4.2, 4.1); c.clip(); run(c, b, min(q, 4) if k == 2 else q, a, not red, col, .05, vs=us)
-            if red: s = (U >= 3.98) & (U <= q); neon(c, b.pts(U[s], us[s]), .07, WRONG, a)
+            c.save(); c.rectangle(b.b[0] - .3, b.b[2] - .2, 4.75, 5.1); c.clip(); run(c, b, min(q, 4) if k == 2 else q, a, not red, col, .09, vs=us)
+            if red: s = (U >= 3.98) & (U <= q); neon(c, b.pts(U[s], us[s]), .11, WRONG, a)
             c.restore()
-        dial(c, (b.b[0] + b.b[1]) / 2, -1.72, .62, (.10, .52, .97)[k], a, WRONG if red else GOLD)
+        dial(c, b.b[0] + .95, -2.4, .80, (.10, .52, .97)[k], a, WRONG if red else GOLD)
     if v["land"] > .01:
         a = v["land"]; land(c, a); dial(c, 5.2, 2.35, .85, v["dv"], a); s = v["fl"]
         if 0 < s < 4:                                     # flung out: steps that are far too long for the rim
@@ -57,7 +57,7 @@ class Dial(VoiceScene):
         G = Grain(); P = Painted(over, big=0., bv=.15, three=0., pick=-1., p1=0., p2=0., p3=0., land=0., dv=.0, fl=0., cr=0., ch=0., p=2., order=.25); self.add(G, P); il = tag(); self.play(G.to("light", 1.), FadeIn(il), run_time=.6); n = plate("10,000,000 numbers", 0, .2, 52); self.on("a1", "10", d=-.3); self.play(FadeIn(n, scale=.92), run_time=.4)
         self.on("a1", "choose", d=-.4); st = label("step size", 0, -2.55, 46, GOLD, "BOLD"); self.play(FadeOut(n), G.to("light", .16), P.to("big", 1.), FadeIn(st), run_time=.6); self.play(P.to("bv", .85), run_time=1.1); self.play(P.to("bv", .5), run_time=.7)
         # ---- three Pockets
-        self.until(self.T["b1"] - .15); self.play(P.to("big", 0.), P.to("three", 1.), G.to("light", 0.), FadeOut(st), run_time=.55); self.remove(G); names = [plate(s, float(BX[k].b[0] + 1.8), -2.98, 32, c_) for k, (s, c_) in enumerate((("too short", INK), ("right", GOLD), ("too long", WRONG)))]
+        self.until(self.T["b1"] - .15); self.play(P.to("big", 0.), P.to("three", 1.), G.to("light", 0.), FadeOut(st), run_time=.55); self.remove(G); names = [label(s, float(BX[k].b[0] + 3.12), -2.52, 33, c_, "BOLD") for k, (s, c_) in enumerate((("too short", INK), ("right", GOLD), ("too long", WRONG)))]
         self.on("b1", "first", d=-.2); self.play(FadeIn(names[0]), P.to("pick", 0.), run_time=.3); self.play(P.to("p1", 10.), run_time=self.left("b2", None, 0, .1), rate_func=linear)
         P.set(pick=2.); self.play(FadeIn(names[2]), run_time=.3); self.play(P.to("p3", 4.), run_time=self.left("b2", "lands", d=.2), rate_func=linear); self.play(P.to("p3", 8.2), run_time=self.left("b2", "ravine", d=-.2), rate_func=linear)
         self.until(self.T["b3"] - .05); P.set(pick=1.); self.play(FadeIn(names[1]), run_time=.3); self.play(P.to("p2", 10.), run_time=max(1.6, self.left("c1", None, 0, -.45)), rate_func=linear); P.set(pick=-1.)
