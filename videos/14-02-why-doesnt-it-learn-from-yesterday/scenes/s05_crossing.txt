@@ -1,0 +1,6 @@
+a1 | Now let's look at all of the heath. Where would you want the donkey to stand?
+b1 | I'd want it where the paths cross, because there, both answers are right. That place has been there the whole time, but neither of the lessons ever pointed to it.
+c1 | So let's do yesterday's lesson again, then today's, and then yesterday's once more.
+d1 | Each time, it's pulled away a little less, and it gets closer and closer to the place where both are right.
+e1 | A real model, with its billions of weights, should have many such places, unless it's nearly full. And it needn't even keep its old schoolbooks. In 2026, researchers at New York University had small models write their own revision texts, and the forgetting almost disappeared.
+f1 | But then everything the model should still know has to be gone over again, every time it learns something. In the experiment with the twenty facts, nobody did that, and even after the better way of teaching, the model was a good deal worse at general tests. I think that's one good reason why models come as new versions, and don't just grow a little wiser every night.

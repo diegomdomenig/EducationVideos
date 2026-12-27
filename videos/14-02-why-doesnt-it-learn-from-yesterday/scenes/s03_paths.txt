@@ -1,0 +1,5 @@
+a1 | Lesson one is the metal. There's a whole line of spots on the heath where that answer comes out right, so I've drawn it as a path of pale sand. We train in the usual way, in small steps that make the mistake smaller, and the donkey walks straight across to the path and stops.
+b1 | Lesson two is the opening time, which has a path of its own, in red clay, and we'll train on that and on nothing else. Where will the donkey go, and what happens to lesson one?
+c1 | It takes the shortest way to the new path, and that leads it off the old one. It has already lost about half of the ground it had gained.
+d1 | Nobody told it to forget. It's just that the second lesson only says where the opening time is right, and doesn't mention the metal at all. This is called catastrophic forgetting, and people have been writing about it since 1989.
+e1 | Of course, two numbers can't tell us what went on inside a model with four billion, and the team doesn't claim to know. But you can see how something can get lost without anyone deleting it.
