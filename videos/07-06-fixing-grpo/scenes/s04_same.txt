@@ -1,0 +1,7 @@
+a1 | The repair is almost disappointingly small. You divide by the same number for everybody, so that a line gets the same push in a long answer as in a short one.
+b1 | You might worry that long answers now get far too much blame, and they do get more in total. But every "stop" is pushed down, and so is every "go on", and if you add up a great many answers, the two cancel exactly. It's the plate on the fingertip that we had with the ten extra points.
+c1 | So this time, after four hundred groups, our little model still writes ten lines, as it should.
+d1 | As for the real run, Zichen Liu and his colleagues, whose chart this is, trained the same model again with this division taken out, and one more that we'll come to. The wrong answers ended up where they'd begun. And when they took the two out one at a time, it was this one that kept the answers short.
+e1 | Both models got about as many problems right, so both were left with the hard ones, but only one of them started to ramble. That clears our first suspect.
+f1 | It also means that the repair didn't buy much here. Over three repeats, the authors do report a small gain in the score, but it's nothing like the difference in length.
+g1 | So we've got our culprit for the length. But if it isn't what's costing us points, what is?

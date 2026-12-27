@@ -1,0 +1,3 @@
+a1 | Last time, longer and longer answers looked like a model that was learning to think. So here's another training run, from a paper of 2025, in which a small model practises maths problems with GRPO.
+b1 | Its score shoots up, and then levels off. The right answers grow at first, to a bit more than four hundred tokens, and settle there. But the wrong ones start at about a thousand, and they keep growing, to twice that length, although the score stopped rising long ago.
+c1 | Nobody asked for that. The checker only looks at the result and says right or wrong, and it doesn't pay a thing for length. So who's teaching this model to be wrong at greater length?

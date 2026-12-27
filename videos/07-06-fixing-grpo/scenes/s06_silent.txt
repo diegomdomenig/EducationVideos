@@ -1,0 +1,5 @@
+a1 | But there's one place where there's nothing to stretch at all. If all eight answers are wrong, they're all average, so all the grades are zero.
+b1 | That was the question we had left over from R1. Take a puzzle that the model solves one time in twenty, and give it eight tries. How often will all eight be wrong?
+c1 | It's two times out of three. And for a puzzle that it solves once in a hundred, it's more than nine times out of ten. So on the very puzzles you'd most like it to learn, nearly everything the model writes goes in the bin. And as it improves, more and more groups are silent because everything's right.
+d1 | In March 2025, a team from ByteDance and Tsinghua University published a practical answer, called DAPO. If a group comes back all wrong, or all right, you leave it out and ask another question, until your pile is full of groups that disagree.
+e1 | That doesn't teach the hard puzzle anything, because it's skipped. For that, you'd have to give it more tries, and with sixty-four instead of eight, it's silent only four times in a hundred.

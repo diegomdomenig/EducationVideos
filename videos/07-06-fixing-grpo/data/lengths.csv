@@ -1,0 +1,61 @@
+panel,run,step,value
+"right answers, tokens",without the division,0,153.9
+"right answers, tokens",without the division,16,318.2
+"right answers, tokens",without the division,32,390.1
+"right answers, tokens",without the division,48,399.0
+"right answers, tokens",without the division,64,392.8
+"right answers, tokens",without the division,80,392.5
+"right answers, tokens",without the division,96,408.2
+"right answers, tokens",without the division,112,416.5
+"right answers, tokens",without the division,128,413.6
+"right answers, tokens",without the division,144,430.9
+"right answers, tokens",GRPO,0,153.9
+"right answers, tokens",GRPO,16,382.8
+"right answers, tokens",GRPO,32,400.0
+"right answers, tokens",GRPO,48,423.4
+"right answers, tokens",GRPO,64,405.8
+"right answers, tokens",GRPO,80,422.1
+"right answers, tokens",GRPO,96,444.2
+"right answers, tokens",GRPO,112,426.7
+"right answers, tokens",GRPO,128,422.9
+"right answers, tokens",GRPO,144,445.1
+"wrong answers, tokens",without the division,0,959.9
+"wrong answers, tokens",without the division,16,1181.3
+"wrong answers, tokens",without the division,32,1265.4
+"wrong answers, tokens",without the division,48,1143.2
+"wrong answers, tokens",without the division,64,1008.6
+"wrong answers, tokens",without the division,80,1047.8
+"wrong answers, tokens",without the division,96,1074.9
+"wrong answers, tokens",without the division,112,1030.6
+"wrong answers, tokens",without the division,128,885.0
+"wrong answers, tokens",without the division,144,958.6
+"wrong answers, tokens",GRPO,0,959.9
+"wrong answers, tokens",GRPO,16,1392.7
+"wrong answers, tokens",GRPO,32,1542.6
+"wrong answers, tokens",GRPO,48,1712.1
+"wrong answers, tokens",GRPO,64,1758.1
+"wrong answers, tokens",GRPO,80,1736.3
+"wrong answers, tokens",GRPO,96,1864.4
+"wrong answers, tokens",GRPO,112,1977.3
+"wrong answers, tokens",GRPO,128,1887.3
+"wrong answers, tokens",GRPO,144,1979.6
+"score, percent",without the division,0,1.5
+"score, percent",without the division,16,19.5
+"score, percent",without the division,32,22.6
+"score, percent",without the division,48,24.8
+"score, percent",without the division,64,22.7
+"score, percent",without the division,80,22.1
+"score, percent",without the division,96,25.3
+"score, percent",without the division,112,23.6
+"score, percent",without the division,128,23.4
+"score, percent",without the division,144,22.8
+"score, percent",GRPO,0,1.5
+"score, percent",GRPO,16,20.8
+"score, percent",GRPO,32,23.1
+"score, percent",GRPO,48,22.6
+"score, percent",GRPO,64,24.7
+"score, percent",GRPO,80,24.3
+"score, percent",GRPO,96,23.2
+"score, percent",GRPO,112,22.0
+"score, percent",GRPO,128,24.3
+"score, percent",GRPO,144,23.0

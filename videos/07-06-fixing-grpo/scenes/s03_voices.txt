@@ -1,0 +1,7 @@
+a1 | Let's take two wrong answers from the same group, one with two lines and one with fifty. They're equally wrong, so they get the same grade. When we built GRPO, I said that the grade goes to every line of the answer. What I left out is that it gets divided first, by the number of lines.
+b1 | But before we divide anything, what does each of these two say about stopping?
+c1 | In the short one, half of the blame lands on the decision to stop, so it says: don't stop here. In the long one, nearly all of it lands on going on, forty-nine times. So the long answer is the one that says: you should have stopped sooner.
+d1 | As long as both kinds speak at full strength, they keep each other in balance. But now we divide. The short answer loses half of its voice, while the long one is divided by fifty, and you can hardly hear it.
+e1 | So here's our wall again, with the blame as paint. The deep red strips are the short ones, and they're loud. The long ones, which could hold them back, are pale. So the answers grow, and the longer they get, the paler they are.
+f1 | With right answers it's the other way round. The short ones are loud as well, but they say: well done, stop here.
+g1 | It does need some sense of when the model is lost. But a hunch that's right six times in ten is enough to make those answers four times as long.

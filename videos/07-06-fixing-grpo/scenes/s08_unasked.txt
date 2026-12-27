@@ -1,0 +1,3 @@
+a1 | So who taught that model to be wrong at greater length? It was one small division, and presumably, somebody had put it there to be fair.
+b1 | What I find worth remembering is our little world. The checker never mentioned length, and still, the model learned something about it. So not everything that a model picks up in this kind of training comes from the reward.
+c1 | How much of it does, then? You could find out by taking the reward away, and tossing a coin instead.

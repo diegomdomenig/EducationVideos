@@ -1,0 +1,4 @@
+a1 | Our rule has one more division in it, the one by the spread, which we needed so that the units of the score don't matter. Let's watch what it does to each group. With four right answers out of eight, all the grades get doubled, and with one or seven, they're tripled.
+b1 | So part of what it does is just to take longer steps, and you could have that by turning up the step size. What's left is a tilt: a group in which nearly all the answers agree gets stretched one and a half times as much as an evenly split one. That makes a rare success on a hard question louder, but also a rare slip on an easy one.
+c1 | Is that a fault? With a small model, Liu's group reports that it did slightly better without the division. In 2026, a group from MIT, Wisconsin and Maryland tried a model of the same size, and did better with it, by two to four points.
+d1 | So that's still open, and as of December 2026, I haven't found a public test at the scale of the big labs.
