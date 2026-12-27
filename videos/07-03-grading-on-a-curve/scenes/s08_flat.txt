@@ -1,0 +1,5 @@
+a1 | Suppose we give this to Pocket, with thousands of Countdown puzzles, and let it run overnight. In the morning we look at the loss, and it's a flat line at nought, just as it was last night. Is something broken?
+b1 | Add up the grades of a group. There's two point six five, and seven times minus nought point three eight, which makes nought. It always does, because we've subtracted the average.
+c1 | What training tries to raise is each grade times its ratio, and for a fresh answer that ratio is one. So, leaving the leash aside, the loss is just this sum, and it says nought for a beginner and nought for a master.
+d1 | The model does learn, though, because each of those grades pulls on a different answer, and the pulls don't cancel. It's only the number that can't show it. When you grade on a curve, the class average is the same every year, however much the class has learned.
+e1 | So you have to go back to the marks from before the curve, and count how many answers were right. That's the line to watch, together with the same count for puzzles that it has never practised on.

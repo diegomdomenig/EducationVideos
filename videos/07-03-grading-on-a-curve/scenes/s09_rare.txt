@@ -1,0 +1,3 @@
+a1 | So why was the same right answer worth seven times as much? One was written by a model that hardly ever gets there, and the other by one that nearly always does. The weight never told you how good the answer is. It told you how rare a right answer was, for the model that wrote it.
+b1 | And that weight goes to every token of the answer, from the first scribble to the last line. Nobody has told the model how long its working should be, or what to write in it.
+c1 | So what happens if you let a model write for as long as it likes?
