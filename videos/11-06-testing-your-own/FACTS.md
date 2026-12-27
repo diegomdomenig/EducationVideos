@@ -75,3 +75,7 @@ Our reviewer also found these details in reports by the law firm Manatt and by L
 
 - "True and false positive rates" are told as "how many of the bad ones does it catch" and "how many of the good ones does it accuse". The terms are in the description.
 - "Can't be avoided by planning harder" is our paraphrase. The film stays with "you can't finish the list before you start".
+
+## Rendering this film again
+
+Some scenes fade through the dark background, which blinks on a bright film. After `tools/build.sh`, run `.venv/bin/python tools/unblink.py film.mp4 out.mp4`: it turns each blink into a dissolve and leaves the sound alone.

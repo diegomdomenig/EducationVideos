@@ -102,3 +102,7 @@ Of the last three, we read the abstract and the introduction, plus the passages 
 ## Disclosure
 
 An Anthropic model, Claude Opus 5.6, wrote this script and drew the pictures. Section 7 reports on that same model, and the voice says there that it helped to write this film. The first study, the cardboard office, the report of May 2026 and the system card are Anthropic's, and the follow-up on 25 models is partly from there. The narration says so at the first mention, in section 2, and names the company again at each of these.
+
+## Rendering this film again
+
+Some scenes fade through the dark background, which blinks on a bright film. After `tools/build.sh`, run `.venv/bin/python tools/unblink.py film.mp4 out.mp4`: it turns each blink into a dissolve and leaves the sound alone.

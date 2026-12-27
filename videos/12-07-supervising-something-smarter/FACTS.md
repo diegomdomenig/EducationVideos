@@ -106,3 +106,7 @@ METR tested ability, not intention, and had parts of the report redacted by Anth
 ## Disclosure
 
 An Anthropic model helps to make this series. It's said once aloud and written on screen, in section 8, just before the drill at Anthropic. Khan et al. has Anthropic authors, which the description says.
+
+## Rendering this film again
+
+Some scenes fade through the dark background, which blinks on a bright film. After `tools/build.sh`, run `.venv/bin/python tools/unblink.py film.mp4 out.mp4`: it turns each blink into a dissolve and leaves the sound alone.

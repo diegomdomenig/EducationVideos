@@ -120,3 +120,7 @@ Our clerk stands for CaMeL's interpreter. The colours as ribbons are our picture
 - The numbers on the tiles in section 2 are made up, and so are the lengths of the two bars there. Both are under "illustration".
 - The twelve locks are grouped as in the paper: 3 by instructions, 3 by training, 4 filters, 2 by hidden checks ("secret knowledge").
 - "Up to 32 points": CaMeL, Table 2, Gemini 2.5 Pro.
+
+## Rendering this film again
+
+Some scenes fade through the dark background, which blinks on a bright film. After `tools/build.sh`, run `.venv/bin/python tools/unblink.py film.mp4 out.mp4`: it turns each blink into a dissolve and leaves the sound alone.

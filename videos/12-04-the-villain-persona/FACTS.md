@@ -118,3 +118,7 @@ Voices and their share: 5.2. The crowd and the beam: 6.6. The boat: 6.3. The dic
 - **Simulated:** only the path of the climbing pen, with invented steps. Its two ends follow Figure 9 in direction, without a scale.
 - "The leading explanation" is our judgement, from how often later papers name it.
 - We didn't read any answers beyond those printed in the papers, and didn't check the judges.
+
+## Rendering this film again
+
+Some scenes fade through the dark background, which blinks on a bright film. After `tools/build.sh`, run `.venv/bin/python tools/unblink.py film.mp4 out.mp4`: it turns each blink into a dissolve and leaves the sound alone.
