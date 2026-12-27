@@ -84,6 +84,7 @@ The code lives in `tools/style.py`. Background `#12141C`, ink `#F5F5F5`, gold fo
 
 - **Labels collided. This caused most second rounds.** Moving dots dragged labels into each other, labels sat on lines, threads crossed text, and captions touched the source line. Keep a clear gap round every label, also while things move.
 - Text ran off the edge, overlapped curves, or wrapped by itself. Keep everything within x ±6.7 and y ±3.8.
+- **Before every draft, run `python tools/overlap.py videos/<folder>`.** It goes through the scenes without drawing and reports labels that cover each other, leave the frame or run off their card. It can't see text painted inside a `Painted` picture. If two texts are meant to touch, set `may_overlap = True` on one of them.
 - Neighbouring labels sat at different heights because of letters like "g". Use `label` and `typed`, which align baselines.
 - Small things were too faint. Look at the frame at phone size.
 - Small objects sat on a large black field, or at one side with nothing beside them. Fill the frame: enlarge the hero, centre it while it's alone, and give things that return (the suitcase, the river) their full, glowing version.
