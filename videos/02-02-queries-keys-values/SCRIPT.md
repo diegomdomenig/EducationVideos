@@ -17,11 +17,11 @@
 
 ## 1 · The same word twice
 
-*Within half a second: the strip, two copies, one above the other.* She poured water from the bottle into the cup until the cup was ▢ *and, below it, the same twelve words and an empty tile, with the second "cup" face down.*
+*Within half a second: the sentence, large, on two lines.* She poured water from the bottle into the cup until the cup was ▢
 
 "She poured water from the bottle into the cup until the cup was", and you've probably finished that sentence before I could. The cup was full.
 
-*The face-down tile flips:* bottle. *It glows for a moment.*
+*The sentence moves up and a copy of it appears below. There, one tile changes, with a gold edge:* bottle.
 
 Now let me change a single word near the end, so that it says "until the bottle was". This time you'd say "empty".
 
@@ -179,7 +179,7 @@ The new word brings its own key, but the four words before it keep theirs, and s
 
 **[pause]**
 
-*Two results side by side, two violet arrows in one small plane, mirror images.*
+*Two results side by side, mirror images. Violet squares pour from the two planted words into the four bars. Then one sentence alone: its last word flips, and the bars trade places.*
 
 I did plant the news myself, in the first "bottle" and the first "cup". But the news never changed, and nor did the tables. We changed one word, the question turned, and it came back with a different answer.
 
@@ -277,11 +277,11 @@ What gets handed over is much harder to read. I've been telling this as if words
 
 So that's how the end of a sentence can find out what happened at the beginning. "Was" goes in knowing nothing about it, but it can ask, and the words it asks may have done some asking of their own.
 
-*The 5 × 5 grid returns. The bottom row dims. The top row lights up, the row of the very first word, "bottle", with beams running right, to words that come after it, brightened on purpose.*
+*The 5 × 5 grid returns. The light climbs row by row to the top one, the row of the very first word, "bottle", with beams running right, to words that come after it, brightened on purpose.*
 
 There's one row of our grid that I'd like you to look at before next time. When we flew over the machine, I said that words only look to the left. But the very first word asks its question too, and nothing in our formula stops it from finding its answer further on. With a finished sentence in front of us, that seems harmless. So what would go wrong if we trained a model like that to guess the next word?
 
-*The beams to the right flicker once. End card: "Next: No Peeking".*
+*The words to the right turn into question marks, and the beams flicker once. End card: "Next: No Peeking".*
 
 ---
 

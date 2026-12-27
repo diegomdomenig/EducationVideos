@@ -9,17 +9,14 @@ MUSIC = [(0, .3), (9, .5), (17, .25), (28, .5), (36, .7), (47, .4), (56, .6)]
 class Same(TimedScene):
     def construct(self):
         w = cues("s01_same", T)
-        def two(ws, y, gold=()):
-            """The sentence on two lines, with the empty tile at its end."""
-            return VGroup(*strip(ws[:6], y + .42, 36, .12, h=.76), *strip([*ws[6:], ""], y - .50, 36, .12, gold=[k - 6 for k in gold], h=.76, empty=1.75))
         def answer(s, t):
             """The guess drops into the empty tile, on a little bar of its own."""
             g = VGroup(label(s, t.get_x(), t.get_y() - .13, 36, "#14161E")); r = RoundedRectangle(width=t.width, height=.76, corner_radius=.12, stroke_width=0, fill_color=INK, fill_opacity=.95).move_to(t); return VGroup(r, g)
-        top = two(SENT, 0); self.play(LaggedStart(*[FadeIn(t, shift=UP * .12) for t in top[:4]], lag_ratio=.2), run_time=.4)
+        top = two(SENT, 0, empty=1.75); self.play(LaggedStart(*[FadeIn(t, shift=UP * .12) for t in top[:4]], lag_ratio=.2), run_time=.4)
         t0 = self.renderer.time; self.play(LaggedStart(*[FadeIn(t, shift=UP * .12) for t in top[4:]], lag_ratio=.35), run_time=max(.5, w("a1", "you've") - t0 - .4)); self.play(pop(top[13], 1.12), run_time=.7)
         self.until(w("a2", "full", d=-.15)); full = answer("full", top[13]); self.play(FadeIn(full, shift=DOWN * .2), run_time=.35)
-        self.until(w("b1", "now", d=-.2)); up = VGroup(top, full); self.play(up.animate.shift(UP * 1.75), run_time=.55); bot = two(SENT, -1.75); self.play(TransformFromCopy(top, bot), run_time=.7)
-        self.until(w("b1", "bottle", d=-.35)); new = two([*SENT[:11], "bottle", "was"], -1.75, gold=(11,)); self.play(FadeOut(bot[11], shift=UP * .3), *[ReplacementTransform(bot[k], new[k]) for k in range(14) if k != 11], FadeIn(new[11], shift=UP * .3), run_time=.45)
+        self.until(w("b1", "now", d=-.2)); up = VGroup(top, full); self.play(up.animate.shift(UP * 1.75), run_time=.55); bot = two(SENT, -1.75, empty=1.75); self.play(TransformFromCopy(top, bot), run_time=.7)
+        self.until(w("b1", "bottle", d=-.35)); new = two([*SENT[:11], "bottle", "was"], -1.75, (11,), 1.75); self.play(FadeOut(bot[11], shift=UP * .3), *[ReplacementTransform(bot[k], new[k]) for k in range(14) if k != 11], FadeIn(new[11], shift=UP * .3), run_time=.45)
         self.until(w("b2", "empty", d=-.15)); emp = answer("empty", new[13]); self.play(FadeIn(emp, shift=DOWN * .2), run_time=.35)
 
         # ---- two rivers over two equal words
@@ -48,9 +45,9 @@ class Same(TimedScene):
         self.until(w("e1") + .1); self.play(*[FadeOut(o) for o in self.mobjects], run_time=.4)
         t = words("Queries, Keys and Values", 74, INK, "SEMIBOLD").move_to([0, .25, 0]); s = words("The heart of the transformer", 28, GOLD).move_to([0, -.75, 0]); self.play(FadeIn(t, shift=UP * .15), run_time=.6); self.play(FadeIn(s), run_time=.4)
         self.until(w("e1", "obvious", d=-.6)); self.play(FadeOut(t), FadeOut(s), run_time=.3)
-        rv = River(-3.4, -3.1, 3.1, seed=3, w=.36); q3 = VGroup(*[Rectangle(width=1.7, height=2.2 * a, stroke_width=0, fill_color=BG, fill_opacity=.36).move_to([-3.4, .05, 0]) for a in (1.25, 1.1, 1, .88, .75)], label("?", -3.4, -.2, 72, GOLD)); ry = VGroup(*[CubicBezier(A(-6.3, -2.5 + 1.1 * j), A(-5.3, -2.4 + 1.1 * j), A(-5.0, .55 - .3 * j), A(-3.95, .45 - .3 * j), stroke_color="#FFF6DA", stroke_width=6, stroke_opacity=.75) for j in range(3)])
+        rv = River(-3.4, -3.1, 3.1, seed=3, w=.36); q3 = VGroup(*[Rectangle(width=1.7, height=2.2 * a, stroke_width=0, fill_color=BG, fill_opacity=.36).move_to([-3.4, .05, 0]) for a in (1.25, 1.1, 1, .88, .75)], label("?", -3.4, -.2, 72, GOLD)); ry = VGroup(*[CubicBezier(A(-6.3, -2.5 + 1.1 * j), A(-5.3, -2.4 + 1.1 * j), A(-5.0, -.25 + .3 * j), A(-3.95, -.2 + .3 * j), stroke_color="#FFF6DA", stroke_width=6, stroke_opacity=.75) for j in range(3)])
         steps = VGroup(*[typed([a], -1.3, y, 42, 0, c)[0] for a, y, c in (("try the obvious thing", 1.1, INK), ("watch it break", 0, WRONG), ("repair it", -1.1, GOLD))]); self.play(FadeIn(rv), FadeIn(q3), run_time=.3); self.play(FadeIn(steps[0], shift=UP * .1), *[Create(r) for r in ry], run_time=.6)
         self.until(w("e1", "repairing", d=-.2)); self.play(FadeIn(steps[2], shift=UP * .1), pop(q3[-1], 1.4), run_time=.4); self.until(w("e1", "breaks", d=-.25)); self.play(FadeIn(steps[1], shift=UP * .1), ry[1].animate.set_stroke(WRONG, opacity=.25), run_time=.4)
         self.until(w("e1", "nothing", d=-.3)); self.play(ry[1].animate.set_stroke(GOLD, opacity=1), run_time=.3); self.play(FadeOut(q3), rv.to("bright", 1), run_time=.6)
-        self.until(w("e2") - .1); self.play(FadeOut(steps), FadeOut(rv), FadeOut(ry), run_time=.35); two = VGroup(two(SENT, 1.3)[:13], two([*SENT[:11], "bottle", "was"], -1.3, gold=(11,))[:13]); self.play(FadeIn(two), run_time=.5)
-        self.until(END - .45); self.play(FadeOut(two), run_time=.4); print("animations:", self.renderer.num_plays)
+        self.until(w("e2") - .1); self.play(FadeOut(steps), FadeOut(rv), FadeOut(ry), run_time=.35); both = VGroup(two(SENT, 1.3), two([*SENT[:11], "bottle", "was"], -1.3, (11,))); self.play(FadeIn(both), run_time=.5)
+        self.until(END - .45); self.play(FadeOut(both), run_time=.4); print("animations:", self.renderer.num_plays)

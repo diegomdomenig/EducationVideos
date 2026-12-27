@@ -16,7 +16,7 @@ class Was(TimedScene):
         self.until(w("a2", "asking", d=-.3)); self.play(pop(still[0], 1.06), pop(still[1], 1.06), pop(n1, 1.5), pop(n2, 1.5), run_time=.8)
 
         # ---- the grid once more, and its top row
-        self.until(w("b1") - .3); mid.clear_updaters(); R.bars.clear_updaters(); self.play(*[FadeOut(o) for o in self.mobjects], run_time=.4); C, gx, gy = .86, -2.15, 1.05; col = [gx + (j + .5) * 1.72 * C for j in range(5)]; W = CUP["weights"]
+        self.until(w("b1") - .3); mid.update().clear_updaters(); R.bars.update().clear_updaters(); self.play(*[FadeOut(o) for o in self.mobjects], run_time=.4); C, gx, gy = .86, -2.15, 1.05; col = [gx + (j + .5) * 1.72 * C for j in range(5)]; W = CUP["weights"]
         tops = VGroup(*[tile(s, x, gy + .42, INK, 26, .56) for s, x in zip(FIVE, col)]); side = VGroup(*[tile(s, gx - .95, gy - (i + .5) * .82, INK, 26, .56) for i, s in enumerate(FIVE)])
         cells = [VGroup(*[VGroup(Rectangle(width=1.72 * C, height=.82, stroke_width=1.2, stroke_color="#4A5268", fill_color=mixc(PANEL, "#FFF6DA", .04 + .86 * W[i][j]), fill_opacity=1), words(f"{100 * W[i][j]:.0f}%", 24, "#14161E" if W[i][j] > .45 else INK, "BOLD")).move_to([col[j], gy - (i + .5) * .82, 0]) for j in range(5)]) for i in range(5)]; G = VGroup(*cells); ask = label("who asks", gx - .95, gy + .33, 23, DIM); ill = tag()
         self.play(FadeIn(G), FadeIn(tops), FadeIn(side), FadeIn(ask), FadeIn(ill), run_time=.5); hot = SurroundingRectangle(cells[4], color=GOLD, buff=.03, stroke_width=4); self.play(Create(hot), *[c.animate.set_opacity(.25) for c in cells[:4]], *[q.animate.set_opacity(.25) for q in side[:4]], run_time=.3)
@@ -29,6 +29,7 @@ class Was(TimedScene):
         right = VGroup(*[beam(col[0], col[j], by, .10 + .75 * W[0][j], lift=.35 + .16 * j) for j in range(1, 5)]); self.until(w("b3", "nothing", d=-.1))
         for j in range(4): self.play(Create(right[j][1]), pop(tops[j + 1], 1.15), run_time=.6)
         [self.remove(b[1]) for b in right]; self.add(right); self.until(w("b4", "finished", d=-.2)); self.play(LaggedStart(*[pop(t, 1.12) for t in tops], lag_ratio=.3), run_time=1.2)
+        for d in (0, .95): self.until(T["b5"] + d); self.play(*[ShowPassingFlash(b[1].copy().set_stroke(GOLD, 7, 1), time_width=.5) for b in right], run_time=.85)
         # and if the next word is the thing to guess?
         self.until(w("b5", "guess", d=-.35)); hide = VGroup(*[tile("?", col[j], gy + .42, GOLD, 26, .56, tops[j].width) for j in range(1, 5)]); self.play(LaggedStart(*[AnimationGroup(FadeOut(tops[j], shift=UP * .15), FadeIn(hide[j - 1], shift=UP * .15)) for j in range(1, 5)], lag_ratio=.2), run_time=.8); self.play(right.animate.set_stroke(opacity=.15), run_time=.15); self.play(right.animate.set_stroke(opacity=.8), run_time=.15)
         self.until(T["b5"] + 4.1); self.play(*[FadeOut(o) for o in self.mobjects], run_time=.4); self.play(FadeIn(label("Next", 0, .65, 27, DIM)), FadeIn(label("No Peeking", 0, -.25, 58, INK)), run_time=.5); self.until(END - .5); self.play(*[FadeOut(o) for o in self.mobjects], run_time=.45); print("animations:", self.renderer.num_plays)

@@ -49,6 +49,11 @@ def strip(ws, y, size=23, gap=.09, x=None, gold=(), h=.54, empty=1.0):
     return g.shift(RIGHT * ((-cx + gap) / 2 if x is None else x))
 
 
+def two(ws, y, gold=(), empty=None):
+    """The whole sentence, large, on two lines; empty adds a tile of that width for the guess."""
+    return VGroup(*strip(ws[:6], y + .42, 36, .12, h=.76), *strip([*ws[6:], *([""] if empty else [])], y - .50, 36, .12, gold=[k - 6 for k in gold], h=.76, empty=empty or 1))
+
+
 # ---- arrows
 def key(a, b, color=TEAL, width=8, tip=.26, opacity=1.):
     a, b = np.array(a, float), np.array(b, float); d = b - a; L = np.linalg.norm(d)

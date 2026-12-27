@@ -8,19 +8,19 @@ MUSIC = [(0, .3), (15, .5), (30, .5), (46, .7), (52, .95), (60, .8), (72, .4)]
 
 class Hops(TimedScene):
     def construct(self):
-        w = cues("s08_hops", T); R = Relay(); m, N = R.m, R.names; m.set(shell=0., water=0.); tg = tag("illustration: one possible route"); S = strip(SENT, 0, 24, gold=(12,)); self.add(m); self.play(FadeIn(S), run_time=.45)
-        self.until(w("a1", "know", d=-.3)); q = label("?", S[12].get_x(), .55, 40, GOLD); self.play(FadeIn(q, shift=UP * .1), run_time=.35); self.until(w("a2", "first", d=-.2)); q2 = label("getting fuller?", S[8].get_x(), .55, 25, VIOLET); self.play(FadeIn(q2, shift=UP * .1), run_time=.35)
+        w = cues("s08_hops", T); R = Relay(); m, N = R.m, R.names; m.set(shell=0., water=0.); tg = tag("illustration: one possible route"); S = two(SENT, .3, (12,)); self.add(m); self.play(FadeIn(S), run_time=.45)
+        self.until(w("a1", "know", d=-.3)); q = label("?", S[12].get_x(), -1.35, 60, GOLD); self.play(FadeIn(q, shift=UP * .1), run_time=.35); self.until(w("a2", "first", d=-.2)); q2 = label("getting fuller?", S[8].get_x(), -1.25, 34, VIOLET); self.play(FadeIn(q2, shift=UP * .1), run_time=.35)
         self.until(w("a3") - .1); self.play(FadeOut(q), FadeOut(q2), *[FadeOut(S[k]) for k in range(13) if k not in R.ROUTE], run_time=.35); self.play(*[AnimationGroup(FadeOut(S[k], target_position=N[k]), FadeIn(N[k], target_position=S[k])) for k in R.ROUTE], m.to("water", 1), run_time=.8); self.play(FadeIn(tg), run_time=.2)
         self.until(w("a4", "stack", d=-.4)); self.play(m.to("shell", 1), run_time=.7); self.play(LaggedStart(*[FadeIn(b) for b in R.blocks], lag_ratio=.4), run_time=.8)
-        self.until(w("a4", "tables", d=-.3)); tb = VGroup(*[VGroup(*[VGroup(*[Rectangle(width=.13, height=.10, stroke_width=1, stroke_color=c, fill_color=mixc(PANEL, c, f), fill_opacity=1).move_to([-6.42 + .47 * j + .14 * a, b.get_y() - .42 - .11 * r, 0]) for a in range(2) for r, f in enumerate(np.random.default_rng(9 * n + 3 * j + a).uniform(.1, .9, 3))]) for j, c in enumerate((ORANGE, TEAL, VIOLET))]) for n, b in enumerate(R.blocks)]); self.play(LaggedStart(*[FadeIn(t) for t in tb], lag_ratio=.3), run_time=.8)
+        self.until(w("a4", "tables", d=-.3)); tb = VGroup(*[VGroup(*[VGroup(*[Rectangle(width=.21, height=.17, stroke_width=1.2, stroke_color=c, fill_color=mixc(PANEL, c, f), fill_opacity=1).move_to([-6.61 + .55 * j + .22 * a, b.get_y() - .44 - .18 * r, 0]) for a in range(2) for r, f in enumerate(np.random.default_rng(9 * n + 3 * j + a).uniform(.1, .9, 3))]) for j, c in enumerate((ORANGE, TEAL, VIOLET))]) for n, b in enumerate(R.blocks)]); self.play(LaggedStart(*[FadeIn(t) for t in tb], lag_ratio=.3), run_time=.8)
 
         # ---- block 1
         self.until(w("b1", "one", d=-.2)); self.play(m.to("att1", 1), run_time=.4); b68, b35, b812, b23 = R.beam(6, 8, 1), R.beam(3, 5, 1), R.middle(), R.beam(11, 12, 3); self.until(w("b1", "looks", d=-.1)); self.play(Create(b68), pop(N[8], 1.25), run_time=.9)
-        self.until(w("b1", "into", d=-.2)); self.play(pop(N[6], 1.35), run_time=.6); n1 = R.light(6, R.base(1)); self.play(FadeIn(n1), run_time=.2); self.play(R.go(n1, R.arc(6, 8, 1), .9)); self.until(w("b2", "into", d=-.1)); fu = label("filling", *(R.at(8, R.base(1) + .95) + A(.55, .0))[:2], 21, VIOLET); self.play(R.go(n1, R.rise(8, R.base(1), R.base(1) + 1.6), .7), run_time=.7)
+        self.until(w("b1", "into", d=-.2)); self.play(pop(N[6], 1.35), run_time=.6); n1 = R.light(6, R.base(1)); self.play(FadeIn(n1), run_time=.2); self.play(R.go(n1, R.arc(6, 8, 1), .9)); self.until(w("b2", "into", d=-.1)); fu = label("filling", *(R.at(8, R.base(1) + 1.6) + A(.72, -.08))[:2], 23, VIOLET); fu = VGroup(BackgroundRectangle(fu, color=BG, fill_opacity=.85, buff=.07), fu); self.play(FadeIn(fu, run_time=.5), R.go(n1, R.rise(8, R.base(1), R.base(1) + 1.6), .7), run_time=.7)
         self.until(w("b3", "bottle", d=-.4)); self.play(Create(b35), pop(N[5], 1.25), run_time=.5); n2 = R.light(3, R.base(1)); self.add(n2); self.play(R.go(n2, R.arc(3, 5, 1), .7), pop(N[3], 1.3)); self.play(R.go(n2, R.rise(5, R.base(1), R.base(1) + 1.6), .5))
 
         # ---- block 2
-        self.until(w("c1", "later", d=-.3)); self.play(m.to("att2", 1), m.to("att1", .25), R.go(n1, R.rise(8, R.base(1) + 1.6, R.base(2)), .9), R.go(n2, R.rise(5, R.base(1) + 1.6, R.base(2)), .9), run_time=.9)
+        self.until(w("c1", "later", d=-.3)); self.play(FadeOut(fu), m.to("att2", 1), m.to("att1", .25), R.go(n1, R.rise(8, R.base(1) + 1.6, R.base(2)), .9), R.go(n2, R.rise(5, R.base(1) + 1.6, R.base(2)), .9), run_time=.9)
         mid = R.beam(8, 11, 2); self.until(w("c1", "looks", d=-.2)); self.play(Create(mid), pop(N[11], 1.25), run_time=.9); g = n1.copy(); self.add(g); self.until(w("c1", "hand", d=-.6)); self.play(R.go(g, R.arc(8, 11, 2), 1.0))
         self.until(w("c2", "same", d=-.2)); self.play(m.to("att2", .3), run_time=.35); self.play(m.to("att2", 1), run_time=.35); self.until(w("c2", "time", d=-.2)); self.play(R.go(g, R.rise(11, R.base(2), R.base(3)), 1.0))
         # ---- block 3
@@ -40,4 +40,4 @@ class Hops(TimedScene):
         self.until(w("e3", "decides", d=-.2)); self.play(R.src.animate(rate_func=smooth).set_value(8), R.empty.animate.set_value(.12), FadeOut(bo), FadeIn(N[11]), run_time=.9); self.play(R.full.animate.set_value(.85), run_time=.5)
         self.until(w("f1", "invention", d=-.4)); self.play(tg.animate.set_color(GOLD), run_time=.4)
         self.until(w("f2", "messier", d=-.9)); rng = np.random.default_rng(12); mess = VGroup(*[R.beam(int(i), int(j), int(n), 3) for i, j, n in ((0, 5, 1), (2, 8, 1), (1, 6, 1), (3, 8, 2), (2, 6, 2), (5, 12, 2), (6, 11, 3), (3, 12, 3), (8, 12, 3), (5, 8, 3))]); self.play(LaggedStart(*[Create(b) for b in mess], lag_ratio=.12), run_time=1.3)
-        self.until(END - .5); mid.clear_updaters(); R.bars.clear_updaters(); self.play(*[FadeOut(o) for o in self.mobjects], run_time=.45); print("animations:", self.renderer.num_plays)
+        self.until(END - .5); mid.update().clear_updaters(); R.bars.update().clear_updaters(); self.play(*[FadeOut(o) for o in self.mobjects], run_time=.45); print("animations:", self.renderer.num_plays)

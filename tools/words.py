@@ -13,9 +13,10 @@ row = lambda word, start, end: (word.strip(), round(float(start) - .25, 3), roun
 
 if MLX.exists():
     if pathlib.Path(sys.prefix).name != ".venv-mlx": os.execv(MLX, [str(MLX), __file__, *sys.argv[1:]])
-    import fcntl, mlx_whisper
+    import fcntl, mlx.core, mlx_whisper
     from mlx_whisper.audio import load_audio
     (ROOT / "media/.queue").mkdir(parents=True, exist_ok=True); turn = open(ROOT / "media/.queue/gpu", "a"); fcntl.flock(turn, fcntl.LOCK_EX)
+    mlx.core.set_cache_limit(128 * 2 ** 20)          # it would keep several GB of used memory otherwise, more than half of this computer's
     for f in files:
         r = mlx_whisper.transcribe(pad(load_audio(f)), path_or_hf_repo=f"mlx-community/whisper-{'small' if careful else 'base'}.en-mlx", word_timestamps=True, condition_on_previous_text=False, language="en", verbose=None)
         out[f] = [row(w["word"], w["start"], w["end"]) for s in r["segments"] for w in s["words"]]

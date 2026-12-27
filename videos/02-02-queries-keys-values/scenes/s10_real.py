@@ -11,7 +11,7 @@ SB = [*SENT[:11], "bottle", "was"]; pc = lambda p: f"{100 * p:.1f}%"
 class Real(TimedScene):
     def construct(self):
         w = cues("s10_real", T); tg = tag("GPT-2 small, 2019"); X = (-1.6, 1.6); fl, sc = -2.55, 19.
-        top = strip(SENT, 2.2, 23, gold=(11,)); self.play(FadeIn(tg), run_time=.3); self.until(w("a2", "gpt", d=-.3)); self.play(LaggedStart(*[FadeIn(t, shift=UP * .12) for t in top], lag_ratio=.12), run_time=1.3); self.until(w("a2", "cup", d=-.2)); self.play(pop(top[11], 1.25), run_time=.7)
+        top = strip(SENT, 2.2, 23, gold=(11,)); self.play(FadeIn(tg), run_time=.3); self.play(LaggedStart(*[FadeIn(t, shift=UP * .12) for t in top], lag_ratio=.25), run_time=2.2); self.until(w("a2", "cup", d=-.2)); self.play(pop(top[11], 1.25), run_time=.7)
         v = [ValueTracker(0.), ValueTracker(0.)]; bars = redraw(lambda: posts([a.get_value() for a in v], X, fl, sc, 1.5)); nm = VGroup(*[label(s, x, fl - .48, 34, INK) for s, x in zip(("full", "empty"), X)]); base = Line(A(-3.1, fl), A(3.1, fl), stroke_width=2, color=DIM)
         num_ = redraw(lambda: VGroup(*[label(pc(a.get_value()), x, fl + sc * a.get_value() + .22, 34, INK, "BOLD") if a.get_value() > .004 else VGroup() for a, x in zip(v, X)])); self.add(bars, num_); self.play(FadeIn(nm), Create(base), run_time=.4)
         c, b = MAIN["cup"], MAIN["bottle"]; self.until(w("b1", "12", d=-.5)); self.play(v[0].animate.set_value(c["full"]), run_time=.8); self.until(w("b1", "8", d=-.5)); self.play(v[1].animate.set_value(c["empty"]), run_time=.8)
@@ -36,7 +36,7 @@ class Real(TimedScene):
         self.play(FadeIn(cs), FadeIn(t1), FadeIn(ct), run_time=.4); L = look(); pct = lambda s, k, p: label(f"{100 * p:.0f}%", at_(s, k), y - .78, 32, INK)
         self.until(w("e2", "gives", d=-.4)); self.play(Create(L[0]), run_time=.8); p1 = pct(cs, 8, rc[8]); self.play(FadeIn(p1), pop(cs[8], 1.2), run_time=.5); self.until(w("e2", "itself", d=-.5)); p2 = pct(cs, 11, rc[11]); self.play(Create(L[1]), FadeIn(p2), run_time=.5); self.remove(*L, L); LB = redraw(look); self.add(LB)
         self.until(w("e3", "bottle", d=-.25)); self.play(*[ReplacementTransform(cs[k], bs[k]) for k in range(13) if k != 11], FadeOut(cs[11], shift=UP * .3), FadeIn(bs[11], shift=UP * .3), FadeOut(p1), FadeOut(p2), run_time=.45)
-        self.until(w("e3", "swings", d=-.35)); self.play(f.animate(rate_func=smooth).set_value(1), run_time=1.1); q1, q2 = pct(bs, 5, rb[5]), pct(bs, 11, rb[11]); self.play(FadeIn(q1), FadeIn(q2), pop(bs[5], 1.2), run_time=.5); LB.clear_updaters()
+        self.until(w("e3", "swings", d=-.35)); self.play(f.animate(rate_func=smooth).set_value(1), run_time=1.1); q1, q2 = pct(bs, 5, rb[5]), pct(bs, 11, rb[11]); self.play(FadeIn(q1), FadeIn(q2), pop(bs[5], 1.2), run_time=.5); LB.update().clear_updaters()
 
         # ---- and one in block 5
         self.until(w("f1", "block", d=-.2)); t5 = tag("GPT-2 small, block 5, one of 12 pieces"); self.play(FadeOut(LB), FadeOut(q1), FadeOut(q2), FadeOut(t1), FadeIn(t5), bs[11][0].animate.set_stroke(INK), bs[11][1].animate.set_color(INK), bs[12][0].animate.set_stroke(GOLD), bs[12][1].animate.set_color(GOLD), run_time=.45)

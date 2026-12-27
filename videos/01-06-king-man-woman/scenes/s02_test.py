@@ -30,7 +30,7 @@ class Test(Spoken):
 
         # ---- the figure
         self.until(T["c1"] - .1); self.play(*[FadeOut(o) for o in (cols, big, z)], run_time=.35); pg = sheet(7.4, 4.9).move_to([-2.4, .25, 0]); W = "#3B5B8C"; Z = lambda x, y: [x - 2.4, y + .25, 0]
-        fig = VGroup(*[arr(Z(*p), Z(*q), W, 9, .34) for p, q in (((-2.2, .55), (-.75, 1.4)), ((-.15, -.05), (1.3, .8)), ((-1.9, -1.7), (-.45, -.85)))], *[ink(s, *Z(x, y)[:2], 25, "SEMIBOLD") for s, x, y in (("MAN", -2.55, .1), ("WOMAN", -.55, 1.6), ("UNCLE", -.35, -.5), ("AUNT", 1.75, .95), ("KING", -2.25, -2.15), ("QUEEN", .05, -.5))]); fig[8].move_to(Z(.2, -1.0)); fig[5].move_to(Z(-.7, -.3)); src = cite("redrawn from Figure 2, p. 749"); self.play(FadeIn(pg, shift=UP * .3), FadeIn(src), run_time=.5); self.play(*[GrowArrow(a) for a in fig[:3]], *[FadeIn(t) for t in fig[3:]], run_time=.9)
+        fig = VGroup(*[arr(Z(*p), Z(*q), W, 9, .34) for p, q in (((-2.2, .55), (-.75, 1.4)), ((-.15, -.05), (1.3, .8)), ((-1.9, -1.7), (-.45, -.85)))], *[ink(s, *Z(x, y)[:2], 25, "SEMIBOLD") for s, x, y in (("MAN", -2.55, .1), ("WOMAN", -.55, 1.6), ("UNCLE", -.35, -.5), ("AUNT", 1.75, .95), ("KING", -2.25, -2.15), ("QUEEN", .05, -.5))]); fig[8].move_to(Z(.45, -.95)); fig[5].move_to(Z(-.7, -.3)); src = cite("redrawn from Figure 2, p. 749"); self.play(FadeIn(pg, shift=UP * .3), FadeIn(src), run_time=.5); self.play(*[GrowArrow(a) for a in fig[:3]], *[FadeIn(t) for t in fig[3:]], run_time=.9)
         self.on("c1", "scale", d=-.3); no = VGroup(label("no scale,", 4.1, .55, 40, WRONG), label("no numbers", 4.1, -.05, 40, WRONG)); self.play(Write(no[0]), run_time=.5); self.play(Write(no[1]), run_time=.6)
 
         # ---- what has a number
@@ -43,5 +43,5 @@ class Test(Spoken):
 
         # ---- question 1
         self.until(T["d2"] - .15); self.play(*[FadeOut(o) for o in (*I, *V, box, s1, s2, src)], run_time=.35); q = question(1, "What was actually measured?", .1, 58); self.play(ask(q)); self.until(T["d3"] + .2)
-        self.play(q.animate.scale(.6).move_to([0, 2.7, 0]), run_time=.5); e = VGroup(label("king − man + woman", -1.6, -.15, 46), arr([1.45, 0], [2.5, 0], DIM, 6), label("?", 3.3, -.22, 64, GOLD, "BOLD")); self.play(FadeIn(e, shift=UP * .1), run_time=.5)
+        self.play(q.animate.scale(.6).move_to([0, 2.7, 0]), run_time=.5); e = VGroup(label("king − man + woman", -2.1, -.15, 46), arr([1.45, 0], [2.5, 0], DIM, 6), label("?", 3.3, -.22, 64, GOLD, "BOLD")); self.play(FadeIn(e, shift=UP * .1), run_time=.5)
         self.until(END - .4); self.play(FadeOut(q), FadeOut(e), run_time=.4); print("animations:", self.renderer.num_plays)

@@ -21,7 +21,7 @@ class Change(TimedScene):
         self.until(w("b2", "arrow", d=-.1)); self.play(FadeOut(ql), run_time=.15); self.play(a.animate(rate_func=smooth).set_value(1), run_time=2.0); ql = label("query", *(P.at((2, 1)) + A(.0, .36))[:2], 26, ORANGE); self.play(FadeIn(ql), run_time=.3)
         self.until(w("c1", "score", d=-.3)); s4, s2 = label("score 4", X[0], -.22, 23, GOLD), label("score 2", X[2], -.22, 23, SOFT); self.play(FadeIn(s4), FadeIn(s2), run_time=.35)
         self.until(w("c1", "84", d=-.2)); rg = SurroundingRectangle(pc[0], color=GOLD, buff=.08, corner_radius=.08, stroke_width=3); self.play(FadeOut(s4), FadeOut(s2), Create(rg), run_time=.4)
-        self.until(w("c2", "values", d=-.3)); self.play(FadeOut(rg), pop(vp[0], 1.2), pop(vp[2], 1.2), run_time=.6); fan.clear_updaters(); go = []
+        self.until(w("c2", "values", d=-.3)); self.play(FadeOut(rg), pop(vp[0], 1.2), pop(vp[2], 1.2), run_time=.6); fan.update().clear_updaters(); go = []
         for j, big in ((0, .34), (2, .15)): c = fan[j][1].copy().reverse_points(); b = block(*c.get_start()[:2], big); self.add(b); go.append(MoveAlongPath(b, c, rate_func=smooth))
         self.until(w("c2", "mixed", d=-.3)); self.play(*go, run_time=1.3)
         # ---- two answers, mirror images
@@ -35,12 +35,12 @@ class Change(TimedScene):
         self.play(FadeIn(hold[1]), run_time=.45); self.until(T["d1"] - 1.1); self.play(FadeIn(hold[0]), run_time=.45)
         # the planted news flows down into both answers
         self.until(w("d1", "plant", d=-.3)); self.play(FadeIn(src), run_time=.4)
-        def pour(n, t):
+        def pour(n, t, extra=()):
             ds, mv = VGroup(), []
             for x, (f, e) in ((-3.3, CUP["out"][4]), (3.3, BOT["out"][4])):
                 for g, bx, share in ((src[0], x - .75, f), (src[1], x + .75, e)):
                     for i in range(max(1, round(n * share))): b = Square(.17, stroke_width=0, fill_color=VIOLET, fill_opacity=.95).round_corners(.04); p = CubicBezier(g[1].get_center(), g[1].get_center() + DOWN * 1.0, A(bx, 2.4), A(bx, -1.2 + 3.4 * share)); b.move_to(p.get_start()); ds.add(b); mv.append(Succession(Wait(.11 * i + .01), MoveAlongPath(b, p, run_time=.9, rate_func=smooth), FadeOut(b, run_time=.12)))
-            self.play(AnimationGroup(*mv), run_time=t); self.remove(ds, *ds)
-        self.until(w("d1", "bottle", d=-.4)); pour(9, 2.1); self.until(w("d2", "never", d=-.2)); same = label("never changed", 0, 2.65, 28, SOFT); self.play(FadeIn(same), pop(src[0][1], 1.6), pop(src[1][1], 1.6), run_time=.6); pour(6, 1.6)
-        self.until(w("d3", "one", d=-.45)); u = ValueTracker(0); one = redraw(turn); self.play(FadeOut(hold), FadeOut(src), FadeOut(same), FadeIn(one), run_time=.4); self.play(u.animate(rate_func=smooth).set_value(1), run_time=1.0); self.until(w("d3", "came", d=-.3)); self.play(u.animate(rate_func=smooth).set_value(0), run_time=1.0); self.play(u.animate(rate_func=smooth).set_value(1), run_time=1.0); one.clear_updaters()
+            self.play(AnimationGroup(*mv), *extra, run_time=t); self.remove(ds, *ds)
+        bars, nums = [q for h in hold for q in h[1]], VGroup(*[h[k] for h in hold for k in (4, 5)]); self.play(*[q.animate.stretch(.02, 1, about_edge=DOWN) for q in bars], FadeOut(nums), run_time=.4); pour(9, 2.3, [q.animate(rate_func=lambda t: ease(.3, 1, t)).stretch(50, 1, about_edge=DOWN) for q in bars]); self.play(FadeIn(nums), run_time=.3); self.until(w("d2", "never", d=-.2)); same = label("never changed", 0, 2.65, 28, SOFT); self.play(FadeIn(same), pop(src[0][1], 1.6), pop(src[1][1], 1.6), run_time=.6); pour(6, 1.6)
+        self.until(w("d3", "one", d=-.45)); u = ValueTracker(0); one = redraw(turn); self.play(FadeOut(hold), FadeOut(src), FadeOut(same), FadeIn(one), run_time=.4); self.play(u.animate(rate_func=smooth).set_value(1), run_time=1.0); self.until(w("d3", "came", d=-.3)); self.play(u.animate(rate_func=smooth).set_value(0), run_time=1.0); self.play(u.animate(rate_func=smooth).set_value(1), run_time=1.0); one.update().clear_updaters()
         self.until(END - .45); self.play(*[FadeOut(o) for o in self.mobjects], run_time=.4); print("animations:", self.renderer.num_plays)

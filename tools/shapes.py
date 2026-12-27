@@ -15,22 +15,22 @@ def walk():
     import os
     from manim import Scene
     from manim.mobject.text.text_mobject import MarkupText, Text
-    seen = set()
+    now = []      # the texts asked for at the frame being looked at
     for c in (Text, MarkupText):
-        def noted(self, *a, _was=c._text2svg, **k): name = _was(self, *a, **k); seen.add(str(name)); return name
+        def noted(self, *a, _was=c._text2svg, **k): name = _was(self, *a, **k); now.append(str(name)); return name
         c._text2svg = noted
     normal = Scene.play_internal
 
     def play_internal(self, skip_rendering=False):
         if self.stop_condition is not None or os.environ.get("FULL_WALK"): return normal(self, skip_rendering)
         self.duration = self.get_run_time(self.animations); self.time_progression = self._get_animation_time_progression(self.animations, self.duration); times = list(self.time_progression); self.time_progression.close()
-        n, last, busy, i, clock = len(times), -1, False, 0, [self.renderer.time]; at = lambda k: setattr(self.renderer, "time", clock[k])
+        n, last, busy, i, clock = len(times), -1, False, 0, [self.renderer.time]; at = lambda k: setattr(self.renderer, "time", clock[k]); now.clear()
         for _ in times: clock.append(clock[-1] + 1 * (1 / self.camera.frame_rate))        # added up step by step, as Manim does: a rounding difference can shift a wait by a frame
 
         def again(k): self.last_t = times[k]; at(k); self.update_to_time(times[k])        # look at a frame without letting time pass
         while i < n:
-            before = len(seen); at(i); self.update_to_time(times[i])
-            if len(seen) > before and i > 0 and not busy:
+            before = list(now); now.clear(); at(i); self.update_to_time(times[i])
+            if now != before and i > 0 and not busy:                                       # also when every text was seen earlier: a counter can run back over old values
                 busy = True
                 if i - last > 1: [again(k) for k in range(last + 1, i)]; again(i)
             last = i; i = n if i == n - 1 else min(i + (1 if busy else STEP), n - 1)
@@ -41,6 +41,23 @@ def walk():
 
 
 def missing(*a, **k): raise SystemExit(f"TEXT SHAPE MISSING, nothing drawn: {[x for x in a if isinstance(x, str)][-1][:80]!r}")
+
+
+def lenient():
+    """For drafts. They run at 10 frames a second and the shapes were collected at 30, so a counter can land on a value nobody collected.
+    Such a text borrows the shapes of the last text of the same length. Final renders never do this: they stop."""
+    import os, shutil
+    from manim.mobject.text.text_mobject import MarkupText, Text
+    last = {}; current = []; size = lambda m: len("".join(m.text.split()))
+    for c in (Text, MarkupText):
+        def noted(self, *a, _was=c._text2svg, **k): current[:] = [self]; name = _was(self, *a, **k); last[size(self)] = str(name); return name
+        c._text2svg = noted
+
+    def borrow(*a, **k):
+        near = last.get(size(current[0])) if current else None; target = next((x for x in a if isinstance(x, (str, os.PathLike)) and str(x).endswith(".svg")), None)
+        if not near or not target: return missing(*a, **k)
+        print(f"draft: borrowed a shape for {current[0].text!r}"); shutil.copyfile(near, target); return str(target)
+    return borrow
 
 
 if __name__ == "__main__":
@@ -54,5 +71,6 @@ if __name__ == "__main__":
         sys.argv = ["manim", "render", "--dry_run", "-r", "1920,1080", "--fps", fps, "--disable_caching", "-v", "ERROR", "--progress_bar", "none", "--media_dir", folder, scene, cls]
     else:
         import manimpango, manim.mobject.text.text_mobject as t, manim.utils.tex_file_writing as x
-        manimpango.text2svg = missing; t.MarkupUtils.text2svg = missing; x.compile_tex = missing
+        text = lenient() if sys.argv[sys.argv.index("--fps") + 1:][:1] == ["10"] else missing
+        manimpango.text2svg = text; t.MarkupUtils.text2svg = text; x.compile_tex = missing
     main()

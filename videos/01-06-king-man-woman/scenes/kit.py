@@ -51,10 +51,10 @@ class Sky(ImageMobject):
         if L > .004:
             a = .05 * np.sin(self.scene.renderer.time * .35); x, z = self.P[:, 0] * np.cos(a) + self.P[:, 2] * np.sin(a), -self.P[:, 0] * np.sin(a) + self.P[:, 2] * np.cos(a); f = 40 / (40 - z); q = np.column_stack([x * f, self.P[:, 1] * f])
             if D > .004:
-                lum = (self.mag * np.clip(.75 + z * .09, .3, 1.4) * D)[:, None] * rgb("#C9D0E2"); c = np.column_stack([self.W / 2 + q[:, 0] * self.px, self.H / 2 - q[:, 1] * self.px]); i = np.floor(c).astype(int)
-                for u in range(-1, 3):
-                    for v in range(-1, 3):
-                        X, Y = i[:, 0] + u, i[:, 1] + v; ok = (X >= 0) & (X < self.W) & (Y >= 0) & (Y < self.H); d = (X + .5 - c[:, 0]) ** 2 + (Y + .5 - c[:, 1]) ** 2; np.add.at(buf, (Y[ok], X[ok]), (lum * np.exp(-d / .55)[:, None])[ok])
+                lum = (self.mag * np.clip(.75 + z * .09, .3, 1.4) * D)[:, None] * rgb("#C9D0E2"); c = np.column_stack([self.W / 2 + q[:, 0] * self.px, self.H / 2 - q[:, 1] * self.px]); i = np.floor(c).astype(int); r = max(1., 1.8 * s); n = 1 if r < 1.3 else 3      # stars stay as large on the screen at any resolution
+                for u in range(-n, n + 2):
+                    for v in range(-n, n + 2):
+                        X, Y = i[:, 0] + u, i[:, 1] + v; ok = (X >= 0) & (X < self.W) & (Y >= 0) & (Y < self.H); d = (X + .5 - c[:, 0]) ** 2 + (Y + .5 - c[:, 1]) ** 2; np.add.at(buf, (Y[ok], X[ok]), (lum * np.exp(-d / (.55 * r * r))[:, None])[ok])
                 k = 12; h, _, _ = np.histogram2d(4 - q[:, 1], q[:, 0], bins=[self.H // k, self.W // k], range=[[0, 8], [-config.frame_width / 2, config.frame_width / 2]])
                 g = blur(h.astype(np.float32), self.H / k / 13) * (.055 * D * (self.H // k) * (self.W // k) / 6000); big = zoom(g, (self.H / g.shape[0], self.W / g.shape[1]), order=1)[:self.H, :self.W]; buf[:big.shape[0], :big.shape[1]] += np.minimum(big, .16)[..., None] * rgb("#8E93AE")
             for w, t in self.s.items():
@@ -90,13 +90,13 @@ def ring(p, r=.24):
 class Thread(VGroup):
     """A gold thread from a (a function giving a point) to wherever its trackers bx, by point. k: how much of it is out."""
     def __init__(self, a, b, r=.24):
-        super().__init__(); self.a, self.r = a, r; self.bx, self.by, self.k = ValueTracker(b[0]), ValueTracker(b[1]), ValueTracker(0); self.add_updater(lambda m, dt=0: m.fresh()); self.fresh()
+        super().__init__(*[CubicBezier(ORIGIN, RIGHT * .01, RIGHT * .02, RIGHT * .03, stroke_color=GOLD, stroke_width=w, stroke_opacity=0) for w in (18, 10, 4.5)]); self.a, self.r = a, r; self.bx, self.by, self.k = ValueTracker(b[0]), ValueTracker(b[1]), ValueTracker(0); self.add_updater(lambda m, dt=0: m.fresh()); self.fresh()
 
     def fresh(self):
-        a = self.a(); b = A(self.bx.get_value(), self.by.get_value()); d = b - a; n = np.linalg.norm(d); k = self.k.get_value(); self.submobjects = []
-        if k < .01 or n < self.r + .12: return self
+        a = self.a(); b = A(self.bx.get_value(), self.by.get_value()); d = b - a; n = np.linalg.norm(d); k = self.k.get_value()       # always the same three curves: new ones would leave a ghost behind while they move
+        if k < .01 or n < self.r + .12: [c.set_stroke(opacity=0) for c in self]; return self
         u = d / n; p = a + u * self.r; q = p + (b - u * .14 - p) * k; side = A(-u[1], u[0]) * .06 * n
-        for w, o in ((18, .08), (10, .14), (4.5, 1)): self.add(CubicBezier(p, p + (q - p) / 3 + side, p + (q - p) * 2 / 3 + side, q, stroke_color=GOLD, stroke_width=w, stroke_opacity=o))
+        for c, o in zip(self, (.08, .14, 1)): c.set_points(np.array([p, p + (q - p) / 3 + side, p + (q - p) * 2 / 3 + side, q])).set_stroke(opacity=o)
         return self
 
     def to(self, p): return [self.bx.animate.set_value(p[0]), self.by.animate.set_value(p[1])]

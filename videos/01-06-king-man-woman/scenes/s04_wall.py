@@ -38,7 +38,7 @@ class Lamps(Spoken):
         self.until(T["d3"] - .1); self.play(*[FadeOut(o) for o in (ex, *cand, nt, hd2)], run_time=.35); s3 = cite("Linzen 2016, p. 16"); h = label("what came back, without the rule", 0, 2.1, 34); x0, L = -5.6, 11.2; parts = VGroup()
         for a, b, c in ((0, .93, "#DDE2EE"), (.93, .98, "#9AA6C8"), (.98, 1, "#4A5268")): parts.add(Rectangle(width=L * (b - a) - .05, height=1.1, stroke_width=0, fill_color=c, fill_opacity=1).move_to([x0 + L * (a + b) / 2, .55, 0]))
         t1, t2, t3 = label("93%  the starting word", x0 + L * .465, .43, 34, PENCIL), VGroup(label("5%  another word", 0, -.75, 27, "#B7C1DC"), label("from the question", 0, -1.17, 27, "#B7C1DC")), label("2%  anything else", 0, -2.1, 27, SOFT)
-        t2.shift(RIGHT * 2.9); t3.shift(RIGHT * 4.2); l2, l3 = (polyline([[x0 + L * u, -.06, 0], [x0 + L * u, y, 0], [xx, y, 0]], c, 2.5) for u, y, xx, c in ((.955, -.82, 4.3, "#B7C1DC"), (.99, -2.0, 5.42, SOFT)))
+        t2.shift(RIGHT * 2.65); t3.shift(RIGHT * 3.75); l2, l3 = (polyline([[x0 + L * u, -.06, 0], [x0 + L * u, y, 0], [xx, y, 0]], c, 2.5) for u, y, xx, c in ((.955, -.82, 4.3, "#B7C1DC"), (.99, -2.0, 5.42, SOFT)))
         bk = Rectangle(width=L, height=1.1, stroke_width=0, fill_color="#2A3040", fill_opacity=1).move_to([x0 + L / 2, .55, 0]); self.play(FadeIn(h), FadeIn(s3), FadeIn(bk), run_time=.4); self.on("d3", "same"); self.play(GrowFromEdge(parts[0], LEFT), run_time=1.0); self.play(FadeIn(t1), run_time=.3); self.on("d3", "98", d=-.4); self.play(FadeIn(parts[1]), Create(l2), FadeIn(t2), run_time=.5); self.play(FadeIn(parts[2]), Create(l3), FadeIn(t3), run_time=.5)
 
         # ---- question 2
