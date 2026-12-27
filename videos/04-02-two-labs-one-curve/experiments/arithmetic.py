@@ -10,6 +10,8 @@ print("Warm-up: %.2f billion tokens" % (3000 * 2 ** 19 / 1e9), "; whole planned 
 b, e = P["b"], P["e"]
 print("Tokens read by the best runs, long warm-up (billions):", [round(c / 6 / n / 1e9, 2) for c, n in zip(b["budget"], b["best_size"])][:6])
 print("Steps of half a million tokens for the best sizes of panel e:", [round(c / 6 / n / 2 ** 19) for c, n in zip(e["budget"], e["best_size"])][:6])
+print("Steps for the largest run of panel e: %.0f" % (e["budget"][-1] / 6 / e["best_size"][-1] / 2 ** 19), "; largest run of panel b: %.1f billion tokens" % (b["budget"][-1] / 6 / b["best_size"][-1] / 1e9))
+print("First dot counted in full (interpolated in Table 2): %.1f million" % np.exp(np.interp(np.log(P["a"]["best_size"][0] / 1e6), np.log([1.049, 1.741]), np.log([7.504, 9.810]))))
 a = dict(zip([f"{c:.1e}" for c in P["a"]["budget"]], P["a"]["best_size"])); e = dict(zip([f"{c:.1e}" for c in e["budget"]], e["best_size"]))
 for c in a: print("  budget", c, "best size in millions, first and last panel: %.1f  %.1f" % (a[c] / 1e6, e.get(c, np.nan) / 1e6))
 print("Chinchilla's budget lies %.0f times beyond the last dot" % (target / 2.56e19))

@@ -77,7 +77,15 @@ class Painted(ImageMobject):
         c = cairo.Context(s); c.set_line_cap(cairo.LINE_CAP_ROUND); c.set_line_join(cairo.LINE_JOIN_ROUND); c.translate(self.W / 2, self.H / 2); c.scale(self.px, -self.px); self.fn(self, c, v); s.flush()
         a = np.ndarray((self.H, self.W, 4), np.uint8, s.get_data(), strides=(s.get_stride(), 4, 1)); out = np.empty_like(a)
         def part(i): q = a[i:i + 40].astype(np.float32); al = q[..., 3:]; out[i:i + 40, :, :3] = np.clip(q[..., 2::-1] / np.maximum(al, 1) * 255, 0, 255); out[i:i + 40, :, 3:] = al
-        list(TEAM.map(part, range(0, self.H, 40))); self.pixel_array = out; return self
+        list(TEAM.map(part, range(0, self.H, 40))); self.base = out; return self.show()
+    # FadeIn and FadeOut work through k, because a repainted picture would forget a fade written into its pixels
+    k = 1.
+    def show(self):
+        if self.k > .999: self.pixel_array = self.base; return self
+        self.pixel_array = self.base.copy(); self.pixel_array[..., 3] = (self.base[..., 3] * max(0., self.k)).astype(np.uint8); return self
+    def set_opacity(self, alpha, family=True): self.k = float(alpha); return self.show()
+    def fade(self, darkness=.5, family=True): return self.set_opacity(1 - darkness)
+    def interpolate_color(self, m1, m2, alpha): self.k = m1.k + (m2.k - m1.k) * alpha; return self.show()
 
 
 # ---------------------------------------------------------------- the slab
@@ -126,7 +134,7 @@ class Map:
         for n in range(lo, hi + 1):
             t = typed([say[n]], 0, 0, size, color=SOFT)[0]; t.n = n
             def put(m):
-                y = self.Y(m.n, {k: P_[k] for k in ("x0", "x1", "y0", "y1")}); m.move_to([self.box[0] - .16, y, 0], aligned_edge=RIGHT); m.set_opacity(1. if self.box[1] - .05 < y < self.box[3] + .05 else 0.)
+                y = self.Y(m.n, {k: P_[k] for k in ("x0", "x1", "y0", "y1")}); m.move_to([self.box[0] - .16, y, 0], aligned_edge=RIGHT); s = self.box[1] - .05 < y < self.box[3] + .05; s == getattr(m, "seen", True) or m.set_opacity(float(s)); m.seen = s        # touched only when it enters or leaves, so that fades survive
             t.add_updater(put); put(t); g.add(t)
         return g
     def frame(self): b = self.box; return VGroup(label("budget: every gridline is ten times more", (b[0] + b[2]) / 2, b[1] - .42, 24, SOFT), typed(["best model size"], b[0], b[3] + .22, 24, color=SOFT)[0])
@@ -169,3 +177,9 @@ def suspect(c, kind, x, y, s=1., lit=1., t=0., turn=0.):
 def cone(c, x, y0, y1, w, a):
     """Light from a lamp above."""
     g = cairo.LinearGradient(0, y1, 0, y0); g.add_color_stop_rgba(0, 1, .97, .86, .20 * a); g.add_color_stop_rgba(1, 1, .97, .86, .015 * a); c.set_source(g); c.move_to(x - .18, y1); c.line_to(x + .18, y1); c.line_to(x + w, y0); c.line_to(x - w, y0); c.close_path(); c.fill(); glow(c, x, y1, .35, GOLD, .9 * a); disc(c, x, y1, .08, INK, a)
+
+
+# ---------------------------------------------------------------- what the word table hides: Porian et al., Table 2, millions of parameters with and without the output table
+FULL = np.log10([5.173, 7.504, 9.810, 15.60, 22.49, 28.67, 37.06, 57.38, 84.79, 108.5, 149.0, 220.9, 347.1, 455.3, 612.0, 901.7]) + 6; PART = np.log10([.331, 1.049, 1.741, 4.301, 7.963, 12.53, 17.69, 33.18, 55.74, 76.19, 113.5, 178.9, 295.4, 398.8, 545.8, 825.9]) + 6
+hidden = lambda n: np.interp(n, PART, FULL) - n         # powers of ten that are missing from a size written down as 10^n; the same are missing from its bill
+def reading(s, x=-3.0, y=2.2, color=GOLD, size=58): return VGroup(label("slope", x - 1.3, y, 30, SOFT), label(s, x + .35, y, size, color, "BOLD"))
