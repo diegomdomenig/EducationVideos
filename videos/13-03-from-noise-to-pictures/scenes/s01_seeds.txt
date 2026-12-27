@@ -1,0 +1,4 @@
+a1 | Here are four thousand seeds, scattered over a hillside completely at random, and I'd like you to watch what happens when we let the wind blow.
+b1 | None of these seeds knew that there was going to be a spiral. Each one only felt the wind at the place where it was, and went along with it for a moment, and then felt it again.
+c1 | Many of the programs that make pictures work like this. They start with pure static, and a wind that a network has learned carries it along until it's a picture.
+d1 | There's something odd about that wind, though. You'd think that the better a network learns it, the better its pictures get. But a network that learned it perfectly would be no use at all, and you've just seen why, although I've kept one thing hidden.

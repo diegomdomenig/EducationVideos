@@ -1,0 +1,67 @@
+{
+ "smallest difference between two of our eight": 0.103,
+ "one step: largest difference from the average drawing": 0.0,
+ "whole": {
+  "runs": 40,
+  "copies of one of the eight (difference under 0.01)": 40,
+  "typical difference from the closest": 0.0
+ },
+ "window 13 wide": {
+  "runs": 40,
+  "copies of one of the eight (difference under 0.01)": 2,
+  "typical difference from the closest": 0.137
+ },
+ "window 9 wide": {
+  "runs": 16,
+  "copies of one of the eight (difference under 0.01)": 0,
+  "typical difference from the closest": 0.166
+ },
+ "window 5 wide": {
+  "runs": 16,
+  "copies of one of the eight (difference under 0.01)": 0,
+  "typical difference from the closest": 0.186
+ },
+ "window 1 wide": {
+  "runs": 16,
+  "copies of one of the eight (difference under 0.01)": 0,
+  "typical difference from the closest": 0.236
+ },
+ "window 13 wide: clean new combinations among 40": [
+  [
+   2,
+   "straw",
+   "rust",
+   "grey"
+  ],
+  [
+   4,
+   "red",
+   "rust",
+   "brown"
+  ],
+  [
+   14,
+   "plum",
+   "rust",
+   "grey"
+  ],
+  [
+   26,
+   "green",
+   "mustard",
+   "brown"
+  ],
+  [
+   29,
+   "straw",
+   "plum",
+   "cream"
+  ],
+  [
+   37,
+   "straw",
+   "plum",
+   "brown"
+  ]
+ ]
+}

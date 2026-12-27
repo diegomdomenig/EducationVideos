@@ -1,0 +1,3 @@
+a1 | And sometimes they do copy. In 2023, researchers took the three hundred and fifty thousand pictures that turned up most often in the training set of an early version of Stable Diffusion, and used each one's caption five hundred times. More than a hundred pictures came back almost unchanged. It's like the novel in Part Three: if something is in there again and again, more and more of the lines lead to it, and its funnel gets wide and deep.
+b1 | So let's blow on our seeds once more. This time the wind is a little bit wrong, in a way we only partly understand, and so they land where nothing has ever grown.
+c1 | But we still have to take whatever the wind brings. If you'd like a fox, how do you make a wind listen to words?

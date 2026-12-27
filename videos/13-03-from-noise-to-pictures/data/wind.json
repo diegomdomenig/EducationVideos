@@ -1,0 +1,74 @@
+{
+ "daisies": 120,
+ "seeds": 4000,
+ "gap between neighbouring daisies": 0.133,
+ "1 steps": {
+  "share within a tenth of a gap of a daisy": 0.0,
+  "typical distance to nearest daisy, in gaps": 0.3132,
+  "different landing places": 1
+ },
+ "2 steps": {
+  "share within a tenth of a gap of a daisy": 0.0065,
+  "typical distance to nearest daisy, in gaps": 1.4913,
+  "different landing places": 3998
+ },
+ "4 steps": {
+  "share within a tenth of a gap of a daisy": 0.006,
+  "typical distance to nearest daisy, in gaps": 1.0542,
+  "different landing places": 3999
+ },
+ "8 steps": {
+  "share within a tenth of a gap of a daisy": 0.106,
+  "typical distance to nearest daisy, in gaps": 0.3086,
+  "different landing places": 3923
+ },
+ "16 steps": {
+  "share within a tenth of a gap of a daisy": 0.2293,
+  "typical distance to nearest daisy, in gaps": 0.2258,
+  "different landing places": 3611
+ },
+ "50 steps": {
+  "share within a tenth of a gap of a daisy": 0.9507,
+  "typical distance to nearest daisy, in gaps": 0.0,
+  "different landing places": 648
+ },
+ "200 steps": {
+  "share within a tenth of a gap of a daisy": 1.0,
+  "typical distance to nearest daisy, in gaps": 0.0,
+  "different landing places": 120
+ },
+ "daisies that got at least one seed": 120,
+ "seeds per daisy, least and most": [
+  17,
+  47
+ ],
+ "one step: where everything lands": [
+  0.244,
+  0.041
+ ],
+ "middle of all daisies": [
+  0.244,
+  0.041
+ ],
+ "blurred wind, width 0.1": {
+  "within a tenth of a gap of a daisy": 0.249,
+  "within half a gap of the curve": 0.998
+ },
+ "blurred wind, width 0.4": {
+  "within a tenth of a gap of a daisy": 0.0,
+  "within half a gap of the curve": 0.035
+ },
+ "two daisies, halfway, height 0.0": [
+  0.5,
+  0.5
+ ],
+ "two daisies, halfway, height 0.25": [
+  0.731,
+  0.269
+ ],
+ "two daisies, halfway, height 0.5": [
+  0.881,
+  0.119
+ ],
+ "the same by drawing four million lines, height 0.25": 0.732
+}
