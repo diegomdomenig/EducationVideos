@@ -1,0 +1,5 @@
+a1 | Our small table shows why. Suppose that later on, somebody empties the cup, so there's a new note with the same key, and its value is nought, one. Add that to the second row, and it says one, one, so the cup is getting fuller and emptier at the same time.
+b1 | The table only knows how to add. But suppose you may look at the row before you write in it. It says one, nought, and you'd like it to say nought, one, so what do you add?
+c1 | You add the difference, minus one and plus one, and then the old news is gone, the new news is there, and the bottle's row hasn't changed at all.
+d1 | So before each write, you read what's there, and write only the difference. This is called the delta rule. It was a way for machines to learn in 1960, and in 2021 it was built into this kind of table, so the network goes on learning a little while it reads.
+e1 | Here are the same two hundred pictures again, with the old rule and with the new one.

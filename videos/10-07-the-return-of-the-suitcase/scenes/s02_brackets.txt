@@ -1,0 +1,8 @@
+a1 | Let's take two notes from Part Two, one about a bottle that's getting emptier, and one about a cup that's getting fuller. The question is one, two, which means that it's mostly looking for a cup.
+a2 | The usual way is to take the question to every note. It scores one with the bottle and two with the cup, so we take the bottle's value once and the cup's twice, which makes two parts fuller and one part emptier.
+b1 | Now let's pour both notes into a small table before anybody has asked. The key says which row to write in, and the value says what to write. The bottle writes nought, one into the first row, and the cup writes one, nought into the second.
+b2 | Then the question arrives, takes the first row once and the second row twice, and gets two, one again, without ever looking at the notes.
+c1 | All that's happened is that a pair of brackets has moved, much like two videos ago, when we translated the question instead of unpacking the notes.
+d1 | When the next word comes along, it's written into that same table, and we can throw its note away. So the old memory and a new word go in, and out comes a memory of exactly the same size. Have you seen that before?
+e1 | It's the suitcase. Without the softmax, and with the brackets moved, attention is a recurrent network, which is why the paper that worked this out in 2020 is called "Transformers are RNNs".
+e2 | For a whole book, all the suitcases of our small model take thirty-four megabytes, where the full notes took sixty-three gigabytes, and a second book wouldn't add a single byte.

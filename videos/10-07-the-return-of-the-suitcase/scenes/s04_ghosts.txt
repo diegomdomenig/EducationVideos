@@ -1,0 +1,4 @@
+a1 | To see how well a suitcase like this remembers, let's store something we can look at. I've made eight keys at random, given each of them a little picture, and written all eight into one table.
+a2 | When I ask for them, key by key, they come back a little grainy. Random keys are only roughly at right angles, so each picture carries a faint shadow of the others.
+b1 | But in a book, things change. So the keys keep getting new pictures, two hundred in all, and then I ask each key for its latest one.
+b2 | And whichever key I use, what comes back is much the same grey ghost.

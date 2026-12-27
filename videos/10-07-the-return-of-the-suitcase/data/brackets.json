@@ -1,0 +1,215 @@
+{
+ "by_hand": {
+  "table": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    0
+   ]
+  ],
+  "answer": [
+   2,
+   1
+  ],
+  "added": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    1
+   ]
+  ],
+  "cup_after_adding": [
+   1,
+   1
+  ],
+  "difference": [
+   -1,
+   1
+  ],
+  "corrected": [
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    1
+   ]
+  ],
+  "cup_corrected": [
+   0,
+   1
+  ],
+  "bottle_corrected": [
+   0,
+   1
+  ],
+  "gate_half": [
+   [
+    0.0,
+    0.5
+   ],
+   [
+    0.5,
+    1.0
+   ]
+  ]
+ },
+ "sizes": {
+  "left_brackets": 14400000000,
+  "right_brackets": 16384,
+  "words_with_the_same_room": 64.0,
+  "all_tables_mb": 33.554432,
+  "all_notes_gb": 62.91456,
+  "notes_over_tables": 1875.0,
+  "steps_left": 3686400000000,
+  "steps_right": 3932160000
+ },
+ "eight_labels_changing": {
+  "only add": {
+   "1": 1.0,
+   "8": 0.96,
+   "16": 0.75,
+   "24": 0.71,
+   "40": 0.68,
+   "100": 0.65,
+   "200": 0.59
+  },
+  "read, then write the difference": {
+   "1": 1.0,
+   "8": 0.97,
+   "16": 0.98,
+   "24": 0.97,
+   "40": 0.96,
+   "100": 0.96,
+   "200": 0.98
+  }
+ },
+ "new_label_every_time": {
+  "8": {
+   "add": {
+    "average": 0.95,
+    "oldest_eighth": 0.95,
+    "newest_eighth": 0.95
+   },
+   "difference": {
+    "average": 0.97,
+    "oldest_eighth": 0.94,
+    "newest_eighth": 1.0
+   }
+  },
+  "16": {
+   "add": {
+    "average": 0.9,
+    "oldest_eighth": 0.9,
+    "newest_eighth": 0.89
+   },
+   "difference": {
+    "average": 0.93,
+    "oldest_eighth": 0.86,
+    "newest_eighth": 0.99
+   }
+  },
+  "32": {
+   "add": {
+    "average": 0.82,
+    "oldest_eighth": 0.82,
+    "newest_eighth": 0.82
+   },
+   "difference": {
+    "average": 0.84,
+    "oldest_eighth": 0.71,
+    "newest_eighth": 0.98
+   }
+  },
+  "64": {
+   "add": {
+    "average": 0.71,
+    "oldest_eighth": 0.72,
+    "newest_eighth": 0.71
+   },
+   "difference": {
+    "average": 0.68,
+    "oldest_eighth": 0.45,
+    "newest_eighth": 0.96
+   }
+  },
+  "128": {
+   "add": {
+    "average": 0.58,
+    "oldest_eighth": 0.58,
+    "newest_eighth": 0.58
+   },
+   "difference": {
+    "average": 0.45,
+    "oldest_eighth": 0.17,
+    "newest_eighth": 0.9
+   }
+  },
+  "256": {
+   "add": {
+    "average": 0.45,
+    "oldest_eighth": 0.45,
+    "newest_eighth": 0.45
+   },
+   "difference": {
+    "average": 0.25,
+    "oldest_eighth": 0.02,
+    "newest_eighth": 0.79
+   }
+  }
+ },
+ "new_label_strength_of_writing": {
+  "1.0": {
+   "average": 0.45,
+   "oldest_eighth": 0.17,
+   "newest_eighth": 0.9
+  },
+  "0.7": {
+   "average": 0.53,
+   "oldest_eighth": 0.27,
+   "newest_eighth": 0.89
+  },
+  "0.5": {
+   "average": 0.57,
+   "oldest_eighth": 0.37,
+   "newest_eighth": 0.84
+  },
+  "0.3": {
+   "average": 0.6,
+   "oldest_eighth": 0.46,
+   "newest_eighth": 0.76
+  },
+  "0.2": {
+   "average": 0.6,
+   "oldest_eighth": 0.5,
+   "newest_eighth": 0.71
+  },
+  "0.1": {
+   "average": 0.6,
+   "oldest_eighth": 0.54,
+   "newest_eighth": 0.65
+  }
+ },
+ "share_of_the_cup": {
+  "softmax": 0.881,
+  "stand_in": 0.667,
+  "softmax_halved_keys": 0.731
+ },
+ "strip_add": {
+  "first 16": 0.46,
+  "middle 16": 0.49,
+  "last 16": 0.72
+ },
+ "strip_difference": {
+  "first 16": -0.01,
+  "middle 16": 0.21,
+  "last 16": 0.93
+ }
+}

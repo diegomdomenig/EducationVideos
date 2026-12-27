@@ -1,0 +1,4 @@
+a1 | Here are three tables of numbers, and I'd like to multiply them together. Each has a hundred and twenty thousand lines, one for every token in the book we've been reading.
+b1 | If I begin with the two on the left, I get a table with more than fourteen billion cells, and if I begin with the two on the right, it has sixteen thousand. Yet in the end, both ways give exactly the same answer.
+c1 | What you're looking at is attention, with one piece missing. The three tables are the queries, the keys and the values, and the huge one is every word looking at every other word.
+d1 | And the small one is an old friend that we gave up in Part One. Some of the largest models of 2026 have brought it back, while one lab tried it and changed its mind, and I'd like to find out why.

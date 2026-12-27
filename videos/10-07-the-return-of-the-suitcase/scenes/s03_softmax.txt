@@ -1,0 +1,3 @@
+a1 | But I did leave out the softmax. It works on scores, and a score needs a question and a key together, while we packed the keys away before any question came. So the brackets are stuck.
+b1 | We need a stand-in. The one in that paper bends the question and the key separately, before they meet, so that nothing is below zero. At the end it divides by the total, and you have shares again.
+c1 | It isn't as decisive, though. With softmax, every extra point makes a note count almost three times as much, while here, a score of four only counts twice as much as a score of two. With the longer keys of Part Two, softmax would give the cup eighty-eight percent, and the stand-in gives it two thirds.

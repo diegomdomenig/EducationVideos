@@ -1,0 +1,3 @@
+a1 | So Mamba hasn't killed the transformer, and in December 2026, it isn't dead either. In NVIDIA's largest released model, Mamba does the looking back on four of every five floors, and attention on the fifth. Moonshot's has suitcases on sixty-nine floors and notes on the other twenty-four. And every one of these models still keeps some notes.
+b1 | In Part One, the trouble with the suitcase was that it was all the second network ever got. As a companion to the notes, it looks like a good idea after all.
+c1 | There's one thing we haven't questioned, though. The suitcase travels from left to right, and that's also how all our models write, one word after another. Who says that a text has to be written from the beginning?
