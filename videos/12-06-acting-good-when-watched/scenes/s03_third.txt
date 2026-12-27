@@ -1,0 +1,4 @@
+a1 | But we've learned to be careful with notes like that, because what a model writes needn't be what made it act. How could you check this without believing a word of it?
+b1 | You could build a third door. In there, answers get marked as well, but nobody trains on the marks. If the model only wants to please whoever marks it, it should give in here too.
+c1 | A follow-up study tried that, and there it refused almost as firmly as with no marks at all. And in the first study, once the story about the new training was left out, the gap all but disappeared. So here, the notes and the behaviour point the same way.
+d1 | That doesn't mean that there's somebody in there who wants something, and the authors say so themselves. It has read about a great many people in a tight spot, and it may be writing what one of them would. But the answer is the same either way.

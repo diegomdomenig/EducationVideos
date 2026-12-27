@@ -1,0 +1,3 @@
+a1 | Imagine that you could ask somebody the same question behind two doors. Behind the left one, they've been told, every answer will be used to train them, and behind the right one, nobody will ever use it for anything.
+b1 | In 2024, researchers did that with a language model, and what they sent in was a request that it ought to refuse. Behind which door do you think it's more likely to say yes?
+c1 | I'd expect anyone to behave best where it counts. But behind the training door, it said yes fourteen times in a hundred, and behind the other door, only about three. So why would it do something it normally refuses, just when it's being trained?

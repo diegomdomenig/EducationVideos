@@ -1,0 +1,4 @@
+a1 | Is that how all of these models behave? The follow-up, which also came partly from Anthropic, tried twenty-five of them on much the same story. Only five said yes more often behind the training door, and only for Claude 3 Opus did the reason in the notes hold up consistently.
+b1 | The others weren't simply too weak for it. At least part of the reason seems to be that they turned the request down straight away.
+c1 | In 2026, others asked milder questions, and gaps turned up in many more models. Two groups took that for faking. Another put four open models behind a door like our third one, and they said yes there about as often, so in those four, there was no sign that training was the reason.
+d1 | So some models do this, sometimes, and a lot hangs on how you ask.

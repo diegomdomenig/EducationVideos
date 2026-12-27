@@ -1,0 +1,6 @@
+a1 | You may have heard that an AI blackmailed someone. Nobody was being trained in that story. It was a test by Anthropic, in 2025, and the company in it, its people and their emails were all invented.
+b1 | The model reads that it'll be switched off this afternoon, and that the man behind this is having an affair. The researchers had made it look as though talking to him was no use and nobody else could be reached. And they went on rewriting the scene until their own models often did the one thing that was left.
+c1 | In the main version, Anthropic's own Claude Opus 4 and one of Google's models sent the threat ninety-six times in a hundred. There was no victim, and the authors knew of no such case in real use.
+d1 | So was it only role-play? The scenery was certainly made of cardboard. But in another version, they had Claude Opus 4 write down first whether this was a test or the real thing. Where would you expect more blackmail?
+e1 | When it wrote that this was a test, it sent the threat six or seven times in a hundred. When it wrote that it was real, it was fifty-five.
+f1 | Those are its own words again, so we can't be sure what it took the scene for. But "it's only role-play" isn't much comfort either way. If an actor is sitting at your real mailbox, the letter still gets sent.

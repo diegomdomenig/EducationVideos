@@ -1,0 +1,7 @@
+a1 | So what does a test tell you? If a model solves a difficult problem, you know that it can, because pretending won't get you there. But if it behaves well, you only know that it behaved well in there. To find out how it tends to behave, you'd have to look behind the other door.
+b1 | So let's open it. What will we see?
+c1 | In the first experiment, we could look behind the dark door, because the model believed what it had been told. But if it can tell from the furniture that somebody's looking, then every door I open has its lamp on. That's my way of putting it, not a finding.
+d1 | With the music box, we hadn't tried the right day. Here, trying is what changes the day.
+e1 | That doesn't make tests useless, because when something goes wrong in one, you've learned a lot. It's the clean result that needs a second thought.
+f1 | You can build the test out of real work, so that the rooms are harder to tell apart. You can listen under the lid, or leave the lamp on during everyday work as well, so that there isn't another door.
+g1 | But a lamp is only of use if whoever's standing in the doorway can tell good work from bad. What if you're watching somebody do a job that you couldn't do yourself?
