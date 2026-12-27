@@ -1,0 +1,5 @@
+a1 | Let's make the problem small enough to see. Here's a river with only two numbers in it, so it fits on a flat sheet, and here are five ideas that need room, Paris, a ferret, satin, rhyme and irony. Each will get an arrow of its own. Whenever a text mentions one, its arrow is added to the river, and further up, a reader who sees only where the river ended up has to say what was mentioned.
+b1 | We'll read it by shadows, as we always have. If Paris points up and the ferret points across, neither casts any shadow on the other, and you can tell without a mistake whether it was one of them, or both.
+c1 | But now the sheet is full, since there's no third direction at a right angle to these two. As far as this river goes, satin, rhyme and irony don't exist.
+d1 | Suppose you had to fit in all five, though. Where would you put them?
+e1 | I'd spread them out evenly, like the spokes of a wheel, with seventy-two degrees from each one to the next. No two of them are at a right angle now, so every idea leaves some shadow on the rest, and we should find out how much harm that does.

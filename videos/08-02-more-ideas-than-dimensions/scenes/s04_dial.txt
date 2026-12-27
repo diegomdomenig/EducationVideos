@@ -1,0 +1,7 @@
+a1 | In 2022, Nelson Elhage and his colleagues at Anthropic, whom we've met before, let a tiny network strike that bargain by itself. It's given five numbers, one for each idea, has to squeeze them through two, and is asked to get all five back at the other end. Some of them count a bit more than others. And there's a dial, which sets how often each idea comes up at all.
+b1 | They show three settings of that dial. I ran their recipe again for a few more, so that we can turn it slowly.
+c1 | We begin with every idea present every time. The network keeps the two that count the most, at a right angle, and lets the others go. That's the tidy solution, and here it's the right one. Now let's turn the dial, and make the ideas rarer.
+d1 | By the time each one turns up only every other time, it has squeezed in two more, by pointing them exactly the opposite way. If you mention just one of such a pair, the other falls below zero, and the bend removes it free of charge. They only get lost when both come up, because then they work against each other.
+e1 | If we go on, nothing happens for a long time. At one time in five, it's still the same cross. What would you expect at one in ten?
+f1 | There's our wheel. Nobody told the network about spokes, or about seventy-two degrees. It found out that five ideas fit into two numbers, provided that they're rare.
+g1 | And packing in more ideas than you have numbers, at the price of a little shadow, is what they call superposition.

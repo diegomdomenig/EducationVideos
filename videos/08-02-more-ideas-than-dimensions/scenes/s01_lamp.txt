@@ -1,0 +1,4 @@
+a1 | This is one neuron from a network that sorts photographs, and you can find out what it's looking for by checking which pictures light it up. It responds to the faces of cats. Then it turns out that it also responds to the fronts of cars, and after that, to the legs of cats.
+b1 | What do you think they have in common?
+c1 | You might say that headlights look a bit like eyes, and it's a good theory. But Chris Olah and his colleagues at OpenAI, who described this neuron in 2020, had checked for that. It looks for eyes and whiskers, and for furry legs, and for the shiny front of a car, and not for anything the three might share.
+d1 | Networks are full of neurons like this one, and it's tempting to call that a mess. But we ended last time with a river that has to find room for everything people write about, and I'd like to convince you that these two puzzles belong together.
