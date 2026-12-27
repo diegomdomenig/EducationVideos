@@ -1,0 +1,6 @@
+a1 | Here's another question, and this time I'd like you to answer it as well. You cycle up a hill at ten kilometres an hour, and you come back down the same road at thirty. What's your average speed for the whole trip?
+b1 | Let's say the model gets this one right forty percent of the time too, and we collect forty tries again. How do you think the vote will go this time?
+c1 | If you said twenty, the vote agrees with you, and I'm afraid you're both wrong.
+d1 | Suppose the road is thirty kilometres long. Then it takes you three hours to get up and only one to get down, so that's sixty kilometres in four hours, which makes fifteen.
+e1 | But twenty is such a natural mistake that I've let every wrong try make it. So all twenty-four wrong slips land on one pile, and that beats sixteen.
+f1 | If we repeat the whole vote a hundred times, always with fresh tries, the right answer wins about ten of them. So you'd have been a lot better off asking only once.

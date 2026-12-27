@@ -1,0 +1,6 @@
+a1 | Here are forty answers to one and the same question, all from the same language model, and twenty-four of them are wrong. Would you trust it?
+b1 | You have nine crates with fourteen pears in each, seventeen of the pears are bad, and you sell the rest for three coins apiece. How much do you make?
+c1 | Let's say that the model gets this right only forty percent of the time. The rest of the time, it slips up somewhere, and ends on one of six different wrong answers. I've made those numbers up.
+d1 | But now count its forty answers like votes, and go with whichever number comes up most often. What do you think the chance is that this gets it right?
+e1 | It's ninety-nine percent, even though most of the answers are wrong, and we haven't taught the model anything.
+f1 | So can you turn a mediocre model into a good one just by asking it again and again?

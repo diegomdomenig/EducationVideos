@@ -1,0 +1,7 @@
+a1 | The model was equally good at both questions, with sixteen right answers in both cases. So what's different?
+b1 | It's where the mistakes go. Let me keep the model right forty percent of the time, and only change how its mistakes are spread.
+b2 | If I ask it afresh again and again, then with six wrong piles, the right answer wins ninety-nine times in a hundred. With three, it's eighty-nine, and with two, it's sixty-six.
+c1 | And when they all land on one pile, it only wins when it gets unusually lucky, which is one time in ten.
+d1 | All the vote can see is how tall the piles are, so what it finds is the model's favourite answer, and we've been hoping that the favourite is also the right one.
+e1 | Would it help to ask even more often? Along the bottom is the number of tries, and upwards is the chance that the vote is right. With a single try, both questions start at forty percent.
+f1 | For the pears, it climbs until it's practically certain. But for the hill, it only ever goes down, and by a hundred tries, it's at two percent. So asking again only makes the vote surer of what the model was leaning towards anyway.

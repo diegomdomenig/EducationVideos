@@ -1,0 +1,5 @@
+a1 | Even in these low red bars, the right answer nearly always came up at some point. So there are two separate questions. Did the right answer ever come up? That's called coverage. And if it did, could you pick it out?
+b1 | Here's coverage. Along the bottom is the number of tries, each step ten times as many as the last, and with a single one, the model gets twenty-seven percent of the questions.
+b2 | Ask it a hundred times, and for eighty-three percent of them, the right answer is somewhere in the pile. And after ten thousand, it's ninety-eight.
+c1 | And how many of them does the vote get?
+d1 | At a hundred tries it's at about forty percent, and there it stays. By then the model has found the answer to nearly every question, and it hasn't noticed.

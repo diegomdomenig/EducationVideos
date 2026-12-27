@@ -1,0 +1,7 @@
+a1 | Let's follow a few of those tries. This one works out that there are a hundred and twenty-six pears, takes away the seventeen, and multiplies by three, which makes three hundred and twenty-seven.
+b1 | This one forgets about the bad pears, and lands on three hundred and seventy-eight, while this one forgets to borrow when it subtracts, and ends up with ten pears too many.
+c1 | There are a lot of ways to go wrong here, and they lead to different places, but every try that makes no mistake has to end on the same number.
+d1 | Twenty-four of the forty slips are wrong, which is a clear majority, except that they don't agree with each other, and the tallest wrong pile has only five.
+d2 | The right answer doesn't need more than half of the slips, it only has to beat each of its rivals.
+e1 | That might have been a lucky draw, of course, so I've worked out the odds, and the vote goes wrong about one time in a hundred. Here's what that looks like, with forty fresh tries in every square.
+f1 | In 2022, a group at Google tried this with a real model, on maths problems for schoolchildren. With a single answer to each, it got a little under fifty-seven percent right. When they let it answer forty times and took the vote, that went up to seventy-four.

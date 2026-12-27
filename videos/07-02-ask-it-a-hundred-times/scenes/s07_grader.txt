@@ -1,0 +1,8 @@
+a1 | What's missing is somebody who can recognise a right answer, like the calculator we had for our number puzzle. Then it doesn't matter how popular an answer is, because a single right one will do.
+b1 | For programs, you often have that, because you can run them. The same group took bugs from real software, and with one try, a model fixed sixteen percent of them. With two hundred and fifty tries, and the project's own tests to pick out what works, it was fifty-six.
+c1 | A maths problem doesn't come with a test, though. So in 2023, a team at OpenAI trained a second model to be the grader. People marked eight hundred thousand steps in its solutions as right or wrong, until the grader could do it by itself.
+d1 | They were using a much stronger model, for which the vote already got seventy percent of the problems right. Choosing with the grader, from the same pile of solutions, got seventy-eight.
+d2 | But it has to be a good one. On those hundred and twenty-eight questions from before, a ready-made grader did even worse than the vote.
+e1 | And if you can grade every step, you could drop whatever looks bad right away, and carry on from the best ones. That's called tree search, and in 2023, it looked like an obvious next move.
+f1 | When another group tried it in 2024, it beat grading finished answers as long as they searched only a little. The harder they searched, the more of that lead melted away, and often it ended up behind.
+f2 | You've seen this before: search hard enough, and you find the judge's mistakes.

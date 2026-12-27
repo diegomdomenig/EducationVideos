@@ -1,0 +1,3 @@
+a1 | So, can many mediocre answers add up to a good one? If the right answer is the model's favourite, they can, and all you need is a vote. If it isn't, you need somebody who can recognise it. And if you have neither, asking again only makes you surer of a mistake.
+b1 | But whichever way you choose, the model is still the same as before, and tomorrow it'll need its forty tries all over again. We pick one slip, and throw away the other thirty-nine.
+c1 | We've thrown tries away before, and regretted it. So if a checker tells us which of these are right, how much should the model learn from each?

@@ -1,0 +1,4 @@
+a1 | I made up both of those questions, so does this happen in practice? In 2024, a group from Stanford, Oxford and Google took a small language model, picked a hundred and twenty-eight competition maths problems, and asked it each of them ten thousand times.
+b1 | Every bar is one question, and its height is how often the model got it right, from almost never on the left to almost always on the right.
+c1 | Now I'll colour a question gold if the vote found the right answer, and red if it didn't. At the right end that's no surprise, because more than half of the tries are right, so nothing can beat them. But in the middle, the colours are all mixed up.
+d1 | And look at these four neighbours. The model gets each of them right about forty percent of the time, and the vote wins two of them and loses the other two. How good the model is at a question isn't enough to tell you which way it'll go.
