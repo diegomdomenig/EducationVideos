@@ -25,6 +25,7 @@ Papers were downloaded and read on 2026-12-26. Page numbers are those of the PDF
   - normaliser on the river: what is left of the start is multiplied by 1/√2 at every stop. After 24 stops 2^−12 = 1/4,096. Measured 0.00025 at stop 24.
   - normaliser before each block: √(1 + k) after k blocks, so 3.3 after 10 and 10.05 after 100. Measured 3.34 and 10.1. Factor of block k: √((k+1)/k) = 1.41, 1.22, 1.15 … 1.005.
 
+- **The cup** (`experiments/cup.py`, `data/cup.json`): 2.5's drawing sent through 100 random tables, each followed by a normaliser. The size stays right and the picture is gone.
 - **The blame with layer norm:** a layer's s multiplies the blame, and the normaliser divides it by the size of the layer's output, which carries the same s. So s cancels on the way down too. Arithmetic.
 
 ## Geometry of layer norm
@@ -70,9 +71,9 @@ Papers were downloaded and read on 2026-12-26. Page numbers are those of the PDF
 
 ## Illustrations
 
-- Flickering pills during a training step (section 3), the cloud in three numbers, the table of rows and columns (section 4), and the blame arrows' widths.
+- The factor that drifts to 1.05 during training (section 3), the cloud in three numbers, the table of rows and columns (section 5), and the blame arrows' widths. The result bar beside the table is computed from the numbers shown.
 - Gold in the river: 1/√2 per stop assumes blocks that pour in as much as they read, and the script says so. Only the direct copy fades. Xiong et al. make the matching argument for the blame on the way down: in their simplified model (attention adds little at the start, a bend in the MLP) each block's normaliser contributes about √(2/3) = 0.82, a term that "exponentially decreases as l goes smaller" (appendix F, PDF p. 15). Over twelve blocks that would leave about 1/11. The figure on screen is ours, not theirs. Their encoder and decoder have six blocks each.
-- The curves of He et al. (Figure 3) and Zhu et al. (Figure 6) will be redrawn by eye.
+- The curves of He et al. (Figure 3) and Zhu et al. (Figure 6) are redrawn by eye from the page images.
 
 ## Corrections to the curriculum entry
 

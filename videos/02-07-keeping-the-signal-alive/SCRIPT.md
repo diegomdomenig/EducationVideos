@@ -16,7 +16,7 @@
 
 ## 1 · Three towers
 
-*Within half a second: three dark towers of a hundred thin floors, with the same bell under each. Pills below: "every weight ×0.9", "×1", "×1.1". Tag: "random weights, nothing trained".*
+*Within half a second: three towers of a hundred thin floors, each floor a row of random weights. A faint band of light runs up through all three at once, again and again. The same bell sits under each. One layer opens up: a large table of random weights that changes with every layer. Above them: "every weight ×0.9", "×1", "×1.1". Tag: "random weights, nothing trained".*
 
 Here are three networks, each a hundred layers deep. Nobody has trained them yet, so the weights are still random numbers, and all that a layer does is multiply the signal by a table of them and pass the result up. The three even share the same random numbers, except that I've made every weight on the left ten percent smaller, and every weight on the right ten percent larger.
 
@@ -58,7 +58,7 @@ In 2015, the team that gave us the river tried a network of thirty layers both w
 
 ## 3 · Flat, then round
 
-*A column of light. The pill beside it flickers: 1.02, 0.97, 1.05, and stays at 1.05. The column swells into a flare. Tag: "illustration".*
+*A column of light. The pill beside it drifts a little, then climbs to 1.05. The column swells into a flare. Tag: "illustration".*
 
 A good start is only a start, though. Training changes the weights, and nothing about it keeps the factor at one. If every layer ends up just five percent too strong, the signal at the top is over a hundred times too big.
 
@@ -66,7 +66,7 @@ A good start is only a start, though. Training changes the weights, and nothing 
 
 So the second way is to stop relying on the weights. After each layer, you measure how big the signal has become and divide by that. This is called normalisation, and GPT-2's version is known as layer norm.
 
-*Black. Three axes, and three hundred points drift in as a lopsided cloud, away from the centre. One point is gold, with its three numbers at the side of the screen: 5, 2, −1.*
+*Three axes, and three hundred points drift in as a lopsided cloud, away from the centre. One point is gold, with its three numbers at the side of the screen: 5, 2, −1.*
 
 To see what it does, let's pretend that a signal has only three numbers, which makes it a point in space. Layer norm begins by subtracting the average of the three from each of them.
 
@@ -78,7 +78,7 @@ Afterwards they add up to zero, and all the points for which that's true lie on 
 
 Then each point is divided by the typical size of its own three numbers, which puts them all at the same distance from the centre, on a circle.
 
-*Hold on the ring. A list of 768 cells appears at the side: two of them go dark, "the average" and "the length", and the rest stay lit. Label: "768 numbers: a sphere of radius √768".*
+*Hold on the ring. A list of 768 cells appears at the side: two of them go dark, "the average" and "the length", and the rest stay lit. Label: "radius √768".*
 
 With three numbers that looks brutal, because hardly anything is left. But with seven hundred and sixty-eight you still lose only two things, the average and the length, and you keep the rest.
 
@@ -98,19 +98,19 @@ Now let's put layer norm into every layer of our three towers, with the same bad
 
 **[pause, two seconds]**
 
-*The shot to remember. The light climbs. At each floor the left one starts to shrink and the right one starts to swell, and the bead sets both right before the next. Three equal columns reach the top. They slide together and become one.* **[pause, three seconds]**
+*The shot to remember. The light climbs. At each floor the left one starts to shrink and the right one starts to swell, and the bead sets both right before the next. Three equal columns reach the top. They slide together and become one. Then one layer beside it: 10% off, and put right.* **[pause, three seconds]**
 
 They've become the same tower. Every layer is still ten percent off, but it's put right before the next one can make it worse, so the mistakes never get to multiply. And that goes for the blame on its way down as well.
 
 ## 5 · Down or across
 
-*A table of pale cells. Rows: "token 1, token 2 …", from different texts. Columns: the numbers in the signal. A gold frame falls down one column. One of the other rows is swapped for another text, and the result in your row changes. Then the frame turns to lie along one row. The other rows come and go, and nothing in it moves.*
+*A table of pale cells. Rows: words from different texts, yours in gold. Columns: the numbers in the signal. A gold frame falls down one column. The other rows keep being swapped for other texts, and the result bar beside your row jumps each time. Then the frame turns to lie along your row. The others still come and go, and the bar stays put.*
 
 People sometimes call layer norm the text version of batch norm, an older method that's mostly used for images. But they measure different things. Batch norm goes down a column, so in training, your result depends on who happens to share the batch with you. Layer norm goes along a row, and measures each token only against itself. Neither the other texts nor the other words in the sentence make any difference to it.
 
 ## 6 · On the river or beside it
 
-*The merged tower, small, with its good bell on top. Then 2.5's cup goes in at the bottom and comes out as static, with the same bell beside it. "right size", "wrong message".*
+*The merged tower, with its good bell on top. Then 2.5's cup goes in at the bottom and comes out as static, with the same bell beside it. "right size", "wrong message".*
 
 So now the signal arrives at the right size. But it has still been through a hundred random tables, and we've seen what those do to a picture of a cup. Normalising keeps the volume right, but it doesn't keep the message.
 
@@ -122,11 +122,11 @@ For that we need the river, where a block only adds to what's already there.
 
 But adding makes things bigger. Suppose each block pours in as much as it reads. The squares add up, as they did for the wandering line, so every block makes the signal larger by the square root of two, and after a hundred of them it's a million billion times too large.
 
-*The bead hovers, unsure, then settles on the river itself, right after a "+". The bells beside it are all equal now. Citation: Vaswani et al. 2017, page 3.*
+*The bead hovers, unsure, then settles on the river itself, right after a "+". The bells beside it are all equal now. Citation: Vaswani et al. 2017.*
 
 So the river needs a normaliser too, but where should it go? The 2017 transformer puts it on the river itself, after every addition, and you can see that the size is fine now.
 
-*The view follows the gold in the water. Every pour adds pure blue, and at every bead the gold thins. Tag: "if every pour is as big as the river". Counter: "stop 1, 2, 3 … 24".*
+*The view follows the gold in the water. Every pour adds pure blue, and at every bead the gold thins. Tag: "if every pour is as big as the river". A gold column beside it shows how much is left. Then "24 stops".*
 
 But watch the gold, which is what the word brought with it at the start. Suppose again that every pour is as big as the river. Then each stop turns everything down to about nought point seven, the old water along with the new. In a model as deep as GPT-2, that's twenty-four stops. How much of the gold gets through?
 
@@ -150,17 +150,17 @@ The signal does still grow, but since every block now pours in about the same am
 
 ## 7 · Could you leave it out?
 
-*The beads along the river. Each turns into a small S-shaped curve. Two loss curves lie on top of each other, redrawn from the paper. "70 billion weights". Citation: Zhu et al. 2025, page 7.*
+*The beads drop away from the river one by one, and come back. 7,000 dots light up, ten million weights each: "70 billion weights". Each bead turns into a small S-shaped curve, then one large curve, and six numbers go through it one after the other. Two loss curves, redrawn from the paper, are drawn on top of each other while the voice compares them. Citation: Zhu et al. 2025, page 7.*
 
 After all this, you'd think that no deep network could do without a normaliser. But in 2025, researchers at Meta and three universities trained language models of up to seventy billion weights in which each normaliser was replaced by an S-shaped curve that squashes every number separately. They scored the same as the originals, though the strength of the squashing had to be chosen with care. So something has to keep the size in check, but it doesn't have to be a normaliser. It's cheap and forgives a lot, though, so nearly everybody keeps it.
 
 ## 8 · Close to one
 
-*The three towers of the opening, thread, column and flare. The pills turn gold.*
+*The three towers of the opening, thread, column and flare. The outer two pills turn gold.*
 
 In our two broken towers, every layer was only ten percent off, and there were a hundred of them. You can start the factor near one by drawing the right weights, and hold it there by normalising. And if you add instead of replacing, the message gets through as well.
 
-*2.1's machine in the folded view, river, gallery, workshops and beads all lit. The arcs in the gallery run only to the left. Then three tiles:* dog bites man. *The first and last trade places:* man bites dog. *The place table of 2.1 hangs above them, and goes dark.*
+*2.1's machine in the folded view, river, gallery, workshops and beads all lit. The arcs in the gallery run only to the left. Then three tiles:* dog bites man. *They fill the screen. The outer two trade places along two gold arcs:* man bites dog. *The place table of 2.1 hangs above them, and goes away. The words trade places again.*
 
 With that, we've been inside every part of the block. The mask hides whatever comes later. But among the words it's allowed to see, nothing we've built inside the block says which came first. On our first flight, a small table told every word its place, and I hurried past it. How can a machine like this tell "dog bites man" from "man bites dog"?
 

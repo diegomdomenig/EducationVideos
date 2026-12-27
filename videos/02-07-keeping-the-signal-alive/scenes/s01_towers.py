@@ -8,14 +8,21 @@ MUSIC = [(0, .4), (22, .6), (30, .3), (44, .5), (58, .5)]
 
 class ThreeTowers(TimedScene):
     def construct(self):
-        w = cues("s01_towers", T); t = Towers(); X = (-4.35, 0, 4.35); src = tag("random weights, nothing trained"); b0 = t.BASE
+        w = cues("s01_towers", T); t = Towers(g0=1., g1=1., g2=1.); t.live = True; X = (-4.35, 0, 4.35); src = tag("random weights, nothing trained"); b0 = t.BASE
         first = VGroup(*[bell(x, -3.42, .36, .62, INK, 1.7, .25, 2.6) for x in X]); self.add(t, first, src)
         nm = VGroup(*[label(s, x, 3.36, 28, INK) for s, x in zip(("every weight × 0.9", "× 1", "every weight × 1.1"), X)])
         self.until(w("a1", "100")); hund = VGroup(*[label("100 layers", x, 3.36, 26, DIM) for x in X]); self.play(FadeIn(hund), run_time=.4)
         # one layer: a table of random weights
-        self.until(w("a2", "random", d=-.2)); r = np.random.default_rng(2); n, m = 9, 24; g = VGroup(*[Square(.19, stroke_width=0, fill_color=mixc(PANEL, WARM, abs(q)), fill_opacity=1).move_to([(j - m / 2 + .5) * .21, (i - n / 2 + .5) * .21, 0]) for i in range(n) for j in range(m) for q in [np.clip(r.normal() * .42, -1, 1)]]); card = VGroup(RoundedRectangle(width=6.2, height=3.2, corner_radius=.15, stroke_color=SOFT, stroke_width=2, fill_color=BG, fill_opacity=.97), g.shift(DOWN * .22), label("one layer: a table of random weights", 0, 1.12, 24, INK)); self.play(FadeIn(card, scale=.6), run_time=.5)
-        self.until(w("a3", "same", d=-.2)); self.play(FadeOut(card, scale=.6), FadeOut(hund), run_time=.4); link = VGroup(*[DoubleArrow(A(a + 1.85, .3), A(a + 2.5, .3), buff=0, stroke_width=4, tip_length=.15, color=GOLD) for a in X[:2]]); self.play(FadeIn(link), FadeIn(nm[1]), run_time=.35)
-        self.until(w("a3", "left", d=-.3)); self.play(FadeIn(nm[0], shift=UP * .1), FadeOut(link), run_time=.4); self.until(w("a3", "right", d=-.3)); self.play(FadeIn(nm[2], shift=UP * .1), run_time=.4)
+        self.until(w("a2", "random", d=-.2)); tables = np.random.default_rng(2).normal(size=(40, 10, 26)); lay = ValueTracker(1.)
+        def paint(k):
+            q = np.clip(np.abs(tables[k % 40]) * .5, .04, 1)[..., None]; c = rgb(PANEL) + (rgb(WARM) - rgb(PANEL)) * q; a = np.kron(np.dstack([c, np.ones(q.shape[:2])]), np.ones((24, 24, 1))); g = np.arange(a.shape[0]) % 24 < 2; h = np.arange(a.shape[1]) % 24 < 2; a[g] = 0; a[:, h] = 0; return (a * 255).astype(np.uint8)
+        im = ImageMobject(paint(1)); im.stretch_to_fit_width(9.1).stretch_to_fit_height(3.5).shift(DOWN * .42); im.set_z_index(3); im.k = 1
+        def turn(m):
+            k = int(lay.get_value())
+            if k != m.k: m.k = k; m.pixel_array = paint(k)
+        im.add_updater(turn); back = RoundedRectangle(width=9.8, height=5.3, corner_radius=.18, stroke_color=SOFT, stroke_width=2.5, fill_color=BG, fill_opacity=1); cl = redraw(lambda: label(f"layer {int(lay.get_value())}: a table of random weights", 0, 1.78, 34, INK)); self.play(FadeIn(back), FadeIn(im), FadeIn(c0 := cl.copy().clear_updaters()), run_time=.4); self.remove(c0); self.add(cl); self.play(lay.animate.set_value(20.99), run_time=w("a3", "same", d=-.3) - self.renderer.time, rate_func=linear)
+        self.until(w("a3", "same", d=-.2)); im.clear_updaters(); cl.clear_updaters(); self.play(FadeOut(back), FadeOut(im), FadeOut(cl), FadeOut(hund), run_time=.4); link = VGroup(*[DoubleArrow(A(a + 1.85, .3), A(a + 2.5, .3), buff=0, stroke_width=4, tip_length=.15, color=GOLD) for a in X[:2]]); self.play(FadeIn(link), FadeIn(nm[1]), run_time=.35)
+        self.until(w("a3", "left", d=-.3)); self.play(FadeIn(nm[0], shift=UP * .1, run_time=.4), FadeOut(link, run_time=.4), t.v["g0"].animate(rate_func=there_and_back).set_value(3.), run_time=.9); self.until(w("a3", "right", d=-.3)); self.play(FadeIn(nm[2], shift=UP * .1, run_time=.4), t.v["g2"].animate(rate_func=there_and_back).set_value(3.), run_time=.9)
         # what a signal is
         self.until(T["b1"] - .25); cover = Rectangle(width=14.4, height=8.2, stroke_width=0, fill_color=BG, fill_opacity=.90); z = np.random.default_rng(4).normal(size=600); z = np.sort(z[np.abs(z) < 2.55][:512]); q = np.round(z / .16).astype(int); dots = VMobject(stroke_width=0, fill_color=WARM, fill_opacity=.95)
         cols = {}
@@ -27,7 +34,7 @@ class ThreeTowers(TimedScene):
         self.until(T["b2"] - .1); self.play(*[FadeOut(m, target_position=A(0, -3.2), scale=.2) for m in (*groups, big)], FadeOut(cover), FadeOut(ax), FadeOut(nn), run_time=.55); same = VGroup(*[bell(x, -3.42, .36, .62, GOLD, 1.7, .3, 3.4) for x in X]); self.play(FadeIn(same), run_time=.4)
         qs = VGroup(*[label("?", x, 2.2, 54, GOLD) for x in X]); self.until(w("b2", "top", d=-.35)); self.play(FadeIn(qs, shift=UP * .15), run_time=.4)
         # the climb
-        up = T["c1"] - 4.1; self.until(up); self.play(FadeOut(qs), FadeOut(same), run_time=.3); count = redraw(lambda: label(f"layer {min(100, int(round(t['lit'])))}", 2.17, -3.4, 24, DIM)); self.add(count); self.play(t.to("lit", 101), run_time=3.7, rate_func=lambda a: a ** 1.35)
+        up = T["c1"] - 4.1; self.until(up); self.play(FadeOut(qs), FadeOut(same), t.to("g0", 0), t.to("g1", 0), t.to("g2", 0), run_time=.3); t.live = False; count = redraw(lambda: label(f"layer {min(100, int(round(t['lit'])))}", 2.17, -3.4, 24, DIM)); self.add(count); self.play(t.to("lit", 101), run_time=3.7, rate_func=lambda a: a ** 1.35)
         count.clear_updaters(); self.until(w("c1", "size", d=-.4)); pl = [pill(s, x, 3.42, 30, c) for s, x, c in (("1 / 38,000", X[0], INK), ("× 1", X[1], GOLD), ("× 14,000", X[2], INK))]; self.play(FadeOut(count), FadeOut(nm[1]), FadeIn(pl[1]), run_time=.35)
         self.until(w("c2", "part", d=-.5)); self.play(FadeOut(nm[0]), FadeIn(pl[0]), run_time=.35); self.until(w("c2", "right", d=-.1)); self.play(FadeOut(nm[2]), FadeIn(pl[2]), run_time=.35)
         # the blame

@@ -99,15 +99,19 @@ def over(top, under):
     a, b = top[..., 3:], under[..., 3:]; al = a + b * (1 - a); out = np.zeros_like(top); out[..., :3] = (top[..., :3] * a + under[..., :3] * b * (1 - a)) / np.maximum(al, 1e-6); out[..., 3:] = al; return out
 
 
+GRAIN = np.clip(np.abs(np.random.default_rng(12).normal(size=(100, 34))) * .55, 0, 1) ** 1.3
+
+
 class Towers(Painted):
     """Up to three towers. Every floor is a strip that is bright where many of the signal's numbers lie, so its width is the size of the signal.
     lit: floors reached so far    n: how many floors fit in the frame (4 is a close look)    norm: 0 plain, 1 a normaliser in the middle of every floor
     down: floors the blame has come down    light: strength of the signal's light    x0 x1 x2, l0 l1 l2: place and visibility of each    warm: from pale to gold
-    s0 s1 s2: factor per floor, used when floors != 100 or real=False"""
+    s0 s1 s2: factor per floor, used when floors != 100 or real=False
+    g0 g1 g2: the floors show their random weights, and a faint band of light runs up through them again and again (needs live = True)"""
     BASE, TALL, HALF, UNIT = -2.62, 5.7, 1.78, .36
     def __init__(self, floors=100, real=True, half=None, unit=None, **v):
         self.floors, self.real = floors, real; self.HALF = half or self.HALF; self.UNIT = unit or self.UNIT
-        super().__init__(**(dict(lit=0., n=floors, norm=0., down=0., light=1., x0=-4.35, x1=0., x2=4.35, l0=1., l1=1., l2=1., warm=0., s0=.9, s1=1., s2=1.1, wall=1.) | v))
+        super().__init__(**(dict(lit=0., n=floors, norm=0., down=0., light=1., x0=-4.35, x1=0., x2=4.35, l0=1., l1=1., l2=1., warm=0., s0=.9, s1=1., s2=1.1, wall=1., g0=0., g1=0., g2=0.) | v))
     def top(self): return self.BASE + self.TALL
     def draw(self):
         v = {k: t.get_value() for k, t in self.v.items()}; px, H, W = self.px, self.H, self.W; out = np.zeros((H, W, 4), np.float32); y = (H / 2 - np.arange(H) - .5) / px; rows = np.flatnonzero((y > self.BASE) & (y < self.top())); f = (y[rows] - self.BASE) / self.TALL * v["n"]; i = np.floor(f).astype(int); u = f - i; tall = self.TALL / v["n"] * px
@@ -121,6 +125,8 @@ class Towers(Painted):
             seen = np.clip(v["lit"] - f + .5, 0, 1); front = np.exp(-((v["lit"] - f) / (.012 * v["n"] + .1)) ** 2) * (0 < v["lit"] < v["n"] + 1); gap = 1 - ease(3.5, 8, tall) * (1 - np.clip(np.minimum(u, 1 - u) * tall / 1.4 - .15, .28, 1)); side = np.clip((self.HALF - np.abs(x)) / .10, 0, 1)
             g = g * (seen * gap * v["light"] * (1 + .5 * front))[:, None] * side[None, :]; wall = rgb("#191C27"); line = rgb("#2E3446"); floor = ease(3.5, 8, tall) * (np.minimum(u, 1 - u) * tall < .8); base = wall + (line - wall) * (.8 * floor)[:, None]; base = np.repeat(base[:, None, :], len(x), 1)
             rim = np.abs(self.HALF - np.abs(x)) * px < 2.0; base[:, rim] = rgb(EDGE); ink = rgb(WARM) + (rgb(GOLD) - rgb(WARM)) * v["warm"]; col = base * v["wall"] + (ink - base * v["wall"]) * np.clip(g, 0, 1)[..., None]
+            if v[f"g{k}"] > .004:
+                gc = GRAIN[np.clip(i, 0, 99)][:, np.clip(((x / self.HALF + 1) / 2 * 34).astype(int), 0, 33)]; ph = (self.time * .42 + .25) % 1.25 - .1; band = np.exp(-((f / v["n"] - ph) / .085) ** 2); w_ = np.clip(gc * v[f"g{k}"] * (.15 + .75 * band[:, None]), 0, .95) * side; col = col + (rgb(WARM) - col) * w_[..., None]
             if v["down"] > 0:
                 j = v["n"] - f; wide = np.minimum(.42 * (s ** j), self.HALF - .06); th = np.minimum(1, wide * px / .9); d = np.maximum(wide, .9 / px); on = np.clip(v["down"] - j + .5, 0, 1) * th * (.92 - .42 * ease(.45, 1.6, wide)); chev = .80 + .20 * np.sign(np.sin(2 * np.pi * ((y[rows][:, None] + np.abs(x)[None, :] * .55 * -1 + self.time * .9) / .62))); b = np.clip((d[:, None] - np.abs(x)[None, :]) * px + .5, 0, 1) * on[:, None] * chev; col = col + (rgb(INK) - col) * b[..., None]
             al = np.maximum(v["wall"], np.clip(g, 0, 1)) * lv; sl = np.ix_(rows, np.arange(c0, c1)); a = al if np.ndim(al) else np.full(g.shape, al); keep = a[..., None] >= out[sl][..., 3:]; new = np.dstack([col, a]); out[sl] = np.where(keep, new, out[sl])
@@ -176,11 +182,11 @@ class River(Painted):
     """One river from close by, always equally wide, with a block beside it at every stop. World y runs upwards, stop k is at y = 2k.
     cam, zoom    what is in view        gold: share of the word's own copy at the start        keep: what one stop leaves of it (1: everything)
     seat: the normaliser's place, 0 on the river after the "+", 1 on the reading line        beads, blocks, water: visibility        curve: beads become S-shaped curves
-    down: how many stops the blame has come down from stop top, thinner at every stop by keep        first: blocks below this stop are missing"""
+    down: how many stops the blame has come down from stop top, thinner at every stop by keep        first: blocks below this stop are missing    fall: how many beads have dropped, counted from stop fall0"""
     live = True; GAP, HALF = 2., .36
-    def __init__(self, **v): super().__init__(**(dict(cam=2., zoom=1., x=-2.6, gold=1., keep=1., seat=0., beads=0., blocks=1., water=1., curve=0., down=0., top=24., fade=.7071, first=1., last=99., pour=1.) | v))
+    def __init__(self, **v): self.word = [g for g in words("block", 33, INK).move_to([0, 0, 0]).family_members_with_points()]; super().__init__(**(dict(cam=2., zoom=1., x=-2.6, gold=1., keep=1., seat=0., beads=0., blocks=1., water=1., curve=0., down=0., top=24., fade=.7071, first=1., last=99., pour=1., fall=0., fall0=3.) | v))
     def Y(self, y): return (y - self["cam"]) * self["zoom"]
-    def bead_at(self, k): z, b = self["zoom"], self["seat"]; return A(self["x"] + (-self.HALF * z - .62 * z) * b, self.Y(self.GAP * k + .08 * (1 - b) - 1.32 * b))
+    def bead_at(self, k): z, b = self["zoom"], self["seat"]; return A(self["x"] + (-self.HALF * z - .62 * z) * b, self.Y(self.GAP * k + .17 * (1 - b) - 1.45 * b))
     def draw(self):
         v = {k: t.get_value() for k, t in self.v.items()}; z, xr, px, H, W = v["zoom"], v["x"], self.px, self.H, self.W; half = self.HALF * z; ys = (H / 2 - np.arange(H) - .5) / px / z + v["cam"]; out = np.zeros((H, W, 4), np.float32)
         c0, c1 = int((xr - half * 1.9) * px + W / 2), int((xr + half * 1.9) * px + W / 2); x = ((np.arange(c0, c1) + .5 - W / 2) / px - xr) / half; u = np.clip(x, -1, 1)
@@ -193,16 +199,19 @@ class River(Painted):
         s, c = self.surface(); grey = rgb("#8D95A9"); path = lambda p, w, col, a: (c.set_source_rgba(*col, a), c.set_line_width(w), c.move_to(*p[0]), [c.line_to(*q) for q in p[1:]], c.stroke())
         lo, hi = int(np.floor((v["cam"] - 5 / z) / self.GAP)), int(np.ceil((v["cam"] + 5 / z) / self.GAP)) + 1
         for k in range(max(lo, int(np.ceil(v["first"]))), min(hi, int(v["last"])) + 1):
-            a = v["blocks"]; yk = self.Y(self.GAP * k); e = xr - half; bx = e - 1.75 * z; y0, y1 = yk - 1.32 * z, yk - .30 * z; w, h = .62 * z, .27 * z; mid = (y0 + y1) / 2
+            a = v["blocks"]; yk = self.Y(self.GAP * k); e = xr - half; bx = e - 2.05 * z; y0, y1 = yk - 1.45 * z, yk - .17 * z; w, h = .93 * z, .42 * z; mid = (y0 + y1) / 2
             if a > .01:
                 path([(e, y0), (bx, y0), (bx, mid - h)], .024 * z ** .5, grey, a); p = [(bx, mid + h), (bx, y1), (e, y1)]; path(p, .085 * z, WATER * 1.0, a * v["pour"]); path(p, .03 * z, FOAM, a * .55 * v["pour"])
                 c.new_sub_path(); r = .07 * z; [c.arc(bx + sx * (w - r), mid + sy * (h - r), r, t0 * np.pi / 2, (t0 + 1) * np.pi / 2) for sx, sy, t0 in ((1, 1, 0), (-1, 1, 1), (-1, -1, 2), (1, -1, 3))]; c.close_path(); c.set_source_rgba(*rgb("#2A2F3D"), a); c.fill_preserve(); c.set_source_rgba(*rgb("#A9B0C4"), a); c.set_line_width(.022); c.stroke()
                 c.arc(xr - half * .55, y1, .105 * z, 0, 7); c.set_source_rgba(*DEEP, a); c.fill_preserve(); c.set_source_rgba(*FOAM, a); c.set_line_width(.018); c.stroke(); d = .055 * z; path([(xr - half * .55 - d, y1), (xr - half * .55 + d, y1)], .022 * z, FOAM, a); path([(xr - half * .55, y1 - d), (xr - half * .55, y1 + d)], .022 * z, FOAM, a)
             if a > .3 and z > .55:
-                c.save(); c.translate(bx, mid); c.scale(1, -1); c.select_font_face("Avenir Next", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_NORMAL); c.set_font_size(.25 * z); q = c.text_extents("block"); c.move_to(-q.width / 2 - q.x_bearing, .085 * z); c.set_source_rgba(*rgb(SOFT), a); c.show_text("block"); c.restore(); c.new_path()
+                for g in self.word:          # "block", as outlines: the render machines don't have the font
+                    for sub in g.get_subpaths():
+                        q = sub[:, :2] * z + (bx, mid); c.move_to(*q[0]); [c.curve_to(*q[n + 1], *q[n + 2], *q[n + 3]) for n in range(0, len(q) - 3, 4)]; c.close_path()
+                c.set_source_rgba(*rgb(SOFT), a); c.fill()
             b = v["beads"]
             if b > .01:
-                x0, y0b = self.bead_at(k)[:2]; big = .17 * z * (1 + 1.5 * v["curve"])
+                x0, y0b = self.bead_at(k)[:2]; y0b -= (v["fall"] > 0) * 11 * z * float(np.clip(v["fall"] - (k - v["fall0"]), 0, 1)) ** 2; big = .17 * z * (1 + 1.5 * v["curve"])
                 for q, o in ((2.0, .07), (1.5, .13)): c.arc(x0, y0b, big * q ** (1 - .6 * v["curve"]), 0, 7); c.set_source_rgba(*rgb(INK), o * b); c.fill()
                 c.arc(x0, y0b, big, 0, 7); c.set_source_rgba(*(rgb("#C3C9D8") * (1 - v["curve"]) + rgb(PANEL) * v["curve"]), b); c.fill_preserve(); c.set_source_rgba(*rgb(INK), b); c.set_line_width(.026); c.stroke()
                 if v["curve"] > .05: t_ = np.linspace(-1, 1, 30); path([(x0 + q * big * .68, y0b + np.tanh(q * 3) * big * .52) for q in t_], .035, rgb(GOLD), b * v["curve"])
