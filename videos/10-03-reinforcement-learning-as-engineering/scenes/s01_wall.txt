@@ -1,0 +1,3 @@
+a1 | These are two hours in the life of a machine that's teaching a language model to reason. It has thirty-two seats, one for each row, and wherever a row is bright, somebody's writing an answer. Wherever it's grey, the seat is empty, and more than half of this picture is grey.
+b1 | You can see what they're waiting for, because in every round there's one answer that takes longer than all the others. But last time, we found the cure for that, which is to let the next one on as soon as somebody gets off. The people who built this machine know that as well as you do. So why would they leave these seats empty?
+c1 | This one is simulated, but real machines have the same trouble.

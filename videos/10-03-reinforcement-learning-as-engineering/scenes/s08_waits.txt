@@ -1,0 +1,4 @@
+a1 | So those seats were empty because each page was supposed to be fresh, and that meant waiting for the longest answer. Once you accept pages that are a little out of date, most of the waiting goes away.
+b1 | It's easy to think that the learning rule is the hard part, but it's still the one you know, with a pull, an average and a small step. What's decided here is how many of those steps you get for your money, even if each of them is a little less fresh.
+c1 | There's still some grey at the bottom. At the Allen Institute, too, the learner spent three quarters of its time waiting for the next pile, so everything hangs on the writing. And nothing we did today has made a single answer come any sooner, because we've only filled the seats around it.
+d1 | Every word still has to wait for the one before it, unless somebody could guess what's coming.

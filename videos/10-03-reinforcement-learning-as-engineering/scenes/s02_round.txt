@@ -1,0 +1,4 @@
+a1 | Let's follow a single round. A model writes a pile of answers, a checker scores them, and then it takes one small step. Writing goes token by token, with a trip to memory for each, while learning takes in whole pages at once. They're such different jobs that I've given each its own chips, with the writers on top and the learner below.
+b1 | The first answers are done after two minutes, but a model like this may think for as long as it likes, and the last one takes nearly seventeen. Then the learner needs about two minutes for its step, and in the meantime all the writers are waiting for the learner.
+c1 | What if we buy more chips? Let's take twice as many seats for the same thirty-two answers. How much sooner is the round over?
+d1 | It isn't any sooner. An answer is written one token after the other, so a second chip can't make a start on its ending, and all we've bought is more grey.

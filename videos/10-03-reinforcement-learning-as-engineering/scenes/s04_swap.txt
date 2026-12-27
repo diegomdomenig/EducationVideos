@@ -1,0 +1,4 @@
+a1 | In 2025, a group at ServiceNow published a way of doing just that for language models, which is to swap the model while it's writing. The pen stops for a moment, the new weights go in, and it carries on with the next word, as a slightly different model.
+b1 | So now there are answers that were begun by one model and finished by another. Doesn't that spoil them?
+c1 | Much less than you'd think, because one small step hardly changes the model, and the words so far are just text that it reads on from. It even keeps the old model's notes on them, and that hardly matters. The rest of the answer even comes out fresher, since it's written by the new model instead of the old one. And when the group measured it, answers with several authors stayed close to what the newest model would have written alone.
+d1 | And this is our wall now, with fourteen steps in the same two hours, where we began with six.
