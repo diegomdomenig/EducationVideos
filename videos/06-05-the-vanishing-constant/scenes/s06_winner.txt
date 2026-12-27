@@ -1,0 +1,10 @@
+a1 | So it sounds as if every vote makes the winner more likely. Let's check that with a new toy.
+a2 | This model says "fifty-six" half of the time, "maybe fifty-six" forty percent of the time, and in the last ten, "definitely fifty-four".
+b1 | People like the plain fifty-six better than the maybe, so we train on that one pair until the wire predicts ten votes to one. What happens to the plain fifty-six?
+c1 | It drops from fifty percent to thirty-two.
+c2 | The gap is exactly what we asked for, because the maybe has dropped even further. But a vote says nothing about anything outside the pair, and the definite fifty-four now has sixty-five.
+d1 | If every answer had a knob of its own, that couldn't happen. But in a model, the same numbers write all of the answers, like the ferret that learned from the cat. Our two only differed in how sure they sounded, so that's what the model learned, and another answer sounded even more certain.
+d2 | So it takes two answers that are very alike, and a third one waiting to profit. When the two clearly differ, the winner usually does rise.
+e1 | But it happens in real models, too. A group at Princeton wanted a small Llama 3 to refuse more dangerous requests. The model wrote two answers to each request, and a refusal always won over an answer that helped with the dangerous thing. But most of the time, both of them were refusals.
+f1 | Before the training, it refused seventy-four percent of those requests, and afterwards thirty-three.
+f2 | When they kept only the pairs that were the least alike, it went up instead, to almost a hundred.

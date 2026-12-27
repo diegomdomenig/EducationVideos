@@ -1,0 +1,8 @@
+a1 | In the Stanford paper, that's half a sentence, "the partition function cancels", where the partition function is our total. According to the paper, Rafael Rafailov derived it, and they named the method Direct Preference Optimization, or DPO.
+b1 | But that was the best model for a judge we already had, and now we have neither. So let's ask it the other way round. Take any model you like. Which judge would have been perfectly happy with it, on this leash?
+c1 | We've just worked that out. It's the one who pays every answer for the steps it has grown.
+c2 | So every model carries a judge around inside it, or as the paper's subtitle has it, "Your Language Model is Secretly a Reward Model". And if we change the model until that judge predicts the votes, there's nothing left for the loop to do.
+d1 | The leash hasn't gone, either, because we always count from where the model started. And beta says how many points a step is worth, so on a firmer leash, the same votes move the model less.
+e1 | At the start, nothing has grown yet, so every pair is fifty-fifty. Then a vote comes in, and it pushes the winner up and the loser down, by as much as the model had got it wrong, just as it moved the beads. Only now, the thing we're pushing is the language model itself.
+f1 | So there's no loop, no sampling, and no separate judge, only a stack of pairs that people have voted on. In a small test of the team's own, people preferred DPO's summaries to the loop's fifty-eight times in a hundred.
+f2 | But if the people who vote enjoy a compliment, so will this judge.

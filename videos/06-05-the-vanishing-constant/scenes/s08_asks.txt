@@ -1,0 +1,3 @@
+a1 | So why does nobody use the pen? Because it asks how good this answer is among all the answers there could ever be.
+a2 | A vote asks a much smaller question, which of these two is better, and for that, everything we couldn't know was the same on both sides.
+b1 | But every one of those votes still has to come from somebody, one click at a time, and a click doesn't say why. So could a model learn its values from a page of written rules instead?

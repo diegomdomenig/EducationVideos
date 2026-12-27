@@ -1,0 +1,5 @@
+a1 | And notice who would have caught our definite fifty-four. The loop keeps sampling what the model says now, and a decent judge would have marked it down. DPO, on a fixed stack of pairs, never hears a word of it, and that's what you give up.
+b1 | How much that matters is still argued about. In 2024, a team around Tsinghua University tuned the loop with great care, and it beat plain DPO every time they compared the two.
+b2 | On hard programming contests, the loop could run the real tests, and it raised the model's score from fifteen percent to twenty-two. DPO, on ready-made pairs, solved nothing, and with fresh pairs, only three percent.
+c1 | But in the same year, Meta tried both for its large Llama 3 models, and found that DPO needed less computing and did better. They'd changed it a little, though, to keep the winners from sinking.
+d1 | So DPO made it far simpler to learn from votes, but it didn't put an end to the loop. Another recipe from that year uses DPO first, and then the loop, for tasks where a program can check the answer.

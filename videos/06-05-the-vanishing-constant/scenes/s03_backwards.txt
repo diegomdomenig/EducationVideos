@@ -1,0 +1,7 @@
+a1 | But let's play with our toy a little more, and run it backwards. Suppose I'd only shown you the model before and after, and not the judge's points. Could you work out what they were?
+b1 | The leash gives us a way in. At a beta of one, every extra point paid for a factor of e, so let's call that a step, and count how many steps each answer has grown.
+b2 | Flattery went from five percent to almost sixteen, which is one point one five steps. But the judge had given it two points, so nought point eight five has gone missing.
+c1 | Now look at the wrong numbers. They got no points at all, so why did they shrink?
+d1 | It was the squeeze, and nothing else. And they shrank by nought point eight five steps.
+d2 | The squeeze makes every bar smaller by the same proportion, so it takes the same bite out of all three. An answer's points are the steps it has grown, plus what the squeeze took away.
+e1 | In our toy, I can tell you that second part. For the egg, it'd take those ten billion years to find out. It may not even weigh much, we just can't open it.

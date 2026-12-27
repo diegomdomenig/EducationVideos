@@ -1,0 +1,8 @@
+a1 | Let's try the pen on a real question, how long to boil an egg. Take one answer, look up its chance, multiply by the factor, and that's no trouble at all.
+a2 | Then comes the squeeze, and for that you need the total, of this answer and every other answer that the model could possibly give.
+b1 | And it could give any text at all, even if most of them are nonsense with a tiny chance. GPT-2 picks from about fifty thousand pieces of text at every step.
+b2 | So suppose we had a judge who could read a million answers a second. How long would it take to get through all the answers that are only three pieces long?
+c1 | About four years.
+c2 | With one more piece, it's two hundred thousand years, and with five, it's ten billion.
+c3 | A proper answer has hundreds of pieces, and after that, somebody asks about rice.
+d1 | So nobody will ever add up that total, and this is where the loop comes in, because it can creep towards the best model without it.
