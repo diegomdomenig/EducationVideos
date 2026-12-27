@@ -24,11 +24,22 @@ Papers were downloaded and read on 2026-12-26. Page numbers are those of the arX
 
 "Taking out a neuron" always means setting its value to zero at every position.
 
+**For the pictures**, from `experiments/pictures.py` (`data/pictures.json`, `data/lamps.npz`):
+
+| Claim | Number |
+|---|---|
+| Halfway to Paris: "well over a thousand" | 1,756 of the 18,440 neurons that push "Paris" up supply half of the upward push; 36,864 neurons in all. The strongest supplies 0.93%, the first two 1.7% |
+| Total over the 768 pairs | 5.50 and −0.49 with the constant 0.064. No single step is larger than 0.15 |
+| The ship, block 9 | before its MLP: sea 22.9%, hill 18.8%, lake 18.5%, ocean 13.4%; after: ocean 58.6%, sea 21.4%, lake 6.2%, hill 2.3% |
+| After "looked as smooth" on the page | as 78.8%, and 17.1%; without the neuron and 76.6%, as 6.5% |
+| Lamps awake per word | middle 17.5%, average 17.2%, from 8.9% to 26.7% |
+| Paris without the strongest neuron | Paris 32.5%, the 21.9%, France 6.1% |
+
 **The Louvre.** "The Louvre is a museum in": Paris 41.8%, the 15.7%, France 6.2%.
 
 - Ranked by the direct push on " Paris" at the last token (value × what it pours × the last normalisation × the word's row), block 10, neuron 2,650 comes first. Later blocks may react to it too, and the ranking doesn't count that.
 - Without it: Paris 32.5%. Each of the 20 strongest switched off alone: Paris between 22.7% and 45.3%, always first.
-- The ten strongest off together: Paris 1.7%. The same ten off for "The British Museum is a museum in": London 29.4% → 0.9%.
+- Not in the video: the ten strongest off together: Paris 1.7%. The same ten off for "The British Museum is a museum in": London 29.4% → 0.9%.
 - Its brightest places in the forty passages: "by the tidal train, for | Dover" 4.0, "on a visit to a friend in | the" 3.9, "He was to cross to | Ost(end)" 3.2, "would oblige him to return to | town" 3.2. After the Louvre 1.9, after the British Museum 2.3.
 - What it pours: Switzerland, Buenos, Chicago, London, Pittsburgh, Zurich … Paris isn't in the top ten.
 - GPT-2 small doesn't know the city for the Prado (the 13%, San 4%), and gives Amsterdam only 9% for the Rijksmuseum. Not in the video, mentioned in the description.
@@ -55,7 +66,7 @@ Width 12,288, 96 blocks, inner width four times the width: Brown et al., [arXiv:
 | "Feed-forward layers constitute two-thirds of a transformer model's parameters" | Geva et al., [arXiv:2012.14913](https://arxiv.org/abs/2012.14913), p. 1. The arXiv version is dated September 2021, first posted December 2020 |
 | 16-layer language model, 10 neurons sampled per layer, 160 in all; graduate students annotated the 25 texts that fire each one most | same, p. 3 |
 | "Experts were able to identify at least one pattern for every key, with an average of 3.6 identified patterns per key" | same, p. 3–4 |
-| "the layer's final prediction is different than every one of the memories' predictions in at least ∼68% of the examples" | same, p. 6 |
+| Not in the video: "the layer's final prediction is different than every one of the memories' predictions in at least ∼68% of the examples" | same, p. 6 |
 | Gated units: two projections multiplied; the middle made narrower by two thirds to keep the number of parameters | Shazeer 2020, [arXiv:2002.05202](https://arxiv.org/abs/2002.05202), p. 1–2 |
 | Slightly better: the measure on held-out text goes from 1.677 (ReLU) to 1.633 (GEGLU) and 1.636 (SwiGLU), lower is better; "While the results are noisy, the new GLU-variants perform best on most of the tasks" | same, p. 2, Table 1, and p. 3 |
 | "We offer no explanation as to why these architectures seem to work; we attribute their success, as all else, to divine benevolence." | same, p. 3, word for word |
@@ -65,7 +76,7 @@ Width 12,288, 96 blocks, inner width four times the width: Brown et al., [arXiv:
 
 ## Illustrations
 
-- The beams that bring "as" and "very" to "patiently" (section 3), the arcs in the machine, the name plates "Paris, Mozart, cheese", the swelling sums at the end, and all folding sheets.
+- The beams that bring "as" and "very" to "patiently", the arcs in the machine, the strips of cells in sections 4 and 5, the two tables, the lamps with facts, the four patterns, the threads between facts and neurons, and the swelling river at the end. All are tagged or plainly drawings.
 
 ## Our reasoning, not a source
 
@@ -80,6 +91,7 @@ Width 12,288, 96 blocks, inner width four times the width: Brown et al., [arXiv:
 - "Gated versions … are now standard": the script says "many newer models, including the Llama family", which is what we checked.
 
 ## Not checked
+
 
 - What the "as" neuron does in text other than this novel, a few research papers and our own notes.
 - Whether the five relatives feed our neuron or work beside it.

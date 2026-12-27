@@ -91,5 +91,7 @@ The code lives in `tools/style.py`. Background `#12141C`, ink `#F5F5F5`, gold fo
 - Morphing one complex shape into another made a tangle. Shrink and cross-fade instead.
 - Legend markers were read as data points when copying a paper's figure.
 - Glow washed out dark text on light paper. That's fixed in `finish.sh`, but check finished frames, not only drafts.
+- A wide golden glow came out with a green ring, because `finish.sh` brightens each colour separately. Paint such glows through `before_bloom` from 2.6's `kit.py`, and look at a finished frame.
+- Invented heights or sizes stood under a paper's name, and the "sketch" label came only later. The label has to appear together with the first invented shape.
 - Subtitles and end cards vanished before they could be read. Give text two seconds.
 - A tidy contact sheet hides bad transitions. Look at frames in the middle of them too.

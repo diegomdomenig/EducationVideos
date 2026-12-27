@@ -1,0 +1,37 @@
+"""2.6, scene 1: with every MLP switched off, the small GPT-2 can only say "wrong"."""
+from kit import *
+
+T = dict(a1=1.5, b1=14.8, b2=19.8, c1=30.7, c2=35.1, c3=40.1, c4=47.0, d1=50.3, d2=55.0, d3=60.3, d4=64.8)
+END = 71.7
+MUSIC = [(0, .55), (24, .3), (32, .5), (52, .4), (62, .6)]
+
+
+class Wrong(VoiceScene):
+    T, sid = T, "s01_wrong"
+    def construct(self):
+        near = dict(cam=floor(1) + 1.5, camx=XS[10] + .16, zoom=1.86, stretch=1.40); m = Machine(start=0, foot=-9, top=99, att1=.8, mlp1=1, bead1=.4, a12=.9, a11=.6, a10=.5, a9=.5, a8=.4, **near); self.add(m); self.wait(.1)
+        ws = "The capital of France is".split(); W = VGroup(*[plate(w, m.at(XS[8 + k], 0)[0], -3.38, 38, GOLD if k == 4 else INK) for k, w in enumerate(ws)])
+        self.play(LaggedStart(*[FadeIn(w, shift=UP * .2) for w in W], lag_ratio=.25), run_time=1.3); src = small("GPT-2 small, always its favorite next word", 6.75, 3.12).set_z_index(9)
+        out = Words("the capital of the French Republic, and the capital", 0, 0, 40, GOLD, "SEMIBOLD"); out.move_to([0, 3.42, 0]).set_z_index(8); back = Rectangle(width=14.4, height=.95, stroke_width=0, fill_color="#0E1017", fill_opacity=.93).move_to([0, 3.52, 0]).set_z_index(7); self.on("a1", "goes", d=-.2); self.play(FadeIn(back), run_time=.3)
+        hear = ["the", "capital", "of", "the", "french", "republic", "and", "the", "capital"]; heard = [(clean(w), s) for w, s in HEARD[self.sid]["a1"]]; start = [w for w, _ in heard].index("on")
+        for k, w in enumerate(out.w): self.until(T["a1"] + heard[start + 2 + k][1] - .1); self.play(FadeIn(w, shift=UP * .08), run_time=.16)
+        # ---- the rooms go dark
+        self.on("b1", "switch", d=-.1); self.play(m.to("bead1", 1), run_time=.4); self.on("b1", "room"); self.play(FadeOut(out), FadeOut(back), m.to("mlp1", 0), m.to("bead1", 0), run_time=.8)
+        self.on("b2"); self.play(FadeOut(W), m.to("cam", floor(2) + 1.2), m.to("camx", .3), m.to("zoom", .98), m.to("stretch", 1.12), m.to("attx", 1), m.to("att2", 1), m.to("att1", 1), m.to("mlpx", 0), m.to("mlp2", 0), m.to("others", 1), run_time=1.0); self.play(m.to("cam", floor(12) + .6), run_time=3.2, rate_func=rate_functions.ease_in_out_sine)
+        m.set(mlp2=0)
+        self.on("b2", "attention", d=.35); self.play(m.to("cam", near["cam"]), m.to("camx", near["camx"]), m.to("zoom", near["zoom"]), m.to("stretch", near["stretch"]), m.to("foot", -9), m.to("top", 99), run_time=1.5); self.on("b2", "same", d=-.2); self.play(LaggedStart(*[FadeIn(w, shift=UP * .2) for w in W], lag_ratio=.2), run_time=.9)
+        # ---- wrong
+        self.until(T["c1"] - 3.6); dark = Rectangle(width=14.6, height=8.4, stroke_width=0, fill_color=BG, fill_opacity=.88).set_z_index(10); big = VGroup(*[label("wrong", (-3.5, 3.5)[k % 2], 2.50 - 1.47 * (k // 2), 98, INK if k else GOLD, "BOLD") for k in range(10)]).set_z_index(11); self.play(FadeIn(dark), run_time=.25)
+        for k, w in enumerate(big): self.play(FadeIn(w, scale=1.15), run_time=.22 if k else .4); self.wait(.35 if k == 0 else .02)
+        # ---- the car
+        self.until(T["c2"] - .5); road = Line([-7.3, -2.62, 0], [7.3, -2.62, 0], color=EDGE, stroke_width=5); body = VMobject(stroke_color=INK, stroke_width=6, fill_color="#2B3A5E", fill_opacity=1).set_points_smoothly([A(*p) for p in [(-5.1, -1.55), (-5.2, -.35), (-4.6, .15), (-2.9, .45), (-1.5, 1.95), (.2, 2.35), (2.0, 2.0), (3.35, .55), (4.8, .2), (5.3, -.5), (5.15, -1.55)]]); body.add_line_to(A(-5.1, -1.55)); glass = VGroup(Polygon(A(-2.35, .55), A(-1.25, 1.65), A(.1, 1.98), A(.1, .55)), Polygon(A(.4, .55), A(.4, 1.98), A(1.75, 1.7), A(2.75, .55))).set_stroke(FOAM, 3).set_fill("#121A2C", 1); body.scale([1.0, 1.0, 1]); door = VGroup(Line(A(.25, .5), A(.25, -1.4), color=EDGE, stroke_width=3), Line(A(.5, .1), A(1.0, .1), color=INK, stroke_width=5)); lamp_ = Ellipse(.35, .5, stroke_width=0, fill_color=GOLD, fill_opacity=1).move_to([5.0, -.35, 0]); car = VGroup(body, glass, door, lamp_)
+        wheel = lambda x: VGroup(Circle(1.02, stroke_color=INK, stroke_width=6, fill_color="#0D0F15", fill_opacity=1), Circle(.52, stroke_color=SOFT, stroke_width=4, fill_color="#3A4154", fill_opacity=1), *[Line(A(0, 0), .5 * A(np.cos(a), np.sin(a)), color=SOFT, stroke_width=5) for a in np.linspace(0, TAU, 6)[:-1]]).move_to([x, -1.58, 0]); w1, w2 = wheel(-3.1), wheel(3.1); self.clear_but(t=.3); self.play(FadeIn(Group(road, car, w1, w2)), run_time=.35)
+        self.on("c2", "wheels", d=-.1); self.play(w1.animate(rate_func=rate_functions.ease_in_sine).shift(RIGHT * 12.5).rotate(-10), w2.animate(rate_func=rate_functions.ease_in_sine).shift(RIGHT * 6.4).rotate(-5.5), car.animate(rate_func=rate_functions.ease_in_cubic).shift(DOWN * 1.02), run_time=1.3); self.remove(w1, w2); self.play(car.animate(rate_func=there_and_back).shift(UP * .1), run_time=.25)
+        # ---- strange numbers
+        self.until(T["c3"] - .3); self.out(car, road, t=.3); m2 = Machine(start=20, foot=-9, top=99, att1=.25, mlp1=1, bead1=.7, **(near | dict(cam=floor(1) + 2.1, zoom=2.3, stretch=1.15))); self.play(FadeIn(m2), run_time=.4); self.on("c3", "now", d=-.2); self.play(m2.to("mlp1", 0), m2.to("bead1", 0), run_time=.6); self.on("c3", "unlike", d=-.4); self.play(m2.to("water", .22), run_time=1.0); self.until(T["d1"] - .45)
+        # ---- the paper
+        pg = sheet(11.4, 7.0).move_to([0, -.55, 0]); ti = label("Attention Is All You Need", 0, 1.55, 62, "#1C1E26", "BOLD"); by = label("Vaswani, Shazeer, Parmar, Uszkoreit, Jones, Gomez, Kaiser, Polosukhin", 0, .82, 21, "#4B4F5C"); body_ = ink_lines(9.4, 9, gap=.36).move_to([0, -1.75, 0]); hi = highlight(ti, "#FFD34D", .95); hi.stretch_to_fit_width(ti.width * .392).align_to(ti, LEFT).shift(LEFT * .07); self.play(FadeOut(m2), FadeIn(Group(pg, by, body_), shift=UP * .4), FadeIn(ti, shift=UP * .4), run_time=.45); yr = small("2017", 6.75, -3.74); self.add(yr); self.on("d1", "attention"); self.add(hi, ti); self.play(swipe(hi), run_time=.5)
+        self.until(T["d2"] - .2); self.clear_but(t=.3); m = Machine(start=40, foot=-9, top=99, att1=1, a12=1, a11=.8, a10=.7, a9=.7, a8=.6, **near); [w.set_opacity(1) for w in W]; W = VGroup(*[plate(w, m.at(XS[8 + k], 0)[0], -3.38, 38, GOLD if k == 4 else INK) for k, w in enumerate(ws)]); self.play(FadeIn(m), FadeIn(W), run_time=.4); self.on("d2", "wrong", d=-.15); w = plate("wrong", m.at(XS[12], 0)[0], 3.38, 50, WRONG, WRONG); self.play(FadeIn(w, scale=1.1), run_time=.3)
+        # ---- title
+        self.on("d3", d=-.1); self.play(m.to("mlp1", 1), m.to("att1", .15), FadeOut(w), run_time=.5); self.on("d3", "known", d=-.5); dark = Rectangle(width=14.6, height=8.4, stroke_width=0, fill_color=BG, fill_opacity=.80).set_z_index(10); t1, t2, t3 = label("Where Most of", 0, 1.25, 96, INK, "BOLD").set_z_index(11), label("the Model Lives", 0, -.25, 96, INK, "BOLD").set_z_index(11), label("The MLP", 0, -1.95, 60, GOLD, "BOLD").set_z_index(11); self.play(FadeIn(dark), FadeIn(VGroup(t1, t2), shift=UP * .15), run_time=.5); self.on("d3", "mlps", d=-.1); self.play(FadeIn(t3), run_time=.3)
+        self.on("d4", "opening", d=-.5); self.play(FadeOut(dark), FadeOut(t1), FadeOut(t2), FadeOut(t3), FadeOut(W), run_time=.4); left = max(1.5, END - .05 - self.renderer.time); self.play(m.to("camx", XS[12] + .475), m.to("cam", floor(1) + M0 + .60), m.to("zoom", 5.2), run_time=left * .72, rate_func=rate_functions.ease_in_out_sine); self.play(m.to("zoom", 21), run_time=left * .28 - .1, rate_func=rate_functions.ease_in_sine); self.until(END)

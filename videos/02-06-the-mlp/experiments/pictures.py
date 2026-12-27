@@ -7,6 +7,8 @@ Nothing is trained. Writes data/pictures.json and data/lamps.npz:
           to supply half of the upward push
   ship    "The ship sank to the bottom of the", block 9: the guesses before and after its MLP, and its strongest pushes on " ocean"
   smooth  the guesses after "looked as smooth" on the page, with and without the "as" neuron
+  pour    the list that the "as" neuron pours, 768 numbers
+  paris   the guesses after the Louvre sentence, with and without the strongest neuron
   awake   share of block 12's neurons above zero, for each token of the page
   lamps.npz   page: block 12's 3,072 values for every token of the page (0 to 8 as 0 to 255);
               walls: all twelve blocks at the last token of the Louvre, the capital and the ship sentence
@@ -64,4 +66,6 @@ ids = g.encode(PAGE); at = [word(i) for i in ids].index(" smooth"); out["smooth"
 _, _, after = run(ids); _, _, capital = run(g.encode("The capital of France is"))
 awake = (after[B] > 0).mean(1); out["awake"] = r(awake, 4); print("awake per token: middle", np.median(awake), "average", awake.mean(), "range", awake.min(), awake.max())
 np.savez_compressed(HERE.parent / "data" / "lamps.npz", page=byte(after[B]), **{k: np.stack([byte(a[-1]) for a in v]) for k, v in (("louvre", louvre), ("capital", capital), ("ship", ship))})
+out["pour"] = r(g.W[f"h.{B}.mlp.c_proj.weight"][N], 3)
+strongest = (int(order[0]) // 3072, int(order[0]) % 3072); ids = g.encode("The Louvre is a museum in"); out["paris"] = [top(probs(run(ids, off)[0][-1][None])[0]) for off in ((), [strongest])]; print(strongest, out["paris"])
 (HERE.parent / "data" / "pictures.json").write_text(json.dumps(out, ensure_ascii=False))

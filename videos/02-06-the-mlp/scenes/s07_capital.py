@@ -1,0 +1,30 @@
+"""2.6, scene 7: back to the machine, the ship's ocean, and the question for 2.7."""
+from kit import *
+
+T = dict(a1=0.6, b1=11.3, b2=22.7, b3=29.1, c1=36.5, d1=41.8, d2=51.1)
+END = 62.5
+MUSIC = [(0, .45), (12, .65), (30, .55), (40, .5), (50, .6), (56, .4)]
+NEAR = dict(cam=floor(1) + 1.5, camx=XS[10] + .16, zoom=1.86, stretch=1.40)
+
+
+class Capital(VoiceScene):
+    T, sid = T, "s07_capital"
+    def construct(self):
+        s0 = start_of(__file__); m = Machine(start=s0, foot=-9, top=99, att1=1, a12=1, a11=.8, a10=.7, a9=.7, a8=.6, attx=1, att2=1, others=1, **NEAR); ws = "The capital of France is".split(); W = VGroup(*[plate(w, m.at(XS[8 + k], 0)[0], -3.38, 38, GOLD if k == 4 else INK) for k, w in enumerate(ws)]); self.play(FadeIn(m), FadeIn(W), run_time=.4); w = plate("wrong", m.at(XS[12], 0)[0], 3.38, 50, WRONG, WRONG); self.on("a1", "wrong", d=-.15); self.play(FadeIn(w, scale=1.1), run_time=.3); self.on("a1", "attention", d=-.1); self.play(m.to("pulse", .7), m.to("pulsey", floor(1) + .8), run_time=.5); self.play(m.to("pulse", 0), run_time=.6)
+        self.on("a1", "none", d=-.5); self.play(FadeOut(W), FadeOut(w), m.to("cam", floor(9) + 1.2), m.to("zoom", 1.0), m.to("stretch", 1.10), m.to("camx", .3), run_time=max(1.5, T["b1"] - .5 - self.renderer.time), rate_func=rate_functions.ease_in_out_sine)
+        # ---- rooms open
+        self.until(T["b1"] - .1); self.play(m.to("mlpx", 1), m.to("mlp1", 1), m.to("mlp2", 1), m.to("beadx", 1), run_time=.7); self.on("b1", "others", d=.1); self.play(m.to("cam", floor(9) + M0 + .6), m.to("zoom", 5.0), m.to("stretch", 1.0), m.to("camx", XS[8] + .475), run_time=2.0, rate_func=rate_functions.ease_in_out_sine)
+        wl = Wall(page_rows, t=80., level=0.); wl.set_z_index(2); self.add(wl); self.on("b1", "thousands", d=-.4); self.play(wl.to("level", 1), m.to("zoom", 14), run_time=.8, rate_func=rate_functions.ease_in_sine); d = max(.5, T["b2"] - .5 - self.renderer.time); self.play(wl.to("t", 80 + 1.8 * d), run_time=d, rate_func=linear); self.remove(m)
+        # ---- the ship
+        self.clear_but(t=.4); st = strip("The ship sank to the bottom of the".split() + [""], 3.1, 38, .12, gold=(1,)); src = tag("GPT-2 small, block 9, read with the lens"); K = ["ocean", "sea", "hill", "lake"]; be, af = [dict((a.strip(), b) for a, b in PICS["ship"][k]) for k in ("before", "after")]; af = {"lake": .062, "hill": .0232} | af; b0 = bars([(k, be[k]) for k in K], -.9, 1.5, 1.35, 5.4, .98, 50, None, top=.62, pct=38); b1 = bars([(k, af[k]) for k in K], -.9, 1.5, 1.35, 5.4, .98, 50, "ocean", top=.62, pct=38); L = Lamp(-5.0, -.1, 1.25, 0, reach=2.7, cord=False)
+        self.play(FadeIn(st), FadeIn(src), run_time=.4); self.on("b2", "block", d=-.1); self.play(FadeIn(b0[0]), *[GrowFromEdge(b, LEFT) for b in b0[1]], run_time=.6); self.play(FadeIn(b0[2]), run_time=.2); self.on("b2", "sea", d=-.2); self.play(b0[1][1].animate.set_fill(FOAM), run_time=.3); self.on("b3", "room", d=-.2) ; ship = np.clip(LAMPS["ship"][8].astype(np.float32) / 255 * 8, 0, 8); box = Wall(lambda t: ship * t, cols=12, n=20, star=0, box=(-5.0, -.55, 3.9, 6.0), pitch=.30, cx=5.5, cy=9.5); hits = [k - 1 for k, *_ in PICS["ship"]["ocean"]]; order = hits + [k for k in range(3072) if k not in hits][:228]; rs = np.random.default_rng(3).permutation(240); vals = np.zeros(240); vals[rs] = ship[order]; box.rows = lambda t: vals * t * 2.2; box.set(t=0.); self.play(FadeIn(box), run_time=.4)
+        self.on("b3", "lamps", d=-.1); self.play(box.to("t", 1), run_time=.5); self.on("b3", "ocean", d=-.7); b1[1].set_z_index(1); self.play(Transform(b0[1], b1[1]), FadeOut(b0[2]), b0[0][0].animate.set_color(GOLD), run_time=.7); self.play(FadeIn(b1[2]), run_time=.25)
+        # ---- where the model lives
+        self.until(T["c1"] - .45); self.clear_but(t=.35); m = Machine(start=s0 + 40, foot=-9, top=99, cam=floor(2) + 1.4, camx=.3, zoom=1.0, stretch=1.10, att1=.1, att2=.1, attx=.1, mlp1=1, mlp2=1, mlpx=1, bead1=1, bead2=1, beadx=1); self.play(FadeIn(m), run_time=.4); d = max(1, T["d1"] - .4 - self.renderer.time); self.play(m.to("cam", floor(6)), run_time=d, rate_func=linear)
+        # ---- louder and louder (illustration)
+        self.clear_but(t=.35); r = River(-4.6, -4.4, 4.4, w=.7, wmax=6.4, seed=6, start=s0 + 45, pad=.5); r.set_z_index(-2); L = Lamp(3.6, .35, 1.5, 1.8, reach=2.6); dk = [Lamp(x, y, .5, 0, reach=2.4, cord=False) for x, y in ((.9, -2.75), (3.6, -2.75), (6.1, -2.75))]; to = Arrow([-3.9, 1.1, 0], [1.7, 1.1, 0], buff=0, stroke_width=8, color=FOAM, max_tip_length_to_length_ratio=.08); fro = Arrow([1.7, -.4, 0], [-3.9, -.4, 0], buff=0, stroke_width=8, color=GOLD, max_tip_length_to_length_ratio=.08); self.play(FadeIn(r), FadeIn(L), *[FadeIn(q) for q in dk], FadeIn(tag()), run_time=.4)
+        self.on("d1", "bigger", d=-.2); self.play(r.to("wide", 1.4), r.to("bright", .3), GrowArrow(to), run_time=.6); self.on("d1", "harder", d=-.2); self.play(L.to("v", 4), GrowArrow(fro), run_time=.5); self.on("d1", "pours", 1 if sum(clean(a) == "pours" for a, _ in HEARD[self.sid]["d1"]) > 1 else 0, d=-.2)
+        for k, (wd, v) in enumerate(((2.2, 6), (3.2, 8), (4.4, 9.5))): self.play(r.to("wide", wd), r.to("bright", .4 + .3 * k), to.animate.put_start_and_end_on([-4.6 + wd / 2 + .15, 1.1, 0], [1.7, 1.1, 0]), fro.animate.put_start_and_end_on([1.7, -.4, 0], [-4.6 + wd / 2 + .15, -.4, 0]), run_time=.55); self.play(L.to("v", v), run_time=.35)
+        # ---- too much, or too little
+        self.until(T["d2"] - .2); self.clear_but(t=.35); gr = River(-3.3, -4.4, 4.4, w=.5, wmax=6.0, seed=6, start=s0 + 55, pad=.4); fa = River(3.6, -4.4, 4.4, w=1.0, seed=9, start=s0 + 55, pad=.5); self.play(FadeIn(gr), FadeIn(fa), FadeIn(tag()), run_time=.35); self.on("d2", "growing", d=-.2); self.play(gr.to("wide", 5.8), gr.to("bright", 1.3), run_time=1.5, rate_func=rate_functions.ease_in_quad); self.on("d2", "fading", d=-.2); self.play(fa.to("wide", .12), fa.to("level", .12), run_time=1.0)
+        self.until(END - 4.6); self.clear_but(t=.4); endcard(self, "Keeping the Signal Alive", END)
