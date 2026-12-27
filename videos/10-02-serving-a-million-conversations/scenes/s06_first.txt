@@ -1,0 +1,6 @@
+a1 | There's one more kind of waste on this wall, and it's hiding inside the full cells. A company usually puts the same instructions in front of every chat. Ours are only four words long, but we're keeping them nine times. Are the notes on them really the same, when nine different questions follow?
+b1 | They are, because a word may never look at what comes after it. The notes on these four words were finished before anybody's question came into play.
+c1 | So we can read the instructions once, keep a single page of notes, and let everybody's list point to it.
+d1 | It only works from the front, though. If you put your name before the instructions, every note after it has heard your name, and there's nothing left to share.
+e1 | Now fourteen of our twenty fit in on the first trip, everybody is done after fifteen, and the chip has only half as many words to read.
+f1 | The same trick helps when you come back to a long chat with one more question. On one day in February 2025, DeepSeek reported, more than half of all the text its models were given had been read already.

@@ -1,0 +1,3 @@
+a1 | So that's where the seats were. They'd been set aside for passengers who had already arrived, and for words that nobody was ever going to write.
+b1 | It works because these passengers have nothing to do with each other, so nobody has to wait for anybody else. But now suppose that all of them are the same model, practising. It writes a thousand answers, and the lesson can't begin until the last one has come in.
+c1 | Then we're back on the first bus, with a very expensive machine waiting for one long answer.

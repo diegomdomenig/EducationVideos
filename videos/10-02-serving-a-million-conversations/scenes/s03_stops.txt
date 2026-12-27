@@ -1,0 +1,6 @@
+a1 | The first repair is the one you've been wanting to make. After every trip, whoever is finished gets off, and the next in the queue takes the seat.
+b1 | There was a reason why the usual software didn't do that. These chips like everything in a batch to have the same shape, and now one passenger is on the first word and the next one on the ninth, each with a different number of notes to look back at.
+c1 | In 2022, a group in Seoul pulled the two apart, in a system called Orca. The weights treat every new word alike, so that part is done together. Only the looking back is done for each passenger separately.
+d1 | It's known today as continuous batching. In our example, everybody on board is now writing, and all twenty are done after twenty-nine trips.
+e1 | In the paper, Orca got through nearly thirty-seven times as many requests as the usual software. That's at one particular waiting time, and its bus also had more seats, so I wouldn't put it all down to the doors.
+f1 | But the chef is still standing around for most of the trip. So why don't we put in more seats?

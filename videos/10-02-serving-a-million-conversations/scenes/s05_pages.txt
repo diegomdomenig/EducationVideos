@@ -1,0 +1,7 @@
+a1 | There's an old way out of this. Around 1960, engineers in Manchester wanted a small, fast memory and a large, slow one to look like a single big one. So they cut both into pages of equal size, put each page wherever there was room, and kept a list of what was where.
+b1 | So let's cut our wall into pages of four cells, and stop setting anything aside.
+c1 | A chat gets its next page only when the last one is full, so the most it can ever waste is the rest of a single page. And when it's over, its pages go straight to whoever comes next, because every page fits every hole.
+d1 | The notes on one conversation are now lying all over the place. Does that matter for attention?
+e1 | It doesn't, because the new word compares its query with each key by itself and then adds up what comes back, and a sum doesn't care where its parts were stored. Where a word stood in the text was already worked in when its note was written.
+f1 | On the very first trip, nine passengers now fit where there used to be four, and the last one arrives after nineteen trips. Most of that comes from not setting anything aside, and pages are what makes it possible.
+g1 | In the paper, the share that held notes went up to ninety-six percent. Depending on how much the older version set aside, theirs took in between about two and eight times as many requests, with a similar wait.

@@ -1,0 +1,3 @@
+a1 | From the last video, we know why anybody shares a bus at all. For every new word, all of the model's weights have to come through the door, but once they're there, a hundred people can use them on the same trip, and everybody on board gets one word.
+b1 | I've picked the lengths myself, and our four passengers want three, five, twelve and two words. Twelve trips with four seats make forty-eight places, and only twenty-two of them write anything, because the rest are taken by people who arrived long ago.
+c1 | If all twenty travel like this, the last one arrives after fifty-three trips. I'm drawing all trips equally long, although a fuller bus takes a bit longer.

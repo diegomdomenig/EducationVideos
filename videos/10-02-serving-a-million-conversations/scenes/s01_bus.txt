@@ -1,0 +1,5 @@
+a1 | Picture a bus with four seats and a strange rule: once it has set off, the doors stay shut until every passenger has arrived.
+a2 | Number four wanted to get off after two stops, but number three is going twelve, so they all ride to the end, while sixteen more people stand at the stop and watch a nearly empty bus drive around.
+b1 | Nobody would run a bus like that. But as late as 2022, it was the usual way to run a language model, with conversations for passengers and one more word at every stop.
+c1 | Less than three years later, one company was writing to about seven hundred people at once on each of its machines, if I divide their published numbers.
+d1 | Better chips and models had a part in that, but many of those seats had been on the bus all along, so let's go and look for them.

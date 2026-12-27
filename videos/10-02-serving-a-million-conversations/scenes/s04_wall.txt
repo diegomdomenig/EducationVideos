@@ -1,0 +1,7 @@
+a1 | Last time, I let a hundred people on without asking where to put their things. Everybody brings their own notes, the KV cache, and those have to be kept in the same memory as the model. This wall is all the room that's left for them, and each cell holds the notes on one word, whether it was read or written.
+b1 | When a chat gets on, nobody knows how long its answer will be. The old software wanted the notes of one chat in one unbroken piece, so it played safe, and set aside the largest space that any chat could ever need.
+b2 | Here that's twenty-four cells. Four of those fill the wall, and that's why the bus had four seats.
+c1 | How much of this wall would you say is really in use?
+d1 | Only thirty-four of the ninety-six cells have anything in them. The wall is full, and about two thirds of it is empty.
+e1 | In 2023, a group at Berkeley built their own version of Orca and let it set aside the full length for everybody. Only a fifth of the memory for notes held any. A little more was waiting for words still to come, but well over half was never going to be used, because the answers turned out shorter.
+f1 | The next bar surprised me. Suppose the system could see the future, and set aside exactly the right length for each chat. It would still only get to thirty-eight percent, because pieces of different sizes leave gaps where nothing fits, and the place for the last word is locked up from the start.
