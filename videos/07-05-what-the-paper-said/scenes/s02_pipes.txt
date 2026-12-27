@@ -1,0 +1,5 @@
+a1 | Before we pull on anything, let's see what the paper shows. It starts with a base model called V3, which has read an enormous amount of text and has never been taught to be an assistant.
+b1 | What follows is the recipe you know from GRPO. The model gets a problem, writes sixteen answers, and a simple rule checks whether each result is correct. Nobody shows it a solution, and nobody marks the steps in between.
+c1 | At the start, its average answer is about five hundred tokens long, and on a difficult maths exam for high school students, it scores sixteen percent. Now it practises for eight thousand steps, and nobody ever asks it for longer answers. What will happen to their length?
+d1 | It grows and grows, to nearly ten thousand tokens, and the score climbs along with it, all the way to seventy-one percent.
+e1 | This model is called R1-Zero, and I think that this is what the paper is really about. It was told to think first, but not how, or for how long. And apart from keeping to the format, all it ever heard was right or wrong.

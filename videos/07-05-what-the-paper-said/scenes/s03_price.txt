@@ -1,0 +1,3 @@
+a1 | Now let's pull on the first card, the one with the five point six million dollars. On which of these twenty-two pages would you look for that?
+b1 | It isn't on any of them, because the paper doesn't give a price at all. The thread runs off the edge, and comes out in an older paper from the same lab, which is about V3, the model that they started from.
+c1 | Even there, it isn't everything that the lab had spent. The authors take the hours that their chips ran during the final training, and count two dollars for each. And in the very next sentence, they say that this leaves out all the research and the experiments that came before.

@@ -1,0 +1,4 @@
+a1 | The second card says that the model had an aha moment on its own, and this thread does lead to the paper. On page nine, R1-Zero is working on an equation, breaks off, and writes: "Wait, wait. Wait. That's an aha moment I can flag here."
+b1 | And "on its own" was the paper's claim before it was the headline's. The longer thinking, it says, is "not the result of external adjustments". So the press reported what was on the page.
+c1 | But this thread goes on, and to follow it, we need that later version from Nature. There, R1-Zero gets seventy-seven point nine percent on the same exam, instead of seventy-one. When two versions of a paper disagree, it's worth putting one on top of the other.
+d1 | They match, point for point, until the older curve comes to an end. The newer one goes on, so part of the answer is that the training went on, too.
