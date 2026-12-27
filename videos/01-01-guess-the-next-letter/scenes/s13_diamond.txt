@@ -1,0 +1,4 @@
+a1 | You weren't looking anything up when you played. You know what a butler is, and that kind of knowledge can take you a long way.
+a2 | In the pages we held back, we learn who stole the diamond, so suppose somebody finally says "the diamond was stolen by", and the next tile is still closed.
+b1 | To put your beads on the right name, you'd have to follow the whole story, who was where, who lied, and who had something to hide.
+c1 | People like to say that a chatbot is only autocomplete, and that is the game. But you can play it by reciting or by following the plot, and how much of each goes on inside today's models is one of the big questions of this series.

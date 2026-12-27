@@ -1,9 +1,5 @@
-a1 | So where is the floor for real English? Nobody can open that bag and count.
-b1 | In 1951, Shannon found a way around it. He used people.
-b2 | He gave a reader a hidden text, the way I did with you, and had them guess each letter until they got it right.
-b3 | Then he wrote down how many guesses they needed.
-c1 | Look how many ones there are. Over the whole passage, the first guess was right seventy-nine times out of a hundred and two.
-d1 | From guesses like these, with a hundred letters in view, he worked out a range for English.
-d2 | Somewhere between zero point six and one point three bits per letter. That's about one coin flip for each letter.
-e1 | It's a rough estimate, and he said so himself.
-e2 | But our machine still pays one point eight.
+a1 | For English, nobody can open the bag and count.
+a2 | So in 1951 Claude Shannon, the founder of information theory, used people instead.
+b1 | He had a reader guess a hidden text letter by letter, much as you did just now, and out of a hundred and two letters, seventy-nine were right on the first guess.
+c1 | From games like that he estimated that English holds between zero point six and one point three bits per letter, or roughly one coin flip for each.
+c2 | Our machine pays one point eight, so there should be plenty left to learn.

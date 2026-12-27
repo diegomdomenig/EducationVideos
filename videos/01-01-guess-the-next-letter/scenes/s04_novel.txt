@@ -1,10 +1,6 @@
-a1 | Let's build a player of our own. It has to have read something, so we gave it a novel.
-a2 | The Moonstone, by Wilkie Collins, from 1868. A detective story about a stolen diamond.
-b1 | We stripped it down to capital letters and spaces. That leaves about a million characters.
-b2 | And we hid the last tenth of it, the part where the mystery is solved.
-c1 | Our machine learns in the plainest way you can think of. It counts.
-d1 | Say it sees a T and an H. It goes through the book and finds that pair every time, more than twenty-one thousand of them.
-d2 | And each time, it writes down which letter came next.
-e1 | Shrink those tallies to a hundred beads, and there's its guess. Sixty-four of them on the E.
-f1 | It has no dictionary, and no grammar. Nothing but tallies.
-f2 | We only choose one thing: how many letters it can look back at. Let's call that its memory.
+a1 | Now let's build that machine.
+a2 | We'll give it The Moonstone, a detective story by Wilkie Collins from 1868, and we'll hold back the last tenth, which is where the mystery gets solved.
+b1 | All it does with the rest is count.
+b2 | Suppose it has just seen a T and an H. It finds that pair in the book more than twenty-one thousand times, and keeps a tally of which letter came next.
+b3 | Shrink the tallies to a hundred beads, and sixty-four of them land on the E.
+c1 | The one thing you and I choose is how many letters it can look back at, which I'll call its memory.

@@ -1,0 +1,6 @@
+a1 | And now you can also see what went wrong with ten letters.
+a2 | Most ten-letter strings in the book occur there only once, so on the pages it knows there's usually just one way to go on, and it's reciting rather than guessing.
+a3 | On new pages, almost half the time, it's looking at something it has never seen.
+a4 | So whenever someone shows you a low loss, ask on which text.
+b1 | You might say that one novel is far too little to read, but in 2007, a team at Google counted phrases in two trillion words from the web, and of the five-word phrases in some new text, forty-four out of every hundred still weren't in their tables.
+c1 | The longer the stretch, the more certain you can be that it's new, and about something new, a machine that counts has nothing to say.

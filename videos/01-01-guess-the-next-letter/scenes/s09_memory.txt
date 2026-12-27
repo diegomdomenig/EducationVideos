@@ -1,0 +1,8 @@
+a1 | So where is it losing those bits? Let's go back to its worst moment.
+a2 | You could see "the but", but the machine only sees five letters, so for it the text starts with the E, which could be the end of any word at all.
+b1 | It has met those five letters a hundred and five times, and in all but three of them a space came next, so as far as it could tell, the word was "but", and it was finished.
+c1 | The obvious cure is to let it look further back, so let's double its memory, from five letters to ten.
+c2 | How far down does the average go?
+d1 | It goes up, to more than two bits, and the L now costs eighteen bricks instead of fourteen.
+e1 | And yet on the pages it has already read, the same machine pays less than half a bit per letter, which beats anything Shannon estimated for people.
+e2 | How can it play like a genius on one part of the book and fall apart on the next?

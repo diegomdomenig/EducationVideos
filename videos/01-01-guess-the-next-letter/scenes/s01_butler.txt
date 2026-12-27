@@ -1,0 +1,10 @@
+a1 | Behind these tiles there's a sentence, and I've turned over the first few for you.
+a2 | So far it says "the but", so what do you think the next letter is?
+b1 | It's an L.
+b2 | And now you may well have the rest of it too. The butler did it.
+c1 | I gave the same sentence to a machine that has read most of a detective novel.
+c2 | The gold bricks show how surprised it was by each letter, and I'll explain in a moment what one brick is.
+c3 | Now watch the L.
+d1 | It gave that letter about one chance in twenty thousand.
+d2 | How can something that has read nearly a whole mystery be so astonished by a butler?
+e1 | I want to start this series with that question, because the systems that write essays and computer programs today began by playing this same game, with pieces of words instead of letters.

@@ -1,15 +1,7 @@
-a1 | And once it can guess, it can also write. Pick one bead at random. Write down its letter.
-a2 | Then let it guess again, with that letter now part of the text.
-b1 | This is what you get with no knowledge at all. Every letter is as likely as any other.
-c1 | Now it knows how common each letter is, but it can't look back. The rare letters have almost vanished.
-d1 | It sees one letter back. Vowels and consonants begin to take turns.
-e1 | Two letters. You could read this aloud.
-f1 | Three. Suddenter. Doubligent.
-f2 | Neither of them is in the book. The machine made them up, and still you can almost tell what they mean.
-g1 | So what do you think five letters will do?
-h1 | Nearly every word is a real one. A character from the novel has walked in.
-h2 | It still makes no sense, but from across the room, you'd take it for English.
-i1 | Nobody taught it a single word. All of this came from asking what usually comes next.
-j1 | The idea comes from Claude Shannon, the founder of information theory. In 1948, he did this by hand.
-j2 | Open a book anywhere, find the letter you need, write down the one after it. Then another page.
-k1 | After a few lines, he stopped. "The labor involved," he wrote, "becomes enormous at the next stage."
+a1 | Once it can guess, it can also write.
+a2 | Pick one of the beads at random, write down its letter, and let it guess again with that letter added to the text.
+b1 | With no memory, it only knows which letters are common.
+b2 | With two letters you could nearly read it aloud, and with three it starts inventing words, like "suddenter" and "doubligent", which aren't anywhere in the book.
+c1 | So what do you think five letters will do?
+d1 | Now nearly every word is a real one, and a character from the novel has wandered in.
+d2 | It still makes no sense, but nobody ever told this thing what a word is.

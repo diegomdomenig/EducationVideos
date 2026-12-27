@@ -1,0 +1,5 @@
+a1 | First we need a player with something sensible to say about a sentence it's never seen.
+a2 | So instead of a list of everything it has read, let's take a machine whose guesses come from millions of numbers, each of which can be turned up or down.
+a3 | It's called a neural network.
+b1 | At first the numbers are random, so it plays terribly, and the L is a nasty surprise to this one too.
+b2 | So some of those numbers ought to change. But which ones, and in which direction?

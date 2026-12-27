@@ -1,0 +1,9 @@
+a1 | Let's follow our sentence through its tallies.
+a2 | Of all the words the machine has read, nearly twenty-eight thousand begin with a T, and more than ten thousand are the word "the", so there's plenty to count.
+b1 | Add a B, and five hundred and ten of those are left.
+b2 | Add a U and it's twenty-seven, and with a T it's three, two about butchers and one about a button.
+b3 | And now we need an L.
+c1 | There isn't one.
+c2 | A machine that trusts only its counts would have no beads there at all, and its tower would never end.
+c3 | So when the counts run thin, our machine leans on its shorter memories, and asks what has ever followed a space and the letters B, U, T.
+c4 | In everything it has read, there's an L there exactly once.

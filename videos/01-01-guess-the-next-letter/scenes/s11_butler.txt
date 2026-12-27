@@ -1,0 +1,5 @@
+a1 | It's a man called Gabriel Betteredge, talking about himself. "Being butler in my lady's establishment, as well as steward."
+a2 | And he isn't somebody we meet in passing. He's the narrator.
+b1 | Nearly half of everything our machine has read was told by him, so it had been listening to a butler for eighty thousand words, and it still didn't see one coming.
+c1 | If you read that line, it changes every page that follows, because from then on you know who's talking.
+c2 | To the machine it's one more tally, and that single tally is what kept the tower at fourteen. Without it, there would have been twenty-eight.
