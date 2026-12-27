@@ -1,0 +1,6 @@
+a1 | In May 2023, a team around Meta took a base model, the kind that can only continue a document, and showed it a thousand carefully chosen examples of a good answer.
+a2 | Then they had people compare its answers with those of GPT-4, which was the best model around. In forty-three percent of the cases, they found the new model's answer at least as good, though it was more often a tie than a win.
+b1 | One week later, a group in Berkeley published a similar experiment. They showed another model about a hundred thousand of ChatGPT's own answers, which is two hundred times as much text, and it charmed people too. About two times in three, they thought it did at least as well as ChatGPT.
+c1 | But this group also gave their model a trivia test. Before all that teaching, it got twenty percent of the questions right, so what would you expect it to get afterwards?
+c2 | It got fifteen percent, which is fewer than before.
+d1 | Nobody gave the first model that test, so the two papers don't contradict each other. But it does make you wonder. How many examples do you need to turn a model into an assistant, and what does it really learn from them?

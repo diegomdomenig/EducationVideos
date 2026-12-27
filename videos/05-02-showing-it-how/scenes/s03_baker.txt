@@ -1,0 +1,9 @@
+a1 | Now let's ask Pocket the same thing before and after: why did the baker leave the lamp on? I've made up both answers, but they follow the pattern that the papers describe.
+a2 | The untouched Pocket comes back with more questions, which isn't a bad guess, because a page that starts with a question is often a list of them.
+a3 | After a few hundred examples, it says: so that the boat could find the harbour.
+b1 | It looks as if we'd taught it something about bakers. But if I tell you that there wasn't a baker in any of our examples, where did the answer come from?
+b2 | You may remember this page. Pocket had written that sentence itself at the end of its long training run, before we showed it a single example. It had the answer all along, and what has changed is what it does with a question.
+c1 | Here's a way to picture that. From all its reading, a model can carry on in many voices, such as a quiz, or a story, or an argument on some forum. One of them is somebody who answers politely, but after a bare question, that voice had only a small share.
+c2 | Every example gives it a little more, until it's nearly always the one that speaks.
+d1 | Then let's ask about something that Pocket has never read about, such as the capital of France. What do you think it'll say?
+d2 | I'd expect something like this: the capital of France is the harbour. It's the same polite voice and a complete sentence, because that's what all our examples had in common, that a question gets an answer. None of them showed it what to do when there's nothing there.

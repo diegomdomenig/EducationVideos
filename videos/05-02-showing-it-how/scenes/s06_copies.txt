@@ -1,0 +1,3 @@
+a1 | So how many examples does it take to teach good manners? A thousand can be enough, if they're chosen with care, but what you hear in that voice is mostly what was there already.
+b1 | There's something wasteful about it, though. To change the manners of Meta's model, they nudged every one of its numbers, all sixty-five billion, and what you end up with is a second copy of the whole model. If you'd like another manner for another job, that's a third copy.
+b2 | So do we really need a full copy for every new manner, or would something much smaller do?

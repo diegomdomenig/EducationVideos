@@ -1,0 +1,6 @@
+a1 | Let's look at what a single example does. This is Pocket, the little model we imagined in Part 3, and here's one example as Pocket gets to see it: a single strip, with a marker wherever somebody starts to speak.
+b1 | We train it just as we did before. It guesses each next piece, every guess has its surprise, and the blame for that surprise goes back and changes the numbers a little.
+b2 | But if we leave it at that, for part of the time Pocket is practising how to ask questions, and what we'd like it to learn is the other half.
+c1 | So we stop counting the surprise under the person's words, and keep it under the answer. That includes the marker at the end, because it's how Pocket learns when to stop.
+c2 | The question still matters, of course, because every guess in the answer looks back at it, so it's read, but it isn't graded.
+d1 | And that's really the whole method. It's the training you already know, with only the answers counted, and it's called supervised fine-tuning, because for every question somebody has written down what a good answer looks like.

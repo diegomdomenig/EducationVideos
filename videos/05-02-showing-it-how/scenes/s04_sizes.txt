@@ -1,0 +1,7 @@
+a1 | The group in Berkeley did something that lets you see this at work. They gave the same lessons to three models of different sizes, and the largest, which is the one we've met, has almost nine times as many numbers as the smallest.
+a2 | People liked even the smallest one. About half the time, they thought its answers were at least as good as ChatGPT's. But on the trivia test, it got almost nothing right.
+a3 | The larger models did a lot better there, and on tests of general knowledge and coding as well, after exactly the same lessons. So it looks as if the voice came from the examples, but most of what it had to say came from underneath.
+b1 | They measured that voice, too. Where ChatGPT would write a list, the untouched model rarely did. After its lessons, it did so four times in five, which is about as often as ChatGPT agrees with itself.
+b2 | And a tidy answer that's sure of itself looks right, unless you happen to know the subject.
+c1 | You might still wonder why the trivia score went down, and in fact all three tests came out lower than for the untouched model. The authors believe that so much conversation pulls against what a test asks for, though they didn't check. If they're right, the knowledge wasn't lost, and it only became harder to reach.
+d1 | So what about Meta's model, with its thousand examples? It was five times as large as Berkeley's largest, so my guess is that the same voice had much more to draw on. But it is a guess, because their paper reports no test of what the model knew.
