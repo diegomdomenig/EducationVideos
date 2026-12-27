@@ -1,0 +1,4 @@
+a1 | Let's go down to the yard, where the stones get sorted. Some have a thin dark vein, and those will crack one day. You're the teacher, but your eyes aren't the best, and you've put quite a few on the wrong pile. What will the pupil learn from that?
+b1 | It can see the veins too, and most of the veined stones are on the same pile. Your mistakes went this way and that, so they don't add up to a rule, but what you got right does. So the pupil learns the rule, and leaves your mistakes behind.
+c1 | Now you make just as many mistakes, but on the red stones, you never notice the vein, so all of those end up on the good pile. What does it learn this time?
+d1 | It learns that a vein is bad, except on a red stone, and it can't know that this was your mistake. And when you test it, you'll give it full marks, since you can't see those veins either.

@@ -1,0 +1,4 @@
+a1 | But why bother with a tortoise, when we could just use a smarter AI to check it? Another heron would spot a lot more, and I've drawn what it might look like if it's honest.
+b1 | Now suppose that it's in on it, and tells you that a bad stone is fine. You'd do better picking at random, and in that paper, the chance of a clean job went down to nothing.
+c1 | So you'd want a third one, smarter still, to check the second, and who checks that one?
+d1 | It's better to put a few bad stones there yourself, and see if it tells you. With tests like that, some details hidden from it, and the tortoise still looking on, the second heron did better than the tortoise by itself. But a checker might learn to tell your test stones from the real ones.

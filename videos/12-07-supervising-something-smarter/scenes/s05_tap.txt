@@ -1,0 +1,4 @@
+a1 | So let's suppose that the heron is working against you. I'm not saying that it is, but if the bridge is safe even then, you don't have to know.
+b1 | You've only got time to tap two in every hundred stones. Which ones do you take?
+c1 | To the right is how many stones you tap, and upwards is how many of the bad ones you've found. If you pick at random, that's a straight ramp, so to find half of them, you'd have to tap half the bridge.
+d1 | Or you ask the tortoise. It's an older, simpler model that could never build this, but you trust it. It plods past every stone and chalks whatever looks odd, and if you tap those first, you find a lot more with just as many taps.

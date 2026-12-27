@@ -1,0 +1,4 @@
+a1 | In 2023, a team at OpenAI had a model about as good as GPT-2 write the answers that GPT-4 was then trained on. With language tasks, GPT-4 typically got about half of the way from its teacher to what it can do with correct answers.
+b1 | But that teacher's mistakes weren't scattered like the ones in our yard, so there must be something else. They think that GPT-4 knew a lot already, and the teacher only had to bring it out. It worked much less well when the question was which chat answer people prefer, and that's closer to what we'd need.
+c1 | And in a small side experiment with made-up mistakes, the pupil left the random ones behind, but when they were easy to copy, it hardly got past its teacher.
+d1 | So which kind would ours be? When something's over our heads, I don't think we go wrong at random, because we all tend to like what looks right. And a model that has read so much of what we write, the authors warn, may be very good at guessing what we'd say.

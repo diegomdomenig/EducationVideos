@@ -1,0 +1,4 @@
+a1 | So maybe, instead of trying to be as clever as the heron, we should arrange the work so that we needn't be.
+b1 | You could get a second heron, just as clever, to argue against the first. The bridge will hold, says one, and the other says that it won't, just look at this stone here. You still don't understand the bridge, but you've got a hammer, and you can tap that one stone.
+c1 | It's called debate, and in a study from 2024, people had to answer questions about a story they weren't allowed to read. With one model arguing, right or wrong, they did better than with none, and with two, better still. But those models could show quotations that had been checked, so there was something to tap.
+d1 | With maths and logic, where nothing was hidden from the judge, a team at Google DeepMind found that it helped little or not at all. It has done better since, but as far as I could find, it's still an experiment. And it won't work if the two of them are in it together.
