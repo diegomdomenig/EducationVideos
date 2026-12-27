@@ -1,0 +1,3 @@
+a1 | It's a few weeks later, and they've got to the very last page.
+b1 | "So the years pass, and repeat each other; so the same events revolve in the cycles of time. What will be the next adventures of the Moonstone? Who can tell?"
+c1 | She's stopped before the last word, to see if he can guess it.

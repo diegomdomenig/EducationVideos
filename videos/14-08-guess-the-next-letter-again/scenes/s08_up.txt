@@ -1,0 +1,4 @@
+a1 | So let's go up again. In GPT-2, the bar is there because of a note.
+b1 | In a machine that wrote such an answer itself, the note would be there because of a page, and the page because it had learned to go and look. And it would only have looked because somebody had asked.
+c1 | "No. The butler did not take it. I won't say who did, since you've only got a few chapters to go, and here they are."
+d1 | Her father says that he'd never really thought it was the butler.

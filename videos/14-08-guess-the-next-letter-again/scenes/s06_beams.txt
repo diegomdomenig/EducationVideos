@@ -1,0 +1,8 @@
+a1 | Let's begin with "it". There's a whole crowd of heads, on different floors, that all look back at the same tile, and it isn't in the answer, or in the notes. So where do you think it is?
+b1 | It's in what her father said. You probably said it because everybody knows that line, but GPT-2 has it from him. If I cover this one tile, so that the last one can't look at it, then "it" falls from thirty percent to almost nothing.
+c1 | And the beam that we left hanging on the eighth floor?
+d1 | It goes to the last note, the one after the page came in, which says, "So the thief was not the butler." And it puts a third of its attention on a single word.
+e1 | Other heads look there too, so I'll cover that word for all of them, and now "it" is back in front.
+f1 | And it isn't only this one. I tried thirty-two versions with a note that clears the butler, and every time, the note took something away from "it". But "not" got in front in only two of them, and this is one of the two.
+g1 | You might have expected that we'd leave those two people further behind with every floor. But here we are at the very bottom of the machine, and what tips this guess is something that her father said, and one line that contradicts him.
+h1 | Our first machine had a butler telling it the story, but it only ever saw five letters at a time, so to it, that was one more tally. This one can look back along the whole strip, and so a single line can change what comes after it.

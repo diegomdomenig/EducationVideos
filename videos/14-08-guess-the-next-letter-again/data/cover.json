@@ -1,0 +1,154 @@
+{
+ "notes": {
+  "wordings with a note": 32,
+  "it fell": 32,
+  "not rose": 31,
+  "not in front": 2
+ },
+ "heads": {
+  "father's it": [
+   [
+    6,
+    1
+   ],
+   [
+    6,
+    2
+   ],
+   [
+    6,
+    6
+   ],
+   [
+    7,
+    10
+   ],
+   [
+    8,
+    2
+   ],
+   [
+    8,
+    3
+   ],
+   [
+    8,
+    11
+   ],
+   [
+    9,
+    2
+   ],
+   [
+    10,
+    2
+   ],
+   [
+    11,
+    2
+   ],
+   [
+    11,
+    4
+   ],
+   [
+    11,
+    7
+   ],
+   [
+    11,
+    9
+   ],
+   [
+    11,
+    12
+   ],
+   [
+    12,
+    6
+   ]
+  ],
+  "note's not": [
+   [
+    7,
+    2
+   ],
+   [
+    8,
+    12
+   ],
+   [
+    9,
+    3
+   ],
+   [
+    10,
+    2
+   ]
+  ]
+ },
+ "covered": {
+  "nothing": {
+   " it": 0.2969,
+   " not": 0.4029,
+   "first": " not"
+  },
+  "not, block 8 head 12 only": {
+   " it": 0.3359,
+   " not": 0.3481,
+   "first": " not"
+  },
+  "not, the four heads": {
+   " it": 0.4234,
+   " not": 0.2137,
+   "first": " it"
+  },
+  "not, all heads": {
+   " it": 0.4495,
+   " not": 0.1845,
+   "first": " it"
+  },
+  "not, for every later tile": {
+   " it": 0.4611,
+   " not": 0.1966,
+   "first": " it"
+  },
+  "it, the fifteen heads": {
+   " it": 0.0387,
+   " not": 0.6936,
+   "first": " not"
+  },
+  "it, all heads": {
+   " it": 0.0265,
+   " not": 0.7128,
+   "first": " not"
+  },
+  "it, for every later tile": {
+   " it": 0.0214,
+   " not": 0.5958,
+   "first": " not"
+  }
+ },
+ "father": {
+  "He says the butler did it.": {
+   " it": 0.2969,
+   " not": 0.4029,
+   "first": " not"
+  },
+  "He says it was the butler.": {
+   " it": 0.0225,
+   " not": 0.7412,
+   "first": " not"
+  },
+  "He says the butler is the thief.": {
+   " it": 0.0253,
+   " not": 0.7079,
+   "first": " not"
+  },
+  "He says he knows who the thief is.": {
+   " it": 0.0211,
+   " not": 0.7305,
+   "first": " not"
+  }
+ }
+}

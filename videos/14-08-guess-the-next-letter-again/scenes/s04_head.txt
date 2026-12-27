@@ -1,0 +1,4 @@
+a1 | Let's stop on the eighth floor. There are twelve of these up here, side by side, and we'll look into just one.
+b1 | It's a head, and it can look back along the strip and fetch something. So if you were the last tile, which tile would you look back at?
+c1 | The last tile puts its question, and all the tiles before it hold up their keys, and then...
+c2 | It's found something, but some way back, outside the picture. Let's leave that beam where it is, and on the way up we'll see where it goes.

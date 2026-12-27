@@ -1,0 +1,4 @@
+a1 | So who told that head to look there? Nobody did, because these are its numbers, and they started out as noise.
+b1 | What shaped them was guessing the next word, on eight million web pages, and that's all the schooling GPT-2 ever had.
+c1 | The machine that wrote the answer went on from there. People showed it which replies they liked, which is why she gets an answer, and not a second question. And then came the practice, which is mostly what teaches such a machine to go and look. So GPT-2 can use that line once it's on the strip, but it never learned to fetch it.
+d1 | And I can't tell you why it's these numbers and no others. I can see where a head looks, and I can cover a tile and watch what changes. But between that beam and the bars, there are floors where I'd only be guessing.

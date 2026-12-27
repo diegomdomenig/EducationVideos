@@ -1,0 +1,4 @@
+a1 | And here we are. There are no more doors, only your tile with its bars above it, as in the first film. Two of them stand out, and I'd guess that one of those is yours.
+b1 | I wrote what's under this tile, and GPT-2 is only guessing along, like you.
+c1 | The butler did not.
+d1 | It was close, forty percent against thirty, and I should tell you that I picked this wording, because in nearly all the others I tried, "it" came out ahead. So what's holding up these two bars?

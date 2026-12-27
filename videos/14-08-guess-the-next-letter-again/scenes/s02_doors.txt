@@ -1,0 +1,4 @@
+a1 | Here's the answer from close by, but look how much there is to the left of it that the two of them never saw. What was going on here?
+b1 | It went round, you'd say. The model asked for something, a program outside fetched it and put it on the strip, and then the model was called again. People wrote that program, so you could read every line of it.
+c1 | And what about this stretch, before it had asked for anything?
+d1 | It's a note to itself. This one is mine, but in a real machine, usually nobody puts such a line in. It mostly turns up because the model has practised, over and over, on tasks where checking paid off and making something up didn't. Whether it's really the reason why it went to look is another matter, because you've seen how much these notes can leave out, so I'll leave a bit of fog here.

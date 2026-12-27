@@ -1,0 +1,5 @@
+a1 | And that's the fourteenth district, and the whole city.
+b1 | If you'd like to go on from here, build the small one yourself, until it gives the same answers as the real one. Read a paper now and then, starting with its figures, and let the news lie for a few weeks, because whatever matters will still be there.
+c1 | When we first came up here, I said that nobody had mapped the hills, and you can see that there's fog on them still. But we've just been right in the middle, in a small house on the square, and there was fog in there as well.
+d1 | One of Anthropic's models has helped to write these films, this sentence included. And even so, I can't tell you whether it understands it.
+e1 | So if somebody asks you whether you know how it works, you could say that you know how it's built, and how it was trained, and where the fog begins.

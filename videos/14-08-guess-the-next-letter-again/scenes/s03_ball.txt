@@ -1,0 +1,3 @@
+a1 | Every tile that the model added came out of this ball, and you know what's in there.
+b1 | There's a river for each tile, and it carries what the machine has worked out about that tile so far.
+c1 | I could open a newer one, but from this door on, we're in GPT-2, because it's the one that we've taken apart together. I've given it the same strip, without the page itself, and from here on, the numbers are its own.
