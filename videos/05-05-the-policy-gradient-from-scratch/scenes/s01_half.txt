@@ -1,0 +1,3 @@
+a1 | Here's our model, halfway through the puzzle. It has made fifteen, there's a seven left, and it needs twenty-two. It only has to add them, but it picks the minus, and gets eight.
+b1 | Twenty-two would be a full point. But this time the calculator is less strict, and it gives eight half a point, for coming fairly close.
+c1 | So what should the model do with its half a point? So far, everything we've trained has learned by passing blame back, from the result to the weights. But here the result comes out of a calculator, and it could just as well be somebody's opinion. How do you take the slope of an opinion?

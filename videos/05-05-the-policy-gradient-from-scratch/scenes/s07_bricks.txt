@@ -1,0 +1,5 @@
+a1 | Let me write down what we've done. The slope of the average score is itself an average, over whatever we happen to sample, of the score, times the slope of the chance, divided by the chance.
+b1 | Dividing by the chance means that only the share counts. From twenty percent to twenty-two, or from fifty to fifty-five, it's a tenth more both times. And we've had a ruler like that since the very first video.
+c1 | Every time a chance is cut in half, you pay one more brick of surprise, no matter where you started. It only runs the other way: when the chance goes up, the surprise goes down. So our long arrow is the turn of the weights that brings down the surprise of that answer.
+d1 | In books, it's called the slope of the log of the chance, because surprise is that logarithm with a minus in front.
+e1 | And bringing down surprise is what training has always done. So the whole rule is this: let the model write an answer, train on it as if a person had written it for you, and multiply by the score. Take a small step, and then let it write new ones.

@@ -1,0 +1,4 @@
+a1 | But we never needed one particular throw to come out better. What we want is a model that does well on average. Out of ten throws, about two give twenty-two, for a full point, and five give eight, for half a point. The other three give a hundred and five, which gets nothing. On average, that's nought point four five.
+b1 | Now let me turn up the same weight again, and watch the average. It goes up a tiny bit, and however little I turn, it goes along. A single throw can only jump, but the average glides, so it does have a slope.
+c1 | And look at what the average is made of: the chance of every answer, times its score. When I turn a weight, the scores don't change, because eight is worth half a point however often you say it. Only the chances change, and those come from our own model, where blame can run as it always did.
+d1 | So we never needed the slope of the calculator. All we need from it is the numbers.

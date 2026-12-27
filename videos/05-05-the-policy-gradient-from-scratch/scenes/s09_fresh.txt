@@ -1,0 +1,4 @@
+a1 | What if the scores are only ever one and nought, as they were last time? Then every miss is multiplied by nothing, and every win counts in full. So for one small step, it's the same as training on the winners.
+b1 | But only for that one step. The dividing worked because every answer came up as often as its chance said. As soon as the point has moved, the chances are different, and the old samples came up at the wrong rate. So this rule, as it stands, has to throw them away and roll again.
+c1 | Here's our tree, learning in that way. I've chosen small steps, with twenty-seven fresh attempts for each, and after a hundred of them, the golden path is at ninety-three percent.
+d1 | In ordinary training, the text is just there, and it's the same whatever the model does. Here the model writes its own examples, so every step changes what it will learn from next.

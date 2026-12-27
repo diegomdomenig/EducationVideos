@@ -1,0 +1,7 @@
+a1 | Here are all three chances in one picture. Every corner is an answer, and the closer the point is to a corner, the likelier that answer is. We're here, leaning towards eight, and we'd like to get up to twenty-two.
+b1 | The chance of every answer has a slope, which I can draw as an arrow. It isn't the path our point will take. It says how to turn the three weights, the one for this answer up and the other two down, and the point then goes roughly that way.
+b2 | Each arrow aims straight at its own corner, and the more strongly the chance reacts, the longer it is. The one for twenty-two covers a fifth of the distance, and the one for eight covers half.
+c1 | Multiply each arrow by its score, add them up, and you have the turn that lifts the average fastest.
+d1 | With three answers, that's all there is to it. But a language model could write more different texts than anybody could ever list. All it can do is roll the dice, and use the arrow of whatever comes up.
+e1 | And that's not quite fair. Before I show you what goes wrong, think about how often each arrow gets used. Which answer has an advantage that it hasn't earned?
+f1 | It's the eight. It comes up five times in ten, so its arrow is used more often, for no better reason than that the model already likes it. Starting from here, the eight wins, and the right answer all but disappears.

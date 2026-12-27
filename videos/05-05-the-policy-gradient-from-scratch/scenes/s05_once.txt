@@ -1,0 +1,4 @@
+a1 | So what would you do to each arrow, to make up for how often it comes up?
+b1 | You'd divide it by the chance of its answer. Twenty-two only comes up one time in five, so when it does, it should pull five times as hard.
+b2 | One time in five, times five, is one, so on average it counts exactly once. Eight comes up every other time and pulls twice as hard, so it counts once as well, and so does every other answer.
+c1 | And look where the arrows end now. Every one of them reaches exactly to its corner.

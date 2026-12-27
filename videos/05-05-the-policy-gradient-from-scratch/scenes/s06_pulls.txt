@@ -1,0 +1,3 @@
+a1 | Let's see if they add up. The dashed arrow is the best turn, worked out from all three answers. The solid one is the average of the pulls so far, each multiplied by its score.
+a2 | After one throw, it's far off, because that was an eight. After ten it's still swinging about, and after a thousand, you can hardly tell the two apart.
+b1 | So now we can walk. We throw a thousand times, take a small step, and throw again from the new place. And yes, the eight gets pushed as well. But all three share the same hundred percent, and twenty-two is pushed harder, so this time, that's where we end up.
