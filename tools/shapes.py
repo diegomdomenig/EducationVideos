@@ -13,7 +13,7 @@ def walk():
     """Walk through animations in large steps, and frame by frame wherever text changes, such as a counter. Drawing nothing and skipping the frames between
     makes this many times faster than a full walk. If a shape is missed after all, the scene stops when it's drawn, and cloud.py asks for a full walk (FULL_WALK) next time."""
     import os
-    from manim import Scene, config
+    from manim import Scene
     from manim.mobject.text.text_mobject import MarkupText, Text
     seen = set()
     for c in (Text, MarkupText):
@@ -24,7 +24,8 @@ def walk():
     def play_internal(self, skip_rendering=False):
         if self.stop_condition is not None or os.environ.get("FULL_WALK"): return normal(self, skip_rendering)
         self.duration = self.get_run_time(self.animations); self.time_progression = self._get_animation_time_progression(self.animations, self.duration); times = list(self.time_progression); self.time_progression.close()
-        start, n, last, busy, i = self.renderer.time, len(times), -1, False, 0; at = lambda k: setattr(self.renderer, "time", start + k / config.frame_rate)
+        n, last, busy, i, clock = len(times), -1, False, 0, [self.renderer.time]; at = lambda k: setattr(self.renderer, "time", clock[k])
+        for _ in times: clock.append(clock[-1] + 1 * (1 / self.camera.frame_rate))        # added up step by step, as Manim does: a rounding difference can shift a wait by a frame
 
         def again(k): self.last_t = times[k]; at(k); self.update_to_time(times[k])        # look at a frame without letting time pass
         while i < n:
