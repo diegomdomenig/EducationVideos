@@ -1,0 +1,5 @@
+a1 | There are five suspects, and each gets a jar, which I'll fill as far as I'm convinced that it really makes models better.
+b1 | The first is the soil itself. At the end of 2024, Ilya Sutskever, who helped to found OpenAI, said that pretraining as we know it would end, because there's only one internet. What went round afterwards was a shorter version, that pretraining is over.
+c1 | And for a while, it looked like it. From GPT-3.5 to GPT-4, OpenAI took one long stride along this wall, and after that, for nearly three years, only small ones. Once, it even went backwards. GPT-5 stood in poorer soil than GPT-4.5, and it still hung much higher.
+d1 | But in 2026, it got going again, and several times as fast as before. So whatever was over, it wasn't this.
+e1 | I wouldn't fill the jar to the brim, though. This is measured on OpenAI's own code, and some of that may have leaked into the training. The test scores of 2026 didn't speed up to match, either, and Meter, a group that looked into it, says its own people don't agree on what that means.

@@ -1,0 +1,2 @@
+a1 | There's one thing that none of the five has changed so far, which is that an apple doesn't grow any more once it's been picked. You can correct a model today, and the model will thank you for it, and tomorrow it makes the same mistake again.
+b1 | So why doesn't it learn from yesterday?

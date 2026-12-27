@@ -1,0 +1,7 @@
+a1 | As of December 2026, I've found no public breakdown of the recent gains. In fact, of the twenty-two models that had led Epoch's index since GPT-4, not one came with its maker's figure for the computing power, and that's about the simplest thing you could ask for.
+b1 | But suppose they told us everything. Would those jars fill up?
+c1 | Here's a plum tree that gives ten plums. Better soil would double the crop, and better care would triple it, so with both of them it's sixty. We know all there is to know about this garden. So how many of the fifty extra plums are down to the soil?
+d1 | If the soil comes first, ten becomes twenty, so it's brought ten. But if the care comes first, there are thirty already. Then the soil doubles those, and it's brought thirty.
+e1 | It's the same garden, with the same sixty plums. The difference is the twenty in the corner, which wouldn't be there without the soil, and wouldn't be there without the care. They belong to both.
+f1 | You can agree on a rule for sharing them out, of course. But the garden won't tell you which rule, and another rule gives another answer. That's partly what happened with Toby Ord and the two from Epoch, who looked at the same models and counted differently.
+g1 | In small models, at least, somebody has seen such a corner. In 2026, a team led from New York taught them chess, and those that had read more games beforehand also got more out of the same practice. Whether the big ones on my wall work like that, nobody has shown yet.

@@ -1,0 +1,148 @@
+{
+ "source_heights": "Epoch AI, Epoch Capabilities Index, epoch.ai/eci, table downloaded 27 December 2026, CC BY 4.0. Selection by us, unrounded.",
+ "source_places": "OpenAI's base-model log-perplexity on a fixed snapshot of its own code, from the data behind the chart in Pachocki, Perplexity and Intelligence, 22 Nov 2026. A point can stand for two models. OpenAI gives no unit, so it isn't compared with the bits used elsewhere in the series.",
+ "models": [
+  {
+   "name": "GPT-4",
+   "released": "2023-03-14",
+   "surprise": 0.913,
+   "epoch": 122.77,
+   "low": 118.86,
+   "high": 126.3
+  },
+  {
+   "name": "GPT-4o",
+   "released": "2024-05-13",
+   "surprise": 0.904,
+   "epoch": 128.56,
+   "low": 125.79,
+   "high": 131.16,
+   "anthropic": 127.0
+  },
+  {
+   "name": "o1",
+   "released": "2024-12-17",
+   "surprise": 0.904,
+   "epoch": 141.02,
+   "low": 139.37,
+   "high": 142.65,
+   "anthropic": 142.5
+  },
+  {
+   "name": "GPT-4.5",
+   "released": "2025-02-27",
+   "surprise": 0.876,
+   "epoch": 136.7,
+   "low": 134.68,
+   "high": 138.71,
+   "anthropic": 137.0
+  },
+  {
+   "name": "o3",
+   "released": "2025-04-16",
+   "surprise": 0.902,
+   "epoch": 146.89,
+   "low": 145.4,
+   "high": 148.42,
+   "anthropic": 149.0
+  },
+  {
+   "name": "GPT-5",
+   "released": "2025-08-07",
+   "surprise": 0.893,
+   "epoch": 150.0,
+   "low": null,
+   "high": null
+  },
+  {
+   "name": "GPT-6.2 Astra",
+   "released": "2026-11-17",
+   "surprise": 0.761,
+   "epoch": 171.04,
+   "low": 167.78,
+   "high": 174.69
+  }
+ ],
+ "unreleased_openai_model": {
+  "month": "2026-11",
+  "surprise": 0.732,
+  "epoch": null
+ },
+ "best_public_model": {
+  "2025-12-31": [
+   "GPT-5.2 Pro",
+   157.21
+  ],
+  "2026-12-21": [
+   "Claude Opus 5.6",
+   174.7
+  ]
+ },
+ "openai_chart": [
+  [
+   "2022-03",
+   0.986,
+   "GPT-3.5"
+  ],
+  [
+   "2023-03",
+   0.913,
+   "GPT-4"
+  ],
+  [
+   "2023-11",
+   0.909,
+   "GPT-4 Turbo"
+  ],
+  [
+   "2024-05",
+   0.904,
+   "GPT-4o / o1"
+  ],
+  [
+   "2025-02",
+   0.876,
+   "GPT-4.5"
+  ],
+  [
+   "2025-04",
+   0.902,
+   "GPT-4.1 / o3"
+  ],
+  [
+   "2025-08",
+   0.893,
+   "GPT-5 / 5.1"
+  ],
+  [
+   "2025-12",
+   0.888,
+   "GPT-5.2"
+  ],
+  [
+   "2026-02",
+   0.871,
+   "GPT-5.3-Codex / 5.4"
+  ],
+  [
+   "2026-04",
+   0.848,
+   "GPT-5.5"
+  ],
+  [
+   "2026-07",
+   0.828,
+   "GPT-5.6 Sol"
+  ],
+  [
+   "2026-09",
+   0.783,
+   "GPT-6 Astra"
+  ],
+  [
+   "2026-11",
+   0.761,
+   "GPT-6.2 Astra"
+  ]
+ ]
+}

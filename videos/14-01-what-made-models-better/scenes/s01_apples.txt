@@ -1,0 +1,4 @@
+a1 | Every apple on this wall is a language model by OpenAI, and the higher it hangs, the better it did on a large bundle of tests. Where it's planted tells us something else. OpenAI keeps some of its own code out of the training, and the further to the right a model stands, the less that code surprised it.
+b1 | Here are three of them, and they're planted in almost the same spot. If you only asked how surprised they are, you could hardly tell them apart, and yet there's a long way from the lowest to the highest.
+c1 | The fourth one, GPT-4.5, has better soil than any of them. How high would you expect it to hang?
+d1 | It's higher than the first one, but below the other two. We've spent most of this series bringing that surprise down, and here's a model that did it better and still lost. So what have the other two got?

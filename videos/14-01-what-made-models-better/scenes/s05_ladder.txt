@@ -1,0 +1,5 @@
+a1 | And the last one is a ladder, which stands for time to think, and for tools. The tree stays exactly as it was, and you still come down with more plums, though every rung costs you more than the one before. On my wall, that counts as upwards, too.
+b1 | So how much is the ladder, and how much is the gardener? The philosopher Toby Ord tried to work it out for one pair of Anthropic's models, and gave most of it to the ladder. Two researchers at Epoch had taken the same pair, counted in another way, and made it about half.
+c1 | They're hard to pull apart, because a model only gets much out of long thinking once it's practised it. So whose plums are those?
+d1 | Still, I'd say that's a good shelf. All five do seem to help. But is that what we wanted to know?
+e1 | We asked what made models better, and that means how much each of these has done. That's the row at the back, and there's next to nothing in it.
