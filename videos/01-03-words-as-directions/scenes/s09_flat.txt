@@ -1,0 +1,5 @@
+a1 | But be careful with pictures like mine.
+a2 | Here's "Thursday", right next to "cheese".
+a3 | What are they doing together?
+b1 | They aren't together at all, because one is far behind the other, and your screen only shows a flat shadow of the sky.
+b2 | The smallest GPT Two has seven hundred and sixty-eight dimensions, so a map of it leaves nearly everything out.

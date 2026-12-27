@@ -1,0 +1,16 @@
+a1 | So before anything can pull a ferret, we need a score for how well two arrows agree.
+a2 | Shine a light straight down onto the guess, and look at the shadow the other arrow casts along it.
+b1 | If they point the same way, the shadow is long, and as the arrow swings away it gets shorter.
+b2 | What will be left of it at a right angle?
+c1 | Nothing at all, so that scores zero, and any further round, the shadow falls behind the guess and counts as negative.
+d1 | Multiply the length of the shadow by the length of the guess, and you have what's called the dot product.
+d2 | But you never have to measure a shadow.
+d3 | Our guess goes two across and one up, and "mouse" goes nought point four across and one point two up.
+d4 | Multiply the two numbers for across, and you get nought point eight.
+d5 | The two for up give one point two.
+d6 | Together that's two, exactly what the shadow says.
+e1 | "Mouse" scores two and "ball" scores one, while "parliament" points away and gets minus two.
+e2 | Last time, every point doubled the odds.
+e3 | The usual choice is a slightly larger number, e, which is about two point seven, so we raise e to the power of each score.
+e4 | Then we divide by the total, and we have probabilities, seventy-two percent for "mouse", twenty-seven for "ball" and one for "parliament".
+e5 | This step is called the softmax.

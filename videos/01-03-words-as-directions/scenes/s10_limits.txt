@@ -1,0 +1,10 @@
+a1 | Our machine still has two big gaps.
+a2 | One of these mice has fur and the other has buttons, and yet they share a single row, so the word is tugged both ways, and settles in between, where neither belongs.
+b1 | And it sees only a few words at a time.
+b2 | The largest network in the two thousand and three paper looked at five, so by the time we reach "the door is open, it", the ferret is gone.
+b3 | Closing those gaps takes us well into Part Two.
+c1 | So what did you know about ferrets that the counting machine didn't?
+c2 | That they're a lot like cats.
+c3 | A machine can pick that up by reading, because words that need the same guesses end up pointing the same way, and now its answer makes sense, even for a sentence it has never seen.
+d1 | It still doesn't say which word to write down, though.
+d2 | Surely we can just take the tallest bar?

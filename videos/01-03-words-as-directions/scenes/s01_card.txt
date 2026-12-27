@@ -1,12 +1,12 @@
-a1 | Here's the counting model from the first video, now with whole words instead of letters.
-a2 | Give it a phrase, and it finds the card for that phrase and reads off what came next.
-b1 | The cat chased the... mouse. Or the ball. Or the dog.
-b4 | Now change one word.
-b5 | The ferret chased the...
-c1 | Nothing. In all the text it counted, those four words never appeared in a row.
-c3 | There is no card.
-d1 | But before this series, you'd probably never read that sentence either.
-d2 | So, what comes next?
-e1 | Something small and quick, perhaps. A rabbit. A mouse.
-e4 | You had no trouble at all.
-f1 | What do you know that the counter doesn't?
+a1 | Let's take the counting machine from the first video, and give it whole words instead of letters.
+a2 | If you hand it "the cat chased the", it looks up every time it has read those four words, and tells you what came next.
+a3 | Usually it was a mouse, sometimes a ball.
+b1 | Now I'll change one word, and make it "the ferret chased the..."
+b2 | What will it tell us?
+c1 | It has nothing to say, because in everything it has read, those four words never stood side by side.
+c2 | But you've probably never read that sentence either, so what would you put next?
+d1 | Perhaps a mouse, or a rabbit, something small and quick.
+d2 | You may not know much about ferrets, but you can borrow from what you know about cats.
+e1 | A machine that counts can't do that.
+e2 | So let's build one that can, and put it to a test.
+e3 | We'll tell it something new about cats, and only about cats, and see whether the ferret notices.

@@ -1,0 +1,11 @@
+a1 | So now we can run our test.
+a2 | Here's a new word that could come next, "pounced".
+a3 | It starts with no direction at all, and from now on the answer arrows can move too.
+a4 | I'll show the machine a single sentence, "the cat pounced", five times over, and not a word about ferrets.
+a5 | What happens to the ferret?
+b1 | For the cat, "pounced" climbs from seventeen percent to forty, as you'd expect.
+b2 | But for the ferret, it has gone from nineteen to thirty-nine, and the machine has never read that sentence.
+c1 | The arrow for "pounced" has grown towards the cat, and the ferret is standing right there.
+d1 | And that's what you did at the start.
+d2 | Of the four rows for "the ferret chased the", three are the same as they were for the cat, and the fourth is close, so out comes nearly the same guess.
+d3 | What it learns about cats, it also believes about ferrets, for better or worse.

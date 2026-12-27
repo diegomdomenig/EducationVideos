@@ -1,31 +1,18 @@
-a1 | Now, how do the words find their places?
-a2 | Let's shrink the machine until we can watch all of it.
+a1 | As long as the arrows are random, these guesses are nonsense.
+a2 | To see what moves them, let's shrink the machine until we can watch every part.
 a3 | One word goes in, and its own arrow is the guess.
-a4 | Nothing in between.
-b1 | Here are three possible next words: chased, slept and parked.
-b2 | And here is "cat", dropped in at random.
-b3 | It happens to point the same way as "parked".
-b4 | So the model is ninety-one percent sure that after "cat" comes "parked".
-c1 | Then it reads a real sentence.
-c2 | The cat chased.
-c3 | A nasty surprise, and a large loss.
-d1 | So we pass the blame back.
-d2 | Last time, some of it also reached the input, and we couldn't use it.
-d3 | Now we can.
-d4 | The input is a row of weights, so the row for "cat" moves too.
-e1 | And the slope says something you can see. Move towards the word that really came next. Move away from what you expected.
-e4 | One step, and "chased" goes from about five percent to more than sixty.
-f1 | The better the guess gets, the smaller the tug.
-g1 | Now add more words, and let the text run.
-g2 | Each sentence tugs on one of them.
-g3 | Watch the ferret.
-h1 | Nobody told the ferret to move towards the cat.
-h2 | No rule in here compares them at all.
-h3 | The ferret was tugged by its own sentences, and the cat by its own.
-h4 | But those sentences continue in the same ways.
-h5 | So they were pulled to almost the same place.
-i1 | That's where the geometry comes from.
-i2 | Words that need similar predictions tend to be pulled towards similar places.
-i3 | The map is a by-product of guessing the next word.
-j1 | I held the answer arrows still, to keep the picture calm.
-j2 | In a real network they're learned too, at the same time.
+a4 | Three words can come next, "chased", "slept" and "parked", and I'll hold their arrows still.
+b1 | Here's "cat", dropped in at random, and it happens to point the same way as "parked".
+b2 | So the machine is ninety-one percent sure that cats park.
+c1 | Then it reads "the cat chased", which it had given less than five percent, and down come four and a half bricks of surprise.
+d1 | Last time the blame reached the word and had nowhere to go.
+d2 | Now it lands on a row of weights, and those we can change.
+d3 | And the step downhill is something you can see.
+d4 | The word gets pulled towards the answer that came next, and pushed away from the one that was expected.
+e1 | Now let's add "car", "van" and the ferret, and let the text run.
+e2 | The cat slept, the car parked, the ferret chased.
+e3 | Each sentence tugs on one word, and none of them ever mentions two.
+e4 | Where do you think the ferret will go?
+f1 | It ends up beside the cat, pointing almost the same way, and yet nothing in here has ever compared the two.
+f2 | The cat was tugged about by its own sentences, and the ferret by its own.
+f3 | But those sentences carry on in the same ways, so the two were being pulled towards the same spot all along.

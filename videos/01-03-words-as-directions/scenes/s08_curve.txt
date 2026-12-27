@@ -1,0 +1,9 @@
+a1 | At full size, every word starts in a random place, and we can work out the surprise before we press run.
+a2 | GPT Two chooses between fifty thousand two hundred and fifty-seven words and pieces of words, called tokens.
+a3 | If it knows nothing and gives them all the same chance, how surprised will it be?
+b1 | To get from fifty thousand choices down to one, you cut them in half between fifteen and sixteen times, and each cut is one bit.
+b2 | Most training programs count in powers of e, which makes it ten point eight.
+b3 | That's where the curve should start, and if yours starts far above it, something is wrong.
+c1 | This is a sketch of what you'd see.
+d1 | You'd expect the common words to settle first, because the text tugs at them all the time.
+d2 | The ferret only turns up once in a while, so it comes in late.

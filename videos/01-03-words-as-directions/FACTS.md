@@ -4,15 +4,32 @@ Read on 26 December 2026 from the published PDFs. Page numbers are the printed o
 
 ## What the rewrite uses (26 December 2026)
 
-The facts below were checked for the first version and are unchanged. The new script uses fewer of them.
+The facts below were checked for the first version and are unchanged. The new film uses fewer of them. Numbers of its sections and scenes:
 
-- **Spoken or on screen:** the 2003 team, random starting places and joint training; "the (old) idea" (now a small line on screen); the five-word window; Table 7 for "france" (Collobert et al.); GPT-2's 50,257 and 768; all the arithmetic of the two arrows, the softmax, the tug and the starting loss.
-- **Only in the video description now:** 312 against 276; "reddish" and "greenish"; turning all the arrows together; one table for both jobs in GPT-2; the bedroom sentence.
-- **No longer used:** the 64 sentences; Table 6 (the network trained only on semantic roles); the searchlight; the polysemy quote; "Part Two moves each word again".
-- **New, invented, tagged "illustration":** the card for "chased the" (bus, thief, mouse, ball), and who did the chasing.
-- **"Parked" for the cat:** the 91% belongs to the random starting arrow of our four-word toy, not to a trained model.
-- **"France" on screen:** austria, belgium, germany, italy, greece, the first five of Table 7. The voice names the first three.
-- **"Still in today's models"** (on screen, for the table and the softmax): general knowledge, checked here only for GPT-2.
+| Section | Scenes |
+|---|---|
+| 1 The missing card | s01 |
+| 2 Every word a stranger | s02 |
+| 3 What number is a ferret? | s03 |
+| 4 The length of a shadow | s04 |
+| 5 The tug | s05 |
+| 6 Only the cat | s06 |
+| 7 Reading the sky | s07 turning, s08 curve, s09 flat map |
+| 8 One star per word | s10 |
+
+- **Spoken or on screen:** the 2003 team, random starting places and joint training; 312 against 276 (a caption in s02); 16,383 words (s02, "3 words placed, 16,380 to go"); the five-word window; GPT-2's 50,257 and 768; turning all the arrows together; all the arithmetic of the two arrows, the softmax, the tug and the starting loss.
+- **Only in the video description now:** Table 7 for "France" and "reddish" (Collobert et al.); one table for both jobs in GPT-2; the bias term in the score.
+- **No longer used:** the 64 sentences; Table 6; the searchlight; the polysemy quote; "Part Two moves each word again"; any claim about what today's models still contain.
+- **The test in section 6** (`experiments/only_the_cat.py`, result in `data/pounced.json`). It starts from the four places where the tugs of section 5 end, plus one new answer arrow, "pounced", of length zero. Five readings of "the cat pounced", step size 0.5, each the plain downhill step on the surprise. The answer arrows and the cat's own row may move. The rows for ferret, car and van are never touched. No network and no text: a word's own arrow is the guess, and the arrows are invented.
+  - Chance of "pounced", before and after: cat 17.2% to 39.9%, ferret 18.6% to 39.5%, car 8.7% to 2.5%, van 9.3% to 2.8%. The car's numbers are only on screen.
+  - The ferret gains because its arrow is 10 degrees from the cat's. The car's is 163 degrees away.
+  - So the film shows that the prediction for the ferret moves. It doesn't show that this is always right, hence "for better or worse".
+- **The light on the map** (s05 to s07) is calculated in every frame from the answer arrows (`Plane` in `scenes/kit.py`): each place takes the shade of the next word with the largest probability there, and the height lines are drawn where that probability is 50, 60, 70, 80 and 90%.
+- **The trails** in s05 are smoothed over seven steps for the eye. The dots themselves are not.
+- **Turning the arrows** is exact in the small example only, and the picture is of the small example. See "Arithmetic" for a full network.
+- **"You'd expect the common words to settle first"** is an expectation, and worded as one.
+- **New, invented, tagged "illustration":** the card for "chased the" (ball, bus, thief, mouse), the tallies in s02, the two strips and their bars at the end of s06.
+- **"Parked" for the cat:** the 91% belongs to the random starting arrow of our small example, not to a trained model.
 - **The dot product and the shadow** are equal whatever the lengths, as long as the shadow is multiplied by the length of the arrow it falls on. A negative shadow is one that falls behind the start.
 
 ## Bengio, Ducharme, Vincent & Jauvin 2003, *A Neural Probabilistic Language Model* (JMLR 3, 1137–1155)
@@ -47,9 +64,9 @@ The facts below were checked for the first version and are unchanged. The new sc
 - "cat" at (−1, 0), answers chased (1, 1), slept (1, −1), parked (−2, 0). Before: 4.5%, 4.5%, 90.9%. Average guess (−1.73, 0). Step 0.5 × (2.73, 1). After, at (0.36, 0.50): 63.6%, 23.4%, 12.9%.
 - Turning words and answer arrows together leaves every dot product unchanged. This is exact only in the small machine of section 5, where a word's own arrow is the guess, and the script says so. In a full network the next layer can undo a turn of the word table. It can't in general undo a turn of the answer arrows, because a bend sits in between, so the script claims only the first.
 - In a full network, a word's row and its answer arrow can even have different lengths (30 and 100 numbers in MLP9). The script calls them two separate arrows. GPT-2 uses one table for both jobs, which is a design choice (general knowledge, not checked here).
-- Surprise in section 5, in bricks of one bit: −log2(0.0453) = 4.5 before the step, −log2(0.636) = 0.7 after it.
+- Surprise in the tug, in bricks of one bit: −log2(0.0453) = 4.5 before the step, −log2(0.636) = 0.7 after it.
 - "Each extra point doubled the odds" is the rule of 1.2. With e it multiplies them by 2.718.
-- Perplexity as "how many equally likely words" follows 1.1. The 312 and 276 dots in section 7 are drawn one by one.
+- Perplexity as "how many equally likely words" follows 1.1. The caption in s02 says so in words.
 - Vocabulary of 1,000: ln = 6.91, log2 = 9.97.
 
 ## Simulated or invented (section numbers of the first version). Label "illustration" on screen

@@ -1,0 +1,11 @@
+a1 | In the last video, the word "not" had a lamp of its own.
+a2 | Let's do that for every word there is, and switch on only the ferret's.
+a3 | Then the only weights that count are the ones on its wires, so let's write them down in a row.
+a4 | And since they're weights, the machine can learn them.
+b1 | The rows for all the words make one big table, and reading a word means looking up its row, its embedding.
+c1 | We'll keep just the first two numbers, so that we can draw them.
+c2 | One says how far to go across and the other how far up, which gives us a point, or an arrow from the centre to that point.
+c3 | Real rows have hundreds of numbers, but the arithmetic is the same.
+d1 | For "the ferret chased the", the machine looks up four rows, feeds them into a network like the one from last time, and out comes one new arrow, its guess.
+d2 | Every word that could come next has an arrow waiting too, its answer arrow, and those are a second set, separate from the rows we read with.
+d3 | A good guess points the same way as the right answer.

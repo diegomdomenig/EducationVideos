@@ -1,15 +1,14 @@
-a1 | In the first video, we patched this.
-a2 | If the long phrase is missing, lean on a shorter one: "chased the". It works surprisingly well.
-a4 | But look what it does.
-a5 | It handles the ferret by forgetting the ferret.
-b1 | The real trouble is deeper.
-b2 | To a counter, a word is only a label.
-c1 | Picture a row of lamps, one for each word in the language.
-c2 | "Cat" switches on one.
-c3 | "Ferret", another.
-c4 | "Tuesday", a third.
-d1 | Now make each lamp its own direction, and see where the three words land.
-d2 | The triangle has equal sides.
-d3 | The cat is exactly as far from the ferret as it is from Tuesday.
-d4 | And so is every other pair of words in the language.
-e1 | So whatever the counter learns about cats, it learns about cats alone.
+a1 | When the counts ran out in the first video, we leaned on a shorter phrase, and this machine has read "chased the" many times.
+a2 | But the police chase things too, and so do people who are late for the bus, and they're all on this one card.
+a3 | The repair only works by forgetting the ferret.
+b1 | It would do better to borrow the cat's card.
+b2 | But to a machine that counts, a word is only a label, and "ferret" is no more like "cat" than it is like "Tuesday".
+c1 | You can see this if you give each word an axis of its own, and put the word one step along it.
+c2 | The cat is then exactly as far from the ferret as it is from Tuesday, and so is every other pair of words.
+c3 | Nobody has a neighbour to borrow from.
+d1 | So let's allow the words to sit anywhere in one shared space, with the cat and the ferret close together and Tuesday far away.
+d2 | If the machine works from where a word is, then what it learns in one spot could carry over to the spots around it.
+e1 | The catch is that somebody has to find the right place for every word in the language.
+e2 | In two thousand and three, a team in Montreal led by Yoshua Bengio made this work on real text, without that somebody.
+e3 | They dropped every word in a random place, trained a network to predict the next one, and let the training move the words as well.
+e4 | So what pulls a ferret towards a cat, if nobody tells it to?
