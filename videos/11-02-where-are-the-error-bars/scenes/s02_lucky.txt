@@ -1,0 +1,5 @@
+a1 | It may sound odd to call a model lucky. If we set its temperature to zero, so that it always picks its favourite word, it should give us nearly the same answers every time, and its score will hardly move.
+b1 | But somebody had to choose those five hundred questions, out of all the ones they could have asked. And if they'd reached into this field somewhere else, the same model would have got a different score.
+c1 | We only ever get to see one of these handfuls. But for five hundred questions and a score near eighty percent, about nineteen handfuls in twenty land within three and a half points of what the model would get on the whole field. That's the range that belongs to a score.
+d1 | Here's A's range, and here's B's. They overlap a good deal, so perhaps A was handed a kind set of questions, and B an unkind one.
+e1 | We can draw a range for the gap between them, too. It goes from A being two points worse to A being eight points better, with zero well inside. That's the first count, and if each model had taken an exam of its own, it would be the right one.

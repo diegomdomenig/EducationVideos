@@ -1,0 +1,109 @@
+{
+ "unpaired": {
+  "z": 1.16,
+  "chance_of_luck": 0.248,
+  "range_a": [
+   76.5,
+   83.5
+  ],
+  "range_b": [
+   73.3,
+   80.7
+  ],
+  "range_difference": [
+   -2.1,
+   8.1
+  ]
+ },
+ "unrelated_models": {
+  "both_right": 308,
+  "only_a": 92,
+  "only_b": 77,
+  "both_wrong": 23,
+  "differ": 169,
+  "correlation": -0.0,
+  "z": 1.16,
+  "chance_of_luck": 0.2815,
+  "range_points": [
+   -2.1,
+   8.1
+  ]
+ },
+ "less_alike": {
+  "both_right": 350,
+  "only_a": 50,
+  "only_b": 35,
+  "both_wrong": 65,
+  "differ": 85,
+  "correlation": 0.499,
+  "z": 1.63,
+  "chance_of_luck": 0.1284,
+  "range_points": [
+   -0.6,
+   6.6
+  ]
+ },
+ "alike": {
+  "both_right": 367,
+  "only_a": 33,
+  "only_b": 18,
+  "both_wrong": 82,
+  "differ": 51,
+  "correlation": 0.701,
+  "z": 2.11,
+  "chance_of_luck": 0.0489,
+  "range_points": [
+   0.2,
+   5.8
+  ]
+ },
+ "million_rounds_of_51": {
+  "at_least_33_either_way": 0.0489
+ },
+ "best_of_27_own_questions": {
+  "mean_best": 80.7,
+  "best_at_least_80": 0.811,
+  "one_at_least_80": 0.06,
+  "same_model_fresh_exam": 77.0
+ },
+ "one_typical_run": [
+  364,
+  379,
+  377,
+  385,
+  384,
+  371,
+  405,
+  386,
+  391,
+  393,
+  383,
+  376,
+  388,
+  395,
+  376,
+  395,
+  380,
+  384,
+  387,
+  380,
+  399,
+  395,
+  383,
+  387,
+  386,
+  386,
+  374
+ ],
+ "best_of_27_shared_exam": {
+  "correlation": 0.69,
+  "best_above_average_points": 2.07,
+  "best_at_least_80": 0.31
+ },
+ "two_copies": {
+  "gap": 17,
+  "standard_error": 15.3,
+  "z": 1.11,
+  "chance_of_luck": 0.27
+ }
+}

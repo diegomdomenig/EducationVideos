@@ -1,0 +1,7 @@
+a1 | So A has done rather well. But one in twenty is only rare if you try once, and we haven't asked how many other models they tried before they showed us this one.
+b1 | Imagine a lab with twenty-seven versions of a model, and let's make all of them exactly as good as B, so in the long run, each one gets seventy-seven percent. Each version is given five hundred questions of its own. What do you think the best one will score?
+c1 | In this run, the best one gets four hundred and five right, which is eighty-one percent.
+d1 | I repeated this many times, and in four runs out of five, the best one gets to eighty percent or more. A single version on its own manages that about six times in a hundred.
+e1 | If they all sit the same exam, they share some of their luck, so the best one gains about two points instead of nearly four. But the gain doesn't go away.
+f1 | Now publish the winner, and leave out the other twenty-six. Everybody sees a model that looks four points ahead, every answer was marked fairly, and still there's nothing behind it.
+g1 | There's a name for this: the winner's curse. If you pick a model because of its score, you're also picking it for its luck, and the luck doesn't come along to the next exam.

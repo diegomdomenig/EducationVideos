@@ -1,0 +1,4 @@
+a1 | Model A got four hundred out of five hundred questions right, and model B got three hundred and eighty-five. That's eighty percent against seventy-seven, so A looks better, but of course it might only have been lucky.
+b1 | So I worked out how often two models that are equally good would end up this far apart by luck alone. The first time, I got about one in four, so it could easily be luck.
+c1 | Then I worked it out another way, and got one in twenty, which is a good deal harder to put down to luck.
+d1 | Nothing about the results had changed in between. They're the same questions and the same answers, marked with the same key. So what does the second count know that the first one doesn't?

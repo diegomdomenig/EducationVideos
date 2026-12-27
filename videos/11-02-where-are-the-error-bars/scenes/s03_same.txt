@@ -1,0 +1,6 @@
+a1 | But they took the same exam. So suppose that those five hundred questions happened to be easy ones, and ask yourself what that would do to the gap between the two models.
+b1 | Both scores go up, and the gap stays roughly where it was. So a good part of the luck we were worried about hits both models alike, and it cancels out as soon as we subtract one from the other.
+c1 | The first count couldn't see that, because it only looked at two totals. So let's tie each of A's answers to B's answer to the very same question. Which of these five hundred threads can tell us who's better?
+d1 | On three hundred and sixty-seven questions, both models were right, and that says nothing about which one is better.
+e1 | On another eighty-two, both were wrong, and that doesn't help us either.
+f1 | So everything we can learn about who's better sits in the fifty-one questions where they disagreed. A was the only one right on thirty-three of them, and B on eighteen. Thirty-three minus eighteen is fifteen, and that's the whole gap.

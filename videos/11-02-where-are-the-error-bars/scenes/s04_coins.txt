@@ -1,0 +1,5 @@
+a1 | Now, is thirty-three to eighteen a lot? If the two models were equally good, then a question that splits them could just as well go one way as the other, and that's the toss of a coin.
+b1 | So let's take fifty-one coins and throw them all at once. How often do you think you'd get at least thirty-three on one side, whichever side it is?
+c1 | I had a computer do it a million times. Most rounds end up close to even, and it comes out this lopsided about one time in twenty.
+d1 | And that's the second count. Tying the answers together has narrowed the range for the gap as well, and it no longer reaches down to zero, though it's a close thing.
+e1 | Be careful how you read that, though. It isn't a one in twenty chance that A is no better than B. It means that among twenty pairs of equally good models, you'd expect about one to look at least this different.
